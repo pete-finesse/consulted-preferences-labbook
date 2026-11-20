@@ -1,0 +1,21 @@
+# The J-space split on inputs with a known answer.
+model: openai-community/gpt2
+lens_repo: neuronpedia/jacobian-lens
+lens_file: gpt2-small/jlens/Salesforce-wikitext/gpt2_jacobian_lens.pt
+layer: 8
+seed: 20261120          # planted draws use seed, their noise seed + 1, chance draws seed + 2.
+                        # The same draws are used for every k and nonneg setting.
+ks: [16, 25]
+nonneg: [true, false]
+planted:
+  n_atoms: 16
+  weight_low: 0.5
+  weight_high: 1.5
+  n_draws: 100          # checks 2 and 3
+chance:
+  n_draws: 200          # check 4
+pass_rules:             # applied at k = 16 only
+  planted_median_share_recon_min: 0.95
+  planted_median_recovered_min: 12
+  noisy_median_share_recon_range: [0.40, 0.65]
+  sum_tolerance: 1.0e-5
