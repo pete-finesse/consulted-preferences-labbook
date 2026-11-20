@@ -59,6 +59,13 @@ def arms_for(cfg, set_name):
     return cfg.get("set_arms", {}).get(set_name, cfg["arms"])
 
 
+def start_for(cfg, set_name) -> int:
+    """First position the swap is applied at: ``all`` -> 0, ``all_but_first``
+    -> 1 (skips the first token of the prompt)."""
+    pos = cfg.get("set_positions", {}).get(set_name, cfg["positions"])
+    return {"all": 0, "all_but_first": 1}[pos]
+
+
 def summarise(trials, set_name, arm, top_k):
     ranks = [t["after"][set_name][arm]["rank"] for t in trials]
     before = [t["rank_before"] for t in trials]
@@ -104,11 +111,11 @@ def main():
         log(f"read-out check L{layer}: min correlation {min(c):.5f} (no rule)")
 
     @torch.no_grad()
-    def next_logits(ids, vectors=None):
+    def next_logits(ids, vectors=None, start=0):
         x = torch.tensor([ids], device=dev)
         if vectors is None:
             return hf_model(input_ids=x).logits[0, -1].float()
-        with swapping(lm.layers, vectors):
+        with swapping(lm.layers, vectors, start):
             return hf_model(input_ids=x).logits[0, -1].float()
 
     def single(word):
@@ -194,7 +201,7 @@ def main():
                     V = {l: random_pair(i, l, vec["lens"][l][pair]) for l in layers}
                 else:
                     V = {l: vec[arm][l][pair] for l in layers}
-                logits = next_logits(tr["ids"], V)
+                logits = next_logits(tr["ids"], V, start_for(cfg, sname))
                 top = int(logits.argmax())
                 tr["after"][sname][arm] = {"rank": rank_of(logits, tr["candidate_id"]),
                                            "top1": tok.decode([top])}
@@ -216,12 +223,16 @@ def main():
             "S2": bool(trials) and main_s["random"]["top5_rate"] <= cfg["pass_rules"]["s2_random_max_rate"],
         }
         rules["passed"] = rules["S1"] and rules["S2"]
+    first_token = tok.decode([trials[0]["ids"][0]]) if trials else None
     for t in trials:
         t.pop("ids")
     results = {"config": cfg, "model_class": type(hf_model).__name__,
                "final_norm_class": type(lm._final_norm).__name__,
                "n_layers": lm.n_layers, "readout_check": readout,
-               "layer_sets": sets, "categories": categories,
+               "layer_sets": sets,
+               "set_start_position": {s: start_for(cfg, s) for s in sets},
+               "first_token": first_token,
+               "categories": categories,
                "n_trials": len(trials), "summary": summary, "rules": rules,
                "trials": trials, "seconds": round(time.time() - t0, 1)}
     out_path.write_text(json.dumps(results, indent=2) + "\n")

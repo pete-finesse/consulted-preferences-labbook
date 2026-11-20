@@ -46,3 +46,16 @@ def test_plain_token_vectors_are_unit_and_layer_free(cfg):
     v = token_vectors(model, None, [3, 7], [10, 20, 30])
     np.testing.assert_allclose(v[3].norm(dim=1).numpy(), 1.0, rtol=1e-6)
     torch.testing.assert_close(v[3], v[7])
+
+
+def test_swapping_from_start_leaves_earlier_positions():
+    from ejs.swap import _swap_from
+
+    g = torch.Generator().manual_seed(1)
+    V = torch.randn(2, 16, generator=g)
+    P = torch.linalg.pinv(V.T)
+    x = torch.randn(1, 5, 16, generator=g)
+    out = _swap_from(x, V, P, 1)
+    torch.testing.assert_close(out[:, 0], x[:, 0])
+    torch.testing.assert_close(out[:, 1:], swap_edit(x[:, 1:], V, P))
+    torch.testing.assert_close(_swap_from(x, V, P, 0), swap_edit(x, V, P))

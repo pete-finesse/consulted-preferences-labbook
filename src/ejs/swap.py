@@ -26,10 +26,21 @@ def swap_edit(h: torch.Tensor, V: torch.Tensor, P: torch.Tensor | None = None) -
     return (hf + (c.flip(-1) - c) @ V).to(h.dtype)
 
 
+def _swap_from(x: torch.Tensor, V, P, start: int) -> torch.Tensor:
+    """Swap at positions ``start:`` of ``x`` (``[batch, seq, d]``)."""
+    V, P = V.to(x.device), P.to(x.device)
+    if start == 0:
+        return swap_edit(x, V, P)
+    out = x.clone()
+    out[:, start:] = swap_edit(x[:, start:], V, P)
+    return out
+
+
 @contextmanager
-def swapping(blocks, vectors: dict[int, torch.Tensor]):
-    """While active, every forward pass applies the swap at every position of
-    the output of each block ``l`` in ``vectors`` (``{l: [2, d] rows}``)."""
+def swapping(blocks, vectors: dict[int, torch.Tensor], start: int = 0):
+    """While active, every forward pass applies the swap at every position
+    from ``start`` on (default: every position) of the output of each block
+    ``l`` in ``vectors`` (``{l: [2, d] rows}``)."""
     handles = []
     mats = {l: (V.float(), torch.linalg.pinv(V.float().T)) for l, V in vectors.items()}
 
@@ -38,9 +49,8 @@ def swapping(blocks, vectors: dict[int, torch.Tensor]):
 
         def hook(module, inputs, output):
             if torch.is_tensor(output):
-                return swap_edit(output, V.to(output.device), P.to(output.device))
-            new = swap_edit(output[0], V.to(output[0].device), P.to(output[0].device))
-            return (new,) + tuple(output[1:])
+                return _swap_from(output, V, P, start)
+            return (_swap_from(output[0], V, P, start),) + tuple(output[1:])
         return hook
 
     try:
