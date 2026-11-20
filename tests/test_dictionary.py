@@ -24,3 +24,27 @@ def test_matches_lens_readout(cfg, gpt2_V):
     norms = ((W_U[ids] * g) @ J).norm(dim=1)
     np.testing.assert_allclose(gpt2_V[ids.numpy()] @ h.numpy(),
                                (logit / norms).numpy(), rtol=1e-5, atol=1e-6)
+
+
+def test_norm_gain_reads_one_plus_weight_for_gemma_rmsnorm():
+    from transformers.models.gemma3.modeling_gemma3 import Gemma3RMSNorm
+
+    from ejs.dictionary import norm_gain
+
+    norm = Gemma3RMSNorm(16, eps=1e-6)
+    with torch.no_grad():
+        norm.weight.copy_(torch.linspace(-0.5, 2.0, 16))
+    applied = norm_gain(norm, "applied")
+    np.testing.assert_allclose(applied.numpy(), (1 + norm.weight).detach().numpy(),
+                               rtol=1e-5)
+    np.testing.assert_allclose(norm_gain(norm, "weight").numpy(),
+                               norm.weight.detach().numpy())
+
+
+def test_norm_gain_is_weight_for_layernorm():
+    from ejs.dictionary import norm_gain
+
+    ln = torch.nn.LayerNorm(16)
+    with torch.no_grad():
+        ln.weight.copy_(torch.linspace(-0.5, 2.0, 16))
+    np.testing.assert_allclose(norm_gain(ln).numpy(), ln.weight.detach().numpy())

@@ -71,29 +71,31 @@ def split(x, V, k: int, nonneg: bool) -> Split:
         residual.
     """
     x = _as_numpy(x)
+    # V stays where it is (CPU or GPU); only the chosen rows come to the CPU.
     V_t = V if isinstance(V, torch.Tensor) else torch.as_tensor(V)
-    V_t = V_t.detach().to(torch.float64)
-    V_np = V_t.cpu().numpy()
+    V_t = V_t.detach()
+    if V_t.dtype != torch.float64:
+        V_t = V_t.to(torch.float64)
 
     chosen: list[int] = []
     coefs = np.zeros(0)
     residual = x.copy()
-    mask = torch.zeros(V_t.shape[0], dtype=torch.bool)
+    mask = torch.zeros(V_t.shape[0], dtype=torch.bool, device=V_t.device)
+    A = np.zeros((x.shape[0], 0))
 
     for _ in range(k):
-        corr = V_t @ torch.from_numpy(residual)
+        corr = V_t @ torch.from_numpy(residual).to(V_t.device)
         score = corr if nonneg else corr.abs()
         score = score.masked_fill(mask, -torch.inf)
         best = int(torch.argmax(score))
-        if nonneg and not corr[best] > 0:
+        if nonneg and not float(corr[best]) > 0:
             break
         chosen.append(best)
         mask[best] = True
-        A = V_np[chosen].T
+        A = np.concatenate([A, V_t[best].cpu().numpy()[:, None]], axis=1)
         coefs = _refit(A, x, nonneg)
         residual = x - A @ coefs
 
-    A = V_np[chosen].T if chosen else np.zeros((x.shape[0], 0))
     j_part = A @ coefs if chosen else np.zeros_like(x)
     remainder = x - j_part
     xx = float(x @ x)

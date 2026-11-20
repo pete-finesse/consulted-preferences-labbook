@@ -18,7 +18,8 @@ def norm_bias_offset(lm, device) -> torch.Tensor | None:
 
 
 def readout_correlations(model, lens, layer: int, n: int = 20, seed: int = 0,
-                         centre: bool = False, device=None) -> list[float]:
+                         centre: bool = False, device=None,
+                         gain: str = "applied") -> list[float]:
     """For ``n`` random Gaussian vectors ``h``, the correlation across the whole
     vocabulary between the unscaled dictionary scores ``D h`` and the lens
     logits ``jlens`` computes for ``h`` (``unembed(J h)``). A correlation is
@@ -33,16 +34,17 @@ def readout_correlations(model, lens, layer: int, n: int = 20, seed: int = 0,
     from jlens.hf import HFLensModel
 
     lm = model if isinstance(model, HFLensModel) else HFLensModel(model, None)
-    D = lens_matrix(lm, lens, layer, device).double()
+    D = lens_matrix(lm, lens, layer, device, gain).double()
     offset = norm_bias_offset(lm, D.device)
     if centre:
         D = D - D.mean(dim=0, keepdim=True)
     gen = torch.Generator().manual_seed(seed)
     out = []
     for _ in range(n):
-        h = torch.randn(D.shape[1], generator=gen, dtype=torch.float64).to(D.device)
+        h = torch.randn(D.shape[1], generator=gen, dtype=torch.float64)
         with torch.no_grad():
             logits = lm.unembed(lens.transport(h.float()[None], layer))[0]
+        h = h.to(D.device)
         logits = logits.double().to(D.device)[: D.shape[0]]
         if offset is not None:
             logits = logits - offset

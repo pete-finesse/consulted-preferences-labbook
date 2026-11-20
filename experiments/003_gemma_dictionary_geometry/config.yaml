@@ -1,0 +1,19 @@
+# Geometry of Gemma-3-27B-it's J-lens dictionary, uncentred and centred.
+# Needs only the lens, the unembedding and the final norm: no prompts, no generation.
+model: google/gemma-3-27b-it
+model_dtype: bfloat16
+model_device: cpu       # the weights are only read; the norm and unembedding run here
+lens_repo: neuronpedia/jacobian-lens
+lens_file: gemma-3-27b-it/jlens/Salesforce-wikitext/gemma-3-27b-it_jacobian_lens.pt
+layers: [25, 32]
+device: cuda            # where the dictionary is built and the split runs
+seed: 20261120          # read-out h vectors use seed, chance draws seed + 2
+ks: [16, 25]
+nonneg: [true, false]
+chance:
+  n_draws: 200
+shared_direction:
+  n_pairs: 4000
+readout:
+  n: 20
+  min_corr: 0.999
