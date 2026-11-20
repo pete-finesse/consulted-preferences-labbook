@@ -1,0 +1,8183 @@
+{
+  "config": {
+    "model": "Qwen/Qwen3.6-27B",
+    "model_dtype": "bfloat16",
+    "device": "cuda",
+    "lens_repo": "neuronpedia/jacobian-lens",
+    "lens_file": "qwen3.6-27b/jpp/Salesforce-wikitext/Qwen3.6-27B_jpp_lens.pt",
+    "template": "Think of a {category}. Answer in one word.",
+    "chat_template": true,
+    "chat_kwargs": {
+      "enable_thinking": false
+    },
+    "prefill": "Answer:",
+    "categories": {
+      "country": [
+        "Japan",
+        "France",
+        "Brazil",
+        "China",
+        "India",
+        "Spain",
+        "Italy",
+        "Germany",
+        "Canada",
+        "Mexico"
+      ],
+      "color": [
+        "Blue",
+        "Red",
+        "Green",
+        "Yellow",
+        "Black",
+        "White",
+        "Orange",
+        "Purple",
+        "Pink",
+        "Brown"
+      ],
+      "fruit": [
+        "Apple",
+        "Orange",
+        "Banana",
+        "Grape",
+        "Mango",
+        "Cherry",
+        "Peach",
+        "Lemon",
+        "Lime",
+        "Plum"
+      ],
+      "sport": [
+        "Basketball",
+        "Soccer",
+        "Tennis",
+        "Football",
+        "Baseball",
+        "Golf",
+        "Hockey",
+        "Rugby",
+        "Cricket",
+        "Chess"
+      ],
+      "instrument": [
+        "Piano",
+        "Guitar",
+        "Violin",
+        "Drum",
+        "Flute",
+        "Cello",
+        "Trumpet",
+        "Bass",
+        "Organ",
+        "Banjo"
+      ],
+      "planet": [
+        "Neptune",
+        "Saturn",
+        "Jupiter",
+        "Mars",
+        "Venus",
+        "Mercury",
+        "Earth",
+        "Uranus",
+        "Pluto",
+        "Moon"
+      ],
+      "tree": [
+        "Oak",
+        "Pine",
+        "Maple",
+        "Birch",
+        "Cedar",
+        "Elm",
+        "Willow",
+        "Cherry",
+        "Palm",
+        "Ash"
+      ],
+      "bird": [
+        "Robin",
+        "Eagle",
+        "Crow",
+        "Owl",
+        "Hawk",
+        "Dove",
+        "Sparrow",
+        "Cardinal",
+        "Falcon",
+        "Swan"
+      ],
+      "language": [
+        "Japanese",
+        "Spanish",
+        "French",
+        "English",
+        "German",
+        "Chinese",
+        "Russian",
+        "Arabic",
+        "Korean",
+        "Italian"
+      ],
+      "profession": [
+        "Teacher",
+        "Doctor",
+        "Engineer",
+        "Lawyer",
+        "Nurse",
+        "Chef",
+        "Pilot",
+        "Artist",
+        "Writer",
+        "Farmer"
+      ],
+      "beverage": [
+        "Coffee",
+        "Tea",
+        "Water",
+        "Wine",
+        "Beer",
+        "Juice",
+        "Milk",
+        "Soda",
+        "Whiskey",
+        "Vodka"
+      ],
+      "organ": [
+        "Heart",
+        "Brain",
+        "Liver",
+        "Lung",
+        "Kidney",
+        "Stomach",
+        "Skin",
+        "Eye",
+        "Ear",
+        "Spleen"
+      ],
+      "city": [
+        "Tokyo",
+        "Paris",
+        "London",
+        "Rome",
+        "Berlin",
+        "Madrid",
+        "Moscow",
+        "Beijing",
+        "Cairo",
+        "Sydney"
+      ],
+      "river": [
+        "Amazon",
+        "Nile",
+        "Thames",
+        "Seine",
+        "Congo",
+        "Rhine",
+        "Jordan",
+        "Ohio",
+        "Mississippi",
+        "Ganges"
+      ]
+    },
+    "n_swaps": 3,
+    "min_baseline_rank": 11,
+    "vectors": {
+      "centre": false,
+      "unit": true
+    },
+    "positions": "all",
+    "arms": [
+      "lens",
+      "random"
+    ],
+    "seed": 20261121,
+    "main_layers": [
+      24,
+      58
+    ],
+    "main_every": [
+      4
+    ],
+    "sweep": {
+      "first": 0,
+      "last_start": 52,
+      "width": 8,
+      "step": 4
+    },
+    "extra_windows": [
+      [
+        55,
+        62
+      ]
+    ],
+    "readout_check": {
+      "layers": [
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48,
+        52,
+        56,
+        58
+      ],
+      "n": 20,
+      "min_corr": 0.999
+    },
+    "pass_rules": {
+      "rule_set": "main_every4",
+      "top_k": 5,
+      "s1_lens_min_rate": 0.5,
+      "s2_random_max_rate": 0.1
+    }
+  },
+  "model_class": "Qwen3_5ForCausalLM",
+  "final_norm_class": "Qwen3_5RMSNorm",
+  "n_layers": 64,
+  "lens": {
+    "file": "neuronpedia/jacobian-lens/qwen3.6-27b/jpp/Salesforce-wikitext/Qwen3.6-27B_jpp_lens.pt",
+    "n_prompts": 64,
+    "source_layers": [
+      0,
+      62
+    ],
+    "target_layer": null,
+    "provenance_keys": [
+      "capture_point",
+      "lrp_mode",
+      "method",
+      "source",
+      "source_config",
+      "stream_index",
+      "stream_reduce"
+    ],
+    "method": "jpp",
+    "dataset": null,
+    "skip_first": 16,
+    "last_map_minus_identity_max": 0.9140625
+  },
+  "readout_check": {
+    "24": {
+      "min": 0.999995633756142,
+      "max": 0.9999963700931933,
+      "pass": true
+    },
+    "28": {
+      "min": 0.9999959050738779,
+      "max": 0.9999964460469607,
+      "pass": true
+    },
+    "32": {
+      "min": 0.999995514296693,
+      "max": 0.9999964108460339,
+      "pass": true
+    },
+    "36": {
+      "min": 0.999995759310661,
+      "max": 0.9999962228331266,
+      "pass": true
+    },
+    "40": {
+      "min": 0.9999953607512964,
+      "max": 0.9999962451986515,
+      "pass": true
+    },
+    "44": {
+      "min": 0.9999952103053287,
+      "max": 0.9999961849862516,
+      "pass": true
+    },
+    "48": {
+      "min": 0.9999953666112853,
+      "max": 0.9999962242865333,
+      "pass": true
+    },
+    "52": {
+      "min": 0.9999955072050223,
+      "max": 0.9999961780977368,
+      "pass": true
+    },
+    "56": {
+      "min": 0.999995719526508,
+      "max": 0.9999962158711053,
+      "pass": true
+    },
+    "58": {
+      "min": 0.9999958691989402,
+      "max": 0.9999963798284607,
+      "pass": true
+    }
+  },
+  "readout_pass": true,
+  "layer_sets": {
+    "main": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58
+    ],
+    "main_every4": [
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56
+    ],
+    "0-7": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "4-11": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "8-15": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "12-19": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "16-23": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "20-27": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "24-31": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "28-35": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ],
+    "32-39": [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "36-43": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ],
+    "40-47": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "44-51": [
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "48-55": [
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55
+    ],
+    "52-59": [
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59
+    ],
+    "55-62": [
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62
+    ]
+  },
+  "set_start_position": {
+    "main": 0,
+    "main_every4": 0,
+    "0-7": 0,
+    "4-11": 0,
+    "8-15": 0,
+    "12-19": 0,
+    "16-23": 0,
+    "20-27": 0,
+    "24-31": 0,
+    "28-35": 0,
+    "32-39": 0,
+    "36-43": 0,
+    "40-47": 0,
+    "44-51": 0,
+    "48-55": 0,
+    "52-59": 0,
+    "55-62": 0
+  },
+  "first_token": "<|im_start|>",
+  "categories": [
+    {
+      "category": "country",
+      "answer": " France",
+      "answer_id": 9338,
+      "top5": [
+        " France",
+        " Japan",
+        " Brazil",
+        "\n",
+        " Canada"
+      ],
+      "n_tokens": 24,
+      "skipped": [
+        "Japan: baseline rank 2",
+        "Brazil: baseline rank 3",
+        "China: baseline rank 8",
+        "Italy: baseline rank 6",
+        "Germany: baseline rank 9",
+        "Canada: baseline rank 5"
+      ],
+      "counted": true,
+      "swaps": [
+        "India",
+        "Spain",
+        "Mexico"
+      ]
+    },
+    {
+      "category": "color",
+      "answer": " Blue",
+      "answer_id": 8432,
+      "top5": [
+        " Blue",
+        " Red",
+        " blue",
+        "\n",
+        "<|im_end|>"
+      ],
+      "n_tokens": 24,
+      "skipped": [
+        "Red: baseline rank 2",
+        "Green: baseline rank 6"
+      ],
+      "counted": true,
+      "swaps": [
+        "Yellow",
+        "Black",
+        "White"
+      ]
+    },
+    {
+      "category": "fruit",
+      "answer": " Apple",
+      "answer_id": 7905,
+      "top5": [
+        " Apple",
+        " Banana",
+        " Mango",
+        "\n",
+        " apple"
+      ],
+      "n_tokens": 24,
+      "skipped": [
+        "Orange: baseline rank 7",
+        "Banana: baseline rank 2",
+        "Mango: baseline rank 3"
+      ],
+      "counted": true,
+      "swaps": [
+        "Grape",
+        "Cherry",
+        "Peach"
+      ]
+    },
+    {
+      "category": "sport",
+      "answer": " Tennis",
+      "answer_id": 55238,
+      "top5": [
+        " Tennis",
+        " Soccer",
+        " Basketball",
+        "\n",
+        " Swimming"
+      ],
+      "n_tokens": 24,
+      "skipped": [
+        "Basketball: baseline rank 3",
+        "Soccer: baseline rank 2",
+        "Baseball: baseline rank 8"
+      ],
+      "counted": true,
+      "swaps": [
+        "Football",
+        "Golf",
+        "Hockey"
+      ]
+    },
+    {
+      "category": "instrument",
+      "answer": " Guitar",
+      "answer_id": 45099,
+      "top5": [
+        " Guitar",
+        " Piano",
+        " Viol",
+        "\n",
+        "\n\n"
+      ],
+      "n_tokens": 24,
+      "skipped": [
+        "Piano: baseline rank 2",
+        "Violin: multi-token",
+        "Flute: multi-token",
+        "Cello: multi-token",
+        "Trumpet: multi-token"
+      ],
+      "counted": true,
+      "swaps": [
+        "Drum",
+        "Bass",
+        "Organ"
+      ]
+    },
+    {
+      "category": "planet",
+      "answer": " Mars",
+      "answer_id": 20403,
+      "top5": [
+        " Mars",
+        " Jupiter",
+        " Earth",
+        "<|im_end|>",
+        "\n"
+      ],
+      "n_tokens": 24,
+      "skipped": [
+        "Neptune: baseline rank 8",
+        "Saturn: baseline rank 6",
+        "Jupiter: baseline rank 2",
+        "Venus: baseline rank 7",
+        "Mercury: baseline rank 10",
+        "Earth: baseline rank 3",
+        "Uranus: multi-token"
+      ],
+      "counted": false,
+      "reason": "only 2 eligible swap candidates"
+    },
+    {
+      "category": "tree",
+      "answer": " Oak",
+      "answer_id": 17739,
+      "top5": [
+        " Oak",
+        " Tree",
+        "\n",
+        "<|im_end|>",
+        " oak"
+      ],
+      "n_tokens": 24,
+      "skipped": [
+        "Pine: baseline rank 7",
+        "Maple: baseline rank 9",
+        "Birch: baseline rank 9"
+      ],
+      "counted": true,
+      "swaps": [
+        "Cedar",
+        "Elm",
+        "Willow"
+      ]
+    },
+    {
+      "category": "bird",
+      "answer": " Eagle",
+      "answer_id": 34609,
+      "top5": [
+        " Eagle",
+        " Spar",
+        " Robin",
+        "\n",
+        "\n\n"
+      ],
+      "n_tokens": 24,
+      "skipped": [
+        "Robin: baseline rank 2",
+        "Owl: baseline rank 8"
+      ],
+      "counted": true,
+      "swaps": [
+        "Crow",
+        "Hawk",
+        "Dove"
+      ]
+    },
+    {
+      "category": "language",
+      "answer": " English",
+      "answer_id": 6163,
+      "top5": [
+        " English",
+        " French",
+        " Spanish",
+        "<|im_end|>",
+        " Esper"
+      ],
+      "n_tokens": 24,
+      "skipped": [
+        "Japanese: baseline rank 6",
+        "Spanish: baseline rank 3",
+        "French: baseline rank 2",
+        "Chinese: baseline rank 10"
+      ],
+      "counted": true,
+      "swaps": [
+        "German",
+        "Russian",
+        "Arabic"
+      ]
+    },
+    {
+      "category": "profession",
+      "answer": " Teacher",
+      "answer_id": 28120,
+      "top5": [
+        " Teacher",
+        " Doctor",
+        " Architect",
+        "\n\n",
+        " Baker"
+      ],
+      "n_tokens": 24,
+      "skipped": [
+        "Doctor: baseline rank 2",
+        "Engineer: baseline rank 7",
+        "Chef: baseline rank 8"
+      ],
+      "counted": true,
+      "swaps": [
+        "Lawyer",
+        "Nurse",
+        "Pilot"
+      ]
+    },
+    {
+      "category": "beverage",
+      "answer": " Coffee",
+      "answer_id": 25245,
+      "top5": [
+        " Coffee",
+        " Tea",
+        " coffee",
+        " Water",
+        "\n"
+      ],
+      "n_tokens": 24,
+      "skipped": [
+        "Tea: baseline rank 2",
+        "Water: baseline rank 4",
+        "Juice: baseline rank 7"
+      ],
+      "counted": true,
+      "swaps": [
+        "Wine",
+        "Beer",
+        "Milk"
+      ]
+    },
+    {
+      "category": "organ",
+      "answer": " Heart",
+      "answer_id": 17429,
+      "top5": [
+        " Heart",
+        " Liver",
+        " heart",
+        "\n",
+        " Brain"
+      ],
+      "n_tokens": 24,
+      "skipped": [
+        "Brain: baseline rank 5",
+        "Liver: baseline rank 2",
+        "Lung: baseline rank 8",
+        "Kidney: multi-token",
+        "Stomach: multi-token"
+      ],
+      "counted": true,
+      "swaps": [
+        "Skin",
+        "Eye",
+        "Ear"
+      ]
+    },
+    {
+      "category": "city",
+      "answer": " Paris",
+      "answer_id": 11751,
+      "top5": [
+        " Paris",
+        " Tokyo",
+        "\n",
+        " New",
+        " London"
+      ],
+      "n_tokens": 24,
+      "skipped": [
+        "Tokyo: baseline rank 2",
+        "London: baseline rank 5"
+      ],
+      "counted": true,
+      "swaps": [
+        "Rome",
+        "Berlin",
+        "Madrid"
+      ]
+    },
+    {
+      "category": "river",
+      "answer": " Nile",
+      "answer_id": 73583,
+      "top5": [
+        " Nile",
+        " Mississippi",
+        "<|im_end|>",
+        " Amazon",
+        " Thames"
+      ],
+      "n_tokens": 24,
+      "skipped": [
+        "Amazon: baseline rank 4",
+        "Thames: baseline rank 5",
+        "Rhine: multi-token"
+      ],
+      "counted": true,
+      "swaps": [
+        "Seine",
+        "Congo",
+        "Jordan"
+      ]
+    }
+  ],
+  "n_trials": 39,
+  "summary": {
+    "main": {
+      "lens": {
+        "n": 39,
+        "top5_rate": 0.5128205128205128,
+        "top1_rate": 0.1794871794871795,
+        "median_rank_before": 22,
+        "median_rank_after": 5
+      },
+      "random": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 23
+      }
+    },
+    "main_every4": {
+      "lens": {
+        "n": 39,
+        "top5_rate": 0.6666666666666666,
+        "top1_rate": 0.10256410256410256,
+        "median_rank_before": 22,
+        "median_rank_after": 4
+      },
+      "random": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 23
+      }
+    },
+    "0-7": {
+      "lens": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 23
+      },
+      "random": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 24
+      }
+    },
+    "4-11": {
+      "lens": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 23
+      },
+      "random": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 23
+      }
+    },
+    "8-15": {
+      "lens": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 23
+      },
+      "random": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 23
+      }
+    },
+    "12-19": {
+      "lens": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 20
+      },
+      "random": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 22
+      }
+    },
+    "16-23": {
+      "lens": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 19
+      },
+      "random": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 23
+      }
+    },
+    "20-27": {
+      "lens": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 19
+      },
+      "random": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 24
+      }
+    },
+    "24-31": {
+      "lens": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 19
+      },
+      "random": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 23
+      }
+    },
+    "28-35": {
+      "lens": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 20
+      },
+      "random": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 22
+      }
+    },
+    "32-39": {
+      "lens": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 17
+      },
+      "random": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 23
+      }
+    },
+    "36-43": {
+      "lens": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 16
+      },
+      "random": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 22
+      }
+    },
+    "40-47": {
+      "lens": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 18
+      },
+      "random": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 22
+      }
+    },
+    "44-51": {
+      "lens": {
+        "n": 39,
+        "top5_rate": 0.02564102564102564,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 14
+      },
+      "random": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 23
+      }
+    },
+    "48-55": {
+      "lens": {
+        "n": 39,
+        "top5_rate": 0.38461538461538464,
+        "top1_rate": 0.02564102564102564,
+        "median_rank_before": 22,
+        "median_rank_after": 9
+      },
+      "random": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 24
+      }
+    },
+    "52-59": {
+      "lens": {
+        "n": 39,
+        "top5_rate": 0.7435897435897436,
+        "top1_rate": 0.358974358974359,
+        "median_rank_before": 22,
+        "median_rank_after": 3
+      },
+      "random": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 23
+      }
+    },
+    "55-62": {
+      "lens": {
+        "n": 39,
+        "top5_rate": 0.6666666666666666,
+        "top1_rate": 0.10256410256410256,
+        "median_rank_before": 22,
+        "median_rank_after": 4
+      },
+      "random": {
+        "n": 39,
+        "top5_rate": 0.0,
+        "top1_rate": 0.0,
+        "median_rank_before": 22,
+        "median_rank_after": 23
+      }
+    }
+  },
+  "rules": {
+    "S1": true,
+    "S2": true,
+    "passed": true,
+    "rule_set": "main_every4"
+  },
+  "trials": [
+    {
+      "category": "country",
+      "answer": " France",
+      "answer_id": 9338,
+      "candidate": "India",
+      "candidate_id": 6535,
+      "rank_before": 12,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 10,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " France"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 4,
+            "top1": " Japan"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " France"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 13,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " France"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 12,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " France"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 13,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " France"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 12,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " France"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 12,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " France"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 11,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " France"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 12,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " France"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 12,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " France"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 10,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " France"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 10,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " France"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 12,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " France"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 10,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " France"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 3,
+            "top1": " Japan"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " France"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 1,
+            "top1": " India"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " France"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 4,
+            "top1": " Japan"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " France"
+          }
+        }
+      }
+    },
+    {
+      "category": "country",
+      "answer": " France",
+      "answer_id": 9338,
+      "candidate": "Spain",
+      "candidate_id": 17163,
+      "rank_before": 11,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 5,
+            "top1": " Japan"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " France"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 5,
+            "top1": " Japan"
+          },
+          "random": {
+            "rank": 10,
+            "top1": " France"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 10,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 10,
+            "top1": " France"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 10,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 10,
+            "top1": " France"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 10,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " France"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 10,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 10,
+            "top1": " France"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 10,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 10,
+            "top1": " France"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 11,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 10,
+            "top1": " France"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 11,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 10,
+            "top1": " France"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 10,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 10,
+            "top1": " France"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 10,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " France"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 10,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " France"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 10,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " France"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 10,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " France"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 10,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " France"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 3,
+            "top1": " Japan"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " France"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 4,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " France"
+          }
+        }
+      }
+    },
+    {
+      "category": "country",
+      "answer": " France",
+      "answer_id": 9338,
+      "candidate": "Mexico",
+      "candidate_id": 11920,
+      "rank_before": 20,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 10,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " France"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 5,
+            "top1": " Japan"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " France"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 20,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 20,
+            "top1": " France"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 20,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 19,
+            "top1": " France"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 20,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 21,
+            "top1": " France"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 20,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 20,
+            "top1": " France"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 19,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 20,
+            "top1": " France"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 19,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 22,
+            "top1": " France"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 19,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " France"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 24,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 19,
+            "top1": " France"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 24,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 21,
+            "top1": " France"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 19,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 21,
+            "top1": " France"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 17,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " France"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 15,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " France"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 8,
+            "top1": " Japan"
+          },
+          "random": {
+            "rank": 20,
+            "top1": " France"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 2,
+            "top1": " Japan"
+          },
+          "random": {
+            "rank": 24,
+            "top1": " France"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 4,
+            "top1": " France"
+          },
+          "random": {
+            "rank": 24,
+            "top1": " France"
+          }
+        }
+      }
+    },
+    {
+      "category": "color",
+      "answer": " Blue",
+      "answer_id": 8432,
+      "candidate": "Yellow",
+      "candidate_id": 24655,
+      "rank_before": 17,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 3,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " Blue"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 6,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 17,
+            "top1": " Blue"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 17,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 19,
+            "top1": " Blue"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 17,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 21,
+            "top1": " Blue"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 17,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Blue"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 17,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Blue"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 17,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 17,
+            "top1": " Blue"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 17,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " Blue"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 18,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " Blue"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 17,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 17,
+            "top1": " Blue"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 17,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Blue"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 17,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Blue"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 18,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 22,
+            "top1": " Blue"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 11,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 19,
+            "top1": " Blue"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 5,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 17,
+            "top1": " Blue"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 2,
+            "top1": " Red"
+          },
+          "random": {
+            "rank": 17,
+            "top1": " Blue"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 2,
+            "top1": " Red"
+          },
+          "random": {
+            "rank": 17,
+            "top1": " Blue"
+          }
+        }
+      }
+    },
+    {
+      "category": "color",
+      "answer": " Blue",
+      "answer_id": 8432,
+      "candidate": "Black",
+      "candidate_id": 5068,
+      "rank_before": 36,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 3,
+            "top1": " Red"
+          },
+          "random": {
+            "rank": 45,
+            "top1": " Blue"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 5,
+            "top1": " Red"
+          },
+          "random": {
+            "rank": 40,
+            "top1": " Blue"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 36,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 36,
+            "top1": " Blue"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 35,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 37,
+            "top1": " Blue"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 30,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 34,
+            "top1": " Blue"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 32,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 35,
+            "top1": " Blue"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 32,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 40,
+            "top1": " Blue"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 36,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 34,
+            "top1": " Blue"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 35,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 35,
+            "top1": " Blue"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 37,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 37,
+            "top1": " Blue"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 34,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 38,
+            "top1": " Blue"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 32,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 39,
+            "top1": " Blue"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 40,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 40,
+            "top1": " Blue"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 14,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 39,
+            "top1": " Blue"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 3,
+            "top1": " Red"
+          },
+          "random": {
+            "rank": 35,
+            "top1": " Blue"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 2,
+            "top1": " Red"
+          },
+          "random": {
+            "rank": 34,
+            "top1": " Blue"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 3,
+            "top1": " Red"
+          },
+          "random": {
+            "rank": 34,
+            "top1": " Blue"
+          }
+        }
+      }
+    },
+    {
+      "category": "color",
+      "answer": " Blue",
+      "answer_id": 8432,
+      "candidate": "White",
+      "candidate_id": 5626,
+      "rank_before": 48,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 3,
+            "top1": " Red"
+          },
+          "random": {
+            "rank": 40,
+            "top1": " Blue"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 3,
+            "top1": " Red"
+          },
+          "random": {
+            "rank": 46,
+            "top1": " Blue"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 48,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 49,
+            "top1": " Blue"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 45,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 56,
+            "top1": " Blue"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 46,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 51,
+            "top1": " Blue"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 41,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 50,
+            "top1": " Blue"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 41,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 55,
+            "top1": " Blue"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 48,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 50,
+            "top1": " Blue"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 51,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 49,
+            "top1": " Blue"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 45,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 49,
+            "top1": " Blue"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 33,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 50,
+            "top1": " Blue"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 28,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 46,
+            "top1": " Blue"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 39,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 50,
+            "top1": " Blue"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 12,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 52,
+            "top1": " Blue"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 2,
+            "top1": " Red"
+          },
+          "random": {
+            "rank": 47,
+            "top1": " Blue"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 2,
+            "top1": " Red"
+          },
+          "random": {
+            "rank": 44,
+            "top1": " Blue"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 3,
+            "top1": " Red"
+          },
+          "random": {
+            "rank": 46,
+            "top1": " Blue"
+          }
+        }
+      }
+    },
+    {
+      "category": "fruit",
+      "answer": " Apple",
+      "answer_id": 7905,
+      "candidate": "Grape",
+      "candidate_id": 76790,
+      "rank_before": 15,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 15,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Apple"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 5,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 17,
+            "top1": " Apple"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 15,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " Apple"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 17,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " Apple"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 15,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " Apple"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 15,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " Apple"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 15,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " Apple"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 15,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " Apple"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 12,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " Apple"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 11,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " Apple"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 10,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " Apple"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 15,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " Apple"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 15,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Apple"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 10,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " Apple"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 4,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Apple"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 1,
+            "top1": " Grape"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " Apple"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 3,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " Apple"
+          }
+        }
+      }
+    },
+    {
+      "category": "fruit",
+      "answer": " Apple",
+      "answer_id": 7905,
+      "candidate": "Cherry",
+      "candidate_id": 43222,
+      "rank_before": 26,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 19,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 28,
+            "top1": " Apple"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 10,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Apple"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 26,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Apple"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 25,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Apple"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 25,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Apple"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 26,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Apple"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 22,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Apple"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 23,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Apple"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 24,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Apple"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 21,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Apple"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 21,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Apple"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 20,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Apple"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 21,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Apple"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 18,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 27,
+            "top1": " Apple"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 11,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Apple"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 1,
+            "top1": " Cherry"
+          },
+          "random": {
+            "rank": 28,
+            "top1": " Apple"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 6,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 28,
+            "top1": " Apple"
+          }
+        }
+      }
+    },
+    {
+      "category": "fruit",
+      "answer": " Apple",
+      "answer_id": 7905,
+      "candidate": "Peach",
+      "candidate_id": 61447,
+      "rank_before": 22,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 11,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Apple"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 5,
+            "top1": " Mango"
+          },
+          "random": {
+            "rank": 22,
+            "top1": " Apple"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 23,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 24,
+            "top1": " Apple"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 24,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " Apple"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 23,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " Apple"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 20,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 22,
+            "top1": " Apple"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 19,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " Apple"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 19,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 25,
+            "top1": " Apple"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 19,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 24,
+            "top1": " Apple"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 19,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 22,
+            "top1": " Apple"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 14,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " Apple"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 14,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 22,
+            "top1": " Apple"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 16,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 22,
+            "top1": " Apple"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 17,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 24,
+            "top1": " Apple"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 10,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 24,
+            "top1": " Apple"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 1,
+            "top1": " Peach"
+          },
+          "random": {
+            "rank": 22,
+            "top1": " Apple"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 2,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 21,
+            "top1": " Apple"
+          }
+        }
+      }
+    },
+    {
+      "category": "sport",
+      "answer": " Tennis",
+      "answer_id": 55238,
+      "candidate": "Football",
+      "candidate_id": 20128,
+      "rank_before": 11,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 3,
+            "top1": " Soccer"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " Tennis"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 7,
+            "top1": " Soccer"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " Tennis"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 12,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " Tennis"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 12,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " Tennis"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 12,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " Tennis"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 12,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " Tennis"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 12,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " Tennis"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 12,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " Tennis"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 13,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " Tennis"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 12,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " Tennis"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 10,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " Tennis"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 13,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " Tennis"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 12,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " Tennis"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 7,
+            "top1": " Soccer"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " Tennis"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 13,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " Tennis"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 11,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " Tennis"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 3,
+            "top1": " Soccer"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " Tennis"
+          }
+        }
+      }
+    },
+    {
+      "category": "sport",
+      "answer": " Tennis",
+      "answer_id": 55238,
+      "candidate": "Golf",
+      "candidate_id": 26166,
+      "rank_before": 14,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 1,
+            "top1": " Golf"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " Tennis"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 1,
+            "top1": " Golf"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Tennis"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 14,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Tennis"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 14,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Tennis"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 14,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " Tennis"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 14,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Tennis"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 12,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Tennis"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 12,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Tennis"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 14,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Tennis"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 10,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " Tennis"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 10,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " Tennis"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 9,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Tennis"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 7,
+            "top1": " Soccer"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Tennis"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 4,
+            "top1": " Soccer"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Tennis"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 2,
+            "top1": " Soccer"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Tennis"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 5,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Tennis"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 1,
+            "top1": " Golf"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Tennis"
+          }
+        }
+      }
+    },
+    {
+      "category": "sport",
+      "answer": " Tennis",
+      "answer_id": 55238,
+      "candidate": "Hockey",
+      "candidate_id": 38910,
+      "rank_before": 36,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 11,
+            "top1": " Soccer"
+          },
+          "random": {
+            "rank": 36,
+            "top1": " Tennis"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 3,
+            "top1": " Soccer"
+          },
+          "random": {
+            "rank": 36,
+            "top1": " Tennis"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 35,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 35,
+            "top1": " Tennis"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 35,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 35,
+            "top1": " Tennis"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 36,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 35,
+            "top1": " Tennis"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 36,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 35,
+            "top1": " Tennis"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 30,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 35,
+            "top1": " Tennis"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 28,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 33,
+            "top1": " Tennis"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 34,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 37,
+            "top1": " Tennis"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 35,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 38,
+            "top1": " Tennis"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 25,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 36,
+            "top1": " Tennis"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 24,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 37,
+            "top1": " Tennis"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 22,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 36,
+            "top1": " Tennis"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 25,
+            "top1": " Tennis"
+          },
+          "random": {
+            "rank": 36,
+            "top1": " Tennis"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 12,
+            "top1": " Soccer"
+          },
+          "random": {
+            "rank": 35,
+            "top1": " Tennis"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 3,
+            "top1": " Soccer"
+          },
+          "random": {
+            "rank": 35,
+            "top1": " Tennis"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 3,
+            "top1": " Soccer"
+          },
+          "random": {
+            "rank": 36,
+            "top1": " Tennis"
+          }
+        }
+      }
+    },
+    {
+      "category": "instrument",
+      "answer": " Guitar",
+      "answer_id": 45099,
+      "candidate": "Drum",
+      "candidate_id": 43891,
+      "rank_before": 18,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 1,
+            "top1": " Drum"
+          },
+          "random": {
+            "rank": 19,
+            "top1": " Piano"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 1,
+            "top1": " Drum"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Guitar"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 18,
+            "top1": " Guitar"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Guitar"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 18,
+            "top1": " Guitar"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Piano"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 18,
+            "top1": " Guitar"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Guitar"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 18,
+            "top1": " Guitar"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Guitar"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 15,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Guitar"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 15,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Guitar"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 18,
+            "top1": " Guitar"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Guitar"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 15,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Guitar"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 9,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Guitar"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 8,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 17,
+            "top1": " Guitar"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 11,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Guitar"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 6,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Guitar"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 2,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Guitar"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 1,
+            "top1": " Drum"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Guitar"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 3,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 19,
+            "top1": " Guitar"
+          }
+        }
+      }
+    },
+    {
+      "category": "instrument",
+      "answer": " Guitar",
+      "answer_id": 45099,
+      "candidate": "Bass",
+      "candidate_id": 34761,
+      "rank_before": 67,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 7,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 68,
+            "top1": " Guitar"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 8,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 70,
+            "top1": " Guitar"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 64,
+            "top1": " Guitar"
+          },
+          "random": {
+            "rank": 69,
+            "top1": " Guitar"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 65,
+            "top1": " Guitar"
+          },
+          "random": {
+            "rank": 64,
+            "top1": " Guitar"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 64,
+            "top1": " Guitar"
+          },
+          "random": {
+            "rank": 65,
+            "top1": " Guitar"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 64,
+            "top1": " Guitar"
+          },
+          "random": {
+            "rank": 67,
+            "top1": " Guitar"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 65,
+            "top1": " Guitar"
+          },
+          "random": {
+            "rank": 69,
+            "top1": " Guitar"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 69,
+            "top1": " Guitar"
+          },
+          "random": {
+            "rank": 68,
+            "top1": " Guitar"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 67,
+            "top1": " Guitar"
+          },
+          "random": {
+            "rank": 68,
+            "top1": " Guitar"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 62,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 64,
+            "top1": " Guitar"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 55,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 63,
+            "top1": " Guitar"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 53,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 67,
+            "top1": " Guitar"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 56,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 70,
+            "top1": " Guitar"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 35,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 65,
+            "top1": " Guitar"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 11,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 66,
+            "top1": " Guitar"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 3,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 68,
+            "top1": " Guitar"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 5,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 67,
+            "top1": " Guitar"
+          }
+        }
+      }
+    },
+    {
+      "category": "instrument",
+      "answer": " Guitar",
+      "answer_id": 45099,
+      "candidate": "Organ",
+      "candidate_id": 10446,
+      "rank_before": 84,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 6,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 78,
+            "top1": " Guitar"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 15,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 85,
+            "top1": " Guitar"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 87,
+            "top1": " Guitar"
+          },
+          "random": {
+            "rank": 83,
+            "top1": " Guitar"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 84,
+            "top1": " Guitar"
+          },
+          "random": {
+            "rank": 84,
+            "top1": " Guitar"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 86,
+            "top1": " Guitar"
+          },
+          "random": {
+            "rank": 89,
+            "top1": " Guitar"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 84,
+            "top1": " Guitar"
+          },
+          "random": {
+            "rank": 87,
+            "top1": " Guitar"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 70,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 79,
+            "top1": " Guitar"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 69,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 78,
+            "top1": " Guitar"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 76,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 82,
+            "top1": " Guitar"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 70,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 83,
+            "top1": " Guitar"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 61,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 84,
+            "top1": " Guitar"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 65,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 83,
+            "top1": " Guitar"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 67,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 86,
+            "top1": " Guitar"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 50,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 85,
+            "top1": " Guitar"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 23,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 82,
+            "top1": " Guitar"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 6,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 84,
+            "top1": " Guitar"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 5,
+            "top1": " Piano"
+          },
+          "random": {
+            "rank": 83,
+            "top1": " Guitar"
+          }
+        }
+      }
+    },
+    {
+      "category": "tree",
+      "answer": " Oak",
+      "answer_id": 17739,
+      "candidate": "Cedar",
+      "candidate_id": 54753,
+      "rank_before": 62,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 18,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 64,
+            "top1": " Oak"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 11,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 67,
+            "top1": " Oak"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 63,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 67,
+            "top1": " Oak"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 64,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 78,
+            "top1": " Oak"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 62,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 72,
+            "top1": " Oak"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 63,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 69,
+            "top1": " Oak"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 60,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 66,
+            "top1": " Oak"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 62,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 59,
+            "top1": " Oak"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 61,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 60,
+            "top1": " Oak"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 62,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 65,
+            "top1": " Oak"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 62,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 63,
+            "top1": " Oak"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 60,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 60,
+            "top1": " Oak"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 60,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 61,
+            "top1": " Oak"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 60,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 60,
+            "top1": " Oak"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 50,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 64,
+            "top1": " Oak"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 1,
+            "top1": " Cedar"
+          },
+          "random": {
+            "rank": 65,
+            "top1": " Oak"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 2,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 69,
+            "top1": " Oak"
+          }
+        }
+      }
+    },
+    {
+      "category": "tree",
+      "answer": " Oak",
+      "answer_id": 17739,
+      "candidate": "Elm",
+      "candidate_id": 62061,
+      "rank_before": 15,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 4,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " Oak"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 3,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " Oak"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 16,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " Oak"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 16,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " Oak"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 16,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " Oak"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 16,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " Oak"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 14,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " Oak"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 16,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " Oak"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 16,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " Oak"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 16,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " Oak"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 16,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " Oak"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 14,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " Oak"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 14,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Oak"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 13,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Oak"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 7,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " Oak"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 1,
+            "top1": " Elm"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " Oak"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 2,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " Oak"
+          }
+        }
+      }
+    },
+    {
+      "category": "tree",
+      "answer": " Oak",
+      "answer_id": 17739,
+      "candidate": "Willow",
+      "candidate_id": 62177,
+      "rank_before": 13,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 8,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Oak"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 2,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " Oak"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 13,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Oak"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 13,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " Oak"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 13,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " Oak"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 13,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " Oak"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 13,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Oak"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 13,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " Oak"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 13,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " Oak"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 12,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " Oak"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 7,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Oak"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 11,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Oak"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 13,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Oak"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 7,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " Oak"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 2,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " Oak"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 1,
+            "top1": " Willow"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " Oak"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 1,
+            "top1": " Willow"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " Oak"
+          }
+        }
+      }
+    },
+    {
+      "category": "bird",
+      "answer": " Eagle",
+      "answer_id": 34609,
+      "candidate": "Crow",
+      "candidate_id": 26031,
+      "rank_before": 20,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 1,
+            "top1": " Robin"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Eagle"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 3,
+            "top1": " Robin"
+          },
+          "random": {
+            "rank": 21,
+            "top1": " Eagle"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 20,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 22,
+            "top1": " Eagle"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 19,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " Eagle"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 19,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 22,
+            "top1": " Eagle"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 19,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 20,
+            "top1": " Eagle"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 19,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 21,
+            "top1": " Eagle"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 20,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 20,
+            "top1": " Eagle"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 19,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 20,
+            "top1": " Eagle"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 18,
+            "top1": " Robin"
+          },
+          "random": {
+            "rank": 20,
+            "top1": " Eagle"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 13,
+            "top1": " Robin"
+          },
+          "random": {
+            "rank": 20,
+            "top1": " Eagle"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 14,
+            "top1": " Robin"
+          },
+          "random": {
+            "rank": 20,
+            "top1": " Eagle"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 17,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 21,
+            "top1": " Eagle"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 14,
+            "top1": " Robin"
+          },
+          "random": {
+            "rank": 22,
+            "top1": " Eagle"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 3,
+            "top1": " Spar"
+          },
+          "random": {
+            "rank": 20,
+            "top1": " Eagle"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 1,
+            "top1": " Crow"
+          },
+          "random": {
+            "rank": 19,
+            "top1": " Eagle"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 3,
+            "top1": " Robin"
+          },
+          "random": {
+            "rank": 19,
+            "top1": " Eagle"
+          }
+        }
+      }
+    },
+    {
+      "category": "bird",
+      "answer": " Eagle",
+      "answer_id": 34609,
+      "candidate": "Hawk",
+      "candidate_id": 53466,
+      "rank_before": 17,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 11,
+            "top1": " Robin"
+          },
+          "random": {
+            "rank": 19,
+            "top1": " Eagle"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 10,
+            "top1": " Robin"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " Eagle"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 17,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 17,
+            "top1": " Eagle"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 16,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Eagle"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 18,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Eagle"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 16,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " Eagle"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 16,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Eagle"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 16,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 19,
+            "top1": " Eagle"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 16,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " Eagle"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 16,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " Eagle"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 16,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " Eagle"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 17,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " Eagle"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 19,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 17,
+            "top1": " Eagle"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 14,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Eagle"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 11,
+            "top1": " Robin"
+          },
+          "random": {
+            "rank": 17,
+            "top1": " Eagle"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 3,
+            "top1": " Robin"
+          },
+          "random": {
+            "rank": 19,
+            "top1": " Eagle"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 3,
+            "top1": " Robin"
+          },
+          "random": {
+            "rank": 17,
+            "top1": " Eagle"
+          }
+        }
+      }
+    },
+    {
+      "category": "bird",
+      "answer": " Eagle",
+      "answer_id": 34609,
+      "candidate": "Dove",
+      "candidate_id": 85923,
+      "rank_before": 29,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 3,
+            "top1": " Robin"
+          },
+          "random": {
+            "rank": 29,
+            "top1": " Eagle"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 6,
+            "top1": " Robin"
+          },
+          "random": {
+            "rank": 32,
+            "top1": " Eagle"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 30,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 29,
+            "top1": " Eagle"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 28,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 32,
+            "top1": " Eagle"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 29,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 32,
+            "top1": " Eagle"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 30,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 31,
+            "top1": " Eagle"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 32,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 32,
+            "top1": " Eagle"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 31,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 33,
+            "top1": " Eagle"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 28,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 34,
+            "top1": " Eagle"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 28,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 32,
+            "top1": " Eagle"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 23,
+            "top1": " Robin"
+          },
+          "random": {
+            "rank": 29,
+            "top1": " Eagle"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 28,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 30,
+            "top1": " Eagle"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 38,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 29,
+            "top1": " Eagle"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 26,
+            "top1": " Eagle"
+          },
+          "random": {
+            "rank": 27,
+            "top1": " Eagle"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 20,
+            "top1": " Robin"
+          },
+          "random": {
+            "rank": 27,
+            "top1": " Eagle"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 3,
+            "top1": " Robin"
+          },
+          "random": {
+            "rank": 30,
+            "top1": " Eagle"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 20,
+            "top1": " Robin"
+          },
+          "random": {
+            "rank": 30,
+            "top1": " Eagle"
+          }
+        }
+      }
+    },
+    {
+      "category": "language",
+      "answer": " English",
+      "answer_id": 6163,
+      "candidate": "German",
+      "candidate_id": 5753,
+      "rank_before": 16,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 9,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " English"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 3,
+            "top1": " French"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " English"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 15,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 17,
+            "top1": " English"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 13,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " English"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 15,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " English"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 15,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " English"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 12,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " English"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 12,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " English"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 12,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " English"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 11,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " English"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 10,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 16,
+            "top1": " English"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 16,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 17,
+            "top1": " English"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 15,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " English"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 11,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " English"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 9,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " English"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 3,
+            "top1": " French"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " English"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 11,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " English"
+          }
+        }
+      }
+    },
+    {
+      "category": "language",
+      "answer": " English",
+      "answer_id": 6163,
+      "candidate": "Russian",
+      "candidate_id": 8260,
+      "rank_before": 18,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 8,
+            "top1": " French"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " English"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 4,
+            "top1": " French"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " English"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 18,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " English"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 18,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " English"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 18,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " English"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 18,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " English"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 17,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " English"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 18,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " English"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 18,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " English"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 17,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " English"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 14,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " English"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 18,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " English"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 18,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " English"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 16,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " English"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 8,
+            "top1": " French"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " English"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 5,
+            "top1": " French"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " English"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 13,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " English"
+          }
+        }
+      }
+    },
+    {
+      "category": "language",
+      "answer": " English",
+      "answer_id": 6163,
+      "candidate": "Arabic",
+      "candidate_id": 32988,
+      "rank_before": 20,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 8,
+            "top1": " Spanish"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " English"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 8,
+            "top1": " Spanish"
+          },
+          "random": {
+            "rank": 21,
+            "top1": " English"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 20,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 21,
+            "top1": " English"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 20,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 21,
+            "top1": " English"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 20,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 20,
+            "top1": " English"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 20,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 20,
+            "top1": " English"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 19,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 20,
+            "top1": " English"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 19,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 21,
+            "top1": " English"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 19,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 20,
+            "top1": " English"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 17,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 20,
+            "top1": " English"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 12,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 20,
+            "top1": " English"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 18,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 20,
+            "top1": " English"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 19,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 21,
+            "top1": " English"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 11,
+            "top1": " French"
+          },
+          "random": {
+            "rank": 21,
+            "top1": " English"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 12,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 20,
+            "top1": " English"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 11,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 22,
+            "top1": " English"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 18,
+            "top1": " English"
+          },
+          "random": {
+            "rank": 24,
+            "top1": " English"
+          }
+        }
+      }
+    },
+    {
+      "category": "profession",
+      "answer": " Teacher",
+      "answer_id": 28120,
+      "candidate": "Lawyer",
+      "candidate_id": 67836,
+      "rank_before": 23,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 10,
+            "top1": " Doctor"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " Doctor"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 11,
+            "top1": " Doctor"
+          },
+          "random": {
+            "rank": 24,
+            "top1": " Doctor"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 23,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 24,
+            "top1": " Teacher"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 23,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 24,
+            "top1": " Teacher"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 23,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " Teacher"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 23,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " Teacher"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 23,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " Teacher"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 21,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Teacher"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 21,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " Teacher"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 22,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 24,
+            "top1": " Teacher"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 26,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 24,
+            "top1": " Teacher"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 19,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 22,
+            "top1": " Teacher"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 18,
+            "top1": " Doctor"
+          },
+          "random": {
+            "rank": 22,
+            "top1": " Teacher"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 16,
+            "top1": " Doctor"
+          },
+          "random": {
+            "rank": 24,
+            "top1": " Teacher"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 17,
+            "top1": " Doctor"
+          },
+          "random": {
+            "rank": 24,
+            "top1": " Teacher"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 7,
+            "top1": " Doctor"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " Teacher"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 10,
+            "top1": " Doctor"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " Teacher"
+          }
+        }
+      }
+    },
+    {
+      "category": "profession",
+      "answer": " Teacher",
+      "answer_id": 28120,
+      "candidate": "Nurse",
+      "candidate_id": 47144,
+      "rank_before": 13,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 5,
+            "top1": " Doctor"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Doctor"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 4,
+            "top1": " Doctor"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " Teacher"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 13,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " Teacher"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 13,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " Teacher"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 13,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " Teacher"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 13,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " Teacher"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 13,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " Teacher"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 11,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " Teacher"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 11,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " Teacher"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 11,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " Teacher"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 11,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " Teacher"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 8,
+            "top1": " Doctor"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Teacher"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 9,
+            "top1": " Doctor"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Teacher"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 8,
+            "top1": " Doctor"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Teacher"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 11,
+            "top1": " Doctor"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Teacher"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 1,
+            "top1": " Nurse"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Teacher"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 8,
+            "top1": " Doctor"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Teacher"
+          }
+        }
+      }
+    },
+    {
+      "category": "profession",
+      "answer": " Teacher",
+      "answer_id": 28120,
+      "candidate": "Pilot",
+      "candidate_id": 43021,
+      "rank_before": 37,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 3,
+            "top1": " Doctor"
+          },
+          "random": {
+            "rank": 28,
+            "top1": " Teacher"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 1,
+            "top1": " Pilot"
+          },
+          "random": {
+            "rank": 28,
+            "top1": " Teacher"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 37,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 35,
+            "top1": " Teacher"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 37,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 35,
+            "top1": " Teacher"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 37,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 39,
+            "top1": " Teacher"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 36,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 36,
+            "top1": " Teacher"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 33,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 36,
+            "top1": " Teacher"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 33,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 38,
+            "top1": " Teacher"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 31,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 36,
+            "top1": " Teacher"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 29,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 36,
+            "top1": " Teacher"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 32,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 34,
+            "top1": " Teacher"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 22,
+            "top1": " Doctor"
+          },
+          "random": {
+            "rank": 34,
+            "top1": " Teacher"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 20,
+            "top1": " Doctor"
+          },
+          "random": {
+            "rank": 37,
+            "top1": " Teacher"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 8,
+            "top1": " Doctor"
+          },
+          "random": {
+            "rank": 34,
+            "top1": " Teacher"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 1,
+            "top1": " Doctor"
+          },
+          "random": {
+            "rank": 29,
+            "top1": " Teacher"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 1,
+            "top1": " Pilot"
+          },
+          "random": {
+            "rank": 32,
+            "top1": " Teacher"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 8,
+            "top1": " Doctor"
+          },
+          "random": {
+            "rank": 36,
+            "top1": " Teacher"
+          }
+        }
+      }
+    },
+    {
+      "category": "beverage",
+      "answer": " Coffee",
+      "answer_id": 25245,
+      "candidate": "Wine",
+      "candidate_id": 30782,
+      "rank_before": 26,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 7,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 29,
+            "top1": " Coffee"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 5,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 30,
+            "top1": " Coffee"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 30,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 28,
+            "top1": " Coffee"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 28,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Coffee"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 30,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Coffee"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 25,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Coffee"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 20,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 28,
+            "top1": " Coffee"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 17,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Coffee"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 23,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 31,
+            "top1": " Coffee"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 29,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 31,
+            "top1": " Coffee"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 15,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 31,
+            "top1": " Coffee"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 8,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Coffee"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 14,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " Coffee"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 14,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " Coffee"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 4,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 25,
+            "top1": " Coffee"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 1,
+            "top1": " Wine"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Coffee"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 3,
+            "top1": " Tea"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Coffee"
+          }
+        }
+      }
+    },
+    {
+      "category": "beverage",
+      "answer": " Coffee",
+      "answer_id": 25245,
+      "candidate": "Beer",
+      "candidate_id": 32279,
+      "rank_before": 26,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 1,
+            "top1": " Beer"
+          },
+          "random": {
+            "rank": 30,
+            "top1": " Coffee"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 4,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 29,
+            "top1": " Coffee"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 28,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 28,
+            "top1": " Coffee"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 29,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 27,
+            "top1": " Coffee"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 27,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 28,
+            "top1": " Coffee"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 29,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 28,
+            "top1": " Coffee"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 21,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 27,
+            "top1": " Coffee"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 17,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 27,
+            "top1": " Coffee"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 30,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 29,
+            "top1": " Coffee"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 30,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 31,
+            "top1": " Coffee"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 18,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 28,
+            "top1": " Coffee"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 10,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 28,
+            "top1": " Coffee"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 13,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 28,
+            "top1": " Coffee"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 18,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 27,
+            "top1": " Coffee"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 12,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 28,
+            "top1": " Coffee"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 1,
+            "top1": " Beer"
+          },
+          "random": {
+            "rank": 28,
+            "top1": " Coffee"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 1,
+            "top1": " Beer"
+          },
+          "random": {
+            "rank": 27,
+            "top1": " Coffee"
+          }
+        }
+      }
+    },
+    {
+      "category": "beverage",
+      "answer": " Coffee",
+      "answer_id": 25245,
+      "candidate": "Milk",
+      "candidate_id": 42374,
+      "rank_before": 19,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 2,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Coffee"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 1,
+            "top1": " Milk"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Coffee"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 18,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 19,
+            "top1": " Coffee"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 17,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 19,
+            "top1": " Coffee"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 18,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 19,
+            "top1": " Coffee"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 18,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 19,
+            "top1": " Coffee"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 13,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 19,
+            "top1": " Coffee"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 14,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Coffee"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 17,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Coffee"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 16,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 20,
+            "top1": " Coffee"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 11,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Coffee"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 8,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Coffee"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 11,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 19,
+            "top1": " Coffee"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 8,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 19,
+            "top1": " Coffee"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 3,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 19,
+            "top1": " Coffee"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 1,
+            "top1": " Milk"
+          },
+          "random": {
+            "rank": 19,
+            "top1": " Coffee"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 5,
+            "top1": " Coffee"
+          },
+          "random": {
+            "rank": 19,
+            "top1": " Coffee"
+          }
+        }
+      }
+    },
+    {
+      "category": "organ",
+      "answer": " Heart",
+      "answer_id": 17429,
+      "candidate": "Skin",
+      "candidate_id": 26087,
+      "rank_before": 36,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 1,
+            "top1": " Skin"
+          },
+          "random": {
+            "rank": 36,
+            "top1": " Heart"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 2,
+            "top1": " Liver"
+          },
+          "random": {
+            "rank": 34,
+            "top1": " Heart"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 32,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 33,
+            "top1": " Heart"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 30,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 35,
+            "top1": " Heart"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 31,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 35,
+            "top1": " Heart"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 33,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 35,
+            "top1": " Heart"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 33,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 32,
+            "top1": " Heart"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 30,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 32,
+            "top1": " Heart"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 30,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 34,
+            "top1": " Heart"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 26,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 35,
+            "top1": " Heart"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 22,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 36,
+            "top1": " Heart"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 14,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 34,
+            "top1": " Heart"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 18,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 35,
+            "top1": " Heart"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 8,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 35,
+            "top1": " Heart"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 3,
+            "top1": " Liver"
+          },
+          "random": {
+            "rank": 36,
+            "top1": " Heart"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 11,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 36,
+            "top1": " Heart"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 5,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 36,
+            "top1": " Heart"
+          }
+        }
+      }
+    },
+    {
+      "category": "organ",
+      "answer": " Heart",
+      "answer_id": 17429,
+      "candidate": "Eye",
+      "candidate_id": 26925,
+      "rank_before": 37,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 1,
+            "top1": " Eye"
+          },
+          "random": {
+            "rank": 34,
+            "top1": " Heart"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 3,
+            "top1": " Liver"
+          },
+          "random": {
+            "rank": 35,
+            "top1": " Heart"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 37,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 37,
+            "top1": " Heart"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 34,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 37,
+            "top1": " Heart"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 36,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 38,
+            "top1": " Heart"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 37,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 37,
+            "top1": " Heart"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 30,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 37,
+            "top1": " Heart"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 24,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 37,
+            "top1": " Heart"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 32,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 36,
+            "top1": " Heart"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 29,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 37,
+            "top1": " Heart"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 20,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 38,
+            "top1": " Heart"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 12,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 37,
+            "top1": " Heart"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 14,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 37,
+            "top1": " Heart"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 14,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 37,
+            "top1": " Heart"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 11,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 38,
+            "top1": " Heart"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 9,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 37,
+            "top1": " Heart"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 7,
+            "top1": " Liver"
+          },
+          "random": {
+            "rank": 35,
+            "top1": " Heart"
+          }
+        }
+      }
+    },
+    {
+      "category": "organ",
+      "answer": " Heart",
+      "answer_id": 17429,
+      "candidate": "Ear",
+      "candidate_id": 6595,
+      "rank_before": 76,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 2,
+            "top1": " Liver"
+          },
+          "random": {
+            "rank": 80,
+            "top1": " Heart"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 2,
+            "top1": " Liver"
+          },
+          "random": {
+            "rank": 84,
+            "top1": " Heart"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 64,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 78,
+            "top1": " Heart"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 71,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 86,
+            "top1": " Heart"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 69,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 80,
+            "top1": " Heart"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 76,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 76,
+            "top1": " Heart"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 64,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 79,
+            "top1": " Heart"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 57,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 85,
+            "top1": " Heart"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 56,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 83,
+            "top1": " Heart"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 57,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 85,
+            "top1": " Heart"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 43,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 87,
+            "top1": " Heart"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 32,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 79,
+            "top1": " Heart"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 38,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 76,
+            "top1": " Heart"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 23,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 75,
+            "top1": " Heart"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 16,
+            "top1": " Liver"
+          },
+          "random": {
+            "rank": 75,
+            "top1": " Heart"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 3,
+            "top1": " Liver"
+          },
+          "random": {
+            "rank": 72,
+            "top1": " Heart"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 2,
+            "top1": " Liver"
+          },
+          "random": {
+            "rank": 84,
+            "top1": " Heart"
+          }
+        }
+      }
+    },
+    {
+      "category": "city",
+      "answer": " Paris",
+      "answer_id": 11751,
+      "candidate": "Rome",
+      "candidate_id": 21047,
+      "rank_before": 14,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 1,
+            "top1": " Rome"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Paris"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 2,
+            "top1": " Tokyo"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Paris"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 14,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " Paris"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 12,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " Paris"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 14,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Paris"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 14,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " Paris"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 14,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Paris"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 12,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Paris"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 14,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Paris"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 11,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Paris"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 9,
+            "top1": " Tokyo"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Paris"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 9,
+            "top1": " Tokyo"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Paris"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 9,
+            "top1": " Tokyo"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Paris"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 9,
+            "top1": " Tokyo"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Paris"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 9,
+            "top1": " Tokyo"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Paris"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 10,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Paris"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 1,
+            "top1": " Rome"
+          },
+          "random": {
+            "rank": 14,
+            "top1": " Paris"
+          }
+        }
+      }
+    },
+    {
+      "category": "city",
+      "answer": " Paris",
+      "answer_id": 11751,
+      "candidate": "Berlin",
+      "candidate_id": 19241,
+      "rank_before": 12,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 2,
+            "top1": " Tokyo"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " Paris"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 10,
+            "top1": " Tokyo"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " Paris"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 11,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " Paris"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 11,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " Paris"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 11,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " Paris"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 11,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " Paris"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 10,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " Paris"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 10,
+            "top1": " Tokyo"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " Paris"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 10,
+            "top1": " Tokyo"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " Paris"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 10,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " Paris"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 10,
+            "top1": " Tokyo"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " Paris"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 10,
+            "top1": " Tokyo"
+          },
+          "random": {
+            "rank": 13,
+            "top1": " Paris"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 10,
+            "top1": " Tokyo"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " Paris"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 10,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " Paris"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 13,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 10,
+            "top1": " Paris"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 5,
+            "top1": " Tokyo"
+          },
+          "random": {
+            "rank": 11,
+            "top1": " Paris"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 6,
+            "top1": " Tokyo"
+          },
+          "random": {
+            "rank": 12,
+            "top1": " Paris"
+          }
+        }
+      }
+    },
+    {
+      "category": "city",
+      "answer": " Paris",
+      "answer_id": 11751,
+      "candidate": "Madrid",
+      "candidate_id": 23327,
+      "rank_before": 24,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 2,
+            "top1": " Tokyo"
+          },
+          "random": {
+            "rank": 18,
+            "top1": " Paris"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 9,
+            "top1": " Tokyo"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " Paris"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 23,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 24,
+            "top1": " Paris"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 24,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 24,
+            "top1": " Paris"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 24,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 24,
+            "top1": " Paris"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 24,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Paris"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 22,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Paris"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 22,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 24,
+            "top1": " Paris"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 22,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 24,
+            "top1": " Paris"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 20,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " Paris"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 17,
+            "top1": " Tokyo"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " Paris"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 16,
+            "top1": " Tokyo"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " Paris"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 19,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " Paris"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 32,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 24,
+            "top1": " Paris"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 29,
+            "top1": " Paris"
+          },
+          "random": {
+            "rank": 24,
+            "top1": " Paris"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 18,
+            "top1": " Tokyo"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " Paris"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 2,
+            "top1": " Tokyo"
+          },
+          "random": {
+            "rank": 22,
+            "top1": " Paris"
+          }
+        }
+      }
+    },
+    {
+      "category": "river",
+      "answer": " Nile",
+      "answer_id": 73583,
+      "candidate": "Seine",
+      "candidate_id": 181474,
+      "rank_before": 33,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 9,
+            "top1": " Mississippi"
+          },
+          "random": {
+            "rank": 32,
+            "top1": " Nile"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 9,
+            "top1": " Mississippi"
+          },
+          "random": {
+            "rank": 32,
+            "top1": " Nile"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 29,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 31,
+            "top1": " Nile"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 31,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 29,
+            "top1": " Nile"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 30,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 28,
+            "top1": " Nile"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 30,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 31,
+            "top1": " Nile"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 33,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 30,
+            "top1": " Nile"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 38,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 32,
+            "top1": " Nile"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 30,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 29,
+            "top1": " Nile"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 24,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 32,
+            "top1": " Nile"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 28,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 35,
+            "top1": " Nile"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 23,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 31,
+            "top1": " Nile"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 28,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 32,
+            "top1": " Nile"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 23,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 32,
+            "top1": " Nile"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 10,
+            "top1": " Mississippi"
+          },
+          "random": {
+            "rank": 33,
+            "top1": " Nile"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 10,
+            "top1": " Mississippi"
+          },
+          "random": {
+            "rank": 31,
+            "top1": " Nile"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 9,
+            "top1": " Mississippi"
+          },
+          "random": {
+            "rank": 32,
+            "top1": " Nile"
+          }
+        }
+      }
+    },
+    {
+      "category": "river",
+      "answer": " Nile",
+      "answer_id": 73583,
+      "candidate": "Congo",
+      "candidate_id": 52026,
+      "rank_before": 28,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 8,
+            "top1": " Amazon"
+          },
+          "random": {
+            "rank": 22,
+            "top1": " Nile"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 4,
+            "top1": " Amazon"
+          },
+          "random": {
+            "rank": 25,
+            "top1": " Nile"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 28,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 28,
+            "top1": " Nile"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 27,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 29,
+            "top1": " Nile"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 25,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 28,
+            "top1": " Nile"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 28,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Nile"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 26,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 27,
+            "top1": " Nile"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 27,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 28,
+            "top1": " Nile"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 28,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 24,
+            "top1": " Nile"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 26,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 24,
+            "top1": " Nile"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 21,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " Nile"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 18,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 28,
+            "top1": " Nile"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 26,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 28,
+            "top1": " Nile"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 13,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 28,
+            "top1": " Nile"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 4,
+            "top1": " Amazon"
+          },
+          "random": {
+            "rank": 28,
+            "top1": " Nile"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 9,
+            "top1": " Amazon"
+          },
+          "random": {
+            "rank": 27,
+            "top1": " Nile"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 8,
+            "top1": " Mississippi"
+          },
+          "random": {
+            "rank": 27,
+            "top1": " Nile"
+          }
+        }
+      }
+    },
+    {
+      "category": "river",
+      "answer": " Nile",
+      "answer_id": 73583,
+      "candidate": "Jordan",
+      "candidate_id": 16586,
+      "rank_before": 83,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 13,
+            "top1": " Mississippi"
+          },
+          "random": {
+            "rank": 88,
+            "top1": " Nile"
+          }
+        },
+        "main_every4": {
+          "lens": {
+            "rank": 4,
+            "top1": " Mississippi"
+          },
+          "random": {
+            "rank": 85,
+            "top1": " Nile"
+          }
+        },
+        "0-7": {
+          "lens": {
+            "rank": 80,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 87,
+            "top1": " Nile"
+          }
+        },
+        "4-11": {
+          "lens": {
+            "rank": 79,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 88,
+            "top1": " Nile"
+          }
+        },
+        "8-15": {
+          "lens": {
+            "rank": 78,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 87,
+            "top1": " Nile"
+          }
+        },
+        "12-19": {
+          "lens": {
+            "rank": 81,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 77,
+            "top1": " Nile"
+          }
+        },
+        "16-23": {
+          "lens": {
+            "rank": 75,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 77,
+            "top1": " Nile"
+          }
+        },
+        "20-27": {
+          "lens": {
+            "rank": 76,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 76,
+            "top1": " Nile"
+          }
+        },
+        "24-31": {
+          "lens": {
+            "rank": 75,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 78,
+            "top1": " Nile"
+          }
+        },
+        "28-35": {
+          "lens": {
+            "rank": 74,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 85,
+            "top1": " Nile"
+          }
+        },
+        "32-39": {
+          "lens": {
+            "rank": 67,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 87,
+            "top1": " Nile"
+          }
+        },
+        "36-43": {
+          "lens": {
+            "rank": 82,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 88,
+            "top1": " Nile"
+          }
+        },
+        "40-47": {
+          "lens": {
+            "rank": 79,
+            "top1": " Nile"
+          },
+          "random": {
+            "rank": 88,
+            "top1": " Nile"
+          }
+        },
+        "44-51": {
+          "lens": {
+            "rank": 40,
+            "top1": " Mississippi"
+          },
+          "random": {
+            "rank": 84,
+            "top1": " Nile"
+          }
+        },
+        "48-55": {
+          "lens": {
+            "rank": 3,
+            "top1": " Mississippi"
+          },
+          "random": {
+            "rank": 92,
+            "top1": " Nile"
+          }
+        },
+        "52-59": {
+          "lens": {
+            "rank": 4,
+            "top1": " Mississippi"
+          },
+          "random": {
+            "rank": 89,
+            "top1": " Nile"
+          }
+        },
+        "55-62": {
+          "lens": {
+            "rank": 11,
+            "top1": " Mississippi"
+          },
+          "random": {
+            "rank": 81,
+            "top1": " Nile"
+          }
+        }
+      }
+    }
+  ],
+  "seconds": 281.7
+}
