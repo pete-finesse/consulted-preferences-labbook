@@ -6,14 +6,15 @@ import torch
 
 
 def prompt_ids(tokenizer, text: str, chat_template: bool = True,
-               prefill: str | None = None) -> list[int]:
+               prefill: str | None = None, chat_kwargs: dict | None = None) -> list[int]:
     """Token ids for one prompt.
 
     With ``chat_template=True``: one user turn through the tokenizer's chat
     template, with the generation prompt added, and ``prefill`` (if given)
     appended as the start of the reply. Otherwise the raw text (and
     ``prefill`` after a space), with a start token prepended if the tokenizer
-    has one and did not add it.
+    has one and did not add it. ``chat_kwargs`` are passed to the chat
+    template (e.g. ``{"enable_thinking": False}``).
 
     Raises if the result does not hold exactly one start token (when the
     tokenizer has one).
@@ -21,12 +22,12 @@ def prompt_ids(tokenizer, text: str, chat_template: bool = True,
     if chat_template and prefill is not None:
         rendered = tokenizer.apply_chat_template(
             [{"role": "user", "content": text}],
-            add_generation_prompt=True, tokenize=False)
+            add_generation_prompt=True, tokenize=False, **(chat_kwargs or {}))
         ids = list(tokenizer(rendered + prefill, add_special_tokens=False)["input_ids"])
     elif chat_template:
         out = tokenizer.apply_chat_template(
             [{"role": "user", "content": text}],
-            add_generation_prompt=True, tokenize=True)
+            add_generation_prompt=True, tokenize=True, **(chat_kwargs or {}))
         if hasattr(out, "keys"):
             out = out["input_ids"]
         ids = list(out[0] if out and isinstance(out[0], list) else out)
