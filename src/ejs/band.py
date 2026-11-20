@@ -75,7 +75,8 @@ def centred_gram(X) -> torch.Tensor:
 
 
 def cka(Kc: torch.Tensor, Lc: torch.Tensor) -> float:
-    """Linear CKA of two double-centred Gram matrices."""
+    """Linear CKA of two double-centred Gram matrices (sums in float64)."""
+    Kc, Lc = Kc.double(), Lc.double()
     num = (Kc * Lc).sum()
     return float(num / torch.sqrt((Kc * Kc).sum() * (Lc * Lc).sum()))
 
