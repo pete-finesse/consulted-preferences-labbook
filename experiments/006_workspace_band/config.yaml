@@ -1,0 +1,119 @@
+# In which layers does the J-space act as a workspace? Five per-layer measures on every
+# lens layer, and fixed rules that turn them into a band. Everything below, and the
+# passages and token samples in passages.json and token_samples.json (written by
+# prepare.py), is fixed before any measurement is run.
+seed: 20261123     # passages: seed; token samples: seed + 1; shuffled null: seed + 2
+
+models:
+  gpt2:            # comparison only: the measures are reported, no rule decides anything
+    model: openai-community/gpt2
+    model_dtype: float32
+    device: cpu
+    lens_repo: neuronpedia/jacobian-lens
+    lens_file: gpt2-small/jlens/Salesforce-wikitext/gpt2_jacobian_lens.pt
+    batch: 8
+  gemma:           # the model the rules decide on
+    model: google/gemma-3-27b-it
+    model_dtype: bfloat16
+    device: cuda   # forward pass, lens transport and read-out all on the GPU
+    lens_repo: neuronpedia/jacobian-lens
+    lens_file: gemma-3-27b-it/jlens/Salesforce-wikitext/gemma-3-27b-it_jacobian_lens.pt
+    batch: 4
+
+# Layers: every source layer of the lens (0 .. n_layers - 2). The last lens layer is the
+# "final layer" in the rules below.
+
+# ---------------------------------------------------------------------------- text
+# 200 passages of 128 tokens from WikiText-103 (raw) validation.
+# - A candidate is one row of the split whose stripped text does not start with "=" (a
+#   heading) and has at least min_chars characters. 304 rows qualify.
+# - n_passages candidates are drawn without replacement with numpy default_rng(seed) and
+#   sorted by row index. Their row ids and stripped text are in passages.json.
+# - Each passage is tokenized without special tokens and cut to its first n_tokens tokens;
+#   the model's start token is put in front (the lenses were fitted with one). The start
+#   position is not measured, so every passage gives n_tokens measured positions.
+# - If any passage has fewer than n_tokens tokens under a model's tokenizer, the run stops
+#   for that model before measuring. No passage is replaced.
+text:
+  dataset: Salesforce/wikitext
+  config: wikitext-103-raw-v1
+  split: validation
+  revision: b08601e04326c79dfdd32d625aee71d232d685c3
+  min_chars: 1000
+  n_passages: 200
+  n_tokens: 128
+  passage_rows: [   # the result of the draw above; passages.json holds their text
+    62, 67, 69, 70, 71, 84, 117, 123, 154, 211, 213, 222, 225, 556, 560, 561,
+    568, 611, 616, 685, 712, 724, 771, 790, 795, 816, 857, 864, 897, 1007, 1067, 1075,
+    1076, 1084, 1089, 1101, 1172, 1210, 1236, 1238, 1244, 1252, 1261, 1262, 1267, 1274, 1288, 1295,
+    1315, 1372, 1395, 1409, 1436, 1461, 1468, 1477, 1493, 1510, 1524, 1530, 1537, 1545, 1615, 1666,
+    1668, 1678, 1682, 1684, 1686, 1689, 1695, 1702, 1719, 1731, 1764, 1771, 1772, 1778, 1780, 1784,
+    1789, 1810, 1881, 1896, 1903, 1918, 1931, 1997, 1999, 2000, 2031, 2038, 2051, 2093, 2100, 2124,
+    2133, 2140, 2145, 2200, 2207, 2214, 2216, 2223, 2267, 2268, 2285, 2297, 2328, 2329, 2335, 2393,
+    2453, 2462, 2470, 2495, 2510, 2532, 2537, 2538, 2546, 2642, 2647, 2719, 2729, 2731, 2745, 2746,
+    2747, 2748, 2765, 2775, 2776, 2777, 2778, 2780, 2785, 2786, 2815, 2816, 2821, 2854, 2860, 2863,
+    2873, 2890, 2895, 2896, 2909, 2915, 2916, 2917, 2931, 2947, 2953, 2960, 2965, 2969, 2995, 3030,
+    3125, 3131, 3136, 3211, 3216, 3227, 3239, 3276, 3281, 3292, 3303, 3369, 3385, 3391, 3397, 3401,
+    3405, 3545, 3556, 3563, 3564, 3565, 3579, 3594, 3595, 3601, 3605, 3615, 3621, 3622, 3623, 3625,
+    3627, 3684, 3685, 3702, 3721, 3726, 3727, 3728]
+
+# ---------------------------------------------------------------------- token samples
+# Ordinary tokens: ids 0 .. len(tokenizer) - 1 that are neither special nor added tokens
+# (for Gemma this drops <unusedN>, turn, image and similar tokens). The sample is the first
+# n_m2 entries of numpy default_rng(seed + 1).permutation(ordinary ids); M1 uses its first
+# n_m1 entries. The ids are in token_samples.json; run.py redraws them from the model's own
+# tokenizer and stops if they differ.
+tokens:
+  n_m1: 2000
+  n_m2: 20000
+
+# ------------------------------------------------------------------------- measures
+# Lens vector of token t at layer l: J_l^T (g * W_U[t]), g the final norm's applied gain.
+# Lens read-out of a residual h at layer l: unembed(J_l h) = W_U norm(J_l h) (then the
+# final logit soft-cap, if the model has one), computed in float32.
+measures:
+  M1:   # CKA between every pair of layers on the n_m1 sample: rows centred over the sample,
+        # scaled to unit length; Gram = cosine-similarity matrix, double-centred; linear CKA.
+    blocks: 3          # contiguous cut minimising the within-block sum of (1 - CKA)
+  M2:   # rows unscaled, centred over the n_m2 sample; smallest k principal directions holding
+        # the share of variance; reported as k / d_model.
+    share: 0.9
+    extra_shares: [0.5, 0.99]   # reported, not used by any rule
+  M3:   # share of measured positions where the model's top-1 next-token prediction (arg-max
+        # of its own output) is among the lens read-out's top k. The text's actual next token
+        # in place of the model's prediction is reported as well (positions 1 .. 127), not
+        # used by any rule.
+    k: 10
+    extra_ks: [1, 5]
+  M4:   # excess kurtosis (m4 / m2^2 - 3) of the read-out logits over the whole unembedding,
+        # one value per (passage, position); M4 is the mean over all positions.
+    {}
+  M5:   # top-1 lens token at t and at t + delta (both inside one passage), delta 1 .. 5.
+        # rate = (matches + 0.5) / (pairs + 1). Null: the same rate with each passage's
+        # positions permuted, averaged over n_shuffles fixed permutations (seed + 2), the
+        # same permutations at every layer. M5 = mean over delta of log(rate) - log(null).
+    deltas: [1, 2, 3, 4, 5]
+    n_shuffles: 20
+
+# ----------------------------------------------------------------- decision rules
+# Applied to Gemma only. Computed for GPT-2 as a description, not as a decision.
+rules:
+  # Band start: the first layer by which M4 and M5 have both reached half of their peak
+  # (the later of the two first layers where M4 >= frac * max M4 and M5 >= frac * max M5).
+  # Band end: the first layer strictly after M5's peak (its arg-max) where M3 exceeds
+  # frac times M3 at the last lens layer.
+  # A band exists if end - start >= min_width. Otherwise the result is "no clear band".
+  frac: 0.5
+  min_width: 8
+
+# How M1 and M2 are compared with the band (descriptive, fixed in advance).
+# - M1 agrees if the first layer of its middle block is within tolerance of the band start
+#   and the first layer of its late block is within tolerance of the band end.
+# - M2 agrees if its onset, the layer with the largest one-layer rise in M2, is within
+#   tolerance of the band start.
+# tolerance = round(tolerance_frac * number of lens layers).
+agreement:
+  tolerance_frac: 0.1
+
+# Report table: M2 to M5 at every table_every-th lens layer, plus the last lens layer.
+table_every: 4
