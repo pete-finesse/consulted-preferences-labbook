@@ -48,3 +48,18 @@ def test_norm_gain_is_weight_for_layernorm():
     with torch.no_grad():
         ln.weight.copy_(torch.linspace(-0.5, 2.0, 16))
     np.testing.assert_allclose(norm_gain(ln).numpy(), ln.weight.detach().numpy())
+
+
+def test_plain_readout_is_lens_with_identity(cfg):
+    from jlens.lens import JacobianLens
+    from transformers import AutoModelForCausalLM
+
+    from ejs.dictionary import lens_vectors
+
+    model = AutoModelForCausalLM.from_pretrained(cfg["model"])
+    lens = JacobianLens.from_pretrained(cfg["lens_repo"], filename=cfg["lens_file"])
+    lens.jacobians[cfg["layer"]] = torch.eye(768)
+    for centre in (False, True):
+        np.testing.assert_allclose(
+            lens_vectors(model, None, cfg["layer"], centre=centre).numpy(),
+            lens_vectors(model, lens, cfg["layer"], centre=centre).numpy(), atol=1e-6)

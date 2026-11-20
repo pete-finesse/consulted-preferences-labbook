@@ -42,13 +42,18 @@ def lens_matrix(model, lens, layer: int, device=None,
                 gain: str = "applied") -> torch.Tensor:
     """Unscaled lens vectors: row ``t`` is ``J_layer^T (g * W_U[t])``, with
     ``g`` the gain of the final norm (see :func:`norm_gain`). Float32,
-    ``[vocab_size, d_model]``."""
+    ``[vocab_size, d_model]``.
+
+    With ``lens=None`` the lens matrix is replaced by the identity (the plain
+    read-out): row ``t`` is ``g * W_U[t]`` and ``layer`` is ignored."""
     norm, lm_head = _norm_and_head(model)
     with torch.no_grad():
         W_U = lm_head.weight.detach()
         device = W_U.device if device is None else device
         W_U = W_U.to(device).float()                        # [vocab, d]
         g = norm_gain(norm, gain).to(device)                # [d]
+        if lens is None:
+            return W_U * g                                  # row t: g * W_U[t]
         J = lens.jacobians[layer].to(device).float()        # [d, d]
         return (W_U * g) @ J                                # row t: J^T (g * W_U[t])
 
@@ -65,7 +70,8 @@ def lens_vectors(model, lens, layer: int, centre: bool = False,
     Args:
         model: A HuggingFace causal LM (any layout ``jlens.hf`` knows) or a
             ``jlens.hf.HFLensModel`` wrapping one.
-        lens: A ``jlens.lens.JacobianLens``.
+        lens: A ``jlens.lens.JacobianLens``, or ``None`` for the plain read-out
+            (the lens matrix replaced by the identity).
         layer: Source layer of the lens.
         centre: Subtract the mean row before scaling.
         device: Where to compute (defaults to the unembedding's device).
