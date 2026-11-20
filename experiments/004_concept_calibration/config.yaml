@@ -1,0 +1,52 @@
+# Does the split tell a real, word-aligned concept direction from noise?
+# Everything below is fixed before any activation is computed.
+model: google/gemma-3-27b-it
+model_dtype: bfloat16
+model_device: cpu          # where the weights rest; the norm and unembedding run here
+forward_device: cuda       # where the forward passes run; the model returns to model_device after
+lens_repo: neuronpedia/jacobian-lens
+lens_file: gemma-3-27b-it/jlens/Salesforce-wikitext/gemma-3-27b-it_jacobian_lens.pt
+layers: [25, 32]
+device: cuda               # where the dictionaries are built and the split runs
+chat_template: true        # one user turn, generation prompt added
+
+# 80 candidates, in order. The first 60 whose form with a leading space is a single
+# token are kept.
+candidates: [
+  dog, cat, horse, cow, pig, sheep, goat, chicken, duck, mouse,
+  rabbit, lion, tiger, bear, wolf, fox, deer, monkey, elephant, whale,
+  shark, snake, frog, bird, eagle, owl, bee, spider, fish, turtle,
+  apple, banana, orange, grape, lemon, bread, cheese, butter, rice, soup,
+  pizza, cake, cookie, egg, milk, coffee, tea, honey, potato, tomato,
+  house, school, church, hospital, library, museum, airport, beach, forest, mountain,
+  river, island, desert, village, city, garden, kitchen, castle, bridge, farm,
+  car, train, boat, chair, table, clock, phone, book, guitar, hammer,
+]
+n_concepts: 60
+templates:
+  - "Tell me about {c}."
+  - "What is {c}?"
+  - "Describe {c}."
+  - "Explain {c} to me."
+  - "Write a paragraph about {c}."
+
+seed: 20261120             # Null A uses seed, Null B seed + 1
+null_a:
+  n: 200                   # mean of 5 activations, one per template, 5 different concepts
+null_b:
+  n: 200                   # Gaussian-weighted sum of the 300 centred activations
+
+dictionaries: [lens, plain]   # plain: the lens matrix replaced by the identity
+centre: true
+ks: [16, 25]
+nonneg: [true, false]
+
+pass_rules:
+  # Applied at k = 16, nonneg on, lens dictionary. The step passes if R1 and R2 both
+  # hold at the same layer, for at least one layer.
+  k: 16
+  nonneg: true
+  dictionary: lens
+  share: share_recon           # the share the rules are read on
+  r1_null_percentile: 95       # median concept share > this percentile of Null A and of Null B
+  r2_min_own_word_rate: 0.5    # own word among the chosen tokens for >= this share of concepts

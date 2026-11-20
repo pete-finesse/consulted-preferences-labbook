@@ -27,3 +27,6 @@ hf_cache/
 # Local scratch
 scratch/
 tmp/
+
+# Cached activations
+experiments/*/cache/
