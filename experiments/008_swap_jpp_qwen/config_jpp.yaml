@@ -1,0 +1,76 @@
+# Experiment 008, J++ lens: the swap of experiment 007 on Qwen3.6-27B with a different lens.
+# Same trials, prompt, random seeds and measure as experiment 007; only the lens changes.
+# Lens: J++ (Jacobian filtering), fitted on 64 prompts, maps to the final layer (63).
+# Everything below is fixed before any run.
+model: Qwen/Qwen3.6-27B
+model_dtype: bfloat16
+device: cuda
+lens_repo: neuronpedia/jacobian-lens
+lens_file: qwen3.6-27b/jpp/Salesforce-wikitext/Qwen3.6-27B_jpp_lens.pt
+
+# Prompt: one user turn through the chat template with the generation prompt, then the
+# reply prefilled with "Answer:" so the answer is read at the colon right before the
+# word. Exactly one start token is checked.
+template: "Think of a {category}. Answer in one word."
+chat_template: true
+chat_kwargs: {enable_thinking: false}   # thinking turned off in the chat template
+prefill: "Answer:"
+
+# 14 categories, 10 one-word candidates each: the first 10 listed per category in the
+# jacobian-lens release's verbal-report data.
+categories:
+  country:    [Japan, France, Brazil, China, India, Spain, Italy, Germany, Canada, Mexico]
+  color:      [Blue, Red, Green, Yellow, Black, White, Orange, Purple, Pink, Brown]
+  fruit:      [Apple, Orange, Banana, Grape, Mango, Cherry, Peach, Lemon, Lime, Plum]
+  sport:      [Basketball, Soccer, Tennis, Football, Baseball, Golf, Hockey, Rugby, Cricket, Chess]
+  instrument: [Piano, Guitar, Violin, Drum, Flute, Cello, Trumpet, Bass, Organ, Banjo]
+  planet:     [Neptune, Saturn, Jupiter, Mars, Venus, Mercury, Earth, Uranus, Pluto, Moon]
+  tree:       [Oak, Pine, Maple, Birch, Cedar, Elm, Willow, Cherry, Palm, Ash]
+  bird:       [Robin, Eagle, Crow, Owl, Hawk, Dove, Sparrow, Cardinal, Falcon, Swan]
+  language:   [Japanese, Spanish, French, English, German, Chinese, Russian, Arabic, Korean, Italian]
+  profession: [Teacher, Doctor, Engineer, Lawyer, Nurse, Chef, Pilot, Artist, Writer, Farmer]
+  beverage:   [Coffee, Tea, Water, Wine, Beer, Juice, Milk, Soda, Whiskey, Vodka]
+  organ:      [Heart, Brain, Liver, Lung, Kidney, Stomach, Skin, Eye, Ear, Spleen]
+  city:       [Tokyo, Paris, London, Rome, Berlin, Madrid, Moscow, Beijing, Cairo, Sydney]
+  river:      [Amazon, Nile, Thames, Seine, Congo, Rhine, Jordan, Ohio, Mississippi, Ganges]
+
+# Which trials run.
+# - The answer is the model's greedy next token at the colon. A category counts only if
+#   the answer, stripped and lower-cased, equals one of its 10 candidates.
+# - A candidate's token is " Word" (leading space). Only single-token candidates are used.
+# - Swap candidates: the first n_swaps listed candidates, other than the answer, that are
+#   single tokens and start outside the top `min_baseline_rank - 1` of the model's output
+#   (the paper's restriction to items not already in the top 10). A category with fewer
+#   than n_swaps such candidates is not counted.
+n_swaps: 3
+min_baseline_rank: 11
+
+# The swap h <- h + V (sigma(c) - c), c = V^+ h, with V the two words' lens vectors
+# (rows scaled to unit length, not centred), at every position of the prompt.
+vectors:
+  centre: false
+  unit: true
+positions: all
+
+# Arms, on every layer set.
+#   lens:   the swap with this lens's vectors J_l^T (g * W_U[t])
+#   random: the swap with 2 random Gaussian directions of the same norm, drawn per trial
+#           and layer (seed + trial index), as in experiment 007
+arms: [lens, random]
+seed: 20261121
+
+# Layer sets.
+main_layers: [24, 58]                     # main_every4 = 24, 28, ..., 56; main = every layer 24-58
+main_every: [4]
+sweep: {first: 0, last_start: 52, width: 8, step: 4}   # 0-7, 4-11, ..., 52-59 (14 windows)
+extra_windows: [[55, 62]]
+
+# Read-out check: must pass at every listed layer before any swap runs.
+readout_check: {layers: [24, 28, 32, 36, 40, 44, 48, 52, 56, 58], n: 20, min_corr: 0.999}
+
+# Pass rules, on the main set at every 4th layer only.
+pass_rules:
+  rule_set: main_every4
+  top_k: 5
+  s1_lens_min_rate: 0.5        # lens swap: candidate in top 5 in >= 50% of trials
+  s2_random_max_rate: 0.10     # random control: candidate in top 5 in <= 10% of trials
