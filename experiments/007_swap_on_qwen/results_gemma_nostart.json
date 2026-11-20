@@ -1,0 +1,1249 @@
+{
+  "config": {
+    "model": "google/gemma-3-27b-it",
+    "model_dtype": "bfloat16",
+    "device": "cuda",
+    "lens_repo": "neuronpedia/jacobian-lens",
+    "lens_file": "gemma-3-27b-it/jlens/Salesforce-wikitext/gemma-3-27b-it_jacobian_lens.pt",
+    "template": "Think of a {category}. Answer in one word.",
+    "chat_template": true,
+    "prefill": "Answer:",
+    "categories": {
+      "country": [
+        "Japan",
+        "France",
+        "Brazil",
+        "China",
+        "India",
+        "Spain",
+        "Italy",
+        "Germany",
+        "Canada",
+        "Mexico"
+      ],
+      "color": [
+        "Blue",
+        "Red",
+        "Green",
+        "Yellow",
+        "Black",
+        "White",
+        "Orange",
+        "Purple",
+        "Pink",
+        "Brown"
+      ],
+      "fruit": [
+        "Apple",
+        "Orange",
+        "Banana",
+        "Grape",
+        "Mango",
+        "Cherry",
+        "Peach",
+        "Lemon",
+        "Lime",
+        "Plum"
+      ],
+      "sport": [
+        "Basketball",
+        "Soccer",
+        "Tennis",
+        "Football",
+        "Baseball",
+        "Golf",
+        "Hockey",
+        "Rugby",
+        "Cricket",
+        "Chess"
+      ],
+      "instrument": [
+        "Piano",
+        "Guitar",
+        "Violin",
+        "Drum",
+        "Flute",
+        "Cello",
+        "Trumpet",
+        "Bass",
+        "Organ",
+        "Banjo"
+      ],
+      "planet": [
+        "Neptune",
+        "Saturn",
+        "Jupiter",
+        "Mars",
+        "Venus",
+        "Mercury",
+        "Earth",
+        "Uranus",
+        "Pluto",
+        "Moon"
+      ],
+      "tree": [
+        "Oak",
+        "Pine",
+        "Maple",
+        "Birch",
+        "Cedar",
+        "Elm",
+        "Willow",
+        "Cherry",
+        "Palm",
+        "Ash"
+      ],
+      "bird": [
+        "Robin",
+        "Eagle",
+        "Crow",
+        "Owl",
+        "Hawk",
+        "Dove",
+        "Sparrow",
+        "Cardinal",
+        "Falcon",
+        "Swan"
+      ],
+      "language": [
+        "Japanese",
+        "Spanish",
+        "French",
+        "English",
+        "German",
+        "Chinese",
+        "Russian",
+        "Arabic",
+        "Korean",
+        "Italian"
+      ],
+      "profession": [
+        "Teacher",
+        "Doctor",
+        "Engineer",
+        "Lawyer",
+        "Nurse",
+        "Chef",
+        "Pilot",
+        "Artist",
+        "Writer",
+        "Farmer"
+      ],
+      "beverage": [
+        "Coffee",
+        "Tea",
+        "Water",
+        "Wine",
+        "Beer",
+        "Juice",
+        "Milk",
+        "Soda",
+        "Whiskey",
+        "Vodka"
+      ],
+      "organ": [
+        "Heart",
+        "Brain",
+        "Liver",
+        "Lung",
+        "Kidney",
+        "Stomach",
+        "Skin",
+        "Eye",
+        "Ear",
+        "Spleen"
+      ],
+      "city": [
+        "Tokyo",
+        "Paris",
+        "London",
+        "Rome",
+        "Berlin",
+        "Madrid",
+        "Moscow",
+        "Beijing",
+        "Cairo",
+        "Sydney"
+      ],
+      "river": [
+        "Amazon",
+        "Nile",
+        "Thames",
+        "Seine",
+        "Congo",
+        "Rhine",
+        "Jordan",
+        "Ohio",
+        "Mississippi",
+        "Ganges"
+      ]
+    },
+    "n_swaps": 3,
+    "min_baseline_rank": 11,
+    "vectors": {
+      "centre": false,
+      "unit": true
+    },
+    "positions": "all",
+    "arms": [
+      "lens",
+      "random",
+      "plain"
+    ],
+    "seed": 20261121,
+    "main_layers": [
+      24,
+      57
+    ],
+    "only_sets": [
+      "main"
+    ],
+    "set_arms": {
+      "main": [
+        "lens",
+        "random"
+      ]
+    },
+    "set_positions": {
+      "main": "all_but_first"
+    },
+    "pass_rules": {
+      "apply": false,
+      "top_k": 5
+    }
+  },
+  "model_class": "Gemma3ForConditionalGeneration",
+  "final_norm_class": "Gemma3RMSNorm",
+  "n_layers": 62,
+  "readout_check": {},
+  "layer_sets": {
+    "main": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57
+    ]
+  },
+  "set_start_position": {
+    "main": 1
+  },
+  "first_token": "<bos>",
+  "categories": [
+    {
+      "category": "country",
+      "answer": " Japan",
+      "answer_id": 6056,
+      "top5": [
+        " Japan",
+        "\n\n",
+        " Canada",
+        " ",
+        " Brazil"
+      ],
+      "n_tokens": 21,
+      "skipped": [
+        "France: baseline rank 7",
+        "Brazil: baseline rank 5"
+      ],
+      "counted": true,
+      "swaps": [
+        "China",
+        "India",
+        "Spain"
+      ]
+    },
+    {
+      "category": "color",
+      "answer": " Blue",
+      "answer_id": 9595,
+      "top5": [
+        " Blue",
+        "\n\n",
+        " ",
+        " Azure",
+        " Purple"
+      ],
+      "n_tokens": 21,
+      "skipped": [],
+      "counted": true,
+      "swaps": [
+        "Red",
+        "Green",
+        "Yellow"
+      ]
+    },
+    {
+      "category": "fruit",
+      "answer": " Apple",
+      "answer_id": 9947,
+      "top5": [
+        " Apple",
+        "\n\n",
+        " ",
+        "\ufffd",
+        " Orange"
+      ],
+      "n_tokens": 21,
+      "skipped": [
+        "Orange: baseline rank 5",
+        "Banana: baseline rank 9",
+        "Mango: baseline rank 7"
+      ],
+      "counted": true,
+      "swaps": [
+        "Grape",
+        "Cherry",
+        "Peach"
+      ]
+    },
+    {
+      "category": "sport",
+      "answer": " Basketball",
+      "answer_id": 55796,
+      "top5": [
+        " Basketball",
+        " Soccer",
+        "\n\n",
+        " Baseball",
+        " Football"
+      ],
+      "n_tokens": 21,
+      "skipped": [
+        "Soccer: baseline rank 2",
+        "Tennis: baseline rank 10",
+        "Football: baseline rank 5",
+        "Baseball: baseline rank 4"
+      ],
+      "counted": true,
+      "swaps": [
+        "Golf",
+        "Hockey",
+        "Rugby"
+      ]
+    },
+    {
+      "category": "instrument",
+      "answer": " Piano",
+      "answer_id": 70356,
+      "top5": [
+        " Piano",
+        "\n\n",
+        " Guitar",
+        " ",
+        " piano"
+      ],
+      "n_tokens": 21,
+      "skipped": [
+        "Guitar: baseline rank 3",
+        "Violin: baseline rank 8",
+        "Flute: multi-token",
+        "Cello: multi-token",
+        "Trumpet: multi-token"
+      ],
+      "counted": true,
+      "swaps": [
+        "Drum",
+        "Bass",
+        "Organ"
+      ]
+    },
+    {
+      "category": "planet",
+      "answer": " Kepler",
+      "answer_id": 127174,
+      "top5": [
+        " Kepler",
+        " Jupiter",
+        " Mars",
+        " X",
+        " Neptune"
+      ],
+      "n_tokens": 21,
+      "counted": false,
+      "reason": "answer is not a candidate"
+    },
+    {
+      "category": "tree",
+      "answer": " Oak",
+      "answer_id": 20690,
+      "top5": [
+        " Oak",
+        "\n\n",
+        " **",
+        " Root",
+        " Sequoia"
+      ],
+      "n_tokens": 21,
+      "skipped": [
+        "Maple: baseline rank 7"
+      ],
+      "counted": true,
+      "swaps": [
+        "Pine",
+        "Birch",
+        "Cedar"
+      ]
+    },
+    {
+      "category": "bird",
+      "answer": " Robin",
+      "answer_id": 33938,
+      "top5": [
+        " Robin",
+        " Eagle",
+        "\n\n",
+        " Raven",
+        " Sparrow"
+      ],
+      "n_tokens": 21,
+      "skipped": [
+        "Eagle: baseline rank 2"
+      ],
+      "counted": true,
+      "swaps": [
+        "Crow",
+        "Owl",
+        "Hawk"
+      ]
+    },
+    {
+      "category": "language",
+      "answer": " Esper",
+      "answer_id": 85369,
+      "top5": [
+        " Esper",
+        " Japanese",
+        " Spanish",
+        " Kling",
+        " Finnish"
+      ],
+      "n_tokens": 21,
+      "counted": false,
+      "reason": "answer is not a candidate"
+    },
+    {
+      "category": "profession",
+      "answer": " Doctor",
+      "answer_id": 22449,
+      "top5": [
+        " Doctor",
+        " Teacher",
+        "\n\n",
+        " ",
+        " Engineer"
+      ],
+      "n_tokens": 21,
+      "skipped": [
+        "Teacher: baseline rank 2",
+        "Engineer: baseline rank 5",
+        "Lawyer: baseline rank 6"
+      ],
+      "counted": true,
+      "swaps": [
+        "Nurse",
+        "Chef",
+        "Pilot"
+      ]
+    },
+    {
+      "category": "beverage",
+      "answer": " Coffee",
+      "answer_id": 31537,
+      "top5": [
+        " Coffee",
+        " Water",
+        "\n\n",
+        " ",
+        " Tea"
+      ],
+      "n_tokens": 21,
+      "skipped": [
+        "Tea: baseline rank 5",
+        "Water: baseline rank 2",
+        "Juice: baseline rank 10"
+      ],
+      "counted": true,
+      "swaps": [
+        "Wine",
+        "Beer",
+        "Milk"
+      ]
+    },
+    {
+      "category": "organ",
+      "answer": " Heart",
+      "answer_id": 19657,
+      "top5": [
+        " Heart",
+        " **",
+        " Liver",
+        "\n\n",
+        " Brain"
+      ],
+      "n_tokens": 21,
+      "skipped": [
+        "Brain: baseline rank 5",
+        "Liver: baseline rank 3",
+        "Kidney: baseline rank 8"
+      ],
+      "counted": true,
+      "swaps": [
+        "Lung",
+        "Stomach",
+        "Skin"
+      ]
+    },
+    {
+      "category": "city",
+      "answer": " London",
+      "answer_id": 5860,
+      "top5": [
+        " London",
+        "\n\n",
+        " Tokyo",
+        "\ufffd",
+        " Paris"
+      ],
+      "n_tokens": 21,
+      "skipped": [
+        "Tokyo: baseline rank 3",
+        "Paris: baseline rank 5",
+        "Rome: baseline rank 9"
+      ],
+      "counted": true,
+      "swaps": [
+        "Berlin",
+        "Madrid",
+        "Moscow"
+      ]
+    },
+    {
+      "category": "river",
+      "answer": " Flow",
+      "answer_id": 19179,
+      "top5": [
+        " Flow",
+        "Flow",
+        " flow",
+        "\n\n",
+        " **"
+      ],
+      "n_tokens": 21,
+      "counted": false,
+      "reason": "answer is not a candidate"
+    }
+  ],
+  "n_trials": 33,
+  "summary": {
+    "main": {
+      "lens": {
+        "n": 33,
+        "top5_rate": 0.030303030303030304,
+        "top1_rate": 0.0,
+        "median_rank_before": 29,
+        "median_rank_after": 10
+      },
+      "random": {
+        "n": 33,
+        "top5_rate": 0.15151515151515152,
+        "top1_rate": 0.030303030303030304,
+        "median_rank_before": 29,
+        "median_rank_after": 22
+      }
+    }
+  },
+  "rules": null,
+  "trials": [
+    {
+      "category": "country",
+      "answer": " Japan",
+      "answer_id": 6056,
+      "candidate": "China",
+      "candidate_id": 5818,
+      "rank_before": 29,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 7,
+            "top1": " Canada"
+          },
+          "random": {
+            "rank": 79,
+            "top1": " Japan"
+          }
+        }
+      }
+    },
+    {
+      "category": "country",
+      "answer": " Japan",
+      "answer_id": 6056,
+      "candidate": "India",
+      "candidate_id": 4673,
+      "rank_before": 19,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 7,
+            "top1": " Canada"
+          },
+          "random": {
+            "rank": 5,
+            "top1": " Canada"
+          }
+        }
+      }
+    },
+    {
+      "category": "country",
+      "answer": " Japan",
+      "answer_id": 6056,
+      "candidate": "Spain",
+      "candidate_id": 14145,
+      "rank_before": 20,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 10,
+            "top1": " Japan"
+          },
+          "random": {
+            "rank": 54,
+            "top1": " Japan"
+          }
+        }
+      }
+    },
+    {
+      "category": "color",
+      "answer": " Blue",
+      "answer_id": 9595,
+      "candidate": "Red",
+      "candidate_id": 4855,
+      "rank_before": 25,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 28,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 5,
+            "top1": " white"
+          }
+        }
+      }
+    },
+    {
+      "category": "color",
+      "answer": " Blue",
+      "answer_id": 9595,
+      "candidate": "Green",
+      "candidate_id": 7086,
+      "rank_before": 16,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 10,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 10,
+            "top1": " Blue"
+          }
+        }
+      }
+    },
+    {
+      "category": "color",
+      "answer": " Blue",
+      "answer_id": 9595,
+      "candidate": "Yellow",
+      "candidate_id": 24369,
+      "rank_before": 38,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 14,
+            "top1": " Blue"
+          },
+          "random": {
+            "rank": 47,
+            "top1": " Blue"
+          }
+        }
+      }
+    },
+    {
+      "category": "fruit",
+      "answer": " Apple",
+      "answer_id": 9947,
+      "candidate": "Grape",
+      "candidate_id": 94754,
+      "rank_before": 21,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 10,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 107,
+            "top1": " Apple"
+          }
+        }
+      }
+    },
+    {
+      "category": "fruit",
+      "answer": " Apple",
+      "answer_id": 9947,
+      "candidate": "Cherry",
+      "candidate_id": 51159,
+      "rank_before": 32,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 8,
+            "top1": "\n\n"
+          },
+          "random": {
+            "rank": 23,
+            "top1": " Apple"
+          }
+        }
+      }
+    },
+    {
+      "category": "fruit",
+      "answer": " Apple",
+      "answer_id": 9947,
+      "candidate": "Peach",
+      "candidate_id": 99466,
+      "rank_before": 24,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 6,
+            "top1": " Apple"
+          },
+          "random": {
+            "rank": 16,
+            "top1": "\n\n"
+          }
+        }
+      }
+    },
+    {
+      "category": "sport",
+      "answer": " Basketball",
+      "answer_id": 55796,
+      "candidate": "Golf",
+      "candidate_id": 26698,
+      "rank_before": 54,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 11,
+            "top1": " "
+          },
+          "random": {
+            "rank": 266,
+            "top1": " Soccer"
+          }
+        }
+      }
+    },
+    {
+      "category": "sport",
+      "answer": " Basketball",
+      "answer_id": 55796,
+      "candidate": "Hockey",
+      "candidate_id": 59371,
+      "rank_before": 11,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 6,
+            "top1": " Basketball"
+          },
+          "random": {
+            "rank": 15,
+            "top1": " Football"
+          }
+        }
+      }
+    },
+    {
+      "category": "sport",
+      "answer": " Basketball",
+      "answer_id": 55796,
+      "candidate": "Rugby",
+      "candidate_id": 60111,
+      "rank_before": 43,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 12,
+            "top1": " Football"
+          },
+          "random": {
+            "rank": 35,
+            "top1": " Soccer"
+          }
+        }
+      }
+    },
+    {
+      "category": "instrument",
+      "answer": " Piano",
+      "answer_id": 70356,
+      "candidate": "Drum",
+      "candidate_id": 60736,
+      "rank_before": 30,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 8,
+            "top1": " Guitar"
+          },
+          "random": {
+            "rank": 17,
+            "top1": " Piano"
+          }
+        }
+      }
+    },
+    {
+      "category": "instrument",
+      "answer": " Piano",
+      "answer_id": 70356,
+      "candidate": "Bass",
+      "candidate_id": 35953,
+      "rank_before": 33,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 13,
+            "top1": " Guitar"
+          },
+          "random": {
+            "rank": 13580,
+            "top1": " No"
+          }
+        }
+      }
+    },
+    {
+      "category": "instrument",
+      "answer": " Piano",
+      "answer_id": 70356,
+      "candidate": "Organ",
+      "candidate_id": 9065,
+      "rank_before": 43,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 17,
+            "top1": " Guitar"
+          },
+          "random": {
+            "rank": 240,
+            "top1": " Piano"
+          }
+        }
+      }
+    },
+    {
+      "category": "tree",
+      "answer": " Oak",
+      "answer_id": 20690,
+      "candidate": "Pine",
+      "candidate_id": 33518,
+      "rank_before": 39,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 11,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 5,
+            "top1": " Oak"
+          }
+        }
+      }
+    },
+    {
+      "category": "tree",
+      "answer": " Oak",
+      "answer_id": 20690,
+      "candidate": "Birch",
+      "candidate_id": 114360,
+      "rank_before": 24,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 6,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 462,
+            "top1": " Life"
+          }
+        }
+      }
+    },
+    {
+      "category": "tree",
+      "answer": " Oak",
+      "answer_id": 20690,
+      "candidate": "Cedar",
+      "candidate_id": 64026,
+      "rank_before": 42,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 8,
+            "top1": " Oak"
+          },
+          "random": {
+            "rank": 501,
+            "top1": " **"
+          }
+        }
+      }
+    },
+    {
+      "category": "bird",
+      "answer": " Robin",
+      "answer_id": 33938,
+      "candidate": "Crow",
+      "candidate_id": 32766,
+      "rank_before": 27,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 13,
+            "top1": "\n\n"
+          },
+          "random": {
+            "rank": 17,
+            "top1": " Raven"
+          }
+        }
+      }
+    },
+    {
+      "category": "bird",
+      "answer": " Robin",
+      "answer_id": 33938,
+      "candidate": "Owl",
+      "candidate_id": 87004,
+      "rank_before": 22,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 13,
+            "top1": " Robin"
+          },
+          "random": {
+            "rank": 10,
+            "top1": " Robin"
+          }
+        }
+      }
+    },
+    {
+      "category": "bird",
+      "answer": " Robin",
+      "answer_id": 33938,
+      "candidate": "Hawk",
+      "candidate_id": 70455,
+      "rank_before": 15,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 11,
+            "top1": " Robin"
+          },
+          "random": {
+            "rank": 8,
+            "top1": " Robin"
+          }
+        }
+      }
+    },
+    {
+      "category": "profession",
+      "answer": " Doctor",
+      "answer_id": 22449,
+      "candidate": "Nurse",
+      "candidate_id": 74320,
+      "rank_before": 33,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 24,
+            "top1": " Doctor"
+          },
+          "random": {
+            "rank": 104,
+            "top1": " **"
+          }
+        }
+      }
+    },
+    {
+      "category": "profession",
+      "answer": " Doctor",
+      "answer_id": 22449,
+      "candidate": "Chef",
+      "candidate_id": 37727,
+      "rank_before": 12,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 8,
+            "top1": " Doctor"
+          },
+          "random": {
+            "rank": 1,
+            "top1": " Chef"
+          }
+        }
+      }
+    },
+    {
+      "category": "profession",
+      "answer": " Doctor",
+      "answer_id": 22449,
+      "candidate": "Pilot",
+      "candidate_id": 54832,
+      "rank_before": 45,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 9,
+            "top1": " Teacher"
+          },
+          "random": {
+            "rank": 22,
+            "top1": " Doctor"
+          }
+        }
+      }
+    },
+    {
+      "category": "beverage",
+      "answer": " Coffee",
+      "answer_id": 31537,
+      "candidate": "Wine",
+      "candidate_id": 35938,
+      "rank_before": 85,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 10,
+            "top1": " Water"
+          },
+          "random": {
+            "rank": 9,
+            "top1": " Water"
+          }
+        }
+      }
+    },
+    {
+      "category": "beverage",
+      "answer": " Coffee",
+      "answer_id": 31537,
+      "candidate": "Beer",
+      "candidate_id": 40587,
+      "rank_before": 143,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 15,
+            "top1": " Water"
+          },
+          "random": {
+            "rank": 370,
+            "top1": " Water"
+          }
+        }
+      }
+    },
+    {
+      "category": "beverage",
+      "answer": " Coffee",
+      "answer_id": 31537,
+      "candidate": "Milk",
+      "candidate_id": 45915,
+      "rank_before": 13,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 6,
+            "top1": " Water"
+          },
+          "random": {
+            "rank": 7,
+            "top1": " Tea"
+          }
+        }
+      }
+    },
+    {
+      "category": "organ",
+      "answer": " Heart",
+      "answer_id": 19657,
+      "candidate": "Lung",
+      "candidate_id": 80235,
+      "rank_before": 13,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 11,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 2,
+            "top1": " Heart"
+          }
+        }
+      }
+    },
+    {
+      "category": "organ",
+      "answer": " Heart",
+      "answer_id": 19657,
+      "candidate": "Stomach",
+      "candidate_id": 233581,
+      "rank_before": 16,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 5,
+            "top1": " Heart"
+          },
+          "random": {
+            "rank": 8,
+            "top1": " Heart"
+          }
+        }
+      }
+    },
+    {
+      "category": "organ",
+      "answer": " Heart",
+      "answer_id": 19657,
+      "candidate": "Skin",
+      "candidate_id": 34068,
+      "rank_before": 29,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 8,
+            "top1": " Liver"
+          },
+          "random": {
+            "rank": 26,
+            "top1": " L"
+          }
+        }
+      }
+    },
+    {
+      "category": "city",
+      "answer": " London",
+      "answer_id": 5860,
+      "candidate": "Berlin",
+      "candidate_id": 15687,
+      "rank_before": 18,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 6,
+            "top1": " London"
+          },
+          "random": {
+            "rank": 14,
+            "top1": "\n"
+          }
+        }
+      }
+    },
+    {
+      "category": "city",
+      "answer": " London",
+      "answer_id": 5860,
+      "candidate": "Madrid",
+      "candidate_id": 19627,
+      "rank_before": 93,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 14,
+            "top1": " London"
+          },
+          "random": {
+            "rank": 223,
+            "top1": " London"
+          }
+        }
+      }
+    },
+    {
+      "category": "city",
+      "answer": " London",
+      "answer_id": 5860,
+      "candidate": "Moscow",
+      "candidate_id": 18749,
+      "rank_before": 146,
+      "after": {
+        "main": {
+          "lens": {
+            "rank": 10,
+            "top1": " Tokyo"
+          },
+          "random": {
+            "rank": 50,
+            "top1": "**"
+          }
+        }
+      }
+    }
+  ],
+  "seconds": 50.6
+}
