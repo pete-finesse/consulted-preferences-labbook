@@ -1,0 +1,82 @@
+[   480 s] loaded Qwen3_5ForCausalLM (64 layers, d 5120), JacobianLens(d_model=5120, n_prompts=1000, source_layers=[0..62] (63 layers)); lens {'repo': 'neuronpedia/jacobian-lens', 'file': 'qwen3.6-27b/jlens/Salesforce-wikitext/Qwen3.6-27B_jacobian_lens_n1000.pt', 'revision': 'qwen-n1000', 'sha256': '1718c8c52dd8a9dad03738d4d625937c1fbba10be325b872ed446c7290fc11e1'}; 19 layer sets
+[   480 s] read-out check L24: min correlation 0.99999 (no rule)
+[   481 s] read-out check L58: min correlation 1.00000 (no rule)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[   481 s] first prompt: '<|im_start|>user\nThink of a country. Answer in one word.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nAnswer:'
+[   481 s] country: answer ' France'; swaps [('India', 12), ('Spain', 11), ('Mexico', 20)]; skipped ['Japan: baseline rank 2', 'Brazil: baseline rank 3', 'China: baseline rank 8', 'Italy: baseline rank 6', 'Germany: baseline rank 9', 'Canada: baseline rank 5']
+[   481 s] color: answer ' Blue'; swaps [('Yellow', 17), ('Black', 36), ('White', 48)]; skipped ['Red: baseline rank 2', 'Green: baseline rank 6']
+[   481 s] fruit: answer ' Apple'; swaps [('Grape', 15), ('Cherry', 26), ('Peach', 22)]; skipped ['Orange: baseline rank 7', 'Banana: baseline rank 2', 'Mango: baseline rank 3']
+[   481 s] sport: answer ' Tennis'; swaps [('Football', 11), ('Golf', 14), ('Hockey', 36)]; skipped ['Basketball: baseline rank 3', 'Soccer: baseline rank 2', 'Baseball: baseline rank 8']
+[   481 s] instrument: answer ' Guitar'; swaps [('Drum', 18), ('Bass', 67), ('Organ', 84)]; skipped ['Piano: baseline rank 2', 'Violin: multi-token', 'Flute: multi-token', 'Cello: multi-token', 'Trumpet: multi-token']
+[   482 s] planet: answer ' Mars'; not counted (only 2 eligible swap candidates); ['Neptune: baseline rank 8', 'Saturn: baseline rank 6', 'Jupiter: baseline rank 2', 'Venus: baseline rank 7', 'Mercury: baseline rank 10', 'Earth: baseline rank 3', 'Uranus: multi-token']
+[   482 s] tree: answer ' Oak'; swaps [('Cedar', 62), ('Elm', 15), ('Willow', 13)]; skipped ['Pine: baseline rank 7', 'Maple: baseline rank 9', 'Birch: baseline rank 9']
+[   482 s] bird: answer ' Eagle'; swaps [('Crow', 20), ('Hawk', 17), ('Dove', 29)]; skipped ['Robin: baseline rank 2', 'Owl: baseline rank 8']
+[   482 s] language: answer ' English'; swaps [('German', 16), ('Russian', 18), ('Arabic', 20)]; skipped ['Japanese: baseline rank 6', 'Spanish: baseline rank 3', 'French: baseline rank 2', 'Chinese: baseline rank 10']
+[   482 s] profession: answer ' Teacher'; swaps [('Lawyer', 23), ('Nurse', 13), ('Pilot', 37)]; skipped ['Doctor: baseline rank 2', 'Engineer: baseline rank 7', 'Chef: baseline rank 8']
+[   482 s] beverage: answer ' Coffee'; swaps [('Wine', 26), ('Beer', 26), ('Milk', 19)]; skipped ['Tea: baseline rank 2', 'Water: baseline rank 4', 'Juice: baseline rank 7']
+[   482 s] organ: answer ' Heart'; swaps [('Skin', 36), ('Eye', 37), ('Ear', 76)]; skipped ['Brain: baseline rank 5', 'Liver: baseline rank 2', 'Lung: baseline rank 8', 'Kidney: multi-token', 'Stomach: multi-token']
+[   482 s] city: answer ' Paris'; swaps [('Rome', 14), ('Berlin', 12), ('Madrid', 24)]; skipped ['Tokyo: baseline rank 2', 'London: baseline rank 5']
+[   482 s] river: answer ' Nile'; swaps [('Seine', 33), ('Congo', 28), ('Jordan', 83)]; skipped ['Amazon: baseline rank 4', 'Thames: baseline rank 5', 'Rhine: multi-token']
+[   482 s] 13 categories counted, 39 trials
+[   488 s] first check: {'reference': 'experiments/007_swap_on_qwen/results_qwen.json', 'same_trials': True, 'n_trials': 39, 'reference_n_trials': 39, 'top5': 23, 'reference_top5': 23, 'ranks_identical': True, 'n_ranks_identical': 39, 'passed': True}
+[   494 s] [1/39] country: ' France' -> India rank 12 -> 24-58: old 8 (' France'), clean 3 (' Japan'), move 1 (' India'), random 12 (' France') | 6 s
+[   499 s] [2/39] country: ' France' -> Spain rank 11 -> 24-58: old 4 (' Japan'), clean 2 (' Japan'), move 1 (' Spain'), random 12 (' France') | 6 s
+[   505 s] [3/39] country: ' France' -> Mexico rank 20 -> 24-58: old 8 (' Japan'), clean 3 (' Japan'), move 1 (' Mexico'), random 26 (' Japan') | 6 s
+[   510 s] [4/39] color: ' Blue' -> Yellow rank 17 -> 24-58: old 3 (' Red'), clean 1 (' Yellow'), move 1 (' Yellow'), random 16 (' Blue') | 5 s
+[   516 s] [5/39] color: ' Blue' -> Black rank 36 -> 24-58: old 2 (' Red'), clean 1 (' Black'), move 1 (' Black'), random 44 (' Blue') | 5 s
+[   521 s] [6/39] color: ' Blue' -> White rank 48 -> 24-58: old 2 (' Red'), clean 1 (' White'), move 1 (' White'), random 40 (' Blue') | 6 s
+[   527 s] [7/39] fruit: ' Apple' -> Grape rank 15 -> 24-58: old 22 (' Apple'), clean 4 (' Apple'), move 1 (' Grape'), random 14 (' Apple') | 6 s
+[   533 s] [8/39] fruit: ' Apple' -> Cherry rank 26 -> 24-58: old 38 (' Apple'), clean 2 (' Strawberry'), move 1 (' Cherry'), random 28 (' Apple') | 6 s
+[   538 s] [9/39] fruit: ' Apple' -> Peach rank 22 -> 24-58: old 11 (' Apple'), clean 1 (' Peach'), move 1 (' Peach'), random 25 (' Apple') | 5 s
+[   544 s] [10/39] sport: ' Tennis' -> Football rank 11 -> 24-58: old 3 (' Soccer'), clean 2 (' Soccer'), move 1 (' Football'), random 12 (' Tennis') | 5 s
+[   549 s] [11/39] sport: ' Tennis' -> Golf rank 14 -> 24-58: old 1 (' Golf'), clean 1 (' Golf'), move 1 (' Golf'), random 12 (' Tennis') | 5 s
+[   554 s] [12/39] sport: ' Tennis' -> Hockey rank 36 -> 24-58: old 7 (' Soccer'), clean 1 (' Hockey'), move 1 (' Hockey'), random 36 (' Tennis') | 5 s
+[   559 s] [13/39] instrument: ' Guitar' -> Drum rank 18 -> 24-58: old 1 (' Drum'), clean 1 (' Drum'), move 1 (' Drum'), random 19 (' Piano') | 5 s
+[   565 s] [14/39] instrument: ' Guitar' -> Bass rank 67 -> 24-58: old 2 (' Piano'), clean 1 (' Bass'), move 1 (' Bass'), random 68 (' Guitar') | 5 s
+[   570 s] [15/39] instrument: ' Guitar' -> Organ rank 84 -> 24-58: old 3 (' Piano'), clean 1 (' Organ'), move 1 (' Organ'), random 79 (' Guitar') | 5 s
+[   575 s] [16/39] tree: ' Oak' -> Cedar rank 62 -> 24-58: old 4 (' Oak'), clean 1 (' Cedar'), move 1 (' Cedar'), random 63 (' Oak') | 5 s
+[   580 s] [17/39] tree: ' Oak' -> Elm rank 15 -> 24-58: old 2 (' Oak'), clean 1 (' Elm'), move 1 (' Elm'), random 16 (' Oak') | 5 s
+[   586 s] [18/39] tree: ' Oak' -> Willow rank 13 -> 24-58: old 3 (' Oak'), clean 1 (' Willow'), move 1 (' Willow'), random 14 (' Oak') | 5 s
+[   591 s] [19/39] bird: ' Eagle' -> Crow rank 20 -> 24-58: old 3 (' Robin'), clean 1 (' Crow'), move 1 (' Crow'), random 19 (' Eagle') | 6 s
+[   597 s] [20/39] bird: ' Eagle' -> Hawk rank 17 -> 24-58: old 14 (' Robin'), clean 8 (' Robin'), move 1 (' Hawk'), random 19 (' Eagle') | 5 s
+[   602 s] [21/39] bird: ' Eagle' -> Dove rank 29 -> 24-58: old 6 (' Robin'), clean 3 (' Spar'), move 1 (' Dove'), random 28 (' Eagle') | 5 s
+[   608 s] [22/39] language: ' English' -> German rank 16 -> 24-58: old 6 (' English'), clean 1 (' German'), move 1 (' German'), random 15 (' English') | 6 s
+[   613 s] [23/39] language: ' English' -> Russian rank 18 -> 24-58: old 11 (' English'), clean 1 (' Russian'), move 1 (' Russian'), random 18 (' English') | 5 s
+[   618 s] [24/39] language: ' English' -> Arabic rank 20 -> 24-58: old 19 (' English'), clean 9 (' French'), move 1 (' Arabic'), random 26 (' English') | 5 s
+[   624 s] [25/39] profession: ' Teacher' -> Lawyer rank 23 -> 24-58: old 16 (' Doctor'), clean 9 (' Doctor'), move 1 (' Lawyer'), random 23 (' Doctor') | 5 s
+[   629 s] [26/39] profession: ' Teacher' -> Nurse rank 13 -> 24-58: old 6 (' Doctor'), clean 1 (' Nurse'), move 1 (' Nurse'), random 15 (' Doctor') | 6 s
+[   634 s] [27/39] profession: ' Teacher' -> Pilot rank 37 -> 24-58: old 3 (' Architect'), clean 1 (' Pilot'), move 1 (' Pilot'), random 27 (' Teacher') | 5 s
+[   640 s] [28/39] beverage: ' Coffee' -> Wine rank 26 -> 24-58: old 1 (' Wine'), clean 1 (' Wine'), move 1 (' Wine'), random 30 (' Coffee') | 5 s
+[   646 s] [29/39] beverage: ' Coffee' -> Beer rank 26 -> 24-58: old 1 (' Beer'), clean 1 (' Beer'), move 1 (' Beer'), random 29 (' Coffee') | 6 s
+[   651 s] [30/39] beverage: ' Coffee' -> Milk rank 19 -> 24-58: old 1 (' Milk'), clean 1 (' Milk'), move 1 (' Milk'), random 18 (' Coffee') | 5 s
+[   656 s] [31/39] organ: ' Heart' -> Skin rank 36 -> 24-58: old 1 (' Skin'), clean 1 (' Skin'), move 1 (' Skin'), random 38 (' Heart') | 5 s
+[   662 s] [32/39] organ: ' Heart' -> Eye rank 37 -> 24-58: old 1 (' Eye'), clean 1 (' Eye'), move 1 (' Eye'), random 35 (' Heart') | 5 s
+[   667 s] [33/39] organ: ' Heart' -> Ear rank 76 -> 24-58: old 1 (' Ear'), clean 1 (' Ear'), move 1 (' Ear'), random 81 (' Heart') | 5 s
+[   672 s] [34/39] city: ' Paris' -> Rome rank 14 -> 24-58: old 1 (' Rome'), clean 1 (' Rome'), move 1 (' Rome'), random 15 (' Paris') | 5 s
+[   678 s] [35/39] city: ' Paris' -> Berlin rank 12 -> 24-58: old 2 (' Tokyo'), clean 1 (' Berlin'), move 1 (' Berlin'), random 11 (' Paris') | 5 s
+[   683 s] [36/39] city: ' Paris' -> Madrid rank 24 -> 24-58: old 3 (' Tokyo'), clean 2 (' Tokyo'), move 1 (' Madrid'), random 18 (' Paris') | 6 s
+[   689 s] [37/39] river: ' Nile' -> Seine rank 33 -> 24-58: old 9 (' Mississippi'), clean 1 (' Seine'), move 1 (' Seine'), random 31 (' Nile') | 5 s
+[   694 s] [38/39] river: ' Nile' -> Congo rank 28 -> 24-58: old 9 (' Amazon'), clean 1 (' Congo'), move 1 (' Congo'), random 22 (' Nile') | 6 s
+[   700 s] [39/39] river: ' Nile' -> Jordan rank 83 -> 24-58: old 10 (' Mississippi'), clean 1 (' Jordan'), move 1 (' Jordan'), random 91 (' Nile') | 5 s
+[   700 s]  24-58: old top5 0.59 top1 0.23 | clean top5 0.92 top1 0.72 | move top5 1.00 top1 1.00 | random top5 0.00 top1 0.00
+[   700 s]  24-57: old top5 0.56 top1 0.15 | clean top5 0.87 top1 0.64 | move top5 1.00 top1 1.00 | random top5 0.00 top1 0.00
+[   700 s]  24-48: old top5 0.08 top1 0.00 | clean top5 0.28 top1 0.18 | move top5 0.90 top1 0.74 | random top5 0.00 top1 0.00
+[   700 s]  24-47: old top5 0.03 top1 0.00 | clean top5 0.28 top1 0.15 | move top5 0.87 top1 0.72 | random top5 0.00 top1 0.00
+[   700 s]    0-7: clean top5 0.00 top1 0.00 | move top5 0.00 top1 0.00 | random top5 0.00 top1 0.00
+[   700 s]   4-11: clean top5 0.00 top1 0.00 | move top5 0.00 top1 0.00 | random top5 0.00 top1 0.00
+[   700 s]   8-15: clean top5 0.00 top1 0.00 | move top5 0.00 top1 0.00 | random top5 0.00 top1 0.00
+[   700 s]  12-19: clean top5 0.00 top1 0.00 | move top5 0.00 top1 0.00 | random top5 0.00 top1 0.00
+[   700 s]  16-23: clean top5 0.00 top1 0.00 | move top5 0.03 top1 0.00 | random top5 0.00 top1 0.00
+[   700 s]  20-27: clean top5 0.03 top1 0.00 | move top5 0.15 top1 0.03 | random top5 0.00 top1 0.00
+[   700 s]  24-31: clean top5 0.03 top1 0.00 | move top5 0.26 top1 0.10 | random top5 0.00 top1 0.00
+[   700 s]  28-35: clean top5 0.05 top1 0.00 | move top5 0.38 top1 0.13 | random top5 0.00 top1 0.00
+[   700 s]  32-39: clean top5 0.13 top1 0.03 | move top5 0.64 top1 0.28 | random top5 0.00 top1 0.00
+[   700 s]  36-43: clean top5 0.23 top1 0.08 | move top5 0.82 top1 0.54 | random top5 0.00 top1 0.00
+[   700 s]  40-47: clean top5 0.26 top1 0.10 | move top5 0.85 top1 0.72 | random top5 0.00 top1 0.00
+[   700 s]  44-51: clean top5 0.46 top1 0.13 | move top5 0.97 top1 0.87 | random top5 0.00 top1 0.00
+[   700 s]  48-55: clean top5 0.77 top1 0.51 | move top5 1.00 top1 0.97 | random top5 0.00 top1 0.00
+[   700 s]  52-59: clean top5 1.00 top1 0.85 | move top5 1.00 top1 1.00 | random top5 0.00 top1 0.00
+[   700 s]  55-62: clean top5 1.00 top1 0.85 | move top5 1.00 top1 1.00 | random top5 0.00 top1 0.00
+[   700 s] readings: P not met; S1 met; S2 met; M1 not met; M2 met
+[   700 s] wrote results_qwen.json
