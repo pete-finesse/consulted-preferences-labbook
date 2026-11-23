@@ -1,0 +1,141 @@
+# EXPLORATORY follow-up to config_qwen4b.yaml. That run stopped at R0: the rescaled lens
+# swap (A1) succeeded in 0.230 of 122 trials (rule: at least 0.30). This config runs every
+# arm, A1 to A7, on the same trials without the stop rules, so arms can be compared trial by
+# trial. Everything else is identical to config_qwen4b.yaml (items, gates, seeds, layers,
+# positions, k, dictionary choice, rescaling, the A5 clamp, chance). Its rule values are
+# reported without a verdict and labelled as exploratory.
+# Experiment 010, Qwen3.5-4B: split a lens-free bridge direction into its J-space part
+# and the rest, and swap bridge for partner along each part. Fixed before any model run.
+model: Qwen/Qwen3.5-4B
+model_dtype: bfloat16
+device: cuda
+lens_repo: neuronpedia/jacobian-lens
+lens_file: qwen3.5-4b/jlens/Salesforce-wikitext/Qwen3.5-4B_jacobian_lens_n1000.pt
+lens_revision: qwen-n1000
+items: items.yaml
+seed: 20261123
+
+# Prompts as in experiment 007: one user turn through the chat template (thinking off),
+# the reply prefilled with "Answer:", read at the colon.
+chat_template: true
+chat_kwargs: {enable_thinking: false}
+prefill: "Answer:"
+
+# How an answer's probability P is read (from consulted-bridges at the commit noted in
+# items.yaml, src/consulted_bridges/interventions.py, answer_probs): every token of each
+# written form, in each format, is teacher-forced after the prompt and the probabilities
+# are summed. The formats are that repository's " {}" and " **{}" (plain and bold), which
+# here follow the prefilled "Answer:". Edits act on prompt positions only.
+answer_formats: [" {}", " **{}"]
+
+# Gates, per test prompt (clue 1 with each follow-up), before any swap.
+gates:
+  # G1: the model's top answer is right on the two-hop prompt, on hop 1 (clue 1 -> bridge)
+  # and on hop 2 (bridge -> answer). The answer is the greedy continuation (at most
+  # `max_new_tokens`, stopping at a newline or end of turn), matched as consulted-bridges'
+  # scorecard.py Card.match does: drop * _ ` " characters, strip spaces, dots and newlines,
+  # lower-case, and accept if it starts with a written form followed by a word boundary.
+  # Per trial, the partner's hop 2 on the same follow-up must also be right (the model
+  # must know the answer the swap is meant to produce).
+  max_new_tokens: 6
+  # G2 (per trial): the bridge, the partner and both answers' primary forms are single
+  # tokens (" " + word), and the partner's answer key differs from the bridge's.
+  # G3: the answer has an onset layer (definition below), it is not in the first window,
+  # and it is after the band start, so at least one swap layer is left.
+
+# The answer's onset layer, copied from consulted-bridges at the commit noted in
+# items.yaml (src/consulted_bridges/scorecard.py, Card.run, "Gate 3 · answer onset",
+# v4.1, and interventions.py, ablate_excl):
+#   windows    6 layers wide, starting every 3 layers: L0-5, L3-8, ..., L24-29, L27-31
+#              (widths and steps scaled by n_layers / 32; 32 here, so unscaled)
+#   edit       remove the answer's own part: the span of the answer's directions with the
+#              span of the bridge's directions projected out (each row renormalised),
+#              h <- h - Q Q^T h, at every layer of the window and every prompt position from
+#              the first token of the question to the end of the prompt
+#   drop       max(0, 1 - P_after / P_before), P as above
+#   onset      the first window from which the drop is >= 0.5 in that window and every
+#              later window; the onset layer is that window's first layer. If the first
+#              window qualifies, the answer is there from the start: G3 fails.
+#   directions unit J-lens vectors J_l^T (g * W_U[t]) of the first token of each word.
+#              Answer: " " + primary form, plus the raw first token of each written form
+#              (that repository's "@form" rule). Bridge: " " + each of its forms.
+onset:
+  width: 6
+  step: 3
+  threshold: 0.5
+
+band_start: 12        # the band start fixed for this model
+last_layer: 31
+
+# Probe of a bridge, per test prompt and layer: the mean residual after block l at the last
+# prompt position over that bridge's prompts with other clues (2-6) and other follow-ups
+# (the 2 not tested): 10 prompts. Minus the mean of the same quantity over all 8 bridges of
+# the category. The partner's probe is built the same way (same excluded follow-up).
+
+# Split: ejs.split.split(probe, D_l, k=25, nonneg=True), D_l the unit-row lens dictionary at
+# layer l. Probes are split at every layer from band_start to last_layer (the clamp of arm A5
+# needs the token sets at every layer).
+split:
+  k: 25
+  nonneg: true
+  # Dictionary setting, chosen by two checks before any probe is split:
+  #   read-out check (ejs.readout.readout_correlations, uncentred): every correlation
+  #     >= 0.999 at every check layer, or the run stops.
+  #   planted-answer check (check 2): 16 random rows, weights 0.5-1.5, 100 draws,
+  #     k = 16, nonneg on: median share_recon >= 0.95 and median recovered >= 14, at every
+  #     check layer.
+  #   Use the uncentred dictionary if it passes; else the centred one if it passes; else stop.
+  check_layers: [12, 20, 28]
+  readout_n: 20
+  readout_min: 0.999
+  planted: {n_atoms: 16, w_low: 0.5, w_high: 1.5, n_draws: 100, k: 16,
+            min_median_share: 0.95, min_median_recovered: 14}
+  # Chance: 200 shuffled probes, 10 per layer from band_start to last_layer. Each is a real
+  # probe at that layer (drawn at random) with its coordinates permuted at random.
+  n_chance: 200
+
+# Swap. h <- h + V (sigma(c) - c), c = V^+ h, V the arm's two directions (rows scaled to unit
+# length), at every prompt position, at every layer from band_start to onset - 1 (per test
+# prompt). Each arm's edit is rescaled, per layer and position, to the norm of the whole-probe
+# arm's edit computed on the same residual (A1u excepted).
+#   A1  lens        the bridge's and the partner's dictionary rows
+#   A1u lens, unscaled: A1 without the rescaling, as in experiment 007 (reported, no rule)
+#   A2  probe       the two probes
+#   A3  j_part      the two probes' J-space parts
+#   A4  rest        the two probes' remainders
+#   A5  rest_clamp  A4, and at every layer from band_start to last_layer and every prompt
+#                   position the residual's coordinates on the dictionary rows of the bridge
+#                   probe's J-space tokens at that layer, plus the bridge's own token, are set
+#                   to their clean-run values (the component in their span is replaced by the
+#                   clean one)
+#   A6  j_noanswer  A3's edit with its component in the span of the two answers' dictionary
+#                   rows removed, then rescaled
+#   A7  random      two Gaussian directions per trial and layer
+#                   (seed + 1000 * trial index + layer)
+# Arms run in stages so a stop rule can stop the run: [A1, A1u, A7] -> R0; [A2] -> R1;
+# [A3, A4, A5, A6].
+stages: [[A1, A1u, A7, A2, A3, A4, A5, A6]]
+rescale_eps: 1.0e-12
+
+# Measure: the answer candidates of a trial are the answer keys of its follow-up over the
+# category's 8 bridges. A trial succeeds if the partner's answer key has the highest P among
+# them (P as above, on the swapped run).
+stats:
+  ci: wilson95
+  bootstrap: 10000      # paired, over trials
+
+rules:
+  R0: {A1_min: 0.30, A7_max: 0.05}
+  R1: {A2_min: 0.30}
+  R2: {A3_minus_A4_min: 0.20}     # and its bootstrap 95% interval above 0
+  R3: {A5_max_frac_of_A4: 0.5}
+  R4: {A6_min_frac_of_A3: 0.5}
+
+# Report: five example J-space parts at this layer (letter follow-up excluded probe of the
+# first bridge of each category, and of the second country).
+example_layer: 18
+
+# Exploratory-run settings (see the header)
+stop_rules: false
+exploratory: "exploratory, R0 failed"
+subset_by_arm: A1     # also report every arm on the trials where A1 succeeded / failed

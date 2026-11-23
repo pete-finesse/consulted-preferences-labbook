@@ -474,6 +474,8 @@ def main():
         summarise(results, trials, cats, cfg)
         save()
         rr = results["rules"]
+        if not cfg.get("stop_rules", True):
+            continue
         if "A7" in st and not rr["R0"]["pass"]:
             results["stopped"] = "R0 failed"
             break
@@ -519,6 +521,20 @@ def summarise(results, trials, cats, cfg):
     if "A6" in rate and "A3" in rate:
         rules["R4"] = {"A6": rate["A6"], "A3": rate["A3"],
                        "pass": rate["A6"] >= ru["R4"]["A6_min_frac_of_A3"] * rate["A3"]}
+    if cfg.get("exploratory"):
+        # exploratory run: the values the rules would take, without a verdict
+        rules = {k: {**{kk: vv for kk, vv in v.items() if kk != "pass"},
+                     "label": cfg["exploratory"]} for k, v in rules.items()}
+    sb = cfg.get("subset_by_arm")
+    if sb and sb in succ:
+        results["subsets"] = {}
+        for name, want in ((f"{sb}_succeeded", True), (f"{sb}_failed", False)):
+            sub = [t for t in trials if sb in t["arms"] and t["arms"][sb]["success"] == want]
+            results["subsets"][name] = {
+                a: {"n": len(sub), "k": int(sum(t["arms"][a]["success"] for t in sub)),
+                    "rate": float(np.mean([t["arms"][a]["success"] for t in sub])) if sub else None,
+                    "wilson95": wilson(int(sum(t["arms"][a]["success"] for t in sub)), len(sub))}
+                for a in arms if all(a in t["arms"] for t in sub)}
     results["summary"] = summ
     results["by_category"] = by_cat
     results["paired_differences"] = diffs
