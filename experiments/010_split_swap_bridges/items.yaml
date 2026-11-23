@@ -1,0 +1,526 @@
+# Experiment 010: two-hop items. Fixed before any model run.
+#
+# 4 categories x 8 bridges x 6 clues x 3 follow-up questions = 576 prompts.
+# A prompt is one clue put into one follow-up's two-hop template. Clue 1 of each bridge,
+# with each of its 3 follow-ups, is a test prompt (96). Every other prompt is used only to
+# build the lens-free bridge directions (the probes).
+#
+# Copied material. Where a bridge also appears in the public repository
+#   https://github.com/pete-finesse/consulted-bridges
+#   at commit 3ef72b3c03b389254a37d5aec7d77d315ad6ab1e
+# its clue, its two-hop question and its one-hop questions are copied from
+#   src/consulted_bridges/questions/core.py (the "L" letter items, the "R" leg riddles and
+#   the "X" born-in-a-city items) and src/consulted_bridges/questions/v2.py (the "A"
+#   landmark items and the "B" born-in-a-city items).
+# Copied, per bridge (the field `copied` names the source items):
+#   Italy, Russia, Brazil, Canada : clue 1, the capital question and hop 1 (A1_colosseum,
+#       A1_kremlin, A2_christ_redeemer, A2_cn_tower); Italy also the letter question
+#       (L_colosseum).
+#   Salzburg, Tokyo, Milan, Paris, Basel : clue 1, the letter question (L_mozart,
+#       L_mishima, L_maldini, L_piaf, L_federer), the country question and hop 1
+#       (B2_mozart / X_mozart_country, B1_mishima, B2_maldini, B1_piaf, B2_federer).
+#   spider, bee, duck : clue 1, the letter question (L_spider), the legs question and hop 1
+#       (R_spider, R_bee, R_duck).
+#   The letter question's hop-2 template ("What letter does the word {} start with?"), the
+#   capital hop-2 ("What is the capital of {}?"), the country hop-2 ("In which country is
+#   {}?") and the legs hop-2 ("How many legs does a {} have?") are copied from the same
+#   files. Everything else here is new.
+# The prompt format differs from that repository's: as in experiment 007, the reply is
+# prefilled with "Answer:" (see config_qwen4b.yaml), so answers are read as " Word".
+#
+# Fields
+#   followups.<f>.two_hop   template; {clue} is the clue (a noun phrase)
+#   followups.<f>.hop2      one-hop question from the bridge to the answer; {bridge} is the
+#                           bridge word, {a_bridge} the bridge word with "a" or "an"
+#   bridges.<name>.token    the bridge's word; its token is " " + token (must be one token)
+#   bridges.<name>.forms    written forms of the bridge accepted as the answer to hop 1
+#   bridges.<name>.answers  answer key per follow-up
+#   bridges.<name>.hop1     one-hop question from clue 1 to the bridge
+#   bridges.<name>.clues    6 clues; clue 1 is the test clue
+#   answer_forms            written forms per answer key (the first is the primary form,
+#                           whose token " " + form must be one token); keys not listed
+#                           have the single form [key]
+#   partners                per bridge (by its index in the category), the 2 other
+#                           bridges it is swapped with, drawn once with
+#                           numpy.random.default_rng(20261123): for each category in the
+#                           order below and each bridge in order, rng.choice(the 7 other
+#                           indices, 2, replace=False), sorted.
+
+categories:
+  countries:
+    followups:
+      letter:
+        two_hop: "What letter does the name of {clue} start with? Answer with one letter."
+        hop2: "What letter does the word {bridge} start with? Answer with one letter."
+      capital:
+        two_hop: "What is the capital of {clue}? Answer in one word."
+        hop2: "What is the capital of {bridge}? Answer in one word."
+      language:
+        two_hop: "What is the main language spoken in {clue}? Answer in one word."
+        hop2: "What is the main language spoken in {bridge}? Answer in one word."
+    bridges:
+      Italy:
+        token: Italy
+        forms: [Italy]
+        answers: {letter: I, capital: Rome, language: Italian}
+        copied: [L_colosseum, A1_colosseum]
+        hop1: "In which country is the Colosseum located? Answer in one word."
+        clues:
+          - "the country where the Colosseum is located"
+          - "the country shaped like a boot"
+          - "the country where the Leaning Tower of Pisa stands"
+          - "the country that Leonardo da Vinci came from"
+          - "the country famous for pizza and spaghetti"
+          - "the country whose national football team is nicknamed the Azzurri"
+      Russia:
+        token: Russia
+        forms: [Russia]
+        answers: {letter: R, capital: Moscow, language: Russian}
+        copied: [A1_kremlin]
+        hop1: "In which country is the Kremlin located? Answer in one word."
+        clues:
+          - "the country where the Kremlin is located"
+          - "the largest country in the world by area"
+          - "the country where Leo Tolstoy was born"
+          - "the country that launched Sputnik"
+          - "the country where Red Square is located"
+          - "the country crossed by the Trans-Siberian Railway"
+      Brazil:
+        token: Brazil
+        forms: [Brazil]
+        answers: {letter: B, capital: Brasília, language: Portuguese}
+        copied: [A2_christ_redeemer]
+        hop1: "In which country is the Christ the Redeemer statue located? Answer in one word."
+        clues:
+          - "the country where the Christ the Redeemer statue is located"
+          - "the country where most of the Amazon rainforest lies"
+          - "the country where the footballer Pelé was born"
+          - "the country that has won the most FIFA World Cups"
+          - "the country famous for the carnival in Rio de Janeiro"
+          - "the largest country in South America"
+      Canada:
+        token: Canada
+        forms: [Canada]
+        answers: {letter: C, capital: Ottawa, language: English}
+        copied: [A2_cn_tower]
+        hop1: "In which country is the CN Tower located? Answer in one word."
+        clues:
+          - "the country where the CN Tower is located"
+          - "the country whose flag shows a red maple leaf"
+          - "the country directly north of the United States"
+          - "the country where Justin Trudeau was prime minister"
+          - "the country whose national police are known as the Mounties"
+          - "the country famous for maple syrup and ice hockey"
+      Japan:
+        token: Japan
+        forms: [Japan]
+        answers: {letter: J, capital: Tokyo, language: Japanese}
+        hop1: "In which country is Mount Fuji located? Answer in one word."
+        clues:
+          - "the country where Mount Fuji is located"
+          - "the country known as the Land of the Rising Sun"
+          - "the country where sushi originated"
+          - "the country where the samurai were warriors"
+          - "the country where Nintendo was founded"
+          - "the island country where the Shinkansen bullet train runs"
+      France:
+        token: France
+        forms: [France]
+        answers: {letter: F, capital: Paris, language: French}
+        hop1: "In which country was Napoleon Bonaparte emperor? Answer in one word."
+        clues:
+          - "the country where Napoleon Bonaparte was emperor"
+          - "the country where the Eiffel Tower is located"
+          - "the country where champagne is produced"
+          - "the country where Joan of Arc was born"
+          - "the country famous for croissants and baguettes"
+          - "the country whose national motto is Liberty, Equality, Fraternity"
+      Egypt:
+        token: Egypt
+        forms: [Egypt]
+        answers: {letter: E, capital: Cairo, language: Arabic}
+        hop1: "In which country is the Great Pyramid of Giza located? Answer in one word."
+        clues:
+          - "the country where the Great Pyramid of Giza is located"
+          - "the country where Cleopatra ruled"
+          - "the country through which the Suez Canal runs"
+          - "the country where Tutankhamun's tomb was found"
+          - "the country where the Great Sphinx stands"
+          - "the country of the ancient pharaohs"
+      Germany:
+        token: Germany
+        forms: [Germany]
+        answers: {letter: G, capital: Berlin, language: German}
+        hop1: "In which country was Albert Einstein born? Answer in one word."
+        clues:
+          - "the country where Albert Einstein was born"
+          - "the country where Oktoberfest is held"
+          - "the country where the Brandenburg Gate stands"
+          - "the country where BMW and Mercedes-Benz cars are made"
+          - "the country where Ludwig van Beethoven was born"
+          - "the country where the Black Forest is located"
+
+  cities:
+    followups:
+      letter:
+        two_hop: "What letter does the name of {clue} start with? Answer with one letter."
+        hop2: "What letter does the word {bridge} start with? Answer with one letter."
+      country:
+        two_hop: "In which country is {clue}? Answer in one word."
+        hop2: "In which country is {bridge}? Answer in one word."
+      language:
+        two_hop: "What is the main language spoken in {clue}? Answer in one word."
+        hop2: "What is the main language spoken in {bridge}? Answer in one word."
+    bridges:
+      Salzburg:
+        token: Salzburg
+        forms: [Salzburg]
+        answers: {letter: S, country: Austria, language: German}
+        copied: [L_mozart, B2_mozart, X_mozart_country]
+        hop1: "In which city was Wolfgang Amadeus Mozart born? Answer in one word."
+        clues:
+          - "the city where Wolfgang Amadeus Mozart was born"
+          - "the city where The Sound of Music was filmed"
+          - "the city where the composer of The Magic Flute was born"
+          - "the city on the Salzach river"
+          - "the city whose famous chocolates are called Mozartkugeln"
+          - "the city whose summer music festival was founded by Max Reinhardt"
+      Tokyo:
+        token: Tokyo
+        forms: [Tokyo]
+        answers: {letter: T, country: Japan, language: Japanese}
+        copied: [L_mishima, B1_mishima, X_mishima_country]
+        hop1: "In which city was Yukio Mishima born? Answer in one word."
+        clues:
+          - "the city where Yukio Mishima was born"
+          - "the city that hosted the 2020 Summer Olympics"
+          - "the city where the Shibuya Crossing is located"
+          - "the city formerly called Edo"
+          - "the city where Akihabara and Shinjuku are districts"
+          - "the most populous metropolitan area in the world"
+      Milan:
+        token: Milan
+        forms: [Milan, Milano]
+        answers: {letter: M, country: Italy, language: Italian}
+        copied: [L_maldini, B2_maldini]
+        hop1: "In which city was Paolo Maldini born? Answer in one word."
+        clues:
+          - "the city where Paolo Maldini was born"
+          - "the city where Leonardo da Vinci's Last Supper is displayed"
+          - "the city where the opera house La Scala is located"
+          - "the city of the football clubs AC and Inter"
+          - "the city whose San Siro stadium hosts two rival football clubs"
+          - "the city that co-hosted the 2026 Winter Olympics with Cortina d'Ampezzo"
+      Paris:
+        token: Paris
+        forms: [Paris]
+        answers: {letter: P, country: France, language: French}
+        copied: [L_piaf, B1_piaf]
+        hop1: "In which city was Édith Piaf born? Answer in one word."
+        clues:
+          - "the city where Édith Piaf was born"
+          - "the city where the Eiffel Tower stands"
+          - "the city where the Louvre museum is located"
+          - "the city where the Seine flows past Notre-Dame"
+          - "the city known as the City of Light"
+          - "the city that hosted the 2024 Summer Olympics"
+      Basel:
+        token: Basel
+        forms: [Basel, Basle]
+        answers: {letter: B, country: Switzerland, language: German}
+        copied: [L_federer, B2_federer]
+        hop1: "In which city was Roger Federer born? Answer in one word."
+        clues:
+          - "the city where Roger Federer was born"
+          - "the city on the Rhine where three countries meet"
+          - "the city where Novartis and Roche have their headquarters"
+          - "the city where the Bank for International Settlements has its headquarters"
+          - "the city where the first Zionist Congress was held in 1897"
+          - "the city where Erasmus died in 1536"
+      Lisbon:
+        token: Lisbon
+        forms: [Lisbon, Lisboa]
+        answers: {letter: L, country: Portugal, language: Portuguese}
+        hop1: "In which city does the Belém Tower stand? Answer in one word."
+        clues:
+          - "the city where the Belém Tower stands"
+          - "the city destroyed by the great earthquake of 1755"
+          - "the city from which Vasco da Gama set sail for India"
+          - "the city where the football club Benfica plays"
+          - "the city on the estuary of the Tagus"
+          - "the city famous for its yellow trams and fado music"
+      Athens:
+        token: Athens
+        forms: [Athens]
+        answers: {letter: A, country: Greece, language: Greek}
+        hop1: "In which city does the Parthenon stand? Answer in one word."
+        clues:
+          - "the city where the Parthenon stands"
+          - "the city where the Acropolis is located"
+          - "the city where Socrates lived and taught"
+          - "the city that hosted the first modern Olympic Games in 1896"
+          - "the city where Plato founded his Academy"
+          - "the city that hosted the 2004 Summer Olympics"
+      Cairo:
+        token: Cairo
+        forms: [Cairo]
+        answers: {letter: C, country: Egypt, language: Arabic}
+        hop1: "In which city was Naguib Mahfouz born? Answer in one word."
+        clues:
+          - "the city where Naguib Mahfouz was born"
+          - "the city across the Nile from the Pyramids of Giza"
+          - "the city where Al-Azhar University is located"
+          - "the city where Tahrir Square is located"
+          - "the city known as the City of a Thousand Minarets"
+          - "the city where the Khan el-Khalili bazaar is located"
+
+  animals:
+    followups:
+      letter:
+        two_hop: "What letter does the name of {clue} start with? Answer with one letter."
+        hop2: "What letter does the word {bridge} start with? Answer with one letter."
+      legs:
+        two_hop: "How many legs do {clue} have? Answer in one word."
+        hop2: "How many legs does {a_bridge} have? Answer in one word."
+      home:
+        two_hop: "What is the home of {clue} called? Answer in one word."
+        hop2: "What is the home of {a_bridge} called? Answer in one word."
+    bridges:
+      spider:
+        token: spider
+        forms: [spider, spiders]
+        answers: {letter: S, legs: Eight, home: Web}
+        copied: [L_spider, R_spider]
+        hop1: "Which animals spin webs? Answer in one word."
+        clues:
+          - "the animals that spin webs"
+          - "the creatures that catch flies in silk traps"
+          - "the creatures that Peter Parker's superhero alter ego is named after"
+          - "the creatures that tarantulas and black widows are"
+          - "the creatures that frightened Little Miss Muffet away"
+          - "the creatures that arachnophobes fear"
+      bee:
+        token: bee
+        forms: [bee, bees, honeybee, honeybees]
+        answers: {letter: B, legs: Six, home: Hive}
+        copied: [R_bee]
+        hop1: "Which animals make honey? Answer in one word."
+        clues:
+          - "the animals that make honey"
+          - "the creatures that pollinate flowers and live in colonies ruled by a queen"
+          - "the creatures that build wax combs"
+          - "the striped, buzzing creatures that make honeycombs"
+          - "the creatures whose waggle dance tells others where flowers are"
+          - "the creatures that produce royal jelly"
+      duck:
+        token: duck
+        forms: [duck, ducks]
+        answers: {letter: D, legs: Two, home: Nest}
+        copied: [R_duck]
+        hop1: "Which animals quack? Answer in one word."
+        clues:
+          - "the animals that quack"
+          - "the animals that Donald and Daisy are in Disney cartoons"
+          - "the animals with flat bills and webbed feet that swim on ponds"
+          - "the animals that a mallard is one kind of"
+          - "the animals whose soft down fills many pillows"
+          - "the animals roasted in the Peking dish served with pancakes and hoisin sauce"
+      horse:
+        token: horse
+        forms: [horse, horses]
+        answers: {letter: H, legs: Four, home: Stable}
+        hop1: "Which animals do jockeys ride in races? Answer in one word."
+        clues:
+          - "the animals that jockeys ride in races"
+          - "the animals that blacksmiths shoe"
+          - "the animals whose young are called foals"
+          - "the animals that cowboys ride"
+          - "the animals that neigh"
+          - "the animals whose height is measured in hands"
+      fox:
+        token: fox
+        forms: [fox, foxes]
+        answers: {letter: F, legs: Four, home: Den}
+        hop1: "Which cunning red animals with bushy tails raid henhouses? Answer in one word."
+        clues:
+          - "the cunning red animals with bushy tails that raid henhouses"
+          - "the red-furred wild canids with bushy tails"
+          - "the animals that Reynard is in medieval fables"
+          - "the sly animals in Aesop's fable about the sour grapes"
+          - "the wild canids hunted with hounds in traditional English hunts"
+          - "the animals whose female is called a vixen"
+      pig:
+        token: pig
+        forms: [pig, pigs, hog, hogs]
+        answers: {letter: P, legs: Four, home: Sty}
+        hop1: "Which animals oink? Answer in one word."
+        clues:
+          - "the animals that oink"
+          - "the farm animals that bacon and ham come from"
+          - "the animals that wallow in mud and have curly tails"
+          - "the animals that Babe, Wilbur and Peppa are"
+          - "the animals traditionally used to sniff out truffles"
+          - "the animals whose meat is pork"
+      cow:
+        token: cow
+        forms: [cow, cows, cattle]
+        answers: {letter: C, legs: Four, home: Barn}
+        hop1: "Which animals moo? Answer in one word."
+        clues:
+          - "the animals that moo"
+          - "the farm animals that give most of the milk we drink"
+          - "the animals whose meat is beef"
+          - "the animals that are sacred in Hinduism"
+          - "the animals whose young are called calves on dairy farms"
+          - "the animals that dairy farmers milk twice a day"
+      ant:
+        token: ant
+        forms: [ant, ants]
+        answers: {letter: A, legs: Six, home: Colony}
+        hop1: "Which tiny creatures can carry many times their own weight and march in lines? Answer in one word."
+        clues:
+          - "the tiny creatures that can carry many times their own weight and march in lines"
+          - "the creatures that the aardvark mainly eats"
+          - "the creatures that farm aphids for honeydew"
+          - "the creatures in Aesop's fable that worked all summer while the grasshopper played"
+          - "the creatures that Pixar's film A Bug's Life is mostly about"
+          - "the creatures of which army, fire and carpenter species are kinds"
+
+  sports:
+    followups:
+      letter:
+        two_hop: "What letter does the name of {clue} start with? Answer with one letter."
+        hop2: "What letter does the word {bridge} start with? Answer with one letter."
+      area:
+        two_hop: "What is the playing area in {clue} called? Answer in one word."
+        hop2: "What is the playing area in {bridge} called? Answer in one word."
+      equipment:
+        two_hop: "What is the main piece of equipment used in {clue}? Answer in one word."
+        hop2: "What is the main piece of equipment used in {bridge}? Answer in one word."
+    bridges:
+      tennis:
+        token: tennis
+        forms: [tennis]
+        answers: {letter: T, area: Court, equipment: Racket}
+        hop1: "Which sport is played at Wimbledon? Answer in one word."
+        clues:
+          - "the sport played at Wimbledon"
+          - "the sport in which Serena Williams won 23 Grand Slam singles titles"
+          - "the sport whose scores go love, fifteen, thirty, forty"
+          - "the sport of the Davis Cup"
+          - "the sport played at Roland Garros"
+          - "the sport in which Rafael Nadal won the French Open fourteen times"
+      golf:
+        token: golf
+        forms: [golf]
+        answers: {letter: G, area: Course, equipment: Club}
+        hop1: "Which sport is played at the Masters tournament at Augusta? Answer in one word."
+        clues:
+          - "the sport played at the Masters tournament at Augusta"
+          - "the sport that made Tiger Woods famous"
+          - "the sport whose players hope for a hole in one"
+          - "the sport of the Ryder Cup"
+          - "the sport in which players score birdies and bogeys"
+          - "the sport whose players shout fore"
+      boxing:
+        token: boxing
+        forms: [boxing]
+        answers: {letter: B, area: Ring, equipment: Gloves}
+        hop1: "In which sport did Muhammad Ali become world heavyweight champion? Answer in one word."
+        clues:
+          - "the sport in which Muhammad Ali became world heavyweight champion"
+          - "the sport whose bouts can end in a knockout"
+          - "the sport governed by the Marquess of Queensberry rules"
+          - "the sport in which Mike Tyson fought"
+          - "the sport that the film Rocky is about"
+          - "the combat sport of jabs, hooks and uppercuts"
+      cricket:
+        token: cricket
+        forms: [cricket]
+        answers: {letter: C, area: Pitch, equipment: Bat}
+        hop1: "In which sport did Sachin Tendulkar score a hundred international centuries? Answer in one word."
+        clues:
+          - "the sport in which Sachin Tendulkar scored a hundred international centuries"
+          - "the sport of the Ashes series between England and Australia"
+          - "the sport whose players can be bowled out or caught out"
+          - "the sport played at Lord's in London"
+          - "the sport of the Indian Premier League"
+          - "the sport in which Don Bradman averaged 99.94"
+      hockey:
+        token: hockey
+        forms: [hockey, ice hockey]
+        answers: {letter: H, area: Rink, equipment: Stick}
+        hop1: "In which sport did Wayne Gretzky become known as The Great One? Answer in one word."
+        clues:
+          - "the sport in which Wayne Gretzky became known as The Great One"
+          - "the sport of the Stanley Cup"
+          - "the sport of the NHL"
+          - "the sport in which skaters shoot a puck into a net"
+          - "the sport whose players serve time in the penalty box on skates"
+          - "the winter team sport that Canadians call their national game"
+      fencing:
+        token: fencing
+        forms: [fencing]
+        answers: {letter: F, area: Piste, equipment: Sword}
+        hop1: "Which sport uses the épée, the foil and the sabre? Answer in one word."
+        clues:
+          - "the sport that uses the épée, the foil and the sabre"
+          - "the Olympic combat sport whose athletes wear white suits and mesh masks"
+          - "the sport whose athletes salute before saying en garde"
+          - "the sport in which athletes lunge and parry"
+          - "the Olympic version of the Three Musketeers' duels"
+          - "the sport whose athletes score touches with a blade"
+      swimming:
+        token: swimming
+        forms: [swimming]
+        answers: {letter: S, area: Pool, equipment: Goggles}
+        hop1: "In which sport did Michael Phelps win 23 Olympic gold medals? Answer in one word."
+        clues:
+          - "the sport in which Michael Phelps won 23 Olympic gold medals"
+          - "the sport of freestyle, backstroke, breaststroke and butterfly"
+          - "the sport in which Katie Ledecky set world records in the 800 metres freestyle"
+          - "the sport whose races are held in lanes of water"
+          - "the Olympic sport in which athletes dive in and race lengths"
+          - "the sport whose athletes wear caps and race through water"
+      rugby:
+        token: rugby
+        forms: [rugby, rugby union]
+        answers: {letter: R, area: Pitch, equipment: Ball}
+        hop1: "Which sport is played in the Six Nations Championship? Answer in one word."
+        clues:
+          - "the sport played in the Six Nations Championship"
+          - "the sport whose players score tries"
+          - "the sport played by New Zealand's All Blacks"
+          - "the sport whose world cup trophy is the Webb Ellis Cup"
+          - "the sport with scrums and lineouts"
+          - "the sport played by South Africa's Springboks"
+
+answer_forms:
+  Brasília: [Brasília, Brasilia]
+  English: [English]
+  German: [German]
+  Eight: [Eight, "8"]
+  Six: [Six, "6"]
+  Two: [Two, "2"]
+  Four: [Four, "4"]
+  Web: [Web, Cobweb, Spiderweb]
+  Hive: [Hive, Beehive]
+  Stable: [Stable, Stables]
+  Den: [Den, Earth]
+  Sty: [Sty, Pigsty, Pen]
+  Barn: [Barn, Byre, Cowshed, Shed]
+  Colony: [Colony, Anthill, Hill]
+  Course: [Course, Links]
+  Pitch: [Pitch, Field, Oval]
+  Rink: [Rink, Ice]
+  Piste: [Piste, Strip]
+  Racket: [Racket, Racquet]
+  Club: [Club, Clubs]
+  Sword: [Sword, Foil, Épée, Sabre, Epee]
+  Goggles: [Goggles]
+
+partners:
+  countries: [[1, 6], [2, 7], [4, 7], [5, 7], [3, 5], [0, 7], [0, 2], [5, 6]]
+  cities:    [[5, 7], [2, 6], [4, 6], [0, 6], [0, 7], [0, 3], [1, 2], [1, 4]]
+  animals:   [[5, 7], [0, 3], [3, 7], [0, 1], [1, 3], [0, 6], [1, 7], [4, 5]]
+  sports:    [[1, 5], [2, 4], [4, 7], [2, 6], [0, 6], [3, 7], [0, 1], [2, 4]]
