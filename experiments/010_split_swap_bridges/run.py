@@ -94,6 +94,16 @@ def main():
     L = lm.n_layers
     assert last == L - 1, (last, L)
     missing = sorted(set(range(L)) - set(lens.source_layers))
+    # The lens maps each layer's residual into the basis of the last block's output, so it
+    # has no matrix for the last block itself: there it is the identity (the lens vector is
+    # the plain read-out g * W_U[t]). Added so the onset's last window and the split and
+    # clamp at layer L - 1 are defined.
+    identity_added = []
+    if missing == [L - 1]:
+        lens.jacobians[L - 1] = torch.eye(lm.d_model)
+        lens.source_layers = sorted(lens.jacobians)
+        identity_added = [L - 1]
+    results["lens_identity_layers"] = identity_added
     results.update(model_class=type(model).__name__, n_layers=L, d_model=lm.d_model,
                    lens_layers=sorted(lens.source_layers),
                    lens_info={k: v for k, v in lens_info.items() if k != "provenance"})
