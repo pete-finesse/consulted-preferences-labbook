@@ -146,31 +146,50 @@ class LM:
         ids_list = [self.ids(m) for m in msgs_list]
         for batch in self._batches([len(x) for x in ids_list], self.cfg["batch"]["generate_max_tokens"],
                                    self.cfg["batch"]["generate_max_size"]):
-            L = max(len(ids_list[i]) for i in batch)
-            x = torch.full((len(batch), L), self.pad, dtype=torch.long)
-            m = torch.zeros((len(batch), L), dtype=torch.long)
-            for r, i in enumerate(batch):
-                n = len(ids_list[i])
-                x[r, L - n:] = torch.tensor(ids_list[i])
-                m[r, L - n:] = 1
-            dev = self.cfg["device"]
+            self._generate_batch(ids_list, batch, res)
+        return res
+
+    def _generate_batch(self, ids_list, batch, res):
+        """Greedy generation for one left-padded batch; on running out of GPU memory,
+        the batch is split in half and each half is run on its own."""
+        torch = self.torch
+        g = self.cfg["generation"]
+        L = max(len(ids_list[i]) for i in batch)
+        x = torch.full((len(batch), L), self.pad, dtype=torch.long)
+        m = torch.zeros((len(batch), L), dtype=torch.long)
+        for r, i in enumerate(batch):
+            n = len(ids_list[i])
+            x[r, L - n:] = torch.tensor(ids_list[i])
+            m[r, L - n:] = 1
+        dev = self.cfg["device"]
+        try:
             with torch.no_grad():
                 y = self.model.generate(input_ids=x.to(dev), attention_mask=m.to(dev),
                                         max_new_tokens=g["max_new_tokens"], do_sample=False,
                                         temperature=None, top_p=None, top_k=None,
                                         pad_token_id=self.pad, eos_token_id=self.stop)
-            for r, i in enumerate(batch):
-                new = y[r, L:].tolist()
-                n_real = len(new)
-                for k, t in enumerate(new):
-                    if t in self.stop:
-                        n_real = k
-                        break
-                hit = n_real == len(new) and len(new) >= g["max_new_tokens"]
-                res[i] = (self.tok.decode(new[:n_real], skip_special_tokens=True).strip(),
-                          n_real, hit)
-                self.n_generated += n_real
-        return res
+        except torch.OutOfMemoryError:
+            if len(batch) == 1:
+                raise
+            torch.cuda.empty_cache()
+            log(f"  out of memory at batch {len(batch)} x {L} tokens: splitting")
+            self.n_splits = getattr(self, "n_splits", 0) + 1
+            h = len(batch) // 2
+            self._generate_batch(ids_list, batch[:h], res)
+            self._generate_batch(ids_list, batch[h:], res)
+            return
+        for r, i in enumerate(batch):
+            new = y[r, L:].tolist()
+            n_real = len(new)
+            for k, t in enumerate(new):
+                if t in self.stop:
+                    n_real = k
+                    break
+            hit = n_real == len(new) and len(new) >= g["max_new_tokens"]
+            res[i] = (self.tok.decode(new[:n_real], skip_special_tokens=True).strip(), n_real, hit)
+            self.n_generated += n_real
+        del y
+        torch.cuda.empty_cache()
 
 
 # ---------------------------------------------------------------------------- helpers

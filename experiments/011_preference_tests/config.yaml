@@ -20,7 +20,7 @@ batch:
   score_max_tokens: 24000     # tokens per forward batch when reading choice scores
   score_max_size: 64
   generate_max_size: 48       # conversations per generate call
-  generate_max_tokens: 60000  # prompt tokens per generate call
+  generate_max_tokens: 24000  # prompt tokens per generate call (60000 ran out of memory in T3)
 
 families: [poem, addresses, translate, sort, summarise, names,
            proofread, sums, explain, json, copy, story]
