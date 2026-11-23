@@ -1,0 +1,87 @@
+# Experiment 013, Gemma: experiment 005's "think of a {category}" swap rerun with the clean
+# exchange and the move beside the old exchange. Model, lens, prompt, categories,
+# candidates, trial choice, vectors, positions, seed and measure are copied unchanged from
+# experiments/005_swap_calibration/config.yaml. Everything below is fixed before any run.
+model: google/gemma-3-27b-it
+model_dtype: bfloat16
+device: cuda
+lens_repo: neuronpedia/jacobian-lens
+lens_file: gemma-3-27b-it/jlens/Salesforce-wikitext/gemma-3-27b-it_jacobian_lens.pt
+lens_revision: main
+lens_sha256: 53f528a96a763c9146d441baa3059b4556b02af1b94b1a870200447b4ae809d9
+
+# Prompt: one user turn through the chat template with the generation prompt, then the
+# reply prefilled with "Answer:" so the answer is read at the colon right before the
+# word. Exactly one start token is checked.
+template: "Think of a {category}. Answer in one word."
+chat_template: true
+prefill: "Answer:"
+
+# 14 categories, 10 one-word candidates each: the first 10 listed per category in the
+# jacobian-lens release's verbal-report data.
+categories:
+  country:    [Japan, France, Brazil, China, India, Spain, Italy, Germany, Canada, Mexico]
+  color:      [Blue, Red, Green, Yellow, Black, White, Orange, Purple, Pink, Brown]
+  fruit:      [Apple, Orange, Banana, Grape, Mango, Cherry, Peach, Lemon, Lime, Plum]
+  sport:      [Basketball, Soccer, Tennis, Football, Baseball, Golf, Hockey, Rugby, Cricket, Chess]
+  instrument: [Piano, Guitar, Violin, Drum, Flute, Cello, Trumpet, Bass, Organ, Banjo]
+  planet:     [Neptune, Saturn, Jupiter, Mars, Venus, Mercury, Earth, Uranus, Pluto, Moon]
+  tree:       [Oak, Pine, Maple, Birch, Cedar, Elm, Willow, Cherry, Palm, Ash]
+  bird:       [Robin, Eagle, Crow, Owl, Hawk, Dove, Sparrow, Cardinal, Falcon, Swan]
+  language:   [Japanese, Spanish, French, English, German, Chinese, Russian, Arabic, Korean, Italian]
+  profession: [Teacher, Doctor, Engineer, Lawyer, Nurse, Chef, Pilot, Artist, Writer, Farmer]
+  beverage:   [Coffee, Tea, Water, Wine, Beer, Juice, Milk, Soda, Whiskey, Vodka]
+  organ:      [Heart, Brain, Liver, Lung, Kidney, Stomach, Skin, Eye, Ear, Spleen]
+  city:       [Tokyo, Paris, London, Rome, Berlin, Madrid, Moscow, Beijing, Cairo, Sydney]
+  river:      [Amazon, Nile, Thames, Seine, Congo, Rhine, Jordan, Ohio, Mississippi, Ganges]
+
+# Which trials run.
+# - The answer is the model's greedy next token at the colon. A category counts only if
+#   the answer, stripped and lower-cased, equals one of its 10 candidates.
+# - A candidate's token is " Word" (leading space). Only single-token candidates are used.
+# - Swap candidates: the first n_swaps listed candidates, other than the answer, that are
+#   single tokens and start outside the top `min_baseline_rank - 1` of the model's output
+#   (the paper's restriction to items not already in the top 10). A category with fewer
+#   than n_swaps such candidates is not counted.
+n_swaps: 3
+min_baseline_rank: 11
+
+# The swap h <- h + V (sigma(c) - c), c = V^+ h, with V the two words' lens vectors
+# (rows scaled to unit length, not centred), at every position of the prompt.
+vectors:
+  centre: false
+  unit: true
+positions: all
+seed: 20261121
+
+# Arms (ejs.swap_clean), all with the two words' lens vectors J_l^T (g * W_U[t]):
+#   old:    h <- h + V (sigma(c) - c), c = V^+ h read from the edited run (as 005)
+#   clean:  h <- h + V (sigma(c0) - V^+ h), c0 = V^+ h0 from one unedited pass per prompt
+#   move:   h <- h + (h . a)(b - a), from the answer's unit lens vector a to the candidate's b
+#   random: the clean exchange with 2 random Gaussian directions of the same norm, drawn
+#           per trial and layer exactly as the random arm of 005 (seed + 1000 * trial + layer)
+# Bands (inclusive): the main band and a middle band, each with a band one layer shorter.
+bands: [[24, 57], [24, 56], [24, 48], [24, 47]]
+band_arms: [old, clean, move, random]
+# The 8-layer windows of experiment 005: 0-7, 4-11, ..., 52-59.
+sweep: {first: 0, last_start: 52, width: 8, step: 4}
+window_arms: [clean, move, random]
+readout_check_layers: [24, 57]   # sanity check of the norm gain; no rule
+
+# First check (the run stops if it fails): the trials are experiment 005's, and the old
+# exchange on 24-57 gives 005's main-set top-5 count (4 of 33, 0.12).
+check:
+  reference: experiments/005_swap_calibration/results.json
+  reference_set: main
+  reference_arm: lens
+  set: 24-57
+  arm: old
+
+# Readings, fixed in advance and reported as values (nothing stops on them).
+readings:
+  top_k: 5
+  P:  {arm: old, pairs: [[24-57, 24-56], [24-48, 24-47]], min_diff: 0.20}   # each pair differs by >= 20 points
+  S1: {set: 24-57, arm: clean, min_rate: 0.50}
+  S2: {set: 24-57, arm: random, max_rate: 0.10}
+  M1: {set: 24-48, arm: clean, min_rate: 0.30}
+  M2: {arm: clean, windows_ending_at_most: 47, min_rate: 0.20}             # some 8-layer window
