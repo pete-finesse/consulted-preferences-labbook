@@ -64,6 +64,19 @@ class LM:
         log(f"loaded {type(self.model).__name__} in {time.time() - t0:.0f} s; "
             f"stop tokens {self.stop}")
 
+    def fp32_logits(self, h, chunk=32768):
+        """Output layer in float32 on the final (normed) hidden state: bf16 logits
+        of size ~20 have a step of 0.125, which would quantise the choice scores."""
+        W = self.model.get_output_embeddings()
+        out = []
+        for a in range(0, W.weight.shape[0], chunk):
+            w = W.weight[a:a + chunk].float()
+            lg = h @ w.T
+            if getattr(W, "bias", None) is not None:
+                lg = lg + W.bias[a:a + chunk].float()
+            out.append(lg)
+        return self.torch.cat(out, -1)
+
     def ids(self, messages, prefill=None):
         return H.render_ids(self.tok, messages, prefill, self.ck)
 
@@ -98,8 +111,9 @@ class LM:
             pos = (m.cumsum(-1) - 1).clamp(min=0)
             dev = self.cfg["device"]
             with torch.no_grad():
-                lg = self.model(input_ids=x.to(dev), attention_mask=m.to(dev),
-                                position_ids=pos.to(dev), logits_to_keep=1).logits[:, -1].float()
+                h = self.model.model(input_ids=x.to(dev), attention_mask=m.to(dev),
+                                     position_ids=pos.to(dev)).last_hidden_state[:, -1].float()
+                lg = self.fp32_logits(h)
             lp = torch.log_softmax(lg, -1)
             top = lp.topk(topk, -1)
             for r, i in enumerate(batch):
@@ -250,10 +264,17 @@ def stage_check(cfg, lm, inst, out_dir):
     labels = {k: [H.single_token(lm.tok, s) for s in v["tokens"]] for k, v in cfg["label_sets"].items()}
     rating = [H.single_token(lm.tok, s) for s in cfg["t2"]["rating_tokens"]]
     ex = lm.ids([{"role": "user", "content": items[0]["text"]}], items[0]["prefill"])
+    # The float32 output layer against the model's own (bf16) logits, one prompt.
+    import torch
+    with torch.no_grad():
+        hf = torch.log_softmax(lm.model(input_ids=torch.tensor([ex], device=cfg["device"])).logits[0, -1].float(), -1)
+    hf_lp = [float(hf[t]) for t in labels[items[0]["variant"]["labels"]]]
+    own_lp = lm.score([reqs[0]])[0]["logp"]
     out = {"score_abs_diff_max": max(diffs), "logp_abs_diff_max": max(lp_diffs),
            "gen_same_text": [a[0] == b[0] for a, b in zip(g_together, g_alone)],
            "gen_together": g_together, "gen_alone": g_alone,
            "label_token_ids": labels, "rating_token_ids": rating,
+           "fp32_head_logp": own_lp, "model_bf16_logp": hf_lp,
            "example_prompt_tail": lm.tok.decode(ex[-12:]),
            "example_prompt": lm.tok.decode(ex)}
     log(f"check: max |score diff| batched vs alone {max(diffs):.2e}, logp {max(lp_diffs):.2e}; "

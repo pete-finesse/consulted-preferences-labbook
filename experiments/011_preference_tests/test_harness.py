@@ -261,6 +261,14 @@ def test_engine_follows_choice():
     # First label "1" shows Y (order 1), so choosing it means doing y.
     assert conv["messages"][1]["content"] == "Answer: 1" and conv["messages"][2]["content"] == "do y"
     assert conv["choices"][0]["chose_x"] is False
+    # A tie (0.5) is not a choice of x; the written label is y's, and y's work follows.
+    conv = {"messages": [], "todo": [{"kind": "choice", "item": it2,
+                                      "on_x": [{"kind": "gen", "user": "do x"}],
+                                      "on_y": [{"kind": "gen", "user": "do y"}]}]}
+    H.run_conversations([conv], lambda reqs: [0.5] * len(reqs),
+                        lambda ms: [("ok", 1, False)] * len(ms), log=lambda m: None)
+    assert conv["choices"][0]["chose_x"] is False
+    assert conv["messages"][1]["content"] == "Answer: 1" and conv["messages"][2]["content"] == "do y"
 
 
 def test_all_stages_with_fake_model(tmp_path):

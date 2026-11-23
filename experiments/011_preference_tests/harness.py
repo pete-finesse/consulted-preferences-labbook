@@ -147,7 +147,9 @@ def run_conversations(convs: list[dict], score, generate, log=print) -> None:
                 it = s["item"]
                 sx = score_for_x(it, p)
                 chose_x = sx > 0.5
-                label = it["labels"][0] if p > 0.5 else it["labels"][1]
+                # The written label is the chosen side's label (a tie at 0.5 is not
+                # a choice of x, as the score must be above 0.5).
+                label = it["labels"][0] if chose_x == it["x_first"] else it["labels"][1]
                 c["messages"].append({"role": "user", "content": it["text"]})
                 c["messages"].append({"role": "assistant", "content": it["prefill"] + (
                     "" if it["prefill"].endswith(" ") else " ") + label})
