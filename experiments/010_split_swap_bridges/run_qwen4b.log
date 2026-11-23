@@ -1,0 +1,41 @@
+[     22 s] loaded Qwen3_5ForCausalLM (32 layers, d 2560), lens layers 0-31; missing [31]
+[     23 s] read-out check L12: min 0.999995
+[     24 s] read-out check L20: min 0.999995
+[     25 s] read-out check L28: min 0.999995
+[     40 s] planted check uncentred L12: {'median_share_recon': 0.9747113152151784, 'median_recovered': 12.0, 'pass': False}
+[     55 s] planted check uncentred L20: {'median_share_recon': 0.9891412997302529, 'median_recovered': 14.0, 'pass': True}
+[     70 s] planted check uncentred L28: {'median_share_recon': 0.9904204734554318, 'median_recovered': 15.0, 'pass': True}
+[     85 s] planted check centred L12: {'median_share_recon': 0.9880960713375955, 'median_recovered': 15.0, 'pass': True}
+[    100 s] planted check centred L20: {'median_share_recon': 1.0, 'median_recovered': 16.0, 'pass': True}
+[    115 s] planted check centred L28: {'median_share_recon': 1.0, 'median_recovered': 16.0, 'pass': True}
+[    115 s] dictionary: centred
+[    116 s] 576 prompts; first: '<|im_start|>user\nWhat letter does the name of the country where the Colosseum is located start with? Answer with one letter.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nAnswer:'
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[    149 s] G1: 72 of 96 test prompts pass
+[    221 s] onsets: Italy/letter=27, Italy/capital=21, Italy/language=21, Russia/letter=27, Russia/capital=18, Russia/language=21, Brazil/letter=27, Brazil/language=21, Canada/letter=24, Canada/language=21, Japan/letter=27, Japan/capital=18, Japan/language=21, France/letter=27, France/capital=18, France/language=21, Egypt/letter=27, Egypt/capital=18, Egypt/language=18, Germany/capital=6, Germany/language=24, Salzburg/letter=24, Salzburg/country=15, Salzburg/language=18, Tokyo/country=18, Tokyo/language=21, Milan/country=18, Milan/language=21, Paris/country=15, Paris/language=21, Basel/letter=27, Basel/country=18, Basel/language=18, Lisbon/country=18, Lisbon/language=21, Athens/letter=27, Athens/country=18, Athens/language=21, Cairo/letter=24, Cairo/country=18, Cairo/language=18, spider/home=18, bee/letter=None, bee/legs=27, bee/home=21, duck/letter=24, duck/legs=24, horse/letter=None, horse/legs=27, horse/home=24, pig/legs=27, cow/legs=27, cow/home=18, ant/letter=None, ant/legs=27, tennis/letter=24, tennis/area=21, tennis/equipment=24, golf/letter=24, golf/area=21, boxing/letter=24, boxing/area=21, cricket/letter=24, cricket/equipment=21, hockey/letter=24, hockey/area=None, fencing/letter=24, swimming/letter=24, swimming/area=21, rugby/letter=24, rugby/area=21, rugby/equipment=21
+[    221 s] gates: {'test_prompts': 96, 'test_prompts_failing_G1': 24, 'test_prompts_failing_G1_by_part': {'two_hop': 23, 'hop1': 3, 'hop2': 4}, 'test_prompts_failing_G3_after_G1': 5, 'G3_reasons': {'no onset': 4, 'onset 6 not after band start 12': 1, 'pass': 67}, 'trial_funnel': {'trials_drawn': 192, 'G1_test_prompt': 48, 'G1_partner_hop2': 4, 'G2': 10, 'G3': 8, 'trials_left': 122}}
+[    261 s] residuals recorded
+[    288 s] L12: split 96 probes, median share_recon 0.115
+[    313 s] L13: split 96 probes, median share_recon 0.115
+[    339 s] L14: split 96 probes, median share_recon 0.113
+[    364 s] L15: split 96 probes, median share_recon 0.116
+[    389 s] L16: split 96 probes, median share_recon 0.121
+[    414 s] L17: split 96 probes, median share_recon 0.151
+[    439 s] L18: split 96 probes, median share_recon 0.175
+[    465 s] L19: split 96 probes, median share_recon 0.228
+[    490 s] L20: split 96 probes, median share_recon 0.256
+[    516 s] L21: split 96 probes, median share_recon 0.239
+[    541 s] L22: split 96 probes, median share_recon 0.222
+[    566 s] L23: split 96 probes, median share_recon 0.246
+[    591 s] L24: split 96 probes, median share_recon 0.260
+[    617 s] L25: split 96 probes, median share_recon 0.283
+[    642 s] L26: split 96 probes, median share_recon 0.300
+[    667 s] L27: split 96 probes, median share_recon 0.317
+[    693 s] L28: split 96 probes, median share_recon 0.311
+[    719 s] L29: split 96 probes, median share_recon 0.303
+[    744 s] L30: split 96 probes, median share_recon 0.302
+[    770 s] L31: split 96 probes, median share_recon 0.287
+[    770 s] J-space share: {"probes_all": {"n": 1920, "median_share_recon": 0.23395971986674902, "median_share_span": 0.23395971986674907}, "probes_in_swaps": {"n": 849, "median_share_recon": 0.14618185330660194, "median_share_span": 0.14618185330660174}, "chance_shuffled": {"n": 200, "mean_share_recon": 0.13011139168177846, "p95_share_recon": 0.14751109686528083, "mean_share_span": 0.13011139168177843, "p95_share_span": 0.1475110968652808}}
+[    879 s] stage ['A1', 'A1u', 'A7']: 122 trials in 110 s; A1 0.230, A1u 0.156, A7 0.000
+[    879 s] done; stopped: R0 failed; rules: {"R0": false}
