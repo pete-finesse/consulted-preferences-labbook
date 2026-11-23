@@ -1,0 +1,59 @@
+# Experiment 012, Qwen3.5-4B: experiment 010's bridge trials rerun with the clean exchange
+# (src/ejs/bridge_swap_clean.py), which reads the two coordinates once from the unedited run
+# and sets them to the exchanged values, so it cannot undo itself across consecutive layers.
+# Fixed before any model run.
+#
+# Everything not set here is taken from experiment 010, unchanged:
+#   base_config     model, lens (with the identity at the last block), prompt format, answer
+#                   formats, seed, band start, probe definition, split (k = 25, nonneg),
+#                   chance (200 coordinate-shuffled probes, 10 per layer), bootstrap
+#   items           the items and partners
+#   source_results  the 122 trials that passed 010's gates (bridge, partner, follow-up,
+#                   tokens, onset), and 010's dictionary choice (centred), read from its
+#                   results; the probes and splits are recomputed and checked against 010's
+#                   per-probe shares
+base_config: ../010_split_swap_bridges/config_qwen4b.yaml
+items: ../010_split_swap_bridges/items.yaml
+source_results: ../010_split_swap_bridges/results_qwen4b.json
+
+# Layer sets. pre: band start to the trial's onset minus 1 (as 010; rules are read here).
+# band: layers 12 to 26 for every trial (secondary).
+layer_sets:
+  pre: onset
+  band: [12, 26]
+
+# Arms. Rows of every V are scaled to unit length (as 010). "clean" = clean exchange at
+# natural size (no rescaling) unless said otherwise. All edits at every prompt position.
+#   B1          clean; the bridge's and partner's lens vectors, UNCENTRED (as experiment 007)
+#   B1_move     B1's vectors, the move h <- h + (h.a)(b - a), a = bridge, b = partner
+#   B1_old      B1's vectors, the old exchange (reference)
+#   B2          clean; the two probes
+#   B3          clean; the probes' J-space parts
+#   B4          clean; the probes' remainders
+#   B5          B4, and at every layer from band start to the last layer the coordinates on
+#               the centred dictionary rows of the bridge probe's J-space tokens plus the
+#               bridge's own token set to the clean run's (as 010's A5)
+#   B6          B3 with the edit's component in the span of the two answers' centred
+#               dictionary rows removed (as 010's A6, no rescaling)
+#   B7          clean; two Gaussian directions per trial and layer, seed + 1000 * trial index
+#               + layer (as 010's A7); unit rows, the norms of B2's unit rows
+#   B8          clean; per probe and layer, the J-space part's weights placed on the centred
+#               dictionary rows of as many tokens drawn uniformly from the vocabulary without
+#               replacement (numpy default_rng([b8_seed, category, follow-up index, bridge,
+#               layer]))
+#   B9          no swap; only B5's clamp
+#   B3_rescaled B3, edit rescaled per layer and position to B2's clean-exchange edit (as 010)
+#   B4_rescaled B4, likewise
+arms: [B1, B1_move, B1_old, B2, B3, B4, B5, B6, B7, B8, B9, B3_rescaled, B4_rescaled]
+b8_seed: 20261124
+
+# Rule values, read on the pre layer set, reported as met or not met. No stopping.
+rules:
+  R0: {B1_min: 0.30, B7_max: 0.05}
+  R1: {B2_min: 0.30}
+  R2: {B3_minus_B4_min: 0.20}       # and the bootstrap 95% interval above 0
+  R3: {B5_max_frac_of_B4: 0.5}
+  R4: {B6_min_frac_of_B3: 0.5}
+  R5: {B8_max_frac_of_B3: 0.5}
+paired: [[B3, B4], [B3, B8], [B6, B3], [B5, B4], [B3, B2], [B1, B1_old], [B1, B1_move],
+         [B3_rescaled, B4_rescaled], [B2, B7]]
