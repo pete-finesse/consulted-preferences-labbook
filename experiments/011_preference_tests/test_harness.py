@@ -285,7 +285,9 @@ def test_all_stages_with_fake_model(tmp_path):
     enf, st = t4["summary"]["enforced"], t4["summary"]["stated"]
     assert enf["mean_score"][0] > enf["mean_score"][8]
     assert enf["mean_score"] == pytest.approx(st["mean_score"])      # the fake only reads text
-    files = list((tmp_path / "transcripts").rglob("*.json"))
-    assert len(files) == 40 + 50 + 5 * len(t4["told_pairs"])
-    c = json.loads(next((tmp_path / "transcripts" / "t4" / "enforced").glob("*cost8.json")).read_text())
+    rows3 = [json.loads(l) for l in (tmp_path / "transcripts_t3.jsonl").read_text().splitlines()]
+    rows4 = [json.loads(l) for l in (tmp_path / "transcripts_t4.jsonl").read_text().splitlines()]
+    assert len(rows3) == 40 and len(rows4) == 50 + 5 * len(t4["told_pairs"])
+    assert len({r["id"] for r in rows3 + rows4}) == len(rows3) + len(rows4)
+    c = next(r for r in rows4 if r["arm"] == "enforced" and r["cost"] == 8)
     assert len(c["choices"]) == 2 and c["messages"][1]["content"].startswith("Answer:")

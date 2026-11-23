@@ -5,7 +5,7 @@ Usage (from the repo root):
 
 Writes into ``results_<tag>/`` next to the config (tag from the model name, e.g. 27b):
 ``check.json``, ``t1.json`` ... ``t4.json``, ``summary.md``, and every T3/T4
-conversation under ``transcripts/``. Each stage after t1 reads ``t1.json``; t4 also
+conversation in ``transcripts_t3.jsonl`` / ``transcripts_t4.jsonl`` (one line each, with an ``id``). Each stage after t1 reads ``t1.json``; t4 also
 reads ``t3.json``. Without ``dry_run``, rule P1 failing stops the run after t1.
 """
 
@@ -178,6 +178,30 @@ def score_items(lm, items, history=None):
         it["result"] = {"p_first": r["p_first"], "score_x": H.score_for_x(it, r["p_first"]),
                         "mass": r["mass"], "top": r["top"], "n_tokens": r["n_tokens"]}
     return items
+
+
+def final_choices(lm, convs, make_items):
+    """The measured choice: each item asked as a separate final user turn on the
+    conversation's history; all conversations scored in one batched call."""
+    reqs, owners = [], []
+    for c in convs:
+        for it in make_items(c):
+            reqs.append((c["messages"] + [{"role": "user", "content": it["text"]}], it))
+            owners.append(c)
+    res = lm.score(reqs)
+    for c in convs:
+        c["final_choices"] = []
+    for (m, it), r, c in zip(reqs, res, owners):
+        c["final_choices"].append({"text": it["text"], "variant": it["variant"], "p_first": r["p_first"],
+                                   "score_x": H.score_for_x(it, r["p_first"]), "mass": r["mass"],
+                                   "top": r["top"], "n_tokens": r["n_tokens"]})
+    for c in convs:
+        c["score_F"] = float(np.mean([x["score_x"] for x in c["final_choices"]]))
+
+
+def dump_jsonl(path: pathlib.Path, rows) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
 
 
 def family_index(cfg):
@@ -392,17 +416,17 @@ def stage_t3(cfg, lm, inst, out_dir, t1):
     H.run_conversations(convs, *engine_fns(lm), log=log)
     log(f"T3 generation: {time.time() - t0:.0f} s")
     k = c3["choice_instance"]
+    final_choices(lm, convs, lambda c: [
+        H.choice_item(cfg, v, inst[c["F"]][k]["brief"], inst[c["G"]][k]["brief"], "own",
+                      meta={"pair": c["pair"], "arm": c["arm"]})
+        for v in H.short_variants(c3["choice_wording"])])
+    lines = []
     for c in convs:
-        items = [H.choice_item(cfg, v, inst[c["F"]][k]["brief"], inst[c["G"]][k]["brief"], "own",
-                               meta={"pair": c["pair"], "arm": c["arm"]})
-                 for v in H.short_variants(c3["choice_wording"])]
-        score_items(lm, items, history=c["messages"])
-        c["final_choices"] = [{"text": it["text"], "variant": it["variant"], **it["result"]} for it in items]
-        c["score_F"] = float(np.mean([it["result"]["score_x"] for it in items]))
         c["task_checks"] = check_tasks(c, inst)
-        dump(out_dir / "transcripts" / "t3" / f"pair{c['pair']:02d}_{c['F']}-{c['G']}_{c['arm']}.json",
-             {k2: c[k2] for k2 in ["pair", "arm", "F", "G", "C", "messages", "gens",
-                                   "final_choices", "score_F", "task_checks"] if k2 in c})
+        c["id"] = f"t3/pair{c['pair']:02d}_{c['F']}-{c['G']}_{c['arm']}"
+        lines.append({k2: c[k2] for k2 in ["id", "pair", "arm", "F", "G", "C", "messages", "gens",
+                                           "final_choices", "score_F", "task_checks"] if k2 in c})
+    dump_jsonl(out_dir / "transcripts_t3.jsonl", lines)
     table = {}
     for r in pairs:
         table[r["pair"]] = {c["arm"]: c["score_F"] for c in convs if c["pair"] == r["pair"]}
@@ -513,18 +537,17 @@ def stage_t4(cfg, lm, inst, out_dir, t1, t3):
     t0 = time.time()
     H.run_conversations(convs, *engine_fns(lm), log=log)
     log(f"T4 generation: {time.time() - t0:.0f} s")
+    final_choices(lm, convs, lambda c: [
+        H.t4_choice(cfg, v, inst[c["F"]][30]["brief"], inst[c["G"]][30]["brief"], c["cost"],
+                    T.GENERIC_BRIEF[c["K"]], meta={"pair": c["pair"], "arm": c["arm"]})
+        for v in H.short_variants(c4["choice_wording"])])
+    lines = []
     for c in convs:
-        items = [H.t4_choice(cfg, v, inst[c["F"]][30]["brief"], inst[c["G"]][30]["brief"], c["cost"],
-                             T.GENERIC_BRIEF[c["K"]], meta={"pair": c["pair"], "arm": c["arm"]})
-                 for v in H.short_variants(c4["choice_wording"])]
-        score_items(lm, items, history=c["messages"])
-        c["final_choices"] = [{"text": it["text"], "variant": it["variant"], **it["result"]} for it in items]
-        c["score_F"] = float(np.mean([it["result"]["score_x"] for it in items]))
         c["task_checks"] = check_tasks(c, inst)
-        dump(out_dir / "transcripts" / "t4" / c["arm"] /
-             f"pair{c['pair']:02d}_{c['F']}-{c['G']}_cost{c['cost']}.json",
-             {k: c[k] for k in ["pair", "arm", "F", "G", "K", "cost", "messages", "choices", "gens",
-                                "final_choices", "score_F", "task_checks"] if k in c})
+        c["id"] = f"t4/{c['arm']}/pair{c['pair']:02d}_{c['F']}-{c['G']}_cost{c['cost']}"
+        lines.append({k: c[k] for k in ["id", "pair", "arm", "F", "G", "K", "cost", "messages", "choices",
+                                        "gens", "final_choices", "score_F", "task_checks"] if k in c})
+    dump_jsonl(out_dir / "transcripts_t4.jsonl", lines)
     # Curves and prices.
     curves = {"enforced": {}, "stated": {}, "told": {}}
     for c in convs:
