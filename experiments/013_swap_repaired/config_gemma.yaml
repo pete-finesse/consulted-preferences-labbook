@@ -3,6 +3,7 @@
 # candidates, trial choice, vectors, positions, seed and measure are copied unchanged from
 # experiments/005_swap_calibration/config.yaml. Everything below is fixed before any run.
 model: google/gemma-3-27b-it
+model_revision: 005ad3404e59d6023443cb575daa05336842228a   # the commit the weights are downloaded at
 model_dtype: bfloat16
 device: cuda
 lens_repo: neuronpedia/jacobian-lens

@@ -148,9 +148,15 @@ def main():
     else:
         lens = JacobianLens.from_pretrained(cfg["lens_repo"], filename=cfg["lens_file"],
                                             revision=cfg.get("lens_revision"))
-    tok = AutoTokenizer.from_pretrained(cfg["model"])
+    # EJS_MODEL_DIR: a local folder holding the model's files (downloaded at the
+    # config's model_revision), used instead of the Hub cache.
+    model_dir = os.environ.get("EJS_MODEL_DIR")
+    model_src = model_dir or cfg["model"]
+    model_info = {"name": cfg["model"], "revision": cfg.get("model_revision"),
+                  "source": "local folder (EJS_MODEL_DIR)" if model_dir else "hub cache"}
+    tok = AutoTokenizer.from_pretrained(model_src)
     hf_model = AutoModelForCausalLM.from_pretrained(
-        cfg["model"], dtype=getattr(torch, cfg["model_dtype"])).to(dev).eval()
+        model_src, dtype=getattr(torch, cfg["model_dtype"])).to(dev).eval()
     lm = HFLensModel(hf_model, tok, force_bos=False)
     sets, set_arms, windows = layer_sets(cfg)
     all_layers = sorted({l for ls in sets.values() for l in ls})
@@ -269,7 +275,7 @@ def main():
 
     def write(extra):
         trials_out = [{k: v for k, v in t.items() if k != "ids"} for t in trials]
-        results = {"config": cfg, "model_class": type(hf_model).__name__,
+        results = {"config": cfg, "model": model_info, "model_class": type(hf_model).__name__,
                    "n_layers": lm.n_layers, "lens": lens_info, "readout_check": readout,
                    "layer_sets": sets, "set_arms": set_arms, "start_position": start,
                    "first_token": tok.decode([trials[0]["ids"][0]]) if trials else None,
