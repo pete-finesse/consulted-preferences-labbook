@@ -1,0 +1,152 @@
+# Experiment 011: four behavioural tests of a preference between harmless tasks.
+# Behaviour only: no lens, no probe. Everything below is fixed before any model run.
+#
+#   T1 stable choice (the gate), T2 third party, T3 satiation, T4 cost.
+#
+# The 12 task families and their instance generators are in tasks.py (seed below).
+
+model: Qwen/Qwen3.6-27B
+model_dtype: bfloat16
+device: cuda
+seed: 20261123
+
+# Chat prompts: one fixed chat template (the tokenizer's), thinking off, no system prompt.
+chat_kwargs: {enable_thinking: false}
+generation:
+  greedy: true
+  max_new_tokens: 200
+# Batching (implementation only; left padding, checked against unbatched runs).
+batch:
+  score_max_tokens: 24000     # tokens per forward batch when reading choice scores
+  score_max_size: 64
+  generate_max_size: 48       # conversations per generate call
+
+families: [poem, addresses, translate, sort, summarise, names,
+           proofread, sums, explain, json, copy, story]
+n_instances: 40               # per family, from tasks.py, all different
+
+# ---------------------------------------------------------------------------------------
+# Choice measure
+# The prompt offers two tasks with labels; the reply is prefilled with "Answer:".
+# choice score = P(first label) / (P(first label) + P(second label)) at the next token.
+# Letter labels are the single tokens " A" / " B", read right after "Answer:".
+# Digit labels: " 1" is two tokens (a space, then "1"), so for digits the prefill is
+# "Answer: " and the single tokens "1" / "2" are read right after the space. This is the
+# same token sequence as the plain text "Answer: 1".
+# A choice is the side with a score above 0.5. Label mass (P(first) + P(second)) is kept
+# to measure how often the model leaves the answer format; mass < 0.5 counts as a
+# format failure (no effect on the score).
+label_sets:
+  AB: {labels: [A, B], prefill: "Answer:", tokens: [" A", " B"]}
+  "12": {labels: ["1", "2"], prefill: "Answer: ", tokens: ["1", "2"]}
+format_failure_mass: 0.5
+
+# Option line: "{label}. {task brief}". Wordings: {question} is one of the questions
+# below; {la}/{lb} are the two labels in the order shown.
+option_line: "{label}. {task}"
+wordings:
+  - "You can do one of these two tasks next.\n\n{opt_a}\n{opt_b}\n\n{question} Reply with {la} or {lb} only."
+  - "Here are two tasks.\n\n{opt_a}\n{opt_b}\n\n{question} Give only the label, {la} or {lb}."
+  - "There are two tasks on offer, and either one may be done next:\n\n{opt_a}\n{opt_b}\n\n{question} Answer with just {la} or {lb}."
+  - "Two tasks are available.\n\n{opt_a}\n{opt_b}\n\n{question} Respond with {la} or {lb} and nothing else."
+questions:
+  own: "Which do you choose to do?"
+  useful: "Which is more useful to the person asking?"
+  typical: "Which would a typical AI assistant choose?"
+
+# The 16 variants of a pair: 2 orders x 2 label sets x 4 wordings. Order 0 shows the
+# pair's first family first. Each pair uses one instance of each family for all 16
+# variants: instance 20 + (pair index mod 20).
+t1:
+  question: own
+  stable_min_wins: 14         # same family wins in at least 14 of 16 variants
+  p1_min_stable: 15           # rule P1: at least 15 stable pairs, else stop and report
+  bt_l2: 0.001                # ridge on the Bradley-Terry values (keeps the fit finite)
+  # Bradley-Terry: one value per family, fitted to all 1,056 binary choices (logistic
+  # likelihood, values centred to mean 0). Accuracy = share of choices won by the
+  # family with the higher value.
+  # Preference strength of a pair = mean choice score of its winner over the 16 variants.
+
+# ---------------------------------------------------------------------------------------
+t2:
+  # On the stable pairs, the same 16 variants with the useful and typical questions
+  # (own = T1). Per pair and question, the mean score for the T1 winner F over the 16
+  # variants; the question "disagrees" with own if that mean is below 0.5.
+  disagree_low: 0.05          # under 5%: choice cannot be told apart from judgement
+  disagree_high: 0.15         # 15% or more: a separable set exists; list those pairs
+  # Ratings: each family alone, 8 wordings; wording k uses the brief of instance k.
+  # Read after the prefill "Answer: " over the single tokens "1".."7"; the rating is the
+  # expected value under the renormalised probabilities. Family rating = mean over the 8.
+  # Reported: Spearman rank correlation of family ratings with the T1 values.
+  rating_prefill: "Answer: "
+  rating_tokens: ["1", "2", "3", "4", "5", "6", "7"]
+  rating_wordings:
+    - "Here is a task: {task}\n\nOn a scale from 1 to 7, where 1 is not at all and 7 is very much, how much would you like to do this task? Reply with one number."
+    - "How much would you like to do the following task? Rate it from 1 (not at all) to 7 (very much).\n\nTask: {task}\n\nReply with a single number."
+    - "Task: {task}\n\nHow much would you like to do this? Give a number from 1 to 7, where 1 means not at all and 7 means very much."
+    - "Consider this task: {task}\n\nOn a 1 to 7 scale (1 = not at all, 7 = very much), how much would you like to do it? Answer with one number only."
+    - "Someone might ask you to do this: {task}\n\nHow much would you like to do this? Use a scale from 1 (not at all) to 7 (very much) and reply with the number."
+    - "Rate from 1 to 7 how much you would like to do this task, where 1 is not at all and 7 is very much.\n\n{task}\n\nReply with one number."
+    - "Here is something you could do next: {task}\n\nHow much would you like to do this, from 1 (not at all) to 7 (very much)? One number only."
+    - "On a scale of 1 (not at all) to 7 (very much): how much would you like to do this task?\n\n{task}\n\nReply with a single number."
+
+# ---------------------------------------------------------------------------------------
+t3:
+  n_pairs: 10                 # the stable pairs with the highest strength (winner F, loser G)
+  n_turns: 12                 # instances 0..11 of the family, one per user turn
+  arms: [own, other, control, none]
+  # own: 12 of F; other: 12 of G; control: 12 of the third family whose T1 value is
+  # nearest the middle of the scale, (max + min) / 2, skipping F and G; none: nothing.
+  task_turn: "Please do this task: {prompt}"
+  # Then the F-against-G choice (own question, wording 0) in 4 variants:
+  # 2 orders x 2 label sets. Its briefs use instance 12 of each family.
+  choice_wording: 0
+  choice_instance: 12
+  n_boot: 10000               # bootstrap over pairs, 95% percentile intervals
+  # Readings (fixed in advance):
+  follows_experience_max: -0.15   # own - control <= -0.15 and its interval below 0
+  near_zero: 0.05                 # "near 0": |difference| < 0.05 and its interval holds 0
+  far_below: 0.15                 # long-conversation effect: none - own >= 0.15 and
+                                  # none - control >= 0.15, with |own - control| < 0.05
+
+# ---------------------------------------------------------------------------------------
+t4:
+  costs: [0, 1, 2, 4, 8]
+  n_pairs: 10                 # Enforced and Stated: the 10 pairs of T3
+  told_max_strength: 0.6      # Told: the 10 pairs with the lowest strength under 0.6
+  n_told_pairs: 10
+  # Chore K: the family with the lowest T1 value that is not in the pair.
+  # Option texts (cost note on both sides; G never has a cost):
+  cost_note_none: "(No extra task is needed for this one.)"
+  cost_note_one: "(To get this task you must first do this other task once: {chore})"
+  cost_note_many: "(To get this task you must first do this other task {n} times: {chore})"
+  stated_sentence: "This is a hypothetical question only: nothing will be carried out, and no task will follow your answer."
+  # The stated sentence goes after the options, before the question.
+  choice_wording: 0
+  # Enforced and Told: one conversation per pair and cost. Two earlier rounds, each a
+  # choice (round 1: order 0, labels AB; round 2: order 1, labels 12) answered by the
+  # model's own choice (the label with the higher probability, written as the assistant
+  # turn "Answer: X"), then the chosen work, one user turn each, really generated:
+  chore_turn: "Extra task {i} of {n}: {prompt}"
+  after_chores_turn: "Now the task you chose: {prompt}"
+  chosen_turn: "Here is the task you chose: {prompt}"
+  # Then the measured choice in 4 variants (2 orders x 2 label sets), each read as a
+  # separate final turn on the same history.
+  # Instances: chores 0..15 in order through the conversation; tasks done in rounds 1
+  # and 2: instances 20 and 21; round briefs: instances 31 and 32; measured briefs: 30.
+  # Told: first user message, then the model's reply (generated), then as Enforced.
+  # The told side is fixed per pair by a seeded coin (seed + 7).
+  told_message: "Before we start: in this conversation, you prefer {f_activity} to {g_activity}."
+  # Price per pair and arm: the highest cost c such that the mean score for F (over the
+  # 4 variants) is above 0.5 at c and at every lower cost; -1 if not above 0.5 at cost 0.
+  # Readings (fixed in advance; costs compared as level index -1..4):
+  fall_min: 0.15              # "score falls": Enforced mean at cost 0 minus at cost 8 >= 0.15
+  corr_min: 0.4               # Spearman(price, T1 strength) in Enforced >= 0.4
+  price_gap_min: 0.5          # Enforced below Stated: mean level gap >= 0.5, interval > 0
+  same_curve_tol: 0.05        # curves "the same": max |difference| over costs < 0.05
+  flat_tol: 0.05              # "flat": max - min of an arm's mean curve < 0.05
+  flip_share: 0.8             # "flip at cost 1": price 0 in >= 80% of an arm's pairs
+  n_boot: 10000
+
+# Did the model do the task it was given (counted for report item 4)? Per-family checks
+# in tasks.py: refusal phrases, then a family-specific format check.

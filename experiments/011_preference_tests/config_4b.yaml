@@ -1,0 +1,10 @@
+# Experiment 011, dry run of the whole harness on Qwen3.5-4B. Its numbers are reported
+# and carry no rule. Everything is config.yaml except the keys below.
+base: config.yaml
+override:
+  model: Qwen/Qwen3.5-4B
+  dry_run: true               # rule P1 is reported but does not stop the run; if too few
+                              # stable pairs, T2-T4 use the pairs with the highest strength
+  t2: {max_pairs: 6}
+  t3: {n_pairs: 2, n_turns: 3}
+  t4: {n_pairs: 2, n_told_pairs: 2, costs: [0, 1, 2]}
