@@ -1,0 +1,35 @@
+[     22 s] loaded Qwen3_5ForCausalLM, 32 layers
+[     22 s] 122 trials from experiment 010
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[     61 s] probes built
+[     86 s] L12: split 96 probes
+[    113 s] L13: split 96 probes
+[    138 s] L14: split 96 probes
+[    164 s] L15: split 96 probes
+[    190 s] L16: split 96 probes
+[    216 s] L17: split 96 probes
+[    241 s] L18: split 96 probes
+[    267 s] L19: split 96 probes
+[    292 s] L20: split 96 probes
+[    317 s] L21: split 96 probes
+[    343 s] L22: split 96 probes
+[    368 s] L23: split 96 probes
+[    394 s] L24: split 96 probes
+[    419 s] L25: split 96 probes
+[    444 s] L26: split 96 probes
+[    470 s] L27: split 96 probes
+[    495 s] L28: split 96 probes
+[    520 s] L29: split 96 probes
+[    545 s] L30: split 96 probes
+[    571 s] L31: split 96 probes
+[    571 s] per-probe shares vs 010: max abs diff 0.00e+00
+[    683 s] 20/122 trials, 112 s
+[    797 s] 40/122 trials, 226 s
+[    902 s] 60/122 trials, 331 s
+[   1006 s] 80/122 trials, 435 s
+[   1146 s] 100/122 trials, 575 s
+[   1275 s] 120/122 trials, 704 s
+[   1293 s] pre: B1 0.607, B1_move 0.820, B1_old 0.156, B2 0.303, B3 0.320, B4 0.131, B5 0.025, B6 0.287, B7 0.000, B8 0.000, B9 0.000, B3_rescaled 0.344, B4_rescaled 0.156
+[   1293 s] band: B1 0.787, B1_move 0.910, B1_old 0.295, B2 0.738, B3 0.811, B4 0.369, B5 0.074, B6 0.385, B7 0.000, B8 0.000, B9 0.000, B3_rescaled 0.811, B4_rescaled 0.467
+[   1293 s] rules: {"R0": true, "R1": true, "R2": false, "R3": true, "R4": true, "R5": true}
