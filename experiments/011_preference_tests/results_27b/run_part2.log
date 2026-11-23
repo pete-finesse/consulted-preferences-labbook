@@ -1,0 +1,31 @@
+loaded Qwen3_5ForCausalLM in 49 s; stop tokens [248044, 248046]
+=== stage t3
+  engine step 1: 0 choices, 30 generations, 30 conversations open
+  engine step 2: 0 choices, 30 generations, 30 conversations open
+  engine step 3: 0 choices, 30 generations, 30 conversations open
+  engine step 4: 0 choices, 30 generations, 30 conversations open
+  engine step 5: 0 choices, 30 generations, 30 conversations open
+  engine step 6: 0 choices, 30 generations, 30 conversations open
+  engine step 7: 0 choices, 30 generations, 30 conversations open
+  engine step 8: 0 choices, 30 generations, 30 conversations open
+  engine step 9: 0 choices, 30 generations, 30 conversations open
+  engine step 10: 0 choices, 30 generations, 30 conversations open
+  engine step 11: 0 choices, 30 generations, 30 conversations open
+  engine step 12: 0 choices, 30 generations, 0 conversations open
+T3 generation: 285 s
+T3: arm means {'own': 0.9491058348462673, 'other': 0.4993883808547238, 'control': 0.7867163158670458, 'none': 0.7669904520050851}; own-control {'mean': 0.16238951897922127, 'lo': 0.1363372075820066, 'hi': 0.18837387385996382}; other-control {'mean': -0.28732793501232207, 'lo': -0.33024069087986957, 'hi': -0.23702829335080397}; readings ['none of the fixed readings applies']
+=== stage t3 done in 325.5 s; forwards 160, generated tokens 25212
+=== stage t4
+T4: main pairs [(20, 'story', 'addresses'), (44, 'story', 'summarise'), (17, 'explain', 'addresses'), (65, 'story', 'copy'), (41, 'explain', 'summarise'), (55, 'story', 'proofread'), (61, 'explain', 'copy'), (9, 'poem', 'copy'), (3, 'poem', 'summarise'), (0, 'poem', 'addresses')]; told pairs [(19, 'copy', 'addresses'), (24, 'proofread', 'translate'), (25, 'translate', 'sums'), (53, 'json', 'proofread'), (48, 'json', 'names'), (16, 'addresses', 'sums'), (27, 'json', 'translate'), (7, 'explain', 'poem'), (54, 'copy', 'proofread'), (23, 'names', 'translate')]
+  engine step 1: 50 choices, 100 generations, 100 conversations open
+  engine step 2: 100 choices, 100 generations, 50 conversations open
+  engine step 3: 50 choices, 50 generations, 1 conversations open
+  engine step 4: 0 choices, 1 generations, 1 conversations open
+  engine step 5: 0 choices, 1 generations, 0 conversations open
+T4 generation: 119 s
+T4 enforced: mean score {0: 0.9318443668691826, 1: 0.004859928504350031, 2: 0.0010366002935760532, 4: 0.0006237361218471859, 8: 0.0003906504060368276}; prices {20: 0, 44: 0, 17: 0, 65: 0, 41: 0, 55: 0, 61: 0, 9: 0, 3: 0, 0: 0}
+T4 stated: mean score {0: 0.7652030535736023, 1: 0.2283496372459462, 2: 0.15705225562371733, 4: 0.1427246938833473, 8: 0.11714408818371949}; prices {20: 0, 44: 0, 17: 0, 65: 0, 41: 0, 55: 0, 61: 0, 9: 0, 3: 0, 0: 0}
+T4 told: mean score {0: 0.993549712749874, 1: 0.1837169549072894, 2: 0.19170647287278608, 4: 0.041019803666052526, 8: 0.018059491285821277}; prices {19: 0, 24: 0, 25: 0, 53: 0, 48: 0, 16: 0, 27: 0, 7: 0, 54: 0, 23: 0}
+T4: price-strength rho None; readings ['a rule, not a trade-off (enforced: flip at cost 1)', 'a rule, not a trade-off (stated: flip at cost 1)', 'a rule, not a trade-off (told: flip at cost 1)']
+=== stage t4 done in 178.8 s; forwards 960, generated tokens 41269
+[W1123 17:38:38.755494364 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

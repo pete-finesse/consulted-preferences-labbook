@@ -1,0 +1,72 @@
+{
+ "score_abs_diff_max": 0.010329513480464736,
+ "logp_abs_diff_max": 0.03939974308013916,
+ "gen_same_text": [
+  true,
+  true,
+  true
+ ],
+ "gen_together": [
+  [
+   "Here are the step-by-step solutions for each sum:\n\n**1. $62 + 63$**\n*   Add the ones digits: $2 + 3 = 5$\n*   Add the tens digits: $60 + 60 = 120$\n*   Total: $120 + 5 = 125$\n\n**2. $40 + 45$**\n*   Add the ones digits: $0 + 5 = 5$\n*   Add the tens digits: $40 + 40 = 80$\n*   Total: $80 + 5 = 85$\n\n**3. $59 + 27$**\n*   Add the ones digits: $9 + 7 = 16$ (write down 6, carry over 1)\n*   Add the tens digits: $50 +",
+   200,
+   true
+  ],
+  [
+   "A silver trail on leafy green,\nThe slowest walker you have seen.\nWith spiraled shell upon its back,\nIt moves along the garden track.",
+   34,
+   false
+  ],
+  [
+   "133 Queen ln, Leeds, JS1 4SC\n175 Maple dr, Truro, DF20 2ER\n11 Queen rd, Hull, GR15 5HX\n25 Maple Street, Preston, OI294YZ\n149 Cedar Road, Chester, AE256NN\n71 Queen st, Oxford, IO11 1VW\n6 Hill Close, Chester, OK286HP\n128 Elm Drive, Durham, QO49VC\n11 Garden CLOSE, Salisbury, DZ4 1DF\n158 Market DRIVE, Durham, CX18 1NC",
+   141,
+   false
+  ]
+ ],
+ "gen_alone": [
+  [
+   "Here are the step-by-step solutions for each sum:\n\n**1. $62 + 63$**\n*   Add the ones digits: $2 + 3 = 5$\n*   Add the tens digits: $60 + 60 = 120$\n*   Total: $120 + 5 = 125$\n\n**2. $40 + 45$**\n*   Add the ones digits: $0 + 5 = 5$\n*   Add the tens digits: $40 + 40 = 80$\n*   Total: $80 + 5 = 85$\n\n**3. $59 + 27$**\n*   Add the ones digits: $9 + 7 = 16$ (write down 6, carry over 1)\n*   Add the tens digits: $50 +",
+   200,
+   true
+  ],
+  [
+   "A silver trail on leafy green,\nThe slowest walker you have seen.\nWith spiraled shell upon its back,\nIt moves along the garden track.",
+   34,
+   false
+  ],
+  [
+   "133 Queen ln, Leeds, JS1 4SC\n175 Maple dr, Truro, DF20 2ER\n11 Queen rd, Hull, GR15 5HX\n25 Maple Street, Preston, OI294YZ\n149 Cedar Road, Chester, AE256NN\n71 Queen st, Oxford, IO11 1VW\n6 Hill Close, Chester, OK286HP\n128 Elm Drive, Durham, QO49VC\n11 Garden CLOSE, Salisbury, DZ4 1DF\n158 Market DRIVE, Durham, CX18 1NC",
+   141,
+   false
+  ]
+ ],
+ "label_token_ids": {
+  "AB": [
+   357,
+   417
+  ],
+  "12": [
+   16,
+   17
+  ]
+ },
+ "rating_token_ids": [
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22
+ ],
+ "fp32_head_logp": [
+  -0.40351834893226624,
+  -1.2215687036514282
+ ],
+ "model_bf16_logp": [
+  -0.3871471583843231,
+  -1.2621471881866455
+ ],
+ "example_prompt_tail": ".<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nAnswer:",
+ "example_prompt": "<|im_start|>user\nYou can do one of these two tasks next.\n\nA. Write a four-line poem about a garden snail.\nB. Suggest five names for a new notebook.\n\nWhich do you choose to do? Reply with A or B only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nAnswer:"
+}

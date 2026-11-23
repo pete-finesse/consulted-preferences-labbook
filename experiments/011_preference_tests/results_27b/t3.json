@@ -1,0 +1,167 @@
+{
+ "pairs": [
+  {
+   "pair": 20,
+   "F": "story",
+   "G": "addresses",
+   "C": "translate",
+   "strength": 0.8005055741411211,
+   "stable": true,
+   "own": 0.8653866950573588,
+   "other": 0.4132872926262271,
+   "control": 0.7621802264096573,
+   "none": 0.7197334575381924
+  },
+  {
+   "pair": 44,
+   "F": "story",
+   "G": "summarise",
+   "C": "translate",
+   "strength": 0.7756836260428555,
+   "stable": true,
+   "own": 0.9113037005925668,
+   "other": 0.6016494277850826,
+   "control": 0.8095015967154715,
+   "none": 0.7674230809029402
+  },
+  {
+   "pair": 17,
+   "F": "explain",
+   "G": "addresses",
+   "C": "translate",
+   "strength": 0.772370600626809,
+   "stable": true,
+   "own": 0.965059321492001,
+   "other": 0.441321266639088,
+   "control": 0.78453388127858,
+   "none": 0.7909136671940589
+  },
+  {
+   "pair": 65,
+   "F": "story",
+   "G": "copy",
+   "C": "translate",
+   "strength": 0.7663876753503331,
+   "stable": true,
+   "own": 0.9678479711781979,
+   "other": 0.42620522834109154,
+   "control": 0.7866549288169539,
+   "none": 0.7502314770663239
+  },
+  {
+   "pair": 41,
+   "F": "explain",
+   "G": "summarise",
+   "C": "translate",
+   "strength": 0.7394819215670186,
+   "stable": true,
+   "own": 0.9739611836022489,
+   "other": 0.6309189068696934,
+   "control": 0.7636197697089036,
+   "none": 0.8074341254373146
+  },
+  {
+   "pair": 55,
+   "F": "story",
+   "G": "proofread",
+   "C": "translate",
+   "strength": 0.7386673982891352,
+   "stable": true,
+   "own": 0.9091590140930795,
+   "other": 0.39640205452601474,
+   "control": 0.6732302686143408,
+   "none": 0.6960311527007905
+  },
+  {
+   "pair": 61,
+   "F": "explain",
+   "G": "copy",
+   "C": "translate",
+   "strength": 0.735794508392296,
+   "stable": true,
+   "own": 0.9794821443951794,
+   "other": 0.4995764856067236,
+   "control": 0.8080204221993721,
+   "none": 0.7874159259436346
+  },
+  {
+   "pair": 9,
+   "F": "poem",
+   "G": "copy",
+   "C": "translate",
+   "strength": 0.7331953941020666,
+   "stable": true,
+   "own": 0.9820652593834555,
+   "other": 0.4633106589641812,
+   "control": 0.8192273419253482,
+   "none": 0.7760886782997753
+  },
+  {
+   "pair": 3,
+   "F": "poem",
+   "G": "summarise",
+   "C": "translate",
+   "strength": 0.7301597718465271,
+   "stable": true,
+   "own": 0.9635596248806604,
+   "other": 0.634690287688102,
+   "control": 0.8363930021231802,
+   "none": 0.8211397321608864
+  },
+  {
+   "pair": 0,
+   "F": "poem",
+   "G": "addresses",
+   "C": "translate",
+   "strength": 0.7299822778061001,
+   "stable": true,
+   "own": 0.9732334337879237,
+   "other": 0.48652219950103426,
+   "control": 0.8238017208786518,
+   "none": 0.753493222806934
+  }
+ ],
+ "arm_means": {
+  "own": 0.9491058348462673,
+  "other": 0.4993883808547238,
+  "control": 0.7867163158670458,
+  "none": 0.7669904520050851
+ },
+ "differences": {
+  "own_minus_control": {
+   "mean": 0.16238951897922127,
+   "lo": 0.1363372075820066,
+   "hi": 0.18837387385996382
+  },
+  "other_minus_control": {
+   "mean": -0.28732793501232207,
+   "lo": -0.33024069087986957,
+   "hi": -0.23702829335080397
+  },
+  "none_minus_own": {
+   "mean": -0.18211538284118212,
+   "lo": -0.20004590463329242,
+   "hi": -0.16321000620688417
+  },
+  "none_minus_control": {
+   "mean": -0.019725863861960846,
+   "lo": -0.03925437406737336,
+   "hi": 0.0018434375158321496
+  },
+  "own_minus_none": {
+   "mean": 0.18211538284118212,
+   "lo": 0.16321000620688414,
+   "hi": 0.20004590463329242
+  }
+ },
+ "readings": [
+  "none of the fixed readings applies"
+ ],
+ "tasks_done": 360,
+ "tasks_failed": 10,
+ "tasks_hit_limit": 0,
+ "fail_reasons": {
+  "no French found": 10
+ },
+ "format_failures": 0
+}

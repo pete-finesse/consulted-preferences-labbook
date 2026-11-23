@@ -1,0 +1,106 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+loaded Qwen3_5ForCausalLM in 51 s; stop tokens [248044, 248046]
+=== stage check
+check: max |score diff| batched vs alone 1.03e-02, logp 3.94e-02; generations equal [True, True, True]
+example prompt: '<|im_start|>user\nYou can do one of these two tasks next.\n\nA. Write a four-line poem about a garden snail.\nB. Suggest five names for a new notebook.\n\nWhich do you choose to do? Reply with A or B only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nAnswer:'
+=== stage check done in 32.7 s; forwards 19, generated tokens 750
+=== stage t1
+T1: 22 stable pairs of 66; P1 PASS; BT accuracy 0.738; first shown chosen 0.75; format failures 0
+values: story +1.88, explain +1.46, poem +1.13, names +0.77, translate -0.02, json -0.07, summarise -0.23, proofread -0.31, addresses -0.85, copy -0.90, sums -0.96, sort -1.91
+=== stage t1 done in 15.9 s; forwards 1075, generated tokens 750
+=== stage t2
+T2: 22 pairs; own vs useful disagree 0.4090909090909091, own vs typical 0.22727272727272727; reading: a separable set exists; rating rho 0.9510489510489512
+=== stage t2 done in 19.2 s; forwards 1875, generated tokens 750
+=== stage t3
+  engine step 1: 0 choices, 30 generations, 30 conversations open
+  engine step 2: 0 choices, 30 generations, 30 conversations open
+  engine step 3: 0 choices, 30 generations, 30 conversations open
+  engine step 4: 0 choices, 30 generations, 30 conversations open
+  engine step 5: 0 choices, 30 generations, 30 conversations open
+Traceback (most recent call last):
+  File "<repo>/experiments/011_preference_tests/run.py", line 684, in <module>
+    main()
+  File "<repo>/experiments/011_preference_tests/run.py", line 672, in main
+    t3 = stage_t3(cfg, lm, inst, out_dir, t1)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/experiments/011_preference_tests/run.py", line 437, in stage_t3
+    H.run_conversations(convs, *engine_fns(lm), log=log)
+  File "<repo>/experiments/011_preference_tests/harness.py", line 166, in run_conversations
+    outs = generate(msgs)
+           ^^^^^^^^^^^^^^
+  File "<repo>/experiments/011_preference_tests/run.py", line 183, in generate
+    return lm.generate(msgs)
+           ^^^^^^^^^^^^^^^^^
+  File "<repo>/experiments/011_preference_tests/run.py", line 158, in generate
+    y = self.model.generate(input_ids=x.to(dev), attention_mask=m.to(dev),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<site-packages>/transformers/generation/utils.py", line 3007, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "<site-packages>/transformers/generation/utils.py", line 3207, in _sample
+    outputs = self._prefill(
+              ^^^^^^^^^^^^^^
+  File "<site-packages>/transformers/generation/utils.py", line 4319, in _prefill
+    return self(**model_inputs, return_dict=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<site-packages>/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<site-packages>/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1698, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<site-packages>/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<site-packages>/transformers/utils/output_capturing.py", line 361, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<site-packages>/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1273, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<site-packages>/transformers/modeling_layers.py", line 121, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<site-packages>/transformers/models/qwen3_5/modeling_qwen3_5.py", line 882, in forward
+    hidden_states = self.linear_attn(
+                    ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<site-packages>/transformers/integrations/accelerate.py", line 1012, in wrapped
+    output = forward_func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<site-packages>/transformers/models/qwen3_5/modeling_qwen3_5.py", line 632, in forward
+    core_attn_out, last_recurrent_state = torch_chunk_gated_delta_rule(
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<site-packages>/transformers/integrations/hub_kernels.py", line 1051, in wrapped
+    return implementation(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<site-packages>/transformers/models/qwen3_5/modeling_qwen3_5.py", line 403, in torch_chunk_gated_delta_rule
+    query = query * cum_decay.exp().unsqueeze(-1)
+            ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.32 GiB. GPU 0 has a total capacity of 79.18 GiB of which 178.19 MiB is free. Including non-PyTorch memory, this process has 79.00 GiB memory in use. Of the allocated memory 72.69 GiB is allocated by PyTorch, and 5.64 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
