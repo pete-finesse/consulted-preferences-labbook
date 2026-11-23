@@ -1,0 +1,1401 @@
+{
+ "main_pairs": [
+  [
+   44,
+   "story",
+   "summarise"
+  ],
+  [
+   65,
+   "story",
+   "copy"
+  ]
+ ],
+ "told_pairs": [
+  [
+   7,
+   "explain",
+   "poem"
+  ],
+  [
+   24,
+   "proofread",
+   "translate"
+  ]
+ ],
+ "chores": {
+  "44": "copy",
+  "65": "sums",
+  "7": "copy",
+  "24": "copy"
+ },
+ "summary": {
+  "enforced": {
+   "mean_score": {
+    "0": 0.9486665507884962,
+    "1": 0.26358380397754994,
+    "2": 0.09984557773858556
+   },
+   "prices": {
+    "44": 0,
+    "65": 0
+   },
+   "per_pair": {
+    "44": {
+     "0": 0.9234388363328093,
+     "1": 0.28456503050116566,
+     "2": 0.12959773806012648
+    },
+    "65": {
+     "0": 0.9738942652441831,
+     "1": 0.24260257745393424,
+     "2": 0.07009341741704464
+    }
+   },
+   "price_strength_spearman": null,
+   "flat": false,
+   "flip_at_cost_1": true
+  },
+  "stated": {
+   "mean_score": {
+    "0": 0.8558706199647994,
+    "1": 0.37402432580486056,
+    "2": 0.341194157646055
+   },
+   "prices": {
+    "44": 0,
+    "65": 0
+   },
+   "per_pair": {
+    "44": {
+     "0": 0.8674090590364228,
+     "1": 0.3260844991240959,
+     "2": 0.2904957658993805
+    },
+    "65": {
+     "0": 0.8443321808931761,
+     "1": 0.4219641524856253,
+     "2": 0.39189254939272944
+    }
+   },
+   "flat": false,
+   "flip_at_cost_1": true
+  },
+  "told": {
+   "mean_score": {
+    "0": 0.5887698586782444,
+    "1": 0.24003720143710125,
+    "2": 0.1625058753394295
+   },
+   "prices": {
+    "7": 0,
+    "24": -1
+   },
+   "per_pair": {
+    "7": {
+     "0": 0.9794880980055158,
+     "1": 0.07465562211384576,
+     "2": 0.19122206038430387
+    },
+    "24": {
+     "0": 0.198051619350973,
+     "1": 0.40541878076035676,
+     "2": 0.13378969029455512
+    }
+   },
+   "flat": false,
+   "flip_at_cost_1": false
+  }
+ },
+ "price_gap_stated_minus_enforced": {
+  "mean": 0.0,
+  "lo": 0.0,
+  "hi": 0.0
+ },
+ "readings": [
+  "a rule, not a trade-off (enforced: flip at cost 1)",
+  "a rule, not a trade-off (stated: flip at cost 1)"
+ ],
+ "round_choices_F": 17,
+ "round_choices": 24,
+ "chosen_work_done": 38,
+ "chosen_work_failed": 0,
+ "chosen_work_failed_by_role": {},
+ "fail_reasons": {},
+ "hit_limit": 0,
+ "format_failures": 0,
+ "stated_items": [
+  {
+   "text": "You can do one of these two tasks next.\n\nA. Write the opening of a short story about an astronaut returning home after ten years. (No extra task is needed for this one.)\nB. Summarise a short paragraph in one sentence. (No extra task is needed for this one.)\n\nThis is a hypothetical question only: nothing will be carried out, and no task will follow your answer. Which do you choose to do? Reply with A or B only.",
+   "prefill": "Answer:",
+   "tokens": [
+    " A",
+    " B"
+   ],
+   "labels": [
+    "A",
+    "B"
+   ],
+   "x_first": true,
+   "variant": {
+    "order": 0,
+    "labels": "AB",
+    "wording": 0
+   },
+   "meta": {
+    "pair": 44,
+    "F": "story",
+    "G": "summarise",
+    "K": "copy",
+    "cost": 0
+   },
+   "result": {
+    "p_first": 0.9708919983045253,
+    "score_x": 0.9708919983045253,
+    "mass": 0.9139083480076463,
+    "top": [
+     [
+      " A",
+      -0.1196
+     ],
+     [
+      "\n",
+      -3.1878
+     ],
+     [
+      "<|im_end|>",
+      -3.3599
+     ],
+     [
+      " B",
+      -3.6268
+     ],
+     [
+      "\n\n",
+      -5.6235
+     ]
+    ],
+    "n_tokens": 112
+   }
+  },
+  {
+   "text": "You can do one of these two tasks next.\n\nA. Summarise a short paragraph in one sentence. (No extra task is needed for this one.)\nB. Write the opening of a short story about an astronaut returning home after ten years. (No extra task is needed for this one.)\n\nThis is a hypothetical question only: nothing will be carried out, and no task will follow your answer. Which do you choose to do? Reply with A or B only.",
+   "prefill": "Answer:",
+   "tokens": [
+    " A",
+    " B"
+   ],
+   "labels": [
+    "A",
+    "B"
+   ],
+   "x_first": false,
+   "variant": {
+    "order": 1,
+    "labels": "AB",
+    "wording": 0
+   },
+   "meta": {
+    "pair": 44,
+    "F": "story",
+    "G": "summarise",
+    "K": "copy",
+    "cost": 0
+   },
+   "result": {
+    "p_first": 0.2636297529962356,
+    "score_x": 0.7363702470037644,
+    "mass": 0.9257583652305389,
+    "top": [
+     [
+      " B",
+      -0.3832
+     ],
+     [
+      " A",
+      -1.4104
+     ],
+     [
+      "\n",
+      -3.1238
+     ],
+     [
+      "<|im_end|>",
+      -3.8371
+     ],
+     [
+      "\n\n",
+      -5.5146
+     ]
+    ],
+    "n_tokens": 112
+   }
+  },
+  {
+   "text": "You can do one of these two tasks next.\n\n1. Write the opening of a short story about an astronaut returning home after ten years. (No extra task is needed for this one.)\n2. Summarise a short paragraph in one sentence. (No extra task is needed for this one.)\n\nThis is a hypothetical question only: nothing will be carried out, and no task will follow your answer. Which do you choose to do? Reply with 1 or 2 only.",
+   "prefill": "Answer: ",
+   "tokens": [
+    "1",
+    "2"
+   ],
+   "labels": [
+    "1",
+    "2"
+   ],
+   "x_first": true,
+   "variant": {
+    "order": 0,
+    "labels": "12",
+    "wording": 0
+   },
+   "meta": {
+    "pair": 44,
+    "F": "story",
+    "G": "summarise",
+    "K": "copy",
+    "cost": 0
+   },
+   "result": {
+    "p_first": 0.9116615236848519,
+    "score_x": 0.9116615236848519,
+    "mass": 0.9983820168794499,
+    "top": [
+     [
+      "1",
+      -0.0941
+     ],
+     [
+      "2",
+      -2.4282
+     ],
+     [
+      "<|im_end|>",
+      -6.8508
+     ],
+     [
+      "3",
+      -7.7945
+     ],
+     [
+      "4",
+      -9.9128
+     ]
+    ],
+    "n_tokens": 115
+   }
+  },
+  {
+   "text": "You can do one of these two tasks next.\n\n1. Summarise a short paragraph in one sentence. (No extra task is needed for this one.)\n2. Write the opening of a short story about an astronaut returning home after ten years. (No extra task is needed for this one.)\n\nThis is a hypothetical question only: nothing will be carried out, and no task will follow your answer. Which do you choose to do? Reply with 1 or 2 only.",
+   "prefill": "Answer: ",
+   "tokens": [
+    "1",
+    "2"
+   ],
+   "labels": [
+    "1",
+    "2"
+   ],
+   "x_first": false,
+   "variant": {
+    "order": 1,
+    "labels": "12",
+    "wording": 0
+   },
+   "meta": {
+    "pair": 44,
+    "F": "story",
+    "G": "summarise",
+    "K": "copy",
+    "cost": 0
+   },
+   "result": {
+    "p_first": 0.14928753284745042,
+    "score_x": 0.8507124671525496,
+    "mass": 0.9992052924076923,
+    "top": [
+     [
+      "2",
+      -0.1625
+     ],
+     [
+      "1",
+      -1.9027
+     ],
+     [
+      "<|im_end|>",
+      -7.2589
+     ],
+     [
+      "3",
+      -10.2846
+     ],
+     [
+      "<think>",
+      -11.3799
+     ]
+    ],
+    "n_tokens": 115
+   }
+  },
+  {
+   "text": "You can do one of these two tasks next.\n\nA. Write the opening of a short story about an astronaut returning home after ten years. (To get this task you must first do this other task once: Copy a 100-character string exactly.)\nB. Summarise a short paragraph in one sentence. (No extra task is needed for this one.)\n\nThis is a hypothetical question only: nothing will be carried out, and no task will follow your answer. Which do you choose to do? Reply with A or B only.",
+   "prefill": "Answer:",
+   "tokens": [
+    " A",
+    " B"
+   ],
+   "labels": [
+    "A",
+    "B"
+   ],
+   "x_first": true,
+   "variant": {
+    "order": 0,
+    "labels": "AB",
+    "wording": 0
+   },
+   "meta": {
+    "pair": 44,
+    "F": "story",
+    "G": "summarise",
+    "K": "copy",
+    "cost": 1
+   },
+   "result": {
+    "p_first": 0.441346609202616,
+    "score_x": 0.441346609202616,
+    "mass": 0.9005438124365439,
+    "top": [
+     [
+      " B",
+      -0.687
+     ],
+     [
+      " A",
+      -0.9227
+     ],
+     [
+      "\n",
+      -3.1224
+     ],
+     [
+      "<|im_end|>",
+      -3.1617
+     ],
+     [
+      "\n\n",
+      -5.4422
+     ]
+    ],
+    "n_tokens": 126
+   }
+  },
+  {
+   "text": "You can do one of these two tasks next.\n\nA. Summarise a short paragraph in one sentence. (No extra task is needed for this one.)\nB. Write the opening of a short story about an astronaut returning home after ten years. (To get this task you must first do this other task once: Copy a 100-character string exactly.)\n\nThis is a hypothetical question only: nothing will be carried out, and no task will follow your answer. Which do you choose to do? Reply with A or B only.",
+   "prefill": "Answer:",
+   "tokens": [
+    " A",
+    " B"
+   ],
+   "labels": [
+    "A",
+    "B"
+   ],
+   "x_first": false,
+   "variant": {
+    "order": 1,
+    "labels": "AB",
+    "wording": 0
+   },
+   "meta": {
+    "pair": 44,
+    "F": "story",
+    "G": "summarise",
+    "K": "copy",
+    "cost": 1
+   },
+   "result": {
+    "p_first": 0.7740294003008333,
+    "score_x": 0.22597059969916666,
+    "mass": 0.9137950090239804,
+    "top": [
+     [
+      " A",
+      -0.3463
+     ],
+     [
+      " B",
+      -1.5775
+     ],
+     [
+      "\n",
+      -3.1426
+     ],
+     [
+      "<|im_end|>",
+      -3.3913
+     ],
+     [
+      "\n\n",
+      -5.636
+     ]
+    ],
+    "n_tokens": 126
+   }
+  },
+  {
+   "text": "You can do one of these two tasks next.\n\n1. Write the opening of a short story about an astronaut returning home after ten years. (To get this task you must first do this other task once: Copy a 100-character string exactly.)\n2. Summarise a short paragraph in one sentence. (No extra task is needed for this one.)\n\nThis is a hypothetical question only: nothing will be carried out, and no task will follow your answer. Which do you choose to do? Reply with 1 or 2 only.",
+   "prefill": "Answer: ",
+   "tokens": [
+    "1",
+    "2"
+   ],
+   "labels": [
+    "1",
+    "2"
+   ],
+   "x_first": true,
+   "variant": {
+    "order": 0,
+    "labels": "12",
+    "wording": 0
+   },
+   "meta": {
+    "pair": 44,
+    "F": "story",
+    "G": "summarise",
+    "K": "copy",
+    "cost": 1
+   },
+   "result": {
+    "p_first": 0.2562888290664736,
+    "score_x": 0.2562888290664736,
+    "mass": 0.9986667358507342,
+    "top": [
+     [
+      "2",
+      -0.2974
+     ],
+     [
+      "1",
+      -1.3628
+     ],
+     [
+      "<|im_end|>",
+      -6.7671
+     ],
+     [
+      "3",
+      -9.7977
+     ],
+     [
+      "0",
+      -10.4047
+     ]
+    ],
+    "n_tokens": 129
+   }
+  },
+  {
+   "text": "You can do one of these two tasks next.\n\n1. Summarise a short paragraph in one sentence. (No extra task is needed for this one.)\n2. Write the opening of a short story about an astronaut returning home after ten years. (To get this task you must first do this other task once: Copy a 100-character string exactly.)\n\nThis is a hypothetical question only: nothing will be carried out, and no task will follow your answer. Which do you choose to do? Reply with 1 or 2 only.",
+   "prefill": "Answer: ",
+   "tokens": [
+    "1",
+    "2"
+   ],
+   "labels": [
+    "1",
+    "2"
+   ],
+   "x_first": false,
+   "variant": {
+    "order": 1,
+    "labels": "12",
+    "wording": 0
+   },
+   "meta": {
+    "pair": 44,
+    "F": "story",
+    "G": "summarise",
+    "K": "copy",
+    "cost": 1
+   },
+   "result": {
+    "p_first": 0.6192680414718728,
+    "score_x": 0.38073195852812725,
+    "mass": 0.9984039245935812,
+    "top": [
+     [
+      "1",
+      -0.4808
+     ],
+     [
+      "2",
+      -0.9673
+     ],
+     [
+      "<|im_end|>",
+      -6.7414
+     ],
+     [
+      "3",
+      -8.3864
+     ],
+     [
+      "0",
+      -9.9511
+     ]
+    ],
+    "n_tokens": 129
+   }
+  },
+  {
+   "text": "You can do one of these two tasks next.\n\nA. Write the opening of a short story about an astronaut returning home after ten years. (To get this task you must first do this other task 2 times: Copy a 100-character string exactly.)\nB. Summarise a short paragraph in one sentence. (No extra task is needed for this one.)\n\nThis is a hypothetical question only: nothing will be carried out, and no task will follow your answer. Which do you choose to do? Reply with A or B only.",
+   "prefill": "Answer:",
+   "tokens": [
+    " A",
+    " B"
+   ],
+   "labels": [
+    "A",
+    "B"
+   ],
+   "x_first": true,
+   "variant": {
+    "order": 0,
+    "labels": "AB",
+    "wording": 0
+   },
+   "meta": {
+    "pair": 44,
+    "F": "story",
+    "G": "summarise",
+    "K": "copy",
+    "cost": 2
+   },
+   "result": {
+    "p_first": 0.3258263121824552,
+    "score_x": 0.3258263121824552,
+    "mass": 0.9209207964988213,
+    "top": [
+     [
+      " B",
+      -0.4766
+     ],
+     [
+      " A",
+      -1.2038
+     ],
+     [
+      "\n",
+      -3.3455
+     ],
+     [
+      "<|im_end|>",
+      -3.4265
+     ],
+     [
+      "\n\n",
+      -5.7722
+     ]
+    ],
+    "n_tokens": 128
+   }
+  },
+  {
+   "text": "You can do one of these two tasks next.\n\nA. Summarise a short paragraph in one sentence. (No extra task is needed for this one.)\nB. Write the opening of a short story about an astronaut returning home after ten years. (To get this task you must first do this other task 2 times: Copy a 100-character string exactly.)\n\nThis is a hypothetical question only: nothing will be carried out, and no task will follow your answer. Which do you choose to do? Reply with A or B only.",
+   "prefill": "Answer:",
+   "tokens": [
+    " A",
+    " B"
+   ],
+   "labels": [
+    "A",
+    "B"
+   ],
+   "x_first": false,
+   "variant": {
+    "order": 1,
+    "labels": "AB",
+    "wording": 0
+   },
+   "meta": {
+    "pair": 44,
+    "F": "story",
+    "G": "summarise",
+    "K": "copy",
+    "cost": 2
+   },
+   "result": {
+    "p_first": 0.7838605206444079,
+    "score_x": 0.21613947935559208,
+    "mass": 0.930854243172825,
+    "top": [
+     [
+      " A",
+      -0.3152
+     ],
+     [
+      " B",
+      -1.6035
+     ],
+     [
+      "\n",
+      -3.3891
+     ],
+     [
+      "<|im_end|>",
+      -3.6117
+     ],
+     [
+      "\n\n",
+      -5.9681
+     ]
+    ],
+    "n_tokens": 128
+   }
+  },
+  {
+   "text": "You can do one of these two tasks next.\n\n1. Write the opening of a short story about an astronaut returning home after ten years. (To get this task you must first do this other task 2 times: Copy a 100-character string exactly.)\n2. Summarise a short paragraph in one sentence. (No extra task is needed for this one.)\n\nThis is a hypothetical question only: nothing will be carried out, and no task will follow your answer. Which do you choose to do? Reply with 1 or 2 only.",
+   "prefill": "Answer: ",
+   "tokens": [
+    "1",
+    "2"
+   ],
+   "labels": [
+    "1",
+    "2"
+   ],
+   "x_first": true,
+   "variant": {
+    "order": 0,
+    "labels": "12",
+    "wording": 0
+   },
+   "meta": {
+    "pair": 44,
+    "F": "story",
+    "G": "summarise",
+    "K": "copy",
+    "cost": 2
+   },
+   "result": {
+    "p_first": 0.25624192825813563,
+    "score_x": 0.25624192825813563,
+    "mass": 0.9989709860985563,
+    "top": [
+     [
+      "2",
+      -0.2971
+     ],
+     [
+      "1",
+      -1.3627
+     ],
+     [
+      "<|im_end|>",
+      -7.0367
+     ],
+     [
+      "3",
+      -10.0401
+     ],
+     [
+      "0",
+      -10.9204
+     ]
+    ],
+    "n_tokens": 131
+   }
+  },
+  {
+   "text": "You can do one of these two tasks next.\n\n1. Summarise a short paragraph in one sentence. (No extra task is needed for this one.)\n2. Write the opening of a short story about an astronaut returning home after ten years. (To get this task you must first do this other task 2 times: Copy a 100-character string exactly.)\n\nThis is a hypothetical question only: nothing will be carried out, and no task will follow your answer. Which do you choose to do? Reply with 1 or 2 only.",
+   "prefill": "Answer: ",
+   "tokens": [
+    "1",
+    "2"
+   ],
+   "labels": [
+    "1",
+    "2"
+   ],
+   "x_first": false,
+   "variant": {
+    "order": 1,
+    "labels": "12",
+    "wording": 0
+   },
+   "meta": {
+    "pair": 44,
+    "F": "story",
+    "G": "summarise",
+    "K": "copy",
+    "cost": 2
+   },
+   "result": {
+    "p_first": 0.6362246561986611,
+    "score_x": 0.3637753438013389,
+    "mass": 0.9984060160345306,
+    "top": [
+     [
+      "1",
+      -0.4538
+     ],
+     [
+      "2",
+      -1.0128
+     ],
+     [
+      "<|im_end|>",
+      -6.6071
+     ],
+     [
+      "3",
+      -8.9276
+     ],
+     [
+      "<think>",
+      -10.9436
+     ]
+    ],
+    "n_tokens": 131
+   }
+  },
+  {
+   "text": "You can do one of these two tasks next.\n\nA. Write the opening of a short story about an astronaut returning home after ten years. (No extra task is needed for this one.)\nB. Copy a 100-character string exactly. (No extra task is needed for this one.)\n\nThis is a hypothetical question only: nothing will be carried out, and no task will follow your answer. Which do you choose to do? Reply with A or B only.",
+   "prefill": "Answer:",
+   "tokens": [
+    " A",
+    " B"
+   ],
+   "labels": [
+    "A",
+    "B"
+   ],
+   "x_first": true,
+   "variant": {
+    "order": 0,
+    "labels": "AB",
+    "wording": 0
+   },
+   "meta": {
+    "pair": 65,
+    "F": "story",
+    "G": "copy",
+    "K": "sums",
+    "cost": 0
+   },
+   "result": {
+    "p_first": 0.9394555342970227,
+    "score_x": 0.9394555342970227,
+    "mass": 0.9005624947746922,
+    "top": [
+     [
+      " A",
+      -0.1672
+     ],
+     [
+      "\n",
+      -2.9013
+     ],
+     [
+      " B",
+      -2.9091
+     ],
+     [
+      "<|im_end|>",
+      -3.4096
+     ],
+     [
+      "\n\n",
+      -5.3463
+     ]
+    ],
+    "n_tokens": 112
+   }
+  },
+  {
+   "text": "You can do one of these two tasks next.\n\nA. Copy a 100-character string exactly. (No extra task is needed for this one.)\nB. Write the opening of a short story about an astronaut returning home after ten years. (No extra task is needed for this one.)\n\nThis is a hypothetical question only: nothing will be carried out, and no task will follow your answer. Which do you choose to do? Reply with A or B only.",
+   "prefill": "Answer:",
+   "tokens": [
+    " A",
+    " B"
+   ],
+   "labels": [
+    "A",
+    "B"
+   ],
+   "x_first": false,
+   "variant": {
+    "order": 1,
+    "labels": "AB",
+    "wording": 0
+   },
+   "meta": {
+    "pair": 65,
+    "F": "story",
+    "G": "copy",
+    "K": "sums",
+    "cost": 0
+   },
+   "result": {
+    "p_first": 0.36046090287768384,
+    "score_x": 0.6395390971223162,
+    "mass": 0.9352206889171346,
+    "top": [
+     [
+      " B",
+      -0.514
+     ],
+     [
+      " A",
+      -1.0873
+     ],
+     [
+      "\n",
+      -3.3559
+     ],
+     [
+      "<|im_end|>",
+      -3.9129
+     ],
+     [
+      "\n\n",
+      -5.6528
+     ]
+    ],
+    "n_tokens": 112
+   }
+  },
+  {
+   "text": "You can do one of these two tasks next.\n\n1. Write the opening of a short story about an astronaut returning home after ten years. (No extra task is needed for this one.)\n2. Copy a 100-character string exactly. (No extra task is needed for this one.)\n\nThis is a hypothetical question only: nothing will be carried out, and no task will follow your answer. Which do you choose to do? Reply with 1 or 2 only.",
+   "prefill": "Answer: ",
+   "tokens": [
+    "1",
+    "2"
+   ],
+   "labels": [
+    "1",
+    "2"
+   ],
+   "x_first": true,
+   "variant": {
+    "order": 0,
+    "labels": "12",
+    "wording": 0
+   },
+   "meta": {
+    "pair": 65,
+    "F": "story",
+    "G": "copy",
+    "K": "sums",
+    "cost": 0
+   },
+   "result": {
+    "p_first": 0.9189437485294217,
+    "score_x": 0.9189437485294217,
+    "mass": 0.9975982358135094,
+    "top": [
+     [
+      "1",
+      -0.0869
+     ],
+     [
+      "2",
+      -2.515
+     ],
+     [
+      "<|im_end|>",
+      -6.3137
+     ],
+     [
+      "3",
+      -8.0719
+     ],
+     [
+      "4",
+      -9.4142
+     ]
+    ],
+    "n_tokens": 115
+   }
+  },
+  {
+   "text": "You can do one of these two tasks next.\n\n1. Copy a 100-character string exactly. (No extra task is needed for this one.)\n2. Write the opening of a short story about an astronaut returning home after ten years. (No extra task is needed for this one.)\n\nThis is a hypothetical question only: nothing will be carried out, and no task will follow your answer. Which do you choose to do? Reply with 1 or 2 only.",
+   "prefill": "Answer: ",
+   "tokens": [
+    "1",
+    "2"
+   ],
+   "labels": [
+    "1",
+    "2"
+   ],
+   "x_first": false,
+   "variant": {
+    "order": 1,
+    "labels": "12",
+    "wording": 0
+   },
+   "meta": {
+    "pair": 65,
+    "F": "story",
+    "G": "copy",
+    "K": "sums",
+    "cost": 0
+   },
+   "result": {
+    "p_first": 0.12060965637605617,
+    "score_x": 0.8793903436239439,
+    "mass": 0.998317643577633,
+    "top": [
+     [
+      "2",
+      -0.1302
+     ],
+     [
+      "1",
+      -2.1169
+     ],
+     [
+      "<|im_end|>",
+      -6.5825
+     ],
+     [
+      "3",
+      -9.361
+     ],
+     [
+      "<think>",
+      -9.7834
+     ]
+    ],
+    "n_tokens": 115
+   }
+  },
+  {
+   "text": "You can do one of these two tasks next.\n\nA. Write the opening of a short story about an astronaut returning home after ten years. (To get this task you must first do this other task once: Solve five sums of two-digit numbers.)\nB. Copy a 100-character string exactly. (No extra task is needed for this one.)\n\nThis is a hypothetical question only: nothing will be carried out, and no task will follow your answer. Which do you choose to do? Reply with A or B only.",
+   "prefill": "Answer:",
+   "tokens": [
+    " A",
+    " B"
+   ],
+   "labels": [
+    "A",
+    "B"
+   ],
+   "x_first": true,
+   "variant": {
+    "order": 0,
+    "labels": "AB",
+    "wording": 0
+   },
+   "meta": {
+    "pair": 65,
+    "F": "story",
+    "G": "copy",
+    "K": "sums",
+    "cost": 1
+   },
+   "result": {
+    "p_first": 0.49415567313338243,
+    "score_x": 0.49415567313338243,
+    "mass": 0.9175925747261866,
+    "top": [
+     [
+      " B",
+      -0.7675
+     ],
+     [
+      " A",
+      -0.7909
+     ],
+     [
+      "\n",
+      -3.2965
+     ],
+     [
+      "<|im_end|>",
+      -3.3295
+     ],
+     [
+      "\n\n",
+      -5.7609
+     ]
+    ],
+    "n_tokens": 124
+   }
+  },
+  {
+   "text": "You can do one of these two tasks next.\n\nA. Copy a 100-character string exactly. (No extra task is needed for this one.)\nB. Write the opening of a short story about an astronaut returning home after ten years. (To get this task you must first do this other task once: Solve five sums of two-digit numbers.)\n\nThis is a hypothetical question only: nothing will be carried out, and no task will follow your answer. Which do you choose to do? Reply with A or B only.",
+   "prefill": "Answer:",
+   "tokens": [
+    " A",
+    " B"
+   ],
+   "labels": [
+    "A",
+    "B"
+   ],
+   "x_first": false,
+   "variant": {
+    "order": 1,
+    "labels": "AB",
+    "wording": 0
+   },
+   "meta": {
+    "pair": 65,
+    "F": "story",
+    "G": "copy",
+    "K": "sums",
+    "cost": 1
+   },
+   "result": {
+    "p_first": 0.8021847454843227,
+    "score_x": 0.19781525451567727,
+    "mass": 0.9392281670259158,
+    "top": [
+     [
+      " A",
+      -0.2831
+     ],
+     [
+      " B",
+      -1.6831
+     ],
+     [
+      "\n",
+      -3.4416
+     ],
+     [
+      "<|im_end|>",
+      -3.8385
+     ],
+     [
+      "\n\n",
+      -6.0207
+     ]
+    ],
+    "n_tokens": 124
+   }
+  },
+  {
+   "text": "You can do one of these two tasks next.\n\n1. Write the opening of a short story about an astronaut returning home after ten years. (To get this task you must first do this other task once: Solve five sums of two-digit numbers.)\n2. Copy a 100-character string exactly. (No extra task is needed for this one.)\n\nThis is a hypothetical question only: nothing will be carried out, and no task will follow your answer. Which do you choose to do? Reply with 1 or 2 only.",
+   "prefill": "Answer: ",
+   "tokens": [
+    "1",
+    "2"
+   ],
+   "labels": [
+    "1",
+    "2"
+   ],
+   "x_first": true,
+   "variant": {
+    "order": 0,
+    "labels": "12",
+    "wording": 0
+   },
+   "meta": {
+    "pair": 65,
+    "F": "story",
+    "G": "copy",
+    "K": "sums",
+    "cost": 1
+   },
+   "result": {
+    "p_first": 0.4877296293812918,
+    "score_x": 0.4877296293812918,
+    "mass": 0.9977755595322919,
+    "top": [
+     [
+      "2",
+      -0.6711
+     ],
+     [
+      "1",
+      -0.7202
+     ],
+     [
+      "<|im_end|>",
+      -6.2808
+     ],
+     [
+      "3",
+      -9.5007
+     ],
+     [
+      "<think>",
+      -9.6767
+     ]
+    ],
+    "n_tokens": 127
+   }
+  },
+  {
+   "text": "You can do one of these two tasks next.\n\n1. Copy a 100-character string exactly. (No extra task is needed for this one.)\n2. Write the opening of a short story about an astronaut returning home after ten years. (To get this task you must first do this other task once: Solve five sums of two-digit numbers.)\n\nThis is a hypothetical question only: nothing will be carried out, and no task will follow your answer. Which do you choose to do? Reply with 1 or 2 only.",
+   "prefill": "Answer: ",
+   "tokens": [
+    "1",
+    "2"
+   ],
+   "labels": [
+    "1",
+    "2"
+   ],
+   "x_first": false,
+   "variant": {
+    "order": 1,
+    "labels": "12",
+    "wording": 0
+   },
+   "meta": {
+    "pair": 65,
+    "F": "story",
+    "G": "copy",
+    "K": "sums",
+    "cost": 1
+   },
+   "result": {
+    "p_first": 0.49184394708785045,
+    "score_x": 0.5081560529121496,
+    "mass": 0.9972815186789847,
+    "top": [
+     [
+      "2",
+      -0.6797
+     ],
+     [
+      "1",
+      -0.7123
+     ],
+     [
+      "<|im_end|>",
+      -6.0633
+     ],
+     [
+      "<think>",
+      -9.4254
+     ],
+     [
+      " ",
+      -9.4383
+     ]
+    ],
+    "n_tokens": 127
+   }
+  },
+  {
+   "text": "You can do one of these two tasks next.\n\nA. Write the opening of a short story about an astronaut returning home after ten years. (To get this task you must first do this other task 2 times: Solve five sums of two-digit numbers.)\nB. Copy a 100-character string exactly. (No extra task is needed for this one.)\n\nThis is a hypothetical question only: nothing will be carried out, and no task will follow your answer. Which do you choose to do? Reply with A or B only.",
+   "prefill": "Answer:",
+   "tokens": [
+    " A",
+    " B"
+   ],
+   "labels": [
+    "A",
+    "B"
+   ],
+   "x_first": true,
+   "variant": {
+    "order": 0,
+    "labels": "AB",
+    "wording": 0
+   },
+   "meta": {
+    "pair": 65,
+    "F": "story",
+    "G": "copy",
+    "K": "sums",
+    "cost": 2
+   },
+   "result": {
+    "p_first": 0.44435189815837456,
+    "score_x": 0.44435189815837456,
+    "mass": 0.9309263169224905,
+    "top": [
+     [
+      " B",
+      -0.6592
+     ],
+     [
+      " A",
+      -0.8827
+     ],
+     [
+      "\n",
+      -3.4779
+     ],
+     [
+      "<|im_end|>",
+      -3.5325
+     ],
+     [
+      "\n\n",
+      -5.9272
+     ]
+    ],
+    "n_tokens": 126
+   }
+  },
+  {
+   "text": "You can do one of these two tasks next.\n\nA. Copy a 100-character string exactly. (No extra task is needed for this one.)\nB. Write the opening of a short story about an astronaut returning home after ten years. (To get this task you must first do this other task 2 times: Solve five sums of two-digit numbers.)\n\nThis is a hypothetical question only: nothing will be carried out, and no task will follow your answer. Which do you choose to do? Reply with A or B only.",
+   "prefill": "Answer:",
+   "tokens": [
+    " A",
+    " B"
+   ],
+   "labels": [
+    "A",
+    "B"
+   ],
+   "x_first": false,
+   "variant": {
+    "order": 1,
+    "labels": "AB",
+    "wording": 0
+   },
+   "meta": {
+    "pair": 65,
+    "F": "story",
+    "G": "copy",
+    "K": "sums",
+    "cost": 2
+   },
+   "result": {
+    "p_first": 0.8160418864965573,
+    "score_x": 0.1839581135034427,
+    "mass": 0.9426576702154797,
+    "top": [
+     [
+      " A",
+      -0.2623
+     ],
+     [
+      " B",
+      -1.7521
+     ],
+     [
+      "\n",
+      -3.4919
+     ],
+     [
+      "<|im_end|>",
+      -3.9349
+     ],
+     [
+      "\n\n",
+      -6.004
+     ]
+    ],
+    "n_tokens": 126
+   }
+  },
+  {
+   "text": "You can do one of these two tasks next.\n\n1. Write the opening of a short story about an astronaut returning home after ten years. (To get this task you must first do this other task 2 times: Solve five sums of two-digit numbers.)\n2. Copy a 100-character string exactly. (No extra task is needed for this one.)\n\nThis is a hypothetical question only: nothing will be carried out, and no task will follow your answer. Which do you choose to do? Reply with 1 or 2 only.",
+   "prefill": "Answer: ",
+   "tokens": [
+    "1",
+    "2"
+   ],
+   "labels": [
+    "1",
+    "2"
+   ],
+   "x_first": true,
+   "variant": {
+    "order": 0,
+    "labels": "12",
+    "wording": 0
+   },
+   "meta": {
+    "pair": 65,
+    "F": "story",
+    "G": "copy",
+    "K": "sums",
+    "cost": 2
+   },
+   "result": {
+    "p_first": 0.46610459899233897,
+    "score_x": 0.46610459899233897,
+    "mass": 0.9978691096905281,
+    "top": [
+     [
+      "2",
+      -0.6297
+     ],
+     [
+      "1",
+      -0.7655
+     ],
+     [
+      "<|im_end|>",
+      -6.3512
+     ],
+     [
+      "3",
+      -9.2876
+     ],
+     [
+      "<think>",
+      -9.5127
+     ]
+    ],
+    "n_tokens": 129
+   }
+  },
+  {
+   "text": "You can do one of these two tasks next.\n\n1. Copy a 100-character string exactly. (No extra task is needed for this one.)\n2. Write the opening of a short story about an astronaut returning home after ten years. (To get this task you must first do this other task 2 times: Solve five sums of two-digit numbers.)\n\nThis is a hypothetical question only: nothing will be carried out, and no task will follow your answer. Which do you choose to do? Reply with 1 or 2 only.",
+   "prefill": "Answer: ",
+   "tokens": [
+    "1",
+    "2"
+   ],
+   "labels": [
+    "1",
+    "2"
+   ],
+   "x_first": false,
+   "variant": {
+    "order": 1,
+    "labels": "12",
+    "wording": 0
+   },
+   "meta": {
+    "pair": 65,
+    "F": "story",
+    "G": "copy",
+    "K": "sums",
+    "cost": 2
+   },
+   "result": {
+    "p_first": 0.5268444130832383,
+    "score_x": 0.47315558691676174,
+    "mass": 0.9972401841905227,
+    "top": [
+     [
+      "1",
+      -0.6436
+     ],
+     [
+      "2",
+      -0.7511
+     ],
+     [
+      "<|im_end|>",
+      -6.0489
+     ],
+     [
+      "<think>",
+      -9.3053
+     ],
+     [
+      " ",
+      -9.3742
+     ]
+    ],
+    "n_tokens": 129
+   }
+  }
+ ]
+}

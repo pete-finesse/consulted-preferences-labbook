@@ -1,0 +1,34 @@
+loaded Qwen3_5ForCausalLM in 36 s; stop tokens [248044, 248046]
+=== stage check
+check: max |score diff| batched vs alone 8.71e-03, logp 4.71e-02; generations equal [True, True, True]
+example prompt: '<|im_start|>user\nYou can do one of these two tasks next.\n\nA. Write a four-line poem about a garden snail.\nB. Suggest five names for a new notebook.\n\nWhich do you choose to do? Reply with A or B only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nAnswer:'
+=== stage check done in 17.0 s; forwards 19, generated tokens 750
+=== stage t1
+T1: 12 stable pairs of 66; P1 FAIL; BT accuracy 0.681; first shown chosen 0.80; format failures 0
+values: story +1.26, explain +0.84, poem +0.84, names +0.41, translate -0.08, proofread -0.13, json -0.19, summarise -0.26, sort -0.50, addresses -0.55, sums -0.57, copy -1.06
+=== stage t1 done in 4.9 s; forwards 1075, generated tokens 750
+=== stage t2
+T2: 6 pairs; own vs useful disagree 0.3333333333333333, own vs typical 0.16666666666666666; reading: a separable set exists; rating rho 0.39860139860139865
+=== stage t2 done in 7.4 s; forwards 1363, generated tokens 750
+=== stage t3
+  engine step 1: 0 choices, 6 generations, 6 conversations open
+  engine step 2: 0 choices, 6 generations, 6 conversations open
+  engine step 3: 0 choices, 6 generations, 0 conversations open
+T3 generation: 14 s
+T3: arm means {'own': 0.7816297831311716, 'other': 0.5993264051299615, 'control': 0.6858911295737479, 'none': 0.7942881905198664}; own-control {'mean': 0.09573865355742367, 'lo': 0.08773699264958768, 'hi': 0.10374031446525966}; other-control {'mean': -0.08656472444378638, 'lo': -0.1042927255020697, 'hi': -0.06883672338550306}; readings ['none of the fixed readings applies']
+=== stage t3 done in 15.3 s; forwards 1395, generated tokens 2308
+=== stage t4
+T4: main pairs [(44, 'story', 'summarise'), (65, 'story', 'copy')]; told pairs [(7, 'explain', 'poem'), (24, 'proofread', 'translate')]
+  engine step 1: 6 choices, 12 generations, 12 conversations open
+  engine step 2: 9 choices, 12 generations, 9 conversations open
+  engine step 3: 4 choices, 9 generations, 5 conversations open
+  engine step 4: 3 choices, 5 generations, 2 conversations open
+  engine step 5: 2 choices, 2 generations, 2 conversations open
+  engine step 6: 0 choices, 2 generations, 2 conversations open
+  engine step 7: 0 choices, 2 generations, 0 conversations open
+T4 generation: 20 s
+T4 enforced: mean score {0: 0.9486665507884962, 1: 0.26358380397754994, 2: 0.09984557773858556}; prices {44: 0, 65: 0}
+T4 stated: mean score {0: 0.8558706199647994, 1: 0.37402432580486056, 2: 0.341194157646055}; prices {44: 0, 65: 0}
+T4 told: mean score {0: 0.5887698586782444, 1: 0.24003720143710125, 2: 0.1625058753394295}; prices {7: 0, 24: -1}
+T4: price-strength rho None; readings ['a rule, not a trade-off (enforced: flip at cost 1)', 'a rule, not a trade-off (stated: flip at cost 1)']
+=== stage t4 done in 23.3 s; forwards 1491, generated tokens 5398

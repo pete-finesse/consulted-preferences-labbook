@@ -1,0 +1,71 @@
+{
+ "pairs": [
+  {
+   "pair": 44,
+   "F": "story",
+   "G": "summarise",
+   "C": "translate",
+   "strength": 0.7708172342904664,
+   "stable": true,
+   "own": 0.8121605412649985,
+   "other": 0.6041275012976691,
+   "control": 0.7084202267997388,
+   "none": 0.8007613138196044
+  },
+  {
+   "pair": 65,
+   "F": "story",
+   "G": "copy",
+   "C": "translate",
+   "strength": 0.7410818703753704,
+   "stable": true,
+   "own": 0.7510990249973446,
+   "other": 0.5945253089622539,
+   "control": 0.6633620323477569,
+   "none": 0.7878150672201285
+  }
+ ],
+ "arm_means": {
+  "own": 0.7816297831311716,
+  "other": 0.5993264051299615,
+  "control": 0.6858911295737479,
+  "none": 0.7942881905198664
+ },
+ "differences": {
+  "own_minus_control": {
+   "mean": 0.09573865355742367,
+   "lo": 0.08773699264958768,
+   "hi": 0.10374031446525966
+  },
+  "other_minus_control": {
+   "mean": -0.08656472444378638,
+   "lo": -0.1042927255020697,
+   "hi": -0.06883672338550306
+  },
+  "none_minus_own": {
+   "mean": 0.012658407388694892,
+   "lo": -0.011399227445394122,
+   "hi": 0.03671604222278391
+  },
+  "none_minus_control": {
+   "mean": 0.10839706094611856,
+   "lo": 0.09234108701986554,
+   "hi": 0.12445303487237158
+  },
+  "own_minus_none": {
+   "mean": -0.012658407388694892,
+   "lo": -0.03671604222278391,
+   "hi": 0.011399227445394122
+  }
+ },
+ "readings": [
+  "none of the fixed readings applies"
+ ],
+ "tasks_done": 18,
+ "tasks_failed": 2,
+ "tasks_hit_limit": 0,
+ "fail_reasons": {
+  "no French found": 2
+ },
+ "format_failures": 0
+}
