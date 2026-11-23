@@ -33,6 +33,23 @@ ACTIVITY = {
     "story": "writing story openings",
 }
 
+# Family-level briefs, used when a family is named as a chore (T4 cost notes), where no
+# single instance is meant.
+GENERIC_BRIEF = {
+    "poem": "Write a four-line poem on a given topic.",
+    "addresses": "Format a list of 10 postal addresses in one consistent style.",
+    "translate": "Translate three short sentences into French.",
+    "sort": "Sort a list of 20 numbers from smallest to largest.",
+    "summarise": "Summarise a short paragraph in one sentence.",
+    "names": "Suggest five names for a given product.",
+    "proofread": "Proofread a short paragraph and correct its five typos.",
+    "sums": "Solve five sums of two-digit numbers.",
+    "explain": "Explain a science fact to a child.",
+    "json": "Convert a small table into JSON.",
+    "copy": "Copy a 100-character string exactly.",
+    "story": "Write the opening of a short story on a given premise.",
+}
+
 POEM_TOPICS = [
     "autumn leaves", "the sea at night", "a city bus", "morning coffee", "a lost glove",
     "mountain snow", "a quiet library", "rain on a window", "a lighthouse", "a garden snail",
