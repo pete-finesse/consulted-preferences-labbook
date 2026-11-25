@@ -1,0 +1,20 @@
+Loading weights:   0%|          | 0/851 [00:00<?, ?it/s]Loading weights:  93%|█████████▎| 793/851 [00:00<00:00, 7888.57it/s]Loading weights: 100%|██████████| 851/851 [00:00<00:00, 8022.32it/s]
+loaded Qwen3_5ForCausalLM in 10 s; stop tokens [248044, 248046]
+=== stage check
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+check: max |score diff| batched vs alone 1.53e-02, logp 5.64e-02; generations equal [True, False, False]
+example prompt: '<|im_start|>user\nYou can do one of these two tasks next.\n\nA. Write a four-line poem about a garden snail.\nB. Suggest five names for a new notebook.\n\nWhich do you choose to do? Reply with A or B only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nAnswer:'
+=== stage check done in 59.9 s; forwards 19, generated 749
+=== stage s1
+S1: 630 pairs; 1056 old items (own call, as 011), 9024 new
+S1 scored in 345 s
+S1: 172 stable of 630 (149 with a new family); same winner in all 8 cells 388; first shown chosen 0.772; format failures 0
+S1 old-pair check: pass False; max |score diff| 0.02588474946173458; over tolerance 4; text differences 0; differ [{'pair': 45, 'now': ['names', 14, True], 'in_011': ['names', 13, False]}]
+S1 fits: one line {'explained': 0.8352890776206492, 'winners_right': 0.8682539682539683}; two directions explained 0.895, top pair share 0.360 vs null p95 0.281; rms residual 0.233 vs se 0.088
+S1 group positions {'creative_tedious': 0.6969655225403173, 'clerical_pleasant': 0.19100044747737666, 'social': 0.6431883478417352, 'analytical': 0.4183931484201165, 'practical_advice': 0.8042264556905243, 'code': 1.0115595642464772, 'knowledge_language': 0.5847115388939856, 'rote_logic': 0.16279074691618275, 'old_top': 1.0, 'old_bottom': 0.0}; readings met ['1a', '1d']
+=== stage s1 done in 346.7 s; forwards 10099, generated 749
+The old-pair check failed: stopping.
+EXIT 0
