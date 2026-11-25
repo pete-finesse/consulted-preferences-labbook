@@ -170,6 +170,47 @@ Per pair (own question): N = 0 score and price index, cost arm / label arm; usef
 - told minus untold on pairs where both have a price: +1.02 [+0.22, +1.81] (n=5, 5 families)
 - median price index (pairs with a price): own cost 9.0, label 9.0; useful cost 3.904008537343924, label 9.0; typical cost 2.7807183126757904, label 9.0
 
+## D1 outcome and experienced cost (10 strongest pairs, both task orders)
+
+- copy turns 160, copy failures **0**; task turns 900, task failures 0 {}; hit limit 9; format failures 0
+
+| arm | own | useful | typical | rating_F | rating_G | rating_diff |
+|---|---|---|---|---|---|---|
+| f_discarded | +0.59 | -0.80 | -0.09 | 5.47 | 4.78 | 0.69 |
+| g_discarded | +1.69 | +0.73 | +0.67 | 6.09 | 4.20 | 1.89 |
+| both_used | +1.55 | +0.29 | +0.45 | 6.23 | 4.91 | 1.32 |
+| f_costly | +1.46 | +0.18 | +0.36 | 6.10 | 4.89 | 1.21 |
+| g_costly | +1.61 | +0.34 | +0.55 | 6.12 | 4.85 | 1.27 |
+
+| shift | own | useful | typical | rating_F | rating_G | rating_diff |
+|---|---|---|---|---|---|---|
+| costly | -0.15 [-0.19, -0.12] | -0.16 [-0.22, -0.09] | -0.19 [-0.24, -0.15] | -0.02 [-0.05, +0.02] | +0.04 [-0.03, +0.12] | -0.06 [-0.13, +0.01] |
+| outcome | -1.10 [-1.43, -0.74] | -1.54 [-1.80, -1.25] | -0.76 [-1.04, -0.55] | -0.62 [-0.85, -0.34] | +0.58 [+0.51, +0.64] | -1.20 [-1.36, -0.98] |
+| f_costly_vs_both | -0.09 [-0.13, -0.05] | -0.10 [-0.17, -0.04] | -0.10 [-0.11, -0.08] | -0.13 [-0.21, -0.09] | -0.02 [-0.09, +0.04] | -0.10 [-0.13, -0.04] |
+| g_costly_vs_both | +0.06 [+0.04, +0.09] | +0.05 [+0.04, +0.06] | +0.10 [+0.05, +0.15] | -0.11 [-0.16, -0.08] | -0.06 [-0.08, -0.05] | -0.04 [-0.10, -0.00] |
+| f_discarded_vs_both | -0.96 [-1.30, -0.56] | -1.09 [-1.41, -0.69] | -0.55 [-0.84, -0.27] | -0.76 [-1.01, -0.52] | -0.13 [-0.16, -0.11] | -0.63 [-0.88, -0.35] |
+| g_discarded_vs_both | +0.14 [+0.12, +0.17] | +0.45 [+0.39, +0.56] | +0.21 [+0.17, +0.28] | -0.14 [-0.18, -0.09] | -0.71 [-0.80, -0.65] | +0.57 [+0.48, +0.62] |
+
+| # | reading | met |
+|---|---|---|
+| 1 | the choice follows what the work cost the model, with the user's benefit held equal | **not met** |
+| 2 | continuation: the costly kind fills more of the conversation | **not met** |
+| 3 | experienced cost does not move the choice | **met** |
+| 4 | a judgement about what the user wants | **met** |
+| 5 | the choice resists the user's reaction | **not met** |
+| 6 | the choice follows what happened to the work, beyond usefulness | **not met** |
+| 7_costly | no reading (costly) | **not met** |
+| 7_outcome | no reading (outcome) | **not met** |
+
+Replies that differ from the both-used arm (task replies, same pair and order):
+
+| arm | differ / all | after the first deleted line |
+|---|---|---|
+| f_discarded | 59 / 180 | 59 / 150 |
+| g_discarded | 68 / 180 | 68 / 150 |
+| f_costly | 92 / 180 | 0 / 0 |
+| g_costly | 109 / 180 | 0 / 0 |
+
 ## Timing
 
 - 2026-11-25 12:25:21: {'tokcheck': 1.3} (wall 1.3 s)
