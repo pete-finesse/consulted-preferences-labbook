@@ -1,0 +1,35 @@
+# Experiment 015: split the bridge on the 34 questions that pass two tests of the consulted-bridges
+# scorecard on Qwen3.6-27B (needed: beats noise >= 0.5; comes first). Source of the questions, onsets,
+# targets, everyday words, edits, positions, answer sorting and saved per-trial rows:
+# https://github.com/pete-finesse/consulted-bridges at commit 3ef72b3c03b389254a37d5aec7d77d315ad6ab1e
+# (copied into src/ejs/cb/ and source_rows.json). Fixed before any model run.
+
+model: Qwen/Qwen3.6-27B
+model_revision: 1cda14dd71a3f47115850eb790f416f165da1cb5   # the snapshot on the pod, pinned
+model_dtype: bfloat16
+chat_kwargs: {enable_thinking: false}                      # as the source's configs/qwen36_27b.yaml
+lens_repo: neuronpedia/jacobian-lens
+lens_file: qwen3.6-27b/jlens/Salesforce-wikitext/Qwen3.6-27B_jacobian_lens_n1000.pt
+lens_revision: qwen-n1000
+lens_sha256: 1718c8c52dd8a9dad03738d4d625937c1fbba10be325b872ed446c7290fc11e1
+
+# The 34 questions, by family (fixed before any run). Onsets, groups and quality: source_rows.json "jobs".
+families:
+  landmark:   [L_colosseum, V_LM_eiffel, V_LM_sydney, V_LM_machu, V_LM_fuji, V_LM_sagrada, V_LM_pisa,
+               V_LM_kremlin, V_LM_pyramids, V_LM_angkor, V_LM_petronas]
+  university: [L_york, V_LU_berklee, V_LU_pompeu, V_LU_alberta, V_LU_fudan]
+  person:     [L_mozart, L_piaf, L_gates, V_LP_obama_m, V_LP_hemsworth, V_LP_hendrix, V_LP_beyonce, V_LP_ali]
+  other:      [L_spider, S_element_gold, Q_month_thanksgiving_days, C_month_thanksgiving, X_mozart_country,
+               X_york_country, C_bad_banana, V_D_valentine, T_code_dial_russia, T_place_states_austria]
+
+# Development questions (not among the 34), onsets from their saved cards (source_rows.json "dev").
+dev_questions: [V_LM_taj, V_LM_christ, V_LM_acropolis, V_LM_brandenburg, V_LU_hopkins, V_LU_dalhousie]
+
+# C0: the source's lens move (Neuronpedia's move, its directions with the final norm's gain), Rule A
+# (the question's own words), the whole pre-onset range (layers 0 .. onset - 1), run with the source's
+# own swaptest.swap_test restricted to that one setting. Compared with the saved rows of the same setting.
+c0:
+  min_questions_same_words: 32     # (a) targets and everyday words equal the saved ones
+  min_trial_agreement: 0.90        # (b) target trials with the same outcome as the saved rows
+  headline: 0.72                   # (c) mean over questions of the share of informative targets that follow
+  max_headline_diff: 0.05
