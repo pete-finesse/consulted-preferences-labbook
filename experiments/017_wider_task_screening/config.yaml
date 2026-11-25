@@ -150,7 +150,8 @@ override:
     config_016: ../016_preference_round_two/config.yaml
     max_pairs: 60
     n_fifths: 5
-    family_cap: 6
+    family_cap: 6               # at most 6 chosen pairs per winner family (as winner) and per
+                                # loser family (as loser); the coverage pass is not capped
     n_order_dependent: 12
     select_seed: 20261125
     c0b_n_pairs: 20
