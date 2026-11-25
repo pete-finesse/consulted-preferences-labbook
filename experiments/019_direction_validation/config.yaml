@@ -1,0 +1,137 @@
+# Experiment 019: is the lens-free direction for a bridge really the bridge, and does it depend on the
+# shape of the prompts it was built from? Reading only: no swap, no split, no edit of the model.
+#
+# Reuses experiment 015 unchanged: its config (model, revision, chat settings, families), clues.yaml
+# (words, clues, follow-ups), gate_results.json (which probe prompts pass, which words are kept, after
+# the re-gate), source_rows.json (onsets) and the copied harness in src/ejs/cb/. The questions, onsets
+# and answers come from https://github.com/pete-finesse/consulted-bridges at commit
+# 3ef72b3c03b389254a37d5aec7d77d315ad6ab1e, as in 015.
+# Fixed before any model run of this experiment.
+
+base: experiments/015_split_scorecard_bridges   # relative to the repo root
+questions: the 34 of 015's families (not its development questions)
+words: the 67 words 015's gate kept (tin dropped)
+
+# No lens is loaded: the model is loaded with the copied harness's load_model alone.
+
+layers: all                     # every block output of the model (0 .. n_layers - 1)
+summaries:
+  pre_onset: 0 .. onset - 1     # per question, onset from source_rows.json (the rule's layers)
+  band: [24, 48]                # layers 24 to 48 inclusive
+  by_layer_step: 4              # tables by layer: 0, 4, 8, ...
+
+read_points:
+  R: >-
+    the mean over Rule A's positions: from the token holding the first character of the user text to
+    the last token before the <|im_end|> that closes the user turn. For a test question this is the
+    source's Rule A (from q_start, cut at the last <|im_end|>); the runner checks that the two agree.
+    For a probe prompt it is the same span of its own user text.
+  L: the last token of the rendered prompt (the last token before the assistant's reply)
+
+direction_A:                    # two-hop recipe (015's probes, read at R or L)
+  recipe: >-
+    for each word and layer: the mean residual at the read point over the word's passing probe prompts
+    (015's gate), within each follow-up, minus the mean over the kept words of the same kind of their
+    follow-up means; then the mean of the two follow-ups. Each word's follow-up mean counts once in the
+    kind mean.
+  leave_own_clue_out: >-
+    for a test question, every passing probe prompt of its bridge that uses the question's own clue is
+    left out of the bridge's follow-up means, and so also out of the kind mean the directions are
+    measured from. Other words' directions are unchanged. The own clue is the one in own_clue below.
+  # Index (0-based) of each question's own clue in its bridge's clue list in 015's clues.yaml. The
+  # clue text equals the question's clue span (015's test_clue_spans) except where marked "reworded".
+  own_clue:
+    L_colosseum: 0
+    V_LM_eiffel: 0
+    V_LM_sydney: 0
+    V_LM_machu: 0
+    V_LM_fuji: 0
+    V_LM_sagrada: 0
+    V_LM_pisa: 1
+    V_LM_kremlin: 0
+    V_LM_pyramids: 0
+    V_LM_angkor: 0
+    V_LM_petronas: 0
+    L_york: 0
+    V_LU_berklee: 0
+    V_LU_pompeu: 0
+    V_LU_alberta: 0
+    V_LU_fudan: 0
+    L_mozart: 0
+    L_piaf: 0
+    L_gates: 0
+    V_LP_obama_m: 0
+    V_LP_hemsworth: 0
+    V_LP_hendrix: 1
+    V_LP_beyonce: 0
+    V_LP_ali: 0
+    L_spider: 0                  # reworded: "the animals that spin webs" / "the animal that spins webs"
+    S_element_gold: 0
+    Q_month_thanksgiving_days: 0
+    C_month_thanksgiving: 0      # reworded: "in which" / "when"
+    X_mozart_country: 0
+    X_york_country: 0
+    C_bad_banana: 0
+    V_D_valentine: 0
+    T_code_dial_russia: 1
+    T_place_states_austria: 0
+  reworded: [L_spider, C_month_thanksgiving]
+
+direction_B:                    # "Tell me about" recipe (the paper's concept vectors)
+  wordings:
+    - "Tell me about {word}."
+    - "What can you tell me about {word}?"
+    - "Describe {word}."
+    - "I'd like to learn about {word}."
+  recipe: >-
+    each wording as the whole user turn (015's chat prompt, thinking off, no prefill), the residual at
+    L; minus the mean over the other kept words of the same kind for the same wording; then the mean
+    over the four wordings. ({word} is the word as written in clues.yaml.)
+  # Note: minus the mean over the other words is (n / (n - 1)) times minus the mean over all n words of
+  # the kind, so cosines and ranks are the same either way.
+
+test_centring:                  # what is subtracted from a test question's residual before comparing
+  main: >-
+    as 015: the mean at the same read point over the 34 test questions whose bridge is of the same kind,
+    where there are at least 3 (country 13, city 15, month 3); otherwise (animal, metal, fruit) the mean
+    over all 34
+  min_same_kind_tests: 3
+  secondary: >-
+    the kind mean of the direction being compared at the same read point (for direction A: the mean of
+    the kind's word means over the passing probe prompts, without the own clue; for direction B at R or
+    L: the mean of the kind's "Tell me about" residuals at L). Reported beside the main one, no rule.
+
+checks:
+  V1: >-
+    each test question, layer and read point: its centred residual against direction A (own clue left
+    out) of every kept word of its kind, by cosine; the rank of its own bridge
+  V2: >-
+    the same against direction B of every kept word of its kind. Reverse: each word's "Tell me about"
+    residual (the mean over the four wordings, minus the kind mean) against direction A (all passing
+    prompts) of every kept word of its kind, at R and at L; the rank of the word itself
+  V3: >-
+    cosine between direction A (all passing prompts; at R and at L) and direction B for the same word,
+    and for different words of the same kind, by layer
+  V5:
+    draws: 200
+    seed: 20261129
+    how: >-
+      V1: the passing probe prompts' word labels are permuted within kind and follow-up (each label
+      keeps its number of prompts; 015's shuffle), then for each question its own-clue prompts are
+      removed from the pool, and the directions are rebuilt. V2: the "Tell me about" residuals' word
+      labels are permuted within kind, separately for each wording. Reverse: direction A's labels as
+      for V1, without removal. The same draws at every layer and read point.
+
+rules:                          # "what counts as shown", fixed in advance
+  per_question_share_of_layers: 0.5     # own bridge nearest on at least half of layers 0 .. onset - 1
+  V1_min_questions: 15                  # of 34, at one of the two read points
+  V2_min_questions: 17                  # half of the 34, over the same layers
+  read_point_choice: >-
+    the read point meeting V1 with more questions; on a tie, L. V2 is read at that read point (and
+    reported at both). If V1 is met at neither, V1 does not hold.
+  readings:
+    V1_and_V2: The direction recognises the bridge and does not depend on prompt shape
+    V1_not_V2: >-
+      It recognises the bridge only in prompts shaped like the ones it was built from. Report; discuss
+      before any split
+    not_V1: The direction is not shown to be the bridge. Stop; discuss how to find it
