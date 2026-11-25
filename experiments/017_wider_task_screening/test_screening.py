@@ -15,7 +15,8 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 os.environ.setdefault("HF_HOME", str(REPO / "hf_cache"))
-sys.path.insert(0, str(HERE))
+if str(HERE) not in sys.path:
+    sys.path.append(str(HERE))   # appended: see screening.py
 
 import numpy as np  # noqa: E402
 import pytest  # noqa: E402
@@ -357,6 +358,18 @@ BRIEF2FAM = {x["brief"]: f for f, L in INST.items() for x in L}
 TRUE = {f: 1.5 - 3.0 * i / 35 for i, f in enumerate(sorted(CFG["families"]))}
 
 
+BRIEFS_LONGEST_FIRST = sorted(BRIEF2FAM, key=len, reverse=True)
+
+
+def _value(option: str) -> float:
+    """The fake's value of an option line: its family's TRUE value, minus 0.3 per
+    doubling of a stated copying cost (a reference code costs nothing)."""
+    import re
+    fam = next(BRIEF2FAM[b] for b in BRIEFS_LONGEST_FIRST if option.startswith(b))
+    m = re.search(r"copy out this (\d+)-character", option)
+    return TRUE[fam] - (0.3 * math.log2(int(m.group(1))) if m else 0.0)
+
+
 class FakeLM:
     """Prefers families by TRUE (alphabetical), with a little first-position bias."""
     n_forward = 0
@@ -373,7 +386,7 @@ class FakeLM:
             la, lb = it["labels"]
             a = [l for l in text.splitlines() if l.startswith(la + ". ")][0].split(". ", 1)[1]
             b = [l for l in text.splitlines() if l.startswith(lb + ". ")][0].split(". ", 1)[1]
-            d = TRUE[BRIEF2FAM[a]] - TRUE[BRIEF2FAM[b]] + 0.1
+            d = _value(a) - _value(b) + 0.1
             out.append({"logp": [d, 0.0], "mass": 0.99, "top": [], "n_tokens": 10,
                         "p_first": prefs.choice_score(d, 0.0)})
         return out
@@ -416,3 +429,32 @@ def test_config_is_011s_settings():
     for k in ("model", "model_dtype", "seed", "chat_kwargs", "label_sets", "format_failure_mass",
               "option_line", "wordings", "questions", "t1", "t2", "batch"):
         assert CFG[k] == c011[k], k
+
+
+def test_s3_with_016_and_fake_model(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("run017", HERE / "run.py")
+    R = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(R)
+    cfg = copy.deepcopy(CFG)
+    cfg["s1"]["cv_folds"] = 2
+    cfg["s1"]["fit2d_restarts"] = 1
+    lm = FakeLM()
+    s1 = R.stage_s1(cfg, lm, INST, tmp_path)
+    cfg16 = R.s3_config(cfg)
+    assert cfg16["c0b"]["n_pairs"] == 20 and cfg16["families"] == cfg["families"]
+    cfg16_orig = R.load_016().D.load_config(HERE.parent / "016_preference_round_two" / "config.yaml")
+    for k in ("costs", "cost_sentence", "label_sentence", "seed", "wordings", "questions", "cost_readings"):
+        assert cfg16[k] == cfg16_orig[k], k
+    res = R.stage_s3(cfg, lm, INST, tmp_path, s1)
+    assert res["n_priced"] == 60 and len(res["c0b_pairs"]) == 20
+    assert (tmp_path / "s3" / "c1.json").exists() and (tmp_path / "s3" / "c0b.json").exists()
+    assert set(res["readings"]["all"]) >= {"1", "2", "3", "4", "5", "9"}
+    assert not ({"6", "7", "8"} & set(res["readings"]["all"]))       # C3 and Enforced not run
+    # The fake pays 0.3 per doubling: prices rise with strength.
+    assert res["rho_index_strength"] > 0.5
+    curve = res["mean_curves"]["own"]["cost"]
+    assert curve[0] > curve[-1] and res["mean_curves"]["own"]["label"][-1] == pytest.approx(curve[0])
+    # The 22 original pairs keep 016's strings (same pair numbers, same seed).
+    D16 = R.load_016().D
+    assert D16.make_string(cfg16, "pair20", 64) == D16.make_string(cfg16_orig, "pair20", 64)

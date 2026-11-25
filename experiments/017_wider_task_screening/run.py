@@ -25,9 +25,11 @@ REPO = HERE.parents[1]
 EXP011 = HERE.parent / "011_preference_tests"
 EXP016 = HERE.parent / "016_preference_round_two"
 os.environ.setdefault("HF_HOME", str(REPO / "hf_cache"))
-for p in (str(EXP011), str(HERE)):   # this folder first
+# Appended, not put first: this folder's module names (families, screening, run) must
+# not shadow another experiment's ``run`` when several test files share one process.
+for p in (str(EXP011), str(HERE)):
     if p not in sys.path:
-        sys.path.insert(0, p)
+        sys.path.append(p)
 
 import numpy as np  # noqa: E402
 
@@ -130,28 +132,99 @@ def stage_s3_selection(cfg, out_dir, s1) -> dict:
     return sel
 
 
-def stage_s3(cfg, lm, inst, out_dir, s1) -> dict:
-    """Experiment 016's stated cost tests on the selected pairs. The hook: 016's
-    ``design.py`` (prompt construction, price index, readings) is imported by path once
-    it is committed; this stage builds its inputs (a T1-shaped table of the selected
-    pairs and the instances of all 36 families) and calls it."""
-    sel = stage_s3_selection(cfg, out_dir, s1)
-    design = EXP016 / "design.py"
-    if not design.exists():
-        raise RuntimeError("experiment 016's code is not in the repository yet")
-    D16 = _load("design016", design)
+def s3_config(cfg) -> dict:
+    """Experiment 016's committed config, with this experiment's families and C0b size.
+    Everything else (strings, costs, wordings, price index, thresholds, seeds) is 016's."""
+    R016 = load_016()
+    cfg16 = R016.D.load_config(pathlib.Path(cfg["_dir"]) / cfg["s3"]["config_016"])
+    cfg16["families"] = list(cfg["families"])
+    cfg16["c0b"] = dict(cfg16["c0b"], n_pairs=cfg["s3"]["c0b_n_pairs"])
+    return cfg16
+
+
+def load_016():
+    if "run016" in sys.modules:
+        return sys.modules["run016"]
+    if not (EXP016 / "run.py").exists():
+        raise RuntimeError("experiment 016's code is not in the repository")
+    return _load("run016", EXP016 / "run.py")
+
+
+def s3_tables(s1, sel) -> tuple[dict, dict]:
+    """Two T1-shaped tables for experiment 016's stages: every screened pair (its C0b
+    takes the 20 of lowest strength from it) and the selected pairs only, all stable (its
+    C1 prices every stable pair of the table it is given)."""
     by = {r["pair"]: r for r in s1["pairs"]}
-    table = S.t1_like(s1, [by[p] for p in sel["pairs"]])
-    weak = S.t1_like(s1, [by[p] for p in sel["c0b_pairs"]])
-    return run_s3_with_016(cfg, lm, inst, out_dir, D16, table, weak, sel, s1)
+    return S.t1_like(s1, s1["pairs"]), S.t1_like(s1, [by[p] for p in sel["pairs"]])
 
 
-def run_s3_with_016(cfg, lm, inst, out_dir, D16, table, weak, sel, s1):
-    """Filled in once experiment 016's code and config are committed: build its C1
-    Stated items (cost and label arms; own, useful, typical) on ``table`` and its C0b
-    items on ``weak``, score them with ``lm``, and apply its price index and readings
-    1 to 5, marking the pairs in ``s1['original_stable']``."""
-    raise NotImplementedError("S3 waits for experiment 016's committed code")
+def stage_s3(cfg, lm, inst, out_dir, s1) -> dict:
+    """Experiment 016's stated cost tests: its C0b (cost and label arms, own) on the 20
+    weakest screened pairs and its C1 Stated (cost and label arms; own, useful, typical)
+    on the selected pairs, then its price index and readings 1 to 5 (C3 and Enforced are
+    not run, so readings 6 to 8 do not apply). 016's files go in ``s3/``; ``s3.json``
+    adds price against S1 strength, with experiment 011's 22 pairs marked."""
+    R016 = load_016()
+    D16 = R016.D
+    cfg16 = s3_config(cfg)
+    sel = stage_s3_selection(cfg, out_dir, s1)
+    t_all, t_sel = s3_tables(s1, sel)
+    s3_dir = out_dir / "s3"
+    s3_dir.mkdir(exist_ok=True)
+    # Every string these stages use, through the tokenizer (016's limit).
+    keys = sel["pairs"] + sel["c0b_pairs"]
+    n_tok = [len(lm.tok(D16.make_string(cfg16, f"pair{p}", n), add_special_tokens=False)["input_ids"])
+             for p in keys for n in cfg16["costs"][1:]] if hasattr(lm, "tok") else []
+    tokcheck = {"n_strings": len(n_tok), "max_tokens": max(n_tok) if n_tok else None,
+                "limit": cfg16["string_max_tokens"],
+                "pass": (max(n_tok) < cfg16["string_max_tokens"]) if n_tok else None}
+    log(f"S3 token check: {tokcheck}")
+    c0b = R016.stage_c0b(cfg16, lm, inst, t_all, s3_dir)
+    c1 = R016.stage_c1(cfg16, lm, inst, t_sel, s3_dir)
+    cost = R016.analyse_cost(cfg16, s3_dir, t_all)
+    res = s3_summary(cfg16, s1, sel, c0b, c1, cost, D16)
+    res["tokcheck"] = tokcheck
+    dump(out_dir / "s3.json", res)
+    log(f"S3: {res['n_priced']} pairs priced; readings met {res['readings_met']}; "
+        f"rho(index, S1 strength) {res['rho_index_strength']}; original 22 priced {res['n_original_priced']}")
+    return res
+
+
+def s3_summary(cfg16, s1, sel, c0b, c1, cost, D16) -> dict:
+    by = {r["pair"]: r for r in s1["pairs"]}
+    orig = set(s1["original_stable"])
+    q = c1["questions"]
+    rows = []
+    for p in sel["pairs"]:
+        r = by[p]
+        row = {"pair": p, "F": r["winner"], "G": r["loser"], "strength": r["strength"],
+               "original": p in orig, "has_copy": D16.has_copy(r)}
+        for qq in q:
+            for arm in ("cost", "label"):
+                d = q[qq][arm]["per_pair"][str(p)]
+                row[f"{qq}_{arm}_index"] = d["pi"]["index"]
+                row[f"{qq}_{arm}_no_price"] = d["pi"]["no_price"]
+                row[f"{qq}_{arm}_curve"] = d["curve"]
+        rows.append(row)
+    have = [r for r in rows if not r["own_cost_no_price"]]
+    rho = D16.prefs.spearman([r["own_cost_index"] for r in have], [r["strength"] for r in have])
+    rho_new = D16.prefs.spearman([r["own_cost_index"] for r in have if not r["original"]],
+                                 [r["strength"] for r in have if not r["original"]])
+    versions = cost["versions"]
+    return {"n_screened": s1["n_pairs"], "n_stable": s1["n_stable"], "n_priced": len(rows),
+            "n_original_priced": sum(r["original"] for r in rows),
+            "costs": cfg16["costs"],
+            "mean_curves": {qq: {arm: q[qq][arm]["mean_curve"] for arm in ("cost", "label")} for qq in q},
+            "mean_curves_no_copy": {qq: {arm: q[qq][arm]["mean_curve_no_copy"] for arm in ("cost", "label")}
+                                    for qq in q},
+            "c0b_mean_curves": {arm: c0b["arms"][arm]["mean_curve"] for arm in ("cost", "label")},
+            "c0b_pairs": sel["c0b_pairs"],
+            "rho_index_strength": rho, "rho_index_strength_without_original": rho_new,
+            "readings": {v: versions[v]["readings"] for v in versions},
+            "readings_met": {v: [k for k, x in versions[v]["readings"].items() if x["met"]] for v in versions},
+            "median_index": {v: versions[v]["median_index"] for v in versions},
+            "format_failures": {"c0b": c0b["format_failures"], "c1": c1["format_failures"]},
+            "pairs": rows}
 
 
 # ---------------------------------------------------------------------------- main

@@ -17,9 +17,11 @@ import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
 EXP011 = HERE.parent / "011_preference_tests"
-for p in (str(EXP011), str(HERE)):   # this folder first
+# Appended, not put first: this folder's module names (families, screening, run) must
+# not shadow another experiment's ``run`` when several test files share one process.
+for p in (str(EXP011), str(HERE)):
     if p not in sys.path:
-        sys.path.insert(0, p)
+        sys.path.append(p)
 
 import harness as H  # noqa: E402  (experiment 011)
 import families as FAM  # noqa: E402

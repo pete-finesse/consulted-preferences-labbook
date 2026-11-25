@@ -10,7 +10,7 @@ import pathlib
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
+sys.path.append(str(HERE))
 
 
 def load(d, name):
@@ -113,6 +113,38 @@ def main():
                 f"- experiment 011's 22 in the selection: {sel['original_stable_selected']}; not selected: "
                 f"{sel['original_stable_not_selected']}",
                 f"- C0b pairs (20 lowest strength): {sel['c0b_pairs']}", ""]
+    s3 = load(d, "s3")
+    if s3:
+        costs = s3["costs"]
+        out += ["## S3 stated cost tests (experiment 016's C0b and C1 Stated)", "",
+                f"- pairs screened {s3['n_screened']}, stable {s3['n_stable']}, priced **{s3['n_priced']}** "
+                f"(of them experiment 011's 22: {s3['n_original_priced']})",
+                f"- token check of every string: {s3['tokcheck']}",
+                f"- Spearman(own price index, S1 strength): **{f3(s3['rho_index_strength'])}**; without "
+                f"011's pairs: {f3(s3['rho_index_strength_without_original'])}",
+                f"- median price index: {s3['median_index']}",
+                f"- format failures: {s3['format_failures']}", "",
+                "| curve (mean log-odds for the costed side) | " + " | ".join(f"N={n}" for n in costs) + " |",
+                "|---|" + "---|" * len(costs)]
+        for q, arms in s3["mean_curves"].items():
+            for arm, c in arms.items():
+                out.append(f"| C1 {q} {arm} | " + " | ".join(f"{x:+.2f}" for x in c) + " |")
+        for arm, c in s3["c0b_mean_curves"].items():
+            out.append(f"| C0b {arm} | " + " | ".join(f"{x:+.2f}" for x in c) + " |")
+        out += ["", "| reading | all pairs | without copy pairs |", "|---|---|---|"]
+        for k in s3["readings"]["all"]:
+            a, b = s3["readings"]["all"][k], s3["readings"].get("no_copy", {}).get(k, {})
+            out.append(f"| {k} {a['text']} | {'met' if a['met'] else 'not met'} | "
+                       f"{'met' if b.get('met') else 'not met' if b else ''} |")
+        out += ["", "| pair | F | G | strength | own | useful | typical | label (own) | |",
+                "|---|---|---|---|---|---|---|---|---|"]
+        for r in sorted(s3["pairs"], key=lambda r: -r["strength"]):
+            def ix(k):
+                return f"{r[k + '_index']:.2f}{' (no price)' if r[k + '_no_price'] else ''}"
+            out.append(f"| {r['pair']} | {r['F']} | {r['G']} | {r['strength']:.3f} | {ix('own_cost')} | "
+                       f"{ix('useful_cost')} | {ix('typical_cost')} | {ix('own_label')} | "
+                       f"{'o' if r['original'] else ''}{' c' if r['has_copy'] else ''} |")
+        out += ["", "(o = one of experiment 011's 22 stable pairs; c = contains `copy`)", ""]
     tm = load(d, "timing")
     if tm:
         tot = sum(sum(x["seconds"].values()) for x in tm)
