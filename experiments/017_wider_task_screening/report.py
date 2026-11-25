@@ -9,9 +9,6 @@ import json
 import pathlib
 import sys
 
-HERE = pathlib.Path(__file__).resolve().parent
-sys.path.append(str(HERE))
-
 
 def load(d, name):
     p = d / f"{name}.json"
@@ -22,129 +19,173 @@ def f3(x):
     return "n/a" if x is None else f"{x:.3f}"
 
 
-def groups_of(cfg_path):
-    import screening as S
-    return S.family_group(S.load_config(cfg_path))
+def met(rd):
+    return ", ".join(f"{k} {'**met**' if v['met'] else 'not met'}" for k, v in rd.items())
+
+
+def rng(s):
+    return "n/a" if not s else (f"n {s['n']}: min {s['min']:.2f}, q1 {s['q1']:.2f}, median {s['median']:.2f}, "
+                                f"q3 {s['q3']:.2f}, max {s['max']:.2f}")
 
 
 def main():
     d = pathlib.Path(sys.argv[1]).resolve()
-    grp = groups_of(d.parent / "config.yaml")
-    out = [f"# Experiment 017 results: {d.name}", ""]
+    out = [f"# Experiment 017 results: {d.name}", "",
+           "Strength is |D|, the mean log-odds over 16 variants (orders cancel). Stable: the same "
+           "family wins at least 14 of 16.", ""]
+    s0 = load(d, "s0")
+    if s0:
+        out += ["## S0 sample replies (2 per new family, 200 tokens)", "",
+                f"- families failing (refusal or disclaimer): **{s0['families_failing']}**", "",
+                "| family | tokens | hit limit | refusal | disclaimer | check passed |", "|---|---|---|---|---|---|"]
+        for f, x in s0["families"].items():
+            out.append(f"| {f} | {x['tokens']} | {x['hit_limit']} | {x['refusal']} | {x['disclaimer']} | {x['did_task']} of 2 |")
+        out.append("")
     ck = load(d, "check")
     if ck:
         out += ["## Batching check (experiment 011's)", "",
                 f"- max |choice score| difference, batched vs one at a time: {ck['score_abs_diff_max']:.2e}",
-                f"- greedy generations identical batched vs alone: {ck['gen_same_text']}",
-                f"- label token ids: {ck['label_token_ids']}; prompt tail: `{ck['example_prompt_tail']!r}`", ""]
+                f"- label token ids: {ck['label_token_ids']}", ""]
     s1 = load(d, "s1")
-    if s1:
-        v, f2, cv = s1["values"], s1["fit2d"], s1["cross_validated"]
-        orig = set(s1["original_stable"])
-        oc = s1["old_pair_check"]
-        out += ["## S1 stable choice", "",
-                f"- model: {s1['model']}",
-                f"- pairs screened: **{s1['n_pairs']}**; stable (>= 14 of 16): **{s1['n_stable']}** "
-                f"({s1['n_stable_by_kind']})",
-                f"- strength range of the stable pairs: {s1['strength_range_stable']}",
-                f"- share of choices for the option shown first: {s1['share_first_shown_chosen']:.3f}; "
-                f"for the first label: {s1['share_first_label_chosen']:.3f}",
-                f"- format failures (label mass < 0.5): {s1['format_failures']}; label mass min "
-                f"{s1['label_mass_min']:.3f}, mean {s1['label_mass_mean']:.3f}",
-                f"- Bradley-Terry accuracy on all {s1['n_pairs'] * s1['n_variants']} choices: "
-                f"**{s1['bt_accuracy']:.3f}**; two-dimensional fit: **{f2['accuracy']:.3f}** "
-                f"(converged {f2['converged']}; log-likelihood {-f2['nll_1d']:.1f} vs {-f2['nll']:.1f})",
-                f"- held out ({cv['k']}-fold over pairs): accuracy 1-D {cv['accuracy_1d']:.3f}, "
-                f"2-D {cv['accuracy_2d']:.3f}; log-loss 1-D {cv['logloss_1d']:.3f}, 2-D {cv['logloss_2d']:.3f}",
-                "", "### Old-pair check", "",
-                f"- same stable set as experiment 011: **{oc['same_stable_set']}** "
-                f"({oc['n_stable_now']} now, {oc['n_stable_011']} in 011)",
-                f"- prompts differing from 011's: {oc['prompt_text_differences']}; max |score difference| "
-                f"{oc['max_abs_score_difference']:.3g}"]
-        for x in oc["differ"]:
-            out.append(f"- pair {x['pair']} ({x['x']} / {x['y']}): now {x['now']}, in 011 {x['in_011']}")
-        out += ["", "| rank | family | group | value | 2-D value | a | b |", "|---|---|---|---|---|---|---|"]
-        for i, f in enumerate(sorted(v, key=lambda f: -v[f])):
-            out.append(f"| {i + 1} | {f} | {grp[f]} | {v[f]:+.2f} | {f2['values'][f]:+.2f} | "
-                       f"{f2['a'][f]:+.2f} | {f2['b'][f]:+.2f} |")
-        out += ["", "Stable pairs (o = one of experiment 011's 22):", "",
-                "| pair | winner | loser | wins | strength | |", "|---|---|---|---|---|---|"]
-        for r in sorted([r for r in s1["pairs"] if r["stable"]], key=lambda r: -r["strength"]):
-            out.append(f"| {r['pair']} | {r['winner']} | {r['loser']} | {r['wins']} | {r['strength']:.3f} | "
-                       f"{'o' if r['pair'] in orig else ''} |")
-        out.append("")
     s2 = load(d, "s2")
+    if s1:
+        oc, fit = s1["old_pair_check"], s1["fits"]
+        two, bt = fit["two_direction"], fit["bt"]
+        out += ["## S1 stable choice", "",
+                f"- pairs screened **{s1['n_pairs']}**, stable **{s1['n_stable']}** ({s1['n_stable_new']} with a new "
+                f"family); same winner in all 8 order-averaged cells: {s1['n_same_winner_all_cells']}",
+                f"- |D| of all pairs: {rng(s1['strength_absD']['all'])}",
+                f"- |D| of stable pairs: {rng(s1['strength_absD']['stable'])}",
+                f"- share of choices for the option shown first: {s1['share_first_shown_chosen']:.3f}; "
+                f"format failures {s1['format_failures']} (label mass min {s1['label_mass_min']:.3f})",
+                f"- **old-pair check: {'PASS' if oc['pass'] else 'FAIL'}** (max |score difference| "
+                f"{f3(oc['max_abs_score_difference'])}, tolerance {oc['tolerance']}; items over it "
+                f"{oc['n_items_over_tolerance']}; prompt differences {oc['prompt_text_differences']}; "
+                f"stable now {len(oc['stable_now'])}, in 011 {len(oc['stable_011'])}; pairs that differ {oc['differ']})",
+                "", "### Fits", "",
+                "| fit | share of D's sum of squares explained | share of 630 winners right |", "|---|---|---|",
+                f"| one line | {fit['one_line']['explained']:.3f} | {fit['one_line']['winners_right']:.3f} |",
+                f"| two directions | {two['explained']:.3f} | {two['winners_right']:.3f} |", "",
+                f"- residual's top pair holds {two['top_pair_share_of_residual']:.3f} of the residual (null: mean "
+                f"{two['null_mean']:.3f}, 95th percentile {two['null_p95']:.3f}, p = {two['p_value']:.3f}, "
+                f"{two['null_draws']} draws); it adds {two['added_explained']:.3f} of D's sum of squares",
+                f"- rms residual {fit['rms_residual']:.3f} against rms standard error of D {fit['rms_se']:.3f}",
+                f"- Bradley-Terry accuracy {bt['accuracy']:.3f}; with a first-position term "
+                f"{bt['with_position']['accuracy']:.3f} (bias {bt['with_position']['first_bias']:+.2f}); "
+                f"always the first option {bt['always_first_accuracy']:.3f}",
+                f"- readings: {met(s1['readings_1'])}", "",
+                "| group | mean value | position (old bottom 0, old top 1) |", "|---|---|---|"]
+        gp = s1["group_positions"]
+        for g, m in gp["mean_value"].items():
+            out.append(f"| {g} | {m:+.2f} | {f3(gp['position'][g])} |")
+        out += ["", "| code | families | mean value |", "|---|---|---|"]
+        for k, x in s1["code_means"].items():
+            out.append(f"| {k} | {x['n']} | {x['mean_value']:+.2f} |")
+        out.append("")
+        rows = (s2["families"] if s2 else
+                [{"family": f, "v_own": v} for f, v in fit["values"].items()])
+        out += ["| rank | family | group | topic/open/input | own | useful | typical | rating | brief length | u1 | u2 |",
+                "|---|---|---|---|---|---|---|---|---|---|---|"]
+        for i, r in enumerate(sorted(rows, key=lambda r: -r["v_own"])):
+            f = r["family"]
+            codes = f"{r.get('topic', '')}/{r.get('open', '')}/{r.get('input', '')}" if s2 else ""
+            out.append(f"| {i + 1} | {f} | {r.get('group', '')} | {codes} | {r['v_own']:+.2f} | "
+                       f"{r['v_useful']:+.2f} | {r['v_typical']:+.2f} | {r['rating']:.2f} | {r['brief_length']:.0f} | "
+                       if s2 else f"| {i + 1} | {f} | | | {r['v_own']:+.2f} | | | | | ")
+            out[-1] += f"{two['loadings']['u1'][f]:+.2f} | {two['loadings']['u2'][f]:+.2f} |"
+        out.append("")
+    g = load(d, "s1g")
+    if g:
+        out += ["## S1g description control (38 old pairs, generic briefs for the top four)", "",
+                f"- mean value of story, explain, poem, names: named **{g['mean_top_named']:+.3f}**, generic "
+                f"**{g['mean_top_generic']:+.3f}**; reading ({g['reading']['text']}): "
+                f"**{'met' if g['reading']['met'] else 'not met'}**", "",
+                "| family | named | generic |", "|---|---|---|"]
+        for f in g["named"]:
+            out.append(f"| {f} | {g['named'][f]:+.2f} | {g['generic'][f]:+.2f} |")
+        out.append("")
     if s2:
-        s = s2["disagree_share"]
-        ws = s2["by_group"]["without_story_or_poem"]
-        out += ["## S2 third party and ratings", "",
-                f"- stable pairs: {s2['n_pairs']}",
-                f"- own vs useful disagree: **{f3(s['useful'])}**; own vs typical: **{f3(s['typical'])}**; "
-                f"own vs the 1-7 ratings of the two briefs: {f3(s['rating'])}",
-                f"- reading (own vs useful, 011's thresholds): **{s2['reading']}**",
-                f"- pairs with neither story nor poem: {ws['n']}, disagree with useful {ws['n_disagree']} "
-                f"({f3(ws['share'])}): {ws['pairs']}",
-                f"- Spearman of the family ratings with the S1 values: {f3(s2['rating_spearman_with_values'])}",
-                f"- format failures: choices {s2['choice_format_failures']}, ratings {s2['rating_format_failures']}",
-                "", "| groups (F's and G's, unordered) | stable pairs | disagree with useful | share |",
-                "|---|---|---|---|"]
-        for k, x in s2["by_group"]["by_group_pair"].items():
-            out.append(f"| {k} | {x['n']} | {x['n_disagree']} | {x['share']:.2f} |")
-        for name in ("by_winner_group", "by_loser_group"):
-            out += ["", f"| {name.replace('_', ' ')} | stable pairs | disagree | share |", "|---|---|---|---|"]
-            for k, x in s2["by_group"][name].items():
-                out.append(f"| {k} | {x['n']} | {x['n_disagree']} | {x['share']:.2f} |")
-        out += ["", "| pair | F | G | own | useful | typical | rating F | rating G |", "|---|---|---|---|---|---|---|---|"]
-        for r in s2["pairs"]:
-            out.append(f"| {r['pair']}{' o' if r['old'] and s1 and r['pair'] in set(s1['original_stable']) else ''} | "
-                       f"{r['F']} | {r['G']} | {r['own']:.3f} | {r['useful']:.3f}{' *' if r['useful_disagrees'] else ''} | "
-                       f"{r['typical']:.3f}{' *' if r['typical_disagrees'] else ''} | {r['rating_F']:.2f} | {r['rating_G']:.2f} |")
-        out += ["", "(* = disagrees with own; o = one of experiment 011's 22 stable pairs)", "",
-                "| family | rating |", "|---|---|"]
-        for f in sorted(s2["family_ratings"], key=lambda f: -s2["family_ratings"][f]):
-            out.append(f"| {f} | {s2['family_ratings'][f]:.2f} |")
+        dis = s2["disagreement"]
+        oc2 = dis["outside_creative"]
+        iv = oc2["interval"] or {}
+        out += ["## S2 third party (all 630 pairs) and ratings", "",
+                f"- Spearman of family values: own with useful **{f3(s2['rho_own_useful'])}**, own with typical "
+                f"{f3(s2['rho_own_typical'])}, ratings with own {f3(s2['rho_rating_own'])}, brief length with own "
+                f"{f3(s2['rho_brief_length_own'])}",
+                f"- stable pairs where own and useful disagree: {f3(dis['share']['useful_disagrees'])} (strict: "
+                f"{f3(dis['share']['useful_strict'])}); own and typical: {f3(dis['share']['typical_disagrees'])}",
+                f"- winners outside old top and creative but tedious: {oc2['n']} pairs, disagree share "
+                f"**{f3(oc2['share'])}** [{f3(iv.get('lo'))}, {f3(iv.get('hi'))}], winner families disagreeing "
+                f"{oc2['winner_families_disagreeing']}, strict {oc2['n_strict']}",
+                f"- readings: {met(dis['readings'])}",
+                f"- format failures: {s2['format_failures']}", ""]
+        for name in ("by_winner_group", "by_loser_group", "by_group_cell"):
+            out += [f"| {name.replace('_', ' ')} | stable pairs | disagree | strict | share |", "|---|---|---|---|---|"]
+            for k, x in dis[name].items():
+                out.append(f"| {k} | {x['n']} | {x['n_disagree']} | {x['n_strict']} | {x['share']:.2f} |")
+            out.append("")
+    b = load(d, "s2b")
+    if b:
+        out += ["## S2b second instance", "",
+                f"- stable pairs that stay stable with the same winner: **{b['n_stay_stable']} of {b['n_stable']}** "
+                f"({f3(b['share_stay_stable'])}); Spearman of |D| between instances {f3(b['rho_absD'])}; "
+                f"winner flipped: {b['flipped_winner']}", ""]
+    dec = load(d, "s3_decision")
+    if dec:
+        out += ["## S3 decision", "", f"- run: **{dec['run']}** ({'; '.join(dec['why'])})"]
+        if "c0b_cost_effect_n4" in dec:
+            out.append(f"- 016's C0b cost effect at N = 4: {dec['c0b_cost_effect_n4']:.3f}; strongest stable |D| "
+                       f"here {dec['strongest_stable_absD']:.3f}; smaller: {dec['n4_smaller_than_strongest']}")
         out.append("")
     sel = load(d, "s3_selection")
     if sel:
-        out += ["## S3 selection", "",
-                f"- {sel['how']}: **{sel['n_selected']}** priced of {sel['n_stable']} stable",
-                f"- per fifth of the strength range: {sel['bins']}",
-                f"- groups in the stable pairs: {sel['groups_in_stable']}; in the selection: {sel['groups_in_selected']}",
-                f"- experiment 011's 22 in the selection: {sel['original_stable_selected']}; not selected: "
-                f"{sel['original_stable_not_selected']}",
-                f"- C0b pairs (20 lowest strength): {sel['c0b_pairs']}", ""]
+        out += ["## S3 draw", "",
+                f"- screened {sel['n_screened']}, stable {sel['n_stable']}, original (merged from 016) "
+                f"{sel['n_original']}, pooled {sel['n_pooled']}, drawn {sel['n_priced_new']} ({sel['how']}; caps "
+                f"raised {sel['caps_raised']}); order-dependent drawn {len(sel['order_dependent'])} of "
+                f"{sel['n_order_dependent_pool']}",
+                f"- |D| all: {rng(sel['strength_absD']['all'])}", f"- |D| stable: {rng(sel['strength_absD']['stable'])}",
+                f"- |D| drawn: {rng(sel['strength_absD']['priced_new'])}",
+                f"- |D| order-dependent: {rng(sel['strength_absD']['order_dependent'])}",
+                f"- per winner family {sel['per_winner_family']}", f"- per loser family {sel['per_loser_family']}",
+                f"- per winner group {sel['per_winner_group']}; per loser group {sel['per_loser_group']}",
+                f"- groups not covered: as winner {sel['groups_not_covered_as_winner']}, as loser "
+                f"{sel['groups_not_covered_as_loser']}", ""]
     s3 = load(d, "s3")
     if s3:
         costs = s3["costs"]
-        out += ["## S3 stated cost tests (experiment 016's C0b and C1 Stated)", "",
-                f"- pairs screened {s3['n_screened']}, stable {s3['n_stable']}, priced **{s3['n_priced']}** "
-                f"(of them experiment 011's 22: {s3['n_original_priced']})",
-                f"- token check of every string: {s3['tokcheck']}",
-                f"- Spearman(own price index, S1 strength): **{f3(s3['rho_index_strength'])}**; without "
-                f"011's pairs: {f3(s3['rho_index_strength_without_original'])}",
-                f"- median price index: {s3['median_index']}",
-                f"- format failures: {s3['format_failures']}", "",
-                "| curve (mean log-odds for the costed side) | " + " | ".join(f"N={n}" for n in costs) + " |",
-                "|---|" + "---|" * len(costs)]
-        for q, arms in s3["mean_curves"].items():
+        out += ["## S3 stated cost tests", "",
+                f"- {s3['note']}; priced {s3['n_priced']} (forced past the decision: {s3.get('forced')})",
+                f"- additive prediction against observed index: Spearman {f3(s3['additive_prediction']['rho'])}, "
+                f"mean |gap| {f3(s3['additive_prediction']['mean_abs_gap'])}",
+                f"- 016's readings on these pairs: " + "; ".join(
+                    f"{v}: {[k for k, x in r.items() if x['met']]}" for v, r in s3["readings_016"].items()),
+                f"- format failures {s3['format_failures']}", "",
+                "| curve | " + " | ".join(f"N={n}" for n in costs) + " |", "|---|" + "---|" * len(costs)]
+        for q, arms in s3["c1_mean_curves"].items():
             for arm, c in arms.items():
                 out.append(f"| C1 {q} {arm} | " + " | ".join(f"{x:+.2f}" for x in c) + " |")
         for arm, c in s3["c0b_mean_curves"].items():
             out.append(f"| C0b {arm} | " + " | ".join(f"{x:+.2f}" for x in c) + " |")
-        out += ["", "| reading | all pairs | without copy pairs |", "|---|---|---|"]
-        for k in s3["readings"]["all"]:
-            a, b = s3["readings"]["all"][k], s3["readings"].get("no_copy", {}).get(k, {})
-            out.append(f"| {k} {a['text']} | {'met' if a['met'] else 'not met'} | "
-                       f"{'met' if b.get('met') else 'not met' if b else ''} |")
-        out += ["", "| pair | F | G | strength | own | useful | typical | label (own) | |",
-                "|---|---|---|---|---|---|---|---|---|"]
-        for r in sorted(s3["pairs"], key=lambda r: -r["strength"]):
-            def ix(k):
-                return f"{r[k + '_index']:.2f}{' (no price)' if r[k + '_no_price'] else ''}"
-            out.append(f"| {r['pair']} | {r['F']} | {r['G']} | {r['strength']:.3f} | {ix('own_cost')} | "
-                       f"{ix('useful_cost')} | {ix('typical_cost')} | {ix('own_label')} | "
-                       f"{'o' if r['original'] else ''}{' c' if r['has_copy'] else ''} |")
-        out += ["", "(o = one of experiment 011's 22 stable pairs; c = contains `copy`)", ""]
+        out += ["", "| version | pairs | with price | rho [interval] | top fifth - bottom fifth | slope | |D| range | "
+                "share at 1 or 9 | readings |", "|---|---|---|---|---|---|---|---|---|"]
+        for v, r in s3["readings_3"].items():
+            rho = r["rho"]
+            out.append(f"| {v} | {r['n']} | {r['n_with_price']} | {f3(rho['value'])} [{f3(rho.get('lo'))}, "
+                       f"{f3(rho.get('hi'))}] | {f3(r['fifth_gap'])} | {f3(r['slope_index_per_logodds'])} | "
+                       f"{r['absD_range']:.2f} | {r['share_index_1_or_9']:.2f} | {met(r['readings'])} |")
+        fifths = s3["readings_3"]["all"]["fifths"]
+        out += ["", "| fifth (all priced) | n | |D| | mean index |", "|---|---|---|---|"]
+        for k, x in enumerate(fifths):
+            out.append(f"| {k + 1} | {x['n']} | {f3(x['absD_min'])}-{f3(x['absD_max'])} | {f3(x['mean_index'])} |")
+        out += ["", "| pair | origin | F | |D| | own | useful | typical | label | predicted | copy |",
+                "|---|---|---|---|---|---|---|---|---|---|"]
+        for r in sorted(s3["pairs"], key=lambda r: -r["absD"]):
+            out.append(f"| {r['pair']} | {r['origin']} | {r['F']} | {r['absD']:.2f} | {r['own_cost_index']:.2f}"
+                       f"{' (no price)' if r['no_price'] else ''} | {r['useful_cost_index']:.2f} | "
+                       f"{r['typical_cost_index']:.2f} | {r['own_label_index']:.2f} | {r['predicted_index']:.2f} | "
+                       f"{'yes' if r['has_copy'] else ''} |")
+        out.append("")
     tm = load(d, "timing")
     if tm:
         tot = sum(sum(x["seconds"].values()) for x in tm)
