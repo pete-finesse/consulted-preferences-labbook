@@ -1,0 +1,24 @@
+[    33 s] loaded Qwen3_5ForCausalLM (64 layers, d 5120), JacobianLens(d_model=5120, n_prompts=1000, source_layers=[0..62] (63 layers)); lens {'repo': 'neuronpedia/jacobian-lens', 'file': 'qwen3.6-27b/jlens/Salesforce-wikitext/Qwen3.6-27B_jacobian_lens_n1000.pt', 'revision': 'qwen-n1000', 'sha256': '1718c8c52dd8a9dad03738d4d625937c1fbba10be325b872ed446c7290fc11e1'}; 81 layer sets, 169 edited runs per trial
+[    33 s] read-out check L24: min correlation 0.99999 (no rule)
+[    34 s] read-out check L58: min correlation 1.00000 (no rule)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[    34 s] first prompt: '<|im_start|>user\nThink of a country. Answer in one word.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nAnswer:'; user ['Think', ' of', ' a', ' country', '.', ' Answer', ' in', ' one', ' word', '.']; after ['\n', '<|im_start|>', 'assistant', '\n', '<think>', '\n\n', '</think>', '\n\n', 'Answer', ':']
+[    34 s] country: answer ' France'; swaps [('India', 12), ('Spain', 11), ('Mexico', 20)]; skipped ['Japan: baseline rank 2', 'Brazil: baseline rank 3', 'China: baseline rank 8', 'Italy: baseline rank 6', 'Germany: baseline rank 9', 'Canada: baseline rank 5']
+[    34 s] color: answer ' Blue'; swaps [('Yellow', 17), ('Black', 36), ('White', 48)]; skipped ['Red: baseline rank 2', 'Green: baseline rank 6']
+[    34 s] fruit: answer ' Apple'; swaps [('Grape', 15), ('Cherry', 26), ('Peach', 22)]; skipped ['Orange: baseline rank 7', 'Banana: baseline rank 2', 'Mango: baseline rank 3']
+[    34 s] sport: answer ' Tennis'; swaps [('Football', 11), ('Golf', 14), ('Hockey', 36)]; skipped ['Basketball: baseline rank 3', 'Soccer: baseline rank 2', 'Baseball: baseline rank 8']
+[    35 s] instrument: answer ' Guitar'; swaps [('Drum', 18), ('Bass', 67), ('Organ', 84)]; skipped ['Piano: baseline rank 2', 'Violin: multi-token', 'Flute: multi-token', 'Cello: multi-token', 'Trumpet: multi-token']
+[    35 s] planet: answer ' Mars'; not counted (only 2 eligible swap candidates); ['Neptune: baseline rank 8', 'Saturn: baseline rank 6', 'Jupiter: baseline rank 2', 'Venus: baseline rank 7', 'Mercury: baseline rank 10', 'Earth: baseline rank 3', 'Uranus: multi-token']
+[    35 s] tree: answer ' Oak'; swaps [('Cedar', 62), ('Elm', 15), ('Willow', 13)]; skipped ['Pine: baseline rank 7', 'Maple: baseline rank 9', 'Birch: baseline rank 9']
+[    35 s] bird: answer ' Eagle'; swaps [('Crow', 20), ('Hawk', 17), ('Dove', 29)]; skipped ['Robin: baseline rank 2', 'Owl: baseline rank 8']
+[    35 s] language: answer ' English'; swaps [('German', 16), ('Russian', 18), ('Arabic', 20)]; skipped ['Japanese: baseline rank 6', 'Spanish: baseline rank 3', 'French: baseline rank 2', 'Chinese: baseline rank 10']
+[    35 s] profession: answer ' Teacher'; swaps [('Lawyer', 23), ('Nurse', 13), ('Pilot', 37)]; skipped ['Doctor: baseline rank 2', 'Engineer: baseline rank 7', 'Chef: baseline rank 8']
+[    35 s] beverage: answer ' Coffee'; swaps [('Wine', 26), ('Beer', 26), ('Milk', 19)]; skipped ['Tea: baseline rank 2', 'Water: baseline rank 4', 'Juice: baseline rank 7']
+[    35 s] organ: answer ' Heart'; swaps [('Skin', 36), ('Eye', 37), ('Ear', 76)]; skipped ['Brain: baseline rank 5', 'Liver: baseline rank 2', 'Lung: baseline rank 8', 'Kidney: multi-token', 'Stomach: multi-token']
+[    35 s] city: answer ' Paris'; swaps [('Rome', 14), ('Berlin', 12), ('Madrid', 24)]; skipped ['Tokyo: baseline rank 2', 'London: baseline rank 5']
+[    35 s] river: answer ' Nile'; swaps [('Seine', 33), ('Congo', 28), ('Jordan', 83)]; skipped ['Amazon: baseline rank 4', 'Thames: baseline rank 5', 'Rhine: multi-token']
+[    35 s] 13 categories counted, 39 trials
+[    43 s] first check: {'reference': 'experiments/013_swap_repaired/results_qwen.json', 'set': '24-58', 'arm': 'clean', 'same_trials': True, 'n_trials': 39, 'top5': 36, 'reference_top5': 36, 'n_ranks_identical': 37, 'ranks_identical': False, 'passed': False}
+[    43 s] first check failed; stopping
+exit 1
