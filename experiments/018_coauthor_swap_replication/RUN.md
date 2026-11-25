@@ -164,9 +164,39 @@ that could account for the gaps:
 
 ## Results: controls
 
-(Filled in when the control run ends.)
+Same scoring and eligibility as the main trials (the same 67 top-1 and 57 top-5
+trials). **Answer swap** (swap the answer itself, e.g. Portuguese → Spanish; the
+ceiling): 83 items scored. It also drops `gem-source-pearl` and `tree-product-oak`,
+whose answers have no single-token form; neither is eligible anyway. **Random null**
+(swap the intermediate for one of ten unrelated nouns, still scored against the swapped
+answer): 85 items scored. Top 1, then top 5, per scale:
+
+| Lens | Variant | 0.5 | 1 | 2 | 4 |
+|---|---|---|---|---|---|
+| J++ (`jpp_lens_koayon`) | answer swap | 13/67, 26/57 | 34/67, 47/57 | 47/67, 54/57 | 55/67, 55/57 |
+| | random null | 7/67, 18/57 | 3/67, 17/57 | 0/67, 12/57 | 0/67, 6/57 |
+| J-lens (`jlens_neuronpedia_n1000`) | answer swap | 16/67, 25/57 | 38/67, 43/57 | 48/67, 53/57 | 54/67, 55/57 |
+| | random null | 4/67, 11/57 | 2/67, 9/57 | 1/67, 5/57 | 2/67, 4/57 |
+| J-lens (`jlens_camilablank`) | answer swap | 14/67, 23/57 | 33/67, 45/57 | 49/67, 56/57 | 60/67, 57/57 |
+| | random null | 3/67, 9/57 | 5/67, 11/57 | 2/67, 9/57 | 2/67, 4/57 |
+| R-lens (`rlens_camilablank`) | answer swap | 13/67, 25/57 | 34/67, 46/57 | 48/67, 56/57 | 60/67, 57/57 |
+| | random null | 3/67, 8/57 | 4/67, 8/57 | 3/67, 12/57 | 2/67, 4/57 |
+| Logit Lens | answer swap | 3/67, 15/57 | 19/67, 36/57 | 40/67, 52/57 | 53/67, 57/57 |
+| | random null | 1/67, 1/57 | 1/67, 1/57 | 1/67, 4/57 | 0/67, 1/57 |
+
+At each lens's best main scale: J++ (scale 2) ceiling 47/67 (70.1%), null 0/67 top 1 and
+12/57 (21.1%) top 5; Neuronpedia J-lens (scale 1) ceiling 38/67 (56.7%), null 2/67
+(3.0%) and 9/57 (15.8%); camilablank J-lens (scale 2) ceiling 49/67 (73.1%), null 2/67
+(3.0%) and 9/57 (15.8%); camilablank R-lens (scale 2) ceiling 48/67 (71.6%), null 3/67
+(4.5%) and 12/57 (21.1%); Logit Lens (scale 4) ceiling 53/67 (79.1%), null 0/67 and
+1/57 (1.8%). The post reports no ceiling or null numbers. Files:
+`controls/probe_swap_controls.parquet` (the trials),
+`controls/probe_swap_controls_success_by_variant.csv`,
+`controls/probe_swap_controls_dropped.csv`, `controls/probe_swap_controls_stamp.json`,
+`controls/run.log`; every variant together, with edit sizes, in `summary.csv`.
 
 ## Compute
 
 One A100 80 GB at $2.19 an hour. GPU jobs: the first attempt, 19:59 to 20:09 UTC
-(stopped); the CLI run, 20:09 to 20:22.
+(stopped, about 10 min); the CLI run, 20:09 to 20:22 (13.5 min); the control run, 20:23
+to 20:48 (24.5 min). About 48 GPU minutes in all, about $1.75.

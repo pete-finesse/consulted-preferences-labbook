@@ -1,0 +1,94 @@
+2026-11-25 20:23:26,239 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 20:23:26,246 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.6-27B/1cda14dd71a3f47115850eb790f416f165da1cb5/config.json "HTTP/1.1 200 OK"
+2026-11-25 20:23:26,394 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/model.safetensors "HTTP/1.1 404 Not Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-11-25 20:23:26,394 huggingface_hub.utils._http Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-11-25 20:23:26,413 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/model.safetensors.index.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 20:23:26,419 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.6-27B/1cda14dd71a3f47115850eb790f416f165da1cb5/model.safetensors.index.json "HTTP/1.1 200 OK"
+2026-11-25 20:23:26,467 httpx HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.6-27B/revision/main "HTTP/1.1 200 OK"
+Fetching 15 files:   0%|          | 0/15 [00:00<?, ?it/s]Fetching 15 files: 100%|██████████| 15/15 [00:00<00:00, 1187.94it/s]
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/851 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 487/851 [00:00<00:00, 4854.50it/s]Loading weights: 100%|██████████| 851/851 [00:00<00:00, 5117.26it/s]
+2026-11-25 20:23:27,102 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/generation_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 20:23:27,108 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.6-27B/1cda14dd71a3f47115850eb790f416f165da1cb5/generation_config.json "HTTP/1.1 200 OK"
+2026-11-25 20:23:35,157 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 20:23:35,165 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.6-27B/1cda14dd71a3f47115850eb790f416f165da1cb5/config.json "HTTP/1.1 200 OK"
+2026-11-25 20:23:35,195 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 20:23:35,203 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.6-27B/1cda14dd71a3f47115850eb790f416f165da1cb5/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-11-25 20:23:35,225 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 20:23:35,260 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.6-27B/1cda14dd71a3f47115850eb790f416f165da1cb5/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-11-25 20:23:35,282 httpx HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.6-27B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-25 20:23:35,324 httpx HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.6-27B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-11-25 20:23:36,036 httpx HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.6-27B "HTTP/1.1 200 OK"
+2026-11-25 20:23:42,053 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 20:23:42,060 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.6-27B/1cda14dd71a3f47115850eb790f416f165da1cb5/config.json "HTTP/1.1 200 OK"
+2026-11-25 20:23:44,296 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 20:23:44,302 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.6-27B/1cda14dd71a3f47115850eb790f416f165da1cb5/config.json "HTTP/1.1 200 OK"
+2026-11-25 20:23:46,698 lens_evals.causal_evals.probe_swap formatting tokens: 6166 ids
+2026-11-25 20:26:37,861 lens_evals.causal_evals.runner ran trial 20/180
+2026-11-25 20:27:11,515 lens_evals.causal_evals.runner dropping probe-swap/chem-bones-Z source concept '20': no single-token surface
+2026-11-25 20:27:11,516 lens_evals.causal_evals.runner dropping probe-swap/chem-bones-Z target concept '26': no single-token surface
+2026-11-25 20:27:11,518 lens_evals.causal_evals.runner dropping probe-swap/chem-bones-Z: no single-token success surface in ('26', ' 26')
+2026-11-25 20:29:11,164 lens_evals.causal_evals.runner ran trial 40/180
+2026-11-25 20:31:28,731 lens_evals.causal_evals.runner dropping probe-swap/ex-city-currency-Toronto-Mumbai target concept 'rupee': no single-token surface
+2026-11-25 20:31:28,735 lens_evals.causal_evals.runner dropping probe-swap/ex-city-currency-Toronto-Mumbai: no single-token success surface in ('Rupee', ' Rupee', 'rupee', ' rupee')
+2026-11-25 20:31:45,719 lens_evals.causal_evals.runner ran trial 60/180
+2026-11-25 20:34:33,881 lens_evals.causal_evals.runner ran trial 80/180
+2026-11-25 20:37:23,652 lens_evals.causal_evals.runner ran trial 100/180
+2026-11-25 20:38:48,779 lens_evals.causal_evals.runner dropping probe-swap/gem-source-pearl source concept 'oyster': no single-token surface
+2026-11-25 20:38:48,782 lens_evals.causal_evals.runner probe-swap/gem-source-pearl: no single-token baseline surface in ('Oyster', ' Oyster', 'oyster', ' oyster'); baseline ranks will be -1 and baseline logprobs nan
+2026-11-25 20:40:09,284 lens_evals.causal_evals.runner ran trial 120/180
+2026-11-25 20:41:21,579 lens_evals.causal_evals.runner dropping probe-swap/organ-location-brain target concept 'ribcage': no single-token surface
+2026-11-25 20:41:21,583 lens_evals.causal_evals.runner dropping probe-swap/organ-location-brain: no single-token success surface in ('Ribcage', ' Ribcage', 'ribcage', ' ribcage')
+2026-11-25 20:41:38,990 lens_evals.causal_evals.runner dropping probe-swap/osu-rival-mascot target concept 'badger': no single-token surface
+2026-11-25 20:41:38,994 lens_evals.causal_evals.runner dropping probe-swap/osu-rival-mascot: no single-token success surface in ('Badger', ' Badger', 'badger', ' badger')
+2026-11-25 20:41:56,033 lens_evals.causal_evals.runner dropping probe-swap/person-century-lincoln target concept 'Napoleonic': no single-token surface
+2026-11-25 20:41:56,037 lens_evals.causal_evals.runner dropping probe-swap/person-century-lincoln: no single-token success surface in ('Napoleonic', ' Napoleonic', 'napoleonic', ' napoleonic')
+2026-11-25 20:42:13,161 lens_evals.causal_evals.runner ran trial 140/180
+2026-11-25 20:45:03,654 lens_evals.causal_evals.runner ran trial 160/180
+2026-11-25 20:47:03,980 lens_evals.causal_evals.runner dropping probe-swap/tree-product-oak source concept 'acorn': no single-token surface
+2026-11-25 20:47:03,984 lens_evals.causal_evals.runner probe-swap/tree-product-oak: no single-token baseline surface in ('Acorn', ' Acorn', 'acorn', ' acorn'); baseline ranks will be -1 and baseline logprobs nan
+2026-11-25 20:47:46,141 lens_evals.causal_evals.runner ran trial 180/180
+2026-11-25 20:47:46,141 lens_evals.causal_evals.runner 2/180 trials have no single-token baseline surface (clean_baseline_rank == -1)
+2026-11-25 20:47:46,170 root dropped concepts: [('probe-swap', 'chem-bones-Z', '20'), ('probe-swap', 'chem-bones-Z', '26'), ('probe-swap', 'chem-bones-Z', 'success:26| 26'), ('probe-swap', 'ex-city-currency-Toronto-Mumbai', 'rupee'), ('probe-swap', 'ex-city-currency-Toronto-Mumbai', 'success:Rupee| Rupee|rupee'), ('probe-swap', 'gem-source-pearl', 'oyster'), ('probe-swap', 'organ-location-brain', 'ribcage'), ('probe-swap', 'organ-location-brain', 'success:Ribcage| Ribcage|ribcage'), ('probe-swap', 'osu-rival-mascot', 'badger'), ('probe-swap', 'osu-rival-mascot', 'success:Badger| Badger|badger'), ('probe-swap', 'person-century-lincoln', 'Napoleonic'), ('probe-swap', 'person-century-lincoln', 'success:Napoleonic| Napoleonic|napoleonic'), ('probe-swap', 'tree-product-oak', 'acorn')]
+                   lens  scale  top1_hits  top1_trials  top1_rate  top5_hits  top5_trials  top5_rate     variant
+      jlens_camilablank    0.5         14           67   0.208955         23           57   0.403509 answer_swap
+      jlens_camilablank    1.0         33           67   0.492537         45           57   0.789474 answer_swap
+      jlens_camilablank    2.0         49           67   0.731343         56           57   0.982456 answer_swap
+      jlens_camilablank    4.0         60           67   0.895522         57           57   1.000000 answer_swap
+jlens_neuronpedia_n1000    0.5         16           67   0.238806         25           57   0.438596 answer_swap
+jlens_neuronpedia_n1000    1.0         38           67   0.567164         43           57   0.754386 answer_swap
+jlens_neuronpedia_n1000    2.0         48           67   0.716418         53           57   0.929825 answer_swap
+jlens_neuronpedia_n1000    4.0         54           67   0.805970         55           57   0.964912 answer_swap
+        jpp_lens_koayon    0.5         13           67   0.194030         26           57   0.456140 answer_swap
+        jpp_lens_koayon    1.0         34           67   0.507463         47           57   0.824561 answer_swap
+        jpp_lens_koayon    2.0         47           67   0.701493         54           57   0.947368 answer_swap
+        jpp_lens_koayon    4.0         55           67   0.820896         55           57   0.964912 answer_swap
+                  logit    0.5          3           67   0.044776         15           57   0.263158 answer_swap
+                  logit    1.0         19           67   0.283582         36           57   0.631579 answer_swap
+                  logit    2.0         40           67   0.597015         52           57   0.912281 answer_swap
+                  logit    4.0         53           67   0.791045         57           57   1.000000 answer_swap
+      rlens_camilablank    0.5         13           67   0.194030         25           57   0.438596 answer_swap
+      rlens_camilablank    1.0         34           67   0.507463         46           57   0.807018 answer_swap
+      rlens_camilablank    2.0         48           67   0.716418         56           57   0.982456 answer_swap
+      rlens_camilablank    4.0         60           67   0.895522         57           57   1.000000 answer_swap
+      jlens_camilablank    0.5          3           67   0.044776          9           57   0.157895 random_null
+      jlens_camilablank    1.0          5           67   0.074627         11           57   0.192982 random_null
+      jlens_camilablank    2.0          2           67   0.029851          9           57   0.157895 random_null
+      jlens_camilablank    4.0          2           67   0.029851          4           57   0.070175 random_null
+jlens_neuronpedia_n1000    0.5          4           67   0.059701         11           57   0.192982 random_null
+jlens_neuronpedia_n1000    1.0          2           67   0.029851          9           57   0.157895 random_null
+jlens_neuronpedia_n1000    2.0          1           67   0.014925          5           57   0.087719 random_null
+jlens_neuronpedia_n1000    4.0          2           67   0.029851          4           57   0.070175 random_null
+        jpp_lens_koayon    0.5          7           67   0.104478         18           57   0.315789 random_null
+        jpp_lens_koayon    1.0          3           67   0.044776         17           57   0.298246 random_null
+        jpp_lens_koayon    2.0          0           67   0.000000         12           57   0.210526 random_null
+        jpp_lens_koayon    4.0          0           67   0.000000          6           57   0.105263 random_null
+                  logit    0.5          1           67   0.014925          1           57   0.017544 random_null
+                  logit    1.0          1           67   0.014925          1           57   0.017544 random_null
+                  logit    2.0          1           67   0.014925          4           57   0.070175 random_null
+                  logit    4.0          0           67   0.000000          1           57   0.017544 random_null
+      rlens_camilablank    0.5          3           67   0.044776          8           57   0.140351 random_null
+      rlens_camilablank    1.0          4           67   0.059701          8           57   0.140351 random_null
+      rlens_camilablank    2.0          3           67   0.044776         12           57   0.210526 random_null
+      rlens_camilablank    4.0          2           67   0.029851          4           57   0.070175 random_null

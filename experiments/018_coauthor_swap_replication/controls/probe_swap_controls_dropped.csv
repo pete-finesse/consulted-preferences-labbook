@@ -1,0 +1,14 @@
+eval,item,concept
+probe-swap,chem-bones-Z,20
+probe-swap,chem-bones-Z,26
+probe-swap,chem-bones-Z,success:26| 26
+probe-swap,ex-city-currency-Toronto-Mumbai,rupee
+probe-swap,ex-city-currency-Toronto-Mumbai,success:Rupee| Rupee|rupee
+probe-swap,gem-source-pearl,oyster
+probe-swap,organ-location-brain,ribcage
+probe-swap,organ-location-brain,success:Ribcage| Ribcage|ribcage
+probe-swap,osu-rival-mascot,badger
+probe-swap,osu-rival-mascot,success:Badger| Badger|badger
+probe-swap,person-century-lincoln,Napoleonic
+probe-swap,person-century-lincoln,success:Napoleonic| Napoleonic|napoleonic
+probe-swap,tree-product-oak,acorn
