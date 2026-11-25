@@ -33,3 +33,23 @@ c0:
   min_trial_agreement: 0.90        # (b) target trials with the same outcome as the saved rows
   headline: 0.72                   # (c) mean over questions of the share of informative targets that follow
   max_headline_diff: 0.05
+
+# Planted check (the check of experiment 002): split known sums of dictionary rows, at layers
+# 20, 36 and 50, uncentred dictionary first; if it fails at any of these layers, the centred dictionary
+# is checked and used for the split, the clamp and the answer removal. Rules at k = 16 (002's rules);
+# k = 25 reported. Non-negative pursuit.
+planted:
+  layers: [20, 36, 50]
+  seed: 20261125          # planted draws seed, their noise seed + 1, chance draws seed + 2
+  ks: [16, 25]
+  n_atoms: 16
+  weight_low: 0.5
+  weight_high: 1.5
+  n_draws: 100
+  n_chance: 100
+  rules:                  # at k = 16
+    planted_median_share_recon_min: 0.95
+    planted_median_recovered_min: 14
+    noisy_median_share_recon_range: [0.45, 0.70]
+    noisy_median_recovered_min: 10
+    sum_tolerance: 1.0e-5
