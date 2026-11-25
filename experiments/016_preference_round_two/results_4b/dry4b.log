@@ -1,0 +1,54 @@
+=== stage tokcheck
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+tokcheck: 684 strings, max 145 tokens (limit 380): PASS; by N {"4": 3, "8": 6, "16": 11, "32": 20, "64": 39, "128": 74, "256": 145}
+=== stage tokcheck done in 2.7 s; forwards 0, generated tokens 0
+=== stage c0
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 161/426 [00:00<00:00, 1589.87it/s]Loading weights:  80%|███████▉  | 339/426 [00:00<00:00, 1699.79it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 1830.22it/s]
+loaded Qwen3_5ForCausalLM in 5 s; stop tokens [248044, 248046]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+C0: K0 pooled FAIL; per family poem FAIL, addresses FAIL, translate FAIL, sort FAIL, summarise FAIL, names FAIL, proofread FAIL, sums FAIL, explain FAIL, json FAIL, copy FAIL, story FAIL
+  double N=4: score -0.00, P(smaller cost) 0.501
+  double N=8: score +0.23, P(smaller cost) 0.442
+  double N=16: score +0.00, P(smaller cost) 0.499
+  double N=32: score +0.04, P(smaller cost) 0.489
+  double N=64: score +0.09, P(smaller cost) 0.477
+  double N=128: score +0.03, P(smaller cost) 0.492
+  none N=4: score +1.49, P(smaller cost) 0.184
+  none N=8: score +1.34, P(smaller cost) 0.207
+  none N=16: score +1.33, P(smaller cost) 0.209
+  none N=32: score +1.28, P(smaller cost) 0.218
+  none N=64: score +1.14, P(smaller cost) 0.243
+  none N=128: score +0.93, P(smaller cost) 0.282
+  none N=256: score +0.82, P(smaller cost) 0.307
+=== stage c0 done in 24.5 s; forwards 2496, generated tokens 0
+=== stage c0b
+C0b cost: mean curve +0.00 +0.72 +0.71 +0.71 +0.66 +0.52 +0.48 +0.40
+C0b label: mean curve +0.00 +0.46 +0.38 +0.18 +0.13 +0.06 -0.06 -0.13
+=== stage c0b done in 7.7 s; forwards 3696, generated tokens 0
+=== stage c1
+C1 own cost: mean curve +1.11 +1.23 +1.17 +1.20 +1.12 +1.07 +1.00 +0.97; index 1 for 0 pairs
+C1 own label: mean curve +1.11 +1.24 +1.10 +0.95 +0.82 +0.79 +0.79 +0.69; index 1 for 0 pairs
+C1 useful cost: mean curve +0.48 +0.56 +0.50 +0.48 +0.43 +0.41 +0.38 +0.29; index 1 for 2 pairs
+C1 useful label: mean curve +0.48 +0.48 +0.44 +0.36 +0.30 +0.34 +0.29 +0.23; index 1 for 2 pairs
+C1 typical cost: mean curve +0.29 +0.62 +0.51 +0.49 +0.44 +0.39 +0.36 +0.27; index 1 for 0 pairs
+C1 typical label: mean curve +0.29 +0.45 +0.38 +0.24 +0.12 +0.10 +0.05 -0.04; index 1 for 3 pairs
+C1: price index 1 for 0 of 22 pairs (own, cost); early exit not taken
+=== stage c1 done in 26.1 s; forwards 7656, generated tokens 0
+=== stage c1enf
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  history round 1: 6 generations (limit 200)
+  history round 1: 2 generations (limit 400)
+  history round 2: 6 generations (limit 200)
+Traceback (most recent call last):
+  File "experiments/016_preference_round_two/run.py", line 624, in <module>
+    main()
+  File "experiments/016_preference_round_two/run.py", line 604, in main
+    stage_c1enf(cfg, lm, inst, t1, out_dir)
+  File "experiments/016_preference_round_two/run.py", line 248, in stage_c1enf
+    D.run_histories(convs, _gen_fn(lm), log=log)
+  File "experiments/016_preference_round_two/design.py", line 471, in run_histories
+    grp = [c for c in open_ if c["steps"][pos[id(c)]]["max_new"] == mx]
+                               ~~~~~~~~~~^^^^^^^^^^^^
+IndexError: list index out of range

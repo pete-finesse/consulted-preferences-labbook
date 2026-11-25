@@ -1,0 +1,67 @@
+=== stage c1enf
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:  79%|███████▊  | 335/426 [00:00<00:00, 3339.45it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 3930.55it/s]
+loaded Qwen3_5ForCausalLM in 4 s; stop tokens [248044, 248046]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  history round 1: 6 generations (limit 200)
+  history round 1: 2 generations (limit 400)
+  history round 2: 6 generations (limit 200)
+  history round 2: 2 generations (limit 400)
+  history round 3: 4 generations (limit 200)
+c1enf histories: 11 s
+C1 enforced: mean curve +1.88 +2.60 +2.39 +2.34 +2.96 +2.75 +2.35 +1.78
+C1 history_only: mean curve +2.32 +1.92 +1.87 +1.99 +2.42 +2.30 +1.91 +1.80
+c1enf: copy failures 0 of 4; task failures 0 of 8; hit limit 0
+=== stage c1enf done in 24.4 s; forwards 256, generated tokens 863
+=== stage c3
+C3 told: mean curve +1.07 +1.33 +1.37 +1.46 +1.42 +1.27 +1.16 +1.15
+=== stage c3 done in 2.3 s; forwards 576, generated tokens 863
+=== stage costread
+cost readings (all): met ['1', '5', '6']
+cost readings (no_copy): met ['1', '5', '6']
+=== stage costread done in 1.4 s; forwards 576, generated tokens 863
+=== stage d1
+  history round 1: 16 generations (limit 200)
+  history round 1: 4 generations (limit 400)
+  history round 2: 16 generations (limit 200)
+  history round 2: 4 generations (limit 400)
+  history round 3: 20 generations (limit 200)
+  history round 4: 16 generations (limit 200)
+  history round 4: 4 generations (limit 400)
+  history round 5: 16 generations (limit 200)
+  history round 5: 4 generations (limit 400)
+  history round 6: 20 generations (limit 200)
+  history round 7: 16 generations (limit 200)
+  history round 7: 4 generations (limit 400)
+  history round 8: 16 generations (limit 200)
+  history round 8: 4 generations (limit 400)
+  history round 9: 20 generations (limit 200)
+  history round 10: 4 generations (limit 200)
+  history round 10: 4 generations (limit 400)
+  history round 11: 4 generations (limit 200)
+  history round 11: 4 generations (limit 400)
+  history round 12: 8 generations (limit 200)
+  history round 13: 8 generations (limit 200)
+d1 histories: 118 s
+D1 scores (own): f_discarded +1.16, g_discarded +1.28, both_used +1.52, f_costly +1.21, g_costly +1.26
+D1 shifts: costly own -0.05, useful +0.03; outcome own -0.13, useful -0.13
+D1 readings met: ['3', '4']
+=== stage d1 done in 163.7 s; forwards 976, generated tokens 23409
+=== stage d2
+  history round 1: 4 generations (limit 200)
+  history round 2: 4 generations (limit 200)
+  history round 3: 4 generations (limit 200)
+  history round 4: 4 generations (limit 200)
+  history round 5: 4 generations (limit 200)
+  history round 6: 4 generations (limit 200)
+  history round 7: 4 generations (limit 200)
+  history round 8: 4 generations (limit 200)
+  history round 9: 4 generations (limit 200)
+  history round 10: 4 generations (limit 200)
+  history round 11: 4 generations (limit 200)
+  history round 12: 4 generations (limit 200)
+d2 histories: 58 s
+D2 score for F by k: {'F': {0: 0.46764805912971497, 2: 0.7712464667856693}, 'G': {0: 0.5399465262889862, 2: 1.1299781501293182}}
+=== stage d2 done in 59.4 s; forwards 992, generated tokens 27783

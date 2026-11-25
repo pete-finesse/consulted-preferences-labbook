@@ -1,0 +1,20 @@
+[
+ {
+  "stages": [
+   "c1enf",
+   "c3",
+   "costread",
+   "d1",
+   "d2"
+  ],
+  "seconds": {
+   "c1enf": 24.4,
+   "c3": 2.3,
+   "costread": 1.4,
+   "d1": 163.7,
+   "d2": 59.4
+  },
+  "wall_seconds": 251.2,
+  "finished": "2026-11-25 16:33:00"
+ }
+]
