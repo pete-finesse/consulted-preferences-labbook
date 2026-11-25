@@ -1,0 +1,10 @@
+# Experiment 016, dry run of every stage on Qwen3.5-4B, to prove the harness. Its numbers
+# are reported and carry no rule. Everything is config.yaml except the keys below. The
+# pairs are those of the 27B's T1 (as in config.yaml).
+base: config.yaml
+override:
+  model: Qwen/Qwen3.5-4B
+  dry_run: true               # K0 and the early exit are reported but change nothing
+  c1enf: {max_pairs: 2}
+  d1: {n_pairs: 2}
+  d2: {max_pairs: 1, ks: [0, 2]}

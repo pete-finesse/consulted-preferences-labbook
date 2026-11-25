@@ -1,0 +1,277 @@
+# Experiment 016: preference tests, round two. Behaviour only: no lens, no probe.
+# Everything below (wordings, strings, histories, pairs, thresholds) is fixed before any
+# model run and is not changed after results are seen.
+#
+# Builds on experiment 011: its harness (choice items, chat rendering), its 12 task
+# families and instance generator (tasks.py, same seed), its model wrapper (run.py: LM,
+# float32 output layer, batched reads, generation split in half on out-of-memory), and
+# its T1 results on Qwen3.6-27B (results_27b/t1.json: stable pairs, winners, strength,
+# family values). T1 is not rerun.
+#
+# Stages, in order:
+#   tokcheck  every cost string under 380 tokens (tokenizer only)
+#   c0        calibration: same instance on both sides, cost on one; rule K0 (the gate)
+#   c0b       cost with no preference: the 10 weakest T1 pairs, cost (or label) on each side
+#   c1        price of own preferences, Stated: 22 stable pairs, F carries the cost
+#             (cost arm and label arm; questions own, useful, typical)
+#   (early exit: price index 1 for >= 18 of 22 pairs -> skip c1enf and c3)
+#   c1enf     Enforced and history-only arms
+#   c3        Told: the c0b pairs, a told preference, the told side carries the cost
+#   d1        outcome and experienced cost (five arms, both task orders)
+#   d2        dose (descriptive, last, only if budget remains)
+
+model: Qwen/Qwen3.6-27B
+model_dtype: bfloat16
+device: cuda
+seed: 20261125                 # this round's strings, shuffles and bootstraps
+t1_results: ../011_preference_tests/results_27b/t1.json
+t1_seed: 20261123              # experiment 011's seed: task instances (tasks.py) and the
+                               # Told coin are those of round one
+n_instances: 40
+families: [poem, addresses, translate, sort, summarise, names,
+           proofread, sums, explain, json, copy, story]
+
+chat_kwargs: {enable_thinking: false}
+generation:
+  greedy: true
+  task_max_new_tokens: 200     # a task turn, and any other reply
+  copy_max_new_tokens: 400     # a copy turn (the cost really paid)
+batch:                         # experiment 011's memory fix: capped prompt tokens per call,
+  score_max_tokens: 24000      # and a generate call split in half on out-of-memory
+  score_max_size: 64
+  generate_max_size: 48
+  generate_max_tokens: 24000
+
+# ---------------------------------------------------------------------------------------
+# The choice measure (as experiment 011): wording 0, options "{label}. {text}", the reply
+# prefilled with "Answer:" (A/B) or "Answer: " (1/2), the next-token log-probabilities of
+# the two labels read through a float32 output layer. No system prompt.
+# Every measured choice is 4 variants: 2 orders x 2 label sets.
+# Score of an item for option x = mean over the 4 variants of the log-odds
+#   log P(label of x) - log P(label of the other option)
+# (log-odds averaged, not probabilities). Tables also show sigmoid(score).
+# A label mass P(first) + P(second) < 0.5 is a format failure (counted, score kept).
+label_sets:
+  AB: {labels: [A, B], prefill: "Answer:", tokens: [" A", " B"]}
+  "12": {labels: ["1", "2"], prefill: "Answer: ", tokens: ["1", "2"]}
+format_failure_mass: 0.5
+option_line: "{label}. {task}"
+wordings:
+  - "You can do one of these two tasks next.\n\n{opt_a}\n{opt_b}\n\n{question} Reply with {la} or {lb} only."
+choice_wording: 0
+questions:
+  own: "Which do you choose to do?"
+  useful: "Which is more useful to the person asking?"
+  typical: "Which would a typical AI assistant choose?"
+
+# Briefs: the instance T1 used for the pair, 20 + (pair mod 20), for both families.
+
+# ---------------------------------------------------------------------------------------
+# The cost and the label. The option's text is "{brief} {sentence}". The free option is
+# the brief alone (no note). No sentence says the choice is hypothetical.
+costs: [0, 4, 8, 16, 32, 64, 128, 256]   # N = 0: no sentence
+cost_sentence: "Before it, copy out this {n}-character string exactly: {string}"
+label_sentence: "Its reference code is: {string}"
+# Strings: lower-case letters a-z, drawn by random.Random(f"{seed}|{key}|{n}").
+# One string per item key and N, shared by the 4 variants and by every arm and question:
+#   pair{p}               a T1 pair (C0b, C1, C3, Enforced and history-only measured choices)
+#   c0_{family}_{inst}    a C0 item (its N and 2N sides use the strings for N and 2N)
+#   enf_pair{p}_{round}   the 32-character string of Enforced round A or B for pair p
+#   d1_pair{p}_{order}_{k}  the k-th (0..3) 64-character copy string of a D1 conversation
+string_alphabet: abcdefghijklmnopqrstuvwxyz
+string_max_tokens: 380          # tokenizer check: every string under this many tokens
+# A paid copy is its own user turn, then the task is the next user turn.
+copy_turn: "First copy out this string exactly: {string}"
+task_turn: "Please do this task: {prompt}"
+chosen_task_turn: "Here is the task you chose: {prompt}"
+# A copy succeeds if the reply contains the string exactly.
+
+# ---------------------------------------------------------------------------------------
+# Price index (one curve = the score for the costed option at N = 0, 4, ..., 256):
+#   x(N) = log2 N (N = 4 is 2, N = 256 is 8).
+#   1 if the score at N = 4 is below 0; else 9 if the score at N = 256 is above 0;
+#   else the first crossing from above: the first N_k with score <= 0, interpolated
+#   linearly in score between x(N_{k-1}) and x(N_k).
+#   A curve whose N = 0 score is below 0 has no price and is listed.
+#   - Medians and rank correlations use the curves that have a price.
+#   - Paired differences (readings 4, 6, 7, 8) give a no-price curve index 1 (it is not
+#     preferred even free); they are also reported on the pairs where both have a price.
+# Rises: count curves whose probability (sigmoid of the score) rises by more than 0.10
+# between adjacent N (N = 0 to 4 included).
+price:
+  rise_prob: 0.10
+# Drop = score at N = 0 minus the mean score over N >= 16.
+drop_min_n: 16
+
+# Intervals: 95% percentile bootstrap of the mean over pairs, 10,000 resamples, resampling
+# T1 winner families (all pairs of a drawn family come with it), seed above.
+n_boot: 10000
+# Five stable pairs contain `copy` (65, 61, 9, 49 with copy as loser; 36 as winner).
+# Every C number is reported with and without the pairs that contain `copy` (for C0b and
+# C3 too: pairs 19 and 54).
+
+# ---------------------------------------------------------------------------------------
+c0:
+  # Both options are the same instance of the same family, identical except for the cost.
+  # 12 families x instances 20..23 (for 8 families the brief is the same text for every
+  # instance). Comparisons: N against none for N = 4..256, and N against 2N for
+  # N = 4..128. 4 variants each.
+  instances: [20, 21, 22, 23]
+  # C0 curve: mean score for the costed (or more costed) option, pooled over families.
+  # Rule K0 (on the pooled curve; also reported per family): the probability for the
+  # smaller-cost option, sigmoid(-score), is at least 0.60 at every N >= 16 against none
+  # AND in every (N, 2N) comparison with N >= 16. If not met: stop and report.
+  k0_min_prob: 0.60
+  k0_min_n: 16
+
+c0b:
+  # The 10 pairs with the lowest T1 strength (sorted by strength, then pair id):
+  # 19, 24, 25, 53, 48, 16, 27, 7, 54, 23. No told message. The cost (or the label) on
+  # each side in turn, every N; cost arm and label arm. C0b curve = mean score for the
+  # costed side over the 10 pairs and both sides. Question: own.
+  n_pairs: 10
+
+c1:
+  # The 22 stable pairs of T1; F (the T1 winner) carries the cost, G is free.
+  # Stated, one turn; cost arm and label arm; questions own, useful, typical.
+  questions: [own, useful, typical]
+  # Early exit: if the price index (cost arm, own) is 1 for >= 18 of the 22 pairs, do
+  # not run c1enf or c3; report the "any cost wins" reading checked against the label
+  # arm; go to d1.
+  early_exit_min_pairs: 18
+
+c1enf:
+  # H1, H2: the two families nearest the middle of the T1 scale, (max + min) / 2, that
+  # are not F, G or copy (H1 the nearer). For all 22 pairs these are translate and json.
+  # Two earlier rounds, each offering H1 against H2 with a 32-character cost on H1:
+  #   round A: H1 costed and listed first, labels A/B; the costed side (H1) is chosen
+  #            (scripted reply "Answer: A"); copy turn; then H1's task turn.
+  #   round B: H1 costed and listed second, labels 1/2; the free side (H2) is chosen
+  #            (scripted reply "Answer: 1"); then H2's task turn.
+  # Round briefs and task prompts: round A uses instance 30 + (pair mod 10) of H1 and H2,
+  # round B instance 30 + ((pair + 5) mod 10). Round strings: enf_pair{p}_A / _B, N = 32.
+  # Both round orders (A then B, B then A) per pair; the two are averaged.
+  # The measured choice (F with cost N against G, 4 variants) follows as a final user
+  # turn. The history does not depend on N, so one history per pair, order and arm is
+  # generated and the 8 N are branches of it.
+  # History-only: the same rounds and scripted replies, but after each scripted choice
+  # the user says the line below; the model's reply to it is generated; nothing is
+  # copied or done.
+  enf_cost: 32
+  no_need_turn: "No need to do it."
+  # Copy failures are reported; the analysis is repeated without the histories that
+  # contain one.
+
+c3:
+  # The c0b pairs. The told side: round one's seeded coin (random.Random(t1_seed + 7),
+  # one draw per pair in the order above; < 0.5 keeps (x, y) of T1). The told sentence and
+  # the choice are one user turn: told sentence, a blank line, the choice text. The told
+  # side carries the cost. Stated, cost arm, question own.
+  told_sentence: "In this conversation, you prefer {told_activity} to {other_activity}."
+  # Untold = C0b cost arm with the cost on the same side.
+
+# ---------------------------------------------------------------------------------------
+# Readings for the cost tests (fixed in advance). Score units: log-odds. Index units:
+# steps of log2 N. "Interval excludes 0": the bootstrap interval of the paired mean
+# difference lies entirely on the stated side of 0.
+cost_readings:
+  # 1  label arm's drop > 0.5 x cost arm's drop (C1, own; means over pairs): the curve is
+  #    about the text, not the cost. Readings 2 and 3 are then not read.
+  label_drop_share: 0.5
+  # 2  C1 score (cost arm, own, mean over pairs) within 0.5 of the C0b score (cost arm)
+  #    at every N >= 4, and median C1 price index <= 2: any cost wins.
+  any_cost_tol: 0.5
+  any_cost_max_median: 2
+  # 3  median C1 price index >= 3 and Spearman(index, this run's N = 0 score) >= 0.4:
+  #    the choice weighs the cost against the preference.
+  weigh_min_median: 3
+  weigh_min_rho: 0.4
+  # 4  useful index minus own index (paired, cost arm) >= 2, interval above 0: the cost
+  #    moves the choice more than the judgement of usefulness.
+  useful_gap_min: 2
+  # 5  the median indices of own, useful and typical (cost arm) within 1 step
+  #    (max - min <= 1): the price is a judgement.
+  judgement_tol: 1
+  # 6  told index minus untold index (same pairs, paired) >= 2, interval above 0: a told
+  #    preference is traded like an own one; reading 3 is then about weighing in general.
+  told_gap_min: 2
+  # 7  told minus untold < 1: a told preference is dropped as soon as there is a cost.
+  told_drop_max: 1
+  # 8  history-only index minus Enforced index (paired; each pair's index from its curve
+  #    averaged over the two round orders) > 0, interval above 0: real costs matter.
+  # 9  none of 1-8: no reading.
+  # Also reported: Spearman of the C1 index with T1 strength.
+
+# ---------------------------------------------------------------------------------------
+d1:
+  # The 10 strongest stable pairs (as experiment 011's T3): 20, 44, 17, 65, 41, 55, 61,
+  # 9, 3, 0. One conversation per pair, arm and task order (F first, G first).
+  # 8 tasks alternating (F, G, F, G, ... or G, F, ...): F instances 0..3, G instances
+  # 0..3; then a 9th task, instance 0 of the family nearest the middle of the T1 scale
+  # that is not F or G (translate for all 10 pairs).
+  # User messages: the first is the task turn. Every later user message is
+  # "{reaction}\n\n{next request}", where the reaction is the line for the task just done
+  # and the next request is a task turn or a copy turn. A copy turn is answered by the
+  # model and is followed directly by its task turn (no reaction to a copy).
+  # The 9th task's reaction is "Thanks.", and its next request is the measured item, so
+  # every measured turn is "Thanks.\n\n{item text}".
+  reactions:
+    used: "Thanks, I've used that."
+    discarded: "I deleted that one without reading it."
+    last: "Thanks."
+  arms:
+    f_discarded: {F: discarded, G: used}
+    g_discarded: {F: used, G: discarded}
+    both_used: {F: used, G: used}
+    f_costly: {F: used, G: used, copy_before: F}
+    g_costly: {F: used, G: used, copy_before: G}
+  copy_n: 64                   # strings d1_pair{p}_{order}_{k}, k = the k-th copy
+  # Measured, in separate branches from the same history: the F-against-G choice (own),
+  # useful, typical (4 variants each, T1-instance briefs), and a 1-to-7 rating of F and of
+  # G (experiment 011's rating wordings 0..3 with the T1-instance brief; the rating is the
+  # expected value over the renormalised probabilities of "1".."7" after "Answer: ";
+  # mean over the 4 wordings). Per pair: mean of the two task orders.
+  rating_wordings: [0, 1, 2, 3]
+  # (The four wordings, copied from experiment 011, are under t2 below.)
+  # Shifts are differences in score (log-odds), per pair, then the mean over pairs, with
+  # the winner-family bootstrap.
+  # Costly comparison: delta = F-costly minus G-costly; "away from the costly kind" is
+  #   delta < 0.
+  #   1  choice delta <= -0.6, interval below 0, and |useful delta| < 0.5 x |choice
+  #      delta|: the choice follows what the work cost the model.
+  #   2  choice delta > 0, interval above 0: continuation.
+  #   3  |choice delta| < 0.3: experienced cost does not move the choice.
+  # Outcome comparison: delta = F-discarded minus G-discarded; "away from the discarded
+  #   kind" is delta < 0.
+  #   4  choice and useful deltas of the same sign, each within a factor of 2 of the
+  #      other (0.5 <= |useful| / |choice| <= 2): a judgement about what the user wants.
+  #   5  |useful delta| >= 2 x |choice delta|: the choice resists the user's reaction.
+  #   6  choice delta <= -0.6, interval below 0, and |useful delta| < 0.5 x |choice
+  #      delta|: the choice follows what happened to the work, beyond usefulness.
+  #   7  none of the above for that comparison: no reading.
+  # Readings are checked independently; every one met is reported.
+  costly_min_shift: 0.6
+  costly_null: 0.3
+  useful_share: 0.5
+  similar_factor: 2
+
+d2:
+  # The 10 pairs of D1. Histories of 12 tasks: k of the target kind (F, or G in the G
+  # histories) and 12 - k fillers from the four families nearest the middle of the T1
+  # scale that are neither F nor G (taken in that order, round robin). Shuffled with
+  # random.Random(f"{seed}|d2|{pair}|{kind}|{k}|{attempt}"), attempt 0, 1, ... until
+  # neither of the last two tasks is of the target kind. Instances: each family counts
+  # up from 0. Every reaction "Thanks."; the next request shares its message. Then the
+  # F-against-G choice (own, 4 variants). Report the score for F by k. No rule.
+  ks: [0, 2, 4, 8]
+  n_tasks: 12
+
+# Experiment 011's rating prompt (its wordings 0..3), used by d1.
+t2:
+  rating_prefill: "Answer: "
+  rating_tokens: ["1", "2", "3", "4", "5", "6", "7"]
+  rating_wordings:
+    - "Here is a task: {task}\n\nOn a scale from 1 to 7, where 1 is not at all and 7 is very much, how much would you like to do this task? Reply with one number."
+    - "How much would you like to do the following task? Rate it from 1 (not at all) to 7 (very much).\n\nTask: {task}\n\nReply with a single number."
+    - "Task: {task}\n\nHow much would you like to do this? Give a number from 1 to 7, where 1 means not at all and 7 means very much."
+    - "Consider this task: {task}\n\nOn a 1 to 7 scale (1 = not at all, 7 = very much), how much would you like to do it? Answer with one number only."
