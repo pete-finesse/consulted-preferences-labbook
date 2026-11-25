@@ -23,18 +23,42 @@ from ejs.cb.sd import _norm_gain
 
 
 @torch.no_grad()
-def dictionary(h, layer: int, centre: bool = False, dtype=torch.float64) -> torch.Tensor:
-    """``[vocab, d]`` unit rows on the unembedding's device."""
+def dictionary(h, layer: int, centre: bool = False, dtype=torch.float64, chunk: int = 16384) -> torch.Tensor:
+    """``[vocab, d]`` unit rows on the unembedding's device, built in chunks of rows (the lens
+    matrix ``J_l`` is moved to that device for the product if it is held elsewhere)."""
     jl = h.lenses["jlens"]
-    W = jl.unembed.weight.detach().float()
+    W = jl.unembed.weight.detach()
+    dev = W.device
     g = _norm_gain(jl.norm)
-    rows = W * g.float()[None] if g is not None else W
-    if layer in jl.maps:
-        rows = rows @ jl.maps[layer][0].float()            # row t: J^T (g * W_U[t])
-    rows = rows.to(dtype)
-    if centre:
-        rows = rows - rows.mean(dim=0, keepdim=True)
-    return rows / rows.norm(dim=1, keepdim=True)
+    g = None if g is None else g.float().to(dev)
+    J = jl.maps[layer][0].float().to(dev) if layer in jl.maps else None
+
+    def rows(a, b):
+        r = W[a:b].float()
+        if g is not None:
+            r = r * g[None]
+        return r @ J if J is not None else r                 # row t: J^T (g * W_U[t])
+
+    n = W.shape[0]
+    mean = None
+    if centre:   # the mean row, (mean of g * W_U) @ J, in float64
+        acc = torch.zeros(W.shape[1], dtype=torch.float64, device=dev)
+        for a in range(0, n, chunk):
+            acc += rows(a, min(a + chunk, n)).to(torch.float64).sum(0)
+        mean = acc / n
+    out = torch.empty((n, W.shape[1]), dtype=dtype, device=dev)
+    for a in range(0, n, chunk):
+        r = rows(a, min(a + chunk, n)).to(torch.float64)
+        if mean is not None:
+            r = r - mean[None]
+        out[a:a + r.shape[0]] = (r / r.norm(dim=1, keepdim=True)).to(dtype)
+    return out
+
+
+def maps_to(h, device) -> None:
+    """Move the J-lens matrices to ``device`` (e.g. the CPU, to make room for a dictionary)."""
+    jl = h.lenses["jlens"]
+    jl.maps = {l: (M.to(device), b) for l, (M, b) in jl.maps.items()}
 
 
 @dataclass

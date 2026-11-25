@@ -72,12 +72,14 @@ def verdict(res, rules):
 def main():
     sys.path.insert(0, str(HERE.parents[1] / "src"))
     from ejs.cb.load import load
-    from ejs.probes import dictionary
+    from ejs.probes import dictionary, maps_to
 
     cfg = yaml.safe_load((HERE / "config.yaml").read_text())
     pc = cfg["planted"]
     torch.set_grad_enabled(False)
     h, info = load(cfg)
+    maps_to(h, "cpu")                 # no edits here; room on the GPU for the float64 dictionary
+    torch.cuda.empty_cache()
     log(f"loaded; {info}")
     results = {"load": info, "uncentred": {}, "centred": {}}
     for centre in (False, True):

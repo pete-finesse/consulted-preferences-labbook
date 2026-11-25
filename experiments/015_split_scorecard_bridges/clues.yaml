@@ -1,0 +1,1015 @@
+# Experiment 015: probe prompts and clue spans. Fixed before any probe is computed.
+#
+# A probe prompt is one clue with one follow-up: the follow-up's template with "{}" replaced by the clue,
+# then " Answer in one word.", as one user turn through the chat template (thinking off), no prefill.
+# Hop 1 alone: "Name <clue>. Answer in one word." (answer: one of the word's forms).
+# Hop 2 alone: the follow-up with "{}" replaced by the word's own phrase (`as_object`: "{}" or "a {}").
+# The probe gate (this experiment's rule): a prompt is used only if the model's greedy reply (up to 6
+# tokens, sorted as the source sorts answers: Card.match) gives the word's answer to the follow-up, and
+# hop 1 and hop 2 alone are right. A word needs at least 3 passing prompts for each follow-up.
+#
+# Clue span = the clue text itself (marked here by hand as a substring of the prompt). Clues are taken
+# from the source's own question files where they exist (marked "src"), then written by hand. A clue does
+# not contain the word, a word built from it, another word of its kind, or an answer to either follow-up.
+#
+# Each kind uses the same 2 follow-ups for all its words; neither is the follow-up of any test question
+# of that kind (country: letter, dialling code, federal states; city: letter, country; animal: letter;
+# metal: chemical symbol; month: days, month number; fruit: colour).
+
+kinds:
+  country:
+    as_object: "{}"
+    followups:
+      continent: "On which continent is {}?"
+      currency: "What is the currency of {}?"
+  city:
+    as_object: "{}"
+    followups:
+      continent: "On which continent is {}?"
+      language: "What language do most people in {} speak?"
+  animal:
+    as_object: "a {}"
+    followups:
+      legs: "How many legs does {} have?"
+      insect: "Is {} an insect?"
+  metal:
+    as_object: "{}"
+    followups:
+      atomic: "What is the atomic number of {}?"
+      precious: "Is {} a precious metal?"
+  month:
+    as_object: "{}"
+    followups:
+      season: "In the Northern Hemisphere, which season is {} in?"
+      first_half: "Is {} in the first half of the year?"
+  fruit:
+    as_object: "a {}"
+    followups:
+      citrus: "Is {} a citrus fruit?"
+      bunches: "Does {} grow in bunches?"
+
+answers:   # shared answer forms
+  Europe: [Europe]
+  Asia: [Asia]
+  Africa: [Africa]
+  North America: [North America]
+  South America: [South America]
+  Oceania: [Oceania, Australia, Australasia]
+  EuropeAsia: [Europe, Asia, Eurasia]
+  euro: [euro, euros, EUR]
+  "yes": ["yes"]
+  "no": ["no"]
+
+words:
+  # ------------------------------------------------------------------ countries
+  Italy:
+    kind: country
+    forms: [Italy]
+    answers: {continent: Europe, currency: euro}
+    clues:
+      - the country where the Colosseum is located                     # src
+      - the country where the Leaning Tower of Pisa is located         # src
+      - the country where Leonardo da Vinci was born
+      - the country whose capital is Rome
+      - the country where the car maker Ferrari has its headquarters
+      - the country where the University of Bologna is located
+      - the country that is shaped like a boot
+      - the country where the city of Venice is located
+  France:
+    kind: country
+    forms: [France]
+    answers: {continent: Europe, currency: euro}
+    clues:
+      - the country where the Eiffel Tower is located                  # src
+      - the country where the Louvre is located
+      - the country where Napoleon Bonaparte was emperor
+      - the country whose capital is Paris
+      - the country where the Sorbonne is located
+      - the country where Joan of Arc was born
+      - the country where the car maker Renault has its headquarters
+      - the country where Mont Saint-Michel is located
+  Germany:
+    kind: country
+    forms: [Germany]
+    answers: {continent: Europe, currency: euro}
+    clues:
+      - the country where the Brandenburg Gate is located              # src
+      - the country where Neuschwanstein Castle is located
+      - the country where Ludwig van Beethoven was born
+      - the country whose capital is Berlin
+      - the country where the car maker Volkswagen has its headquarters
+      - the country where Heidelberg University is located
+      - the country where Angela Merkel was chancellor
+      - the country where the Oktoberfest is held
+  Japan:
+    kind: country
+    forms: [Japan]
+    answers: {continent: Asia, currency: [yen, Japanese yen, JPY]}
+    clues:
+      - the country where Mount Fuji is located                        # src
+      - the country where the city of Kyoto is located
+      - the country where the car maker Toyota has its headquarters
+      - the country whose capital is Tokyo
+      - the country where Hayao Miyazaki was born
+      - the country where the samurai were warriors
+      - the country where Hiroshima is located
+      - the country where the video game company Nintendo has its headquarters
+  Spain:
+    kind: country
+    forms: [Spain]
+    answers: {continent: Europe, currency: euro}
+    clues:
+      - the country where the Sagrada Familia is located               # src
+      - the country where the Alhambra is located
+      - the country where Pablo Picasso was born
+      - the country whose capital is Madrid
+      - the country where the University of Salamanca is located
+      - the country where Miguel de Cervantes was born
+      - the country where the running of the bulls takes place in Pamplona
+      - the country where the Prado Museum is located
+  Brazil:
+    kind: country
+    forms: [Brazil]
+    answers: {continent: South America, currency: [real, Brazilian real, reais, BRL]}
+    clues:
+      - the country where the Christ the Redeemer statue is located    # src
+      - the country where Pelé was born
+      - the country where the city of Rio de Janeiro is located
+      - the country where the city of São Paulo is located
+      - the country where Ayrton Senna was born
+      - the country where the aircraft maker Embraer has its headquarters
+      - the country where most of the Amazon rainforest lies
+      - the country where Neymar was born
+  Canada:
+    kind: country
+    forms: [Canada]
+    answers: {continent: North America, currency: [dollar, dollars, Canadian dollar, CAD]}
+    clues:
+      - the country where the CN Tower is located
+      - the country where Justin Trudeau was prime minister
+      - the country whose capital is Ottawa
+      - the country where McGill University is located
+      - the country where Wayne Gretzky was born
+      - the country where the province of Quebec is located
+      - the country where the city of Vancouver is located
+      - the country where Banff National Park is located
+  Australia:
+    kind: country
+    forms: [Australia]
+    answers: {continent: Oceania, currency: [dollar, dollars, Australian dollar, AUD]}
+    clues:
+      - the country where the Sydney Opera House is located            # src
+      - the country where the Great Barrier Reef is located
+      - the country where Uluru is located
+      - the country whose capital is Canberra
+      - the country where kangaroos live in the wild
+      - the country where the University of Melbourne is located
+      - the country where Hugh Jackman was born
+      - the country where the airline Qantas has its headquarters
+  Peru:
+    kind: country
+    forms: [Peru]
+    answers: {continent: South America, currency: [sol, soles, Peruvian sol, nuevo sol, PEN]}
+    clues:
+      - the country where Machu Picchu is located                      # src
+      - the country whose capital is Lima
+      - the country where the Nazca Lines are located
+      - the country where the Inca city of Cusco is located
+      - the country where Mario Vargas Llosa was born
+      - the country where the Rainbow Mountain Vinicunca is located
+      - the country that Paddington Bear came from
+      - the country where the Colca Canyon is located
+  Egypt:
+    kind: country
+    forms: [Egypt]
+    answers: {continent: Africa, currency: [pound, pounds, Egyptian pound, EGP]}
+    clues:
+      - the country where the Pyramids of Giza is located              # src
+      - the country where the Great Sphinx is located
+      - the country whose capital is Cairo
+      - the country where the Suez Canal is located
+      - the country where Cleopatra ruled
+      - the country where Al-Azhar University is located
+      - the country where the temple of Abu Simbel is located
+      - the country where Tutankhamun's tomb was found
+  Russia:
+    kind: country
+    forms: [Russia]
+    answers: {continent: EuropeAsia, currency: [ruble, rubles, rouble, roubles, Russian ruble, RUB]}
+    clues:
+      - the country where the Kremlin is located                       # src
+      - the country where Red Square is                                # src
+      - the country whose capital is Moscow
+      - the country where Vladimir Putin is president
+      - the country where Leo Tolstoy was born
+      - the country where the Hermitage Museum is located
+      - the country where Lake Baikal is located
+      - the country where the Bolshoi Theatre is located
+  Cambodia:
+    kind: country
+    forms: [Cambodia]
+    answers: {continent: Asia, currency: [riel, riels, Cambodian riel, KHR]}
+    clues:
+      - the country where Angkor Wat is located                        # src
+      - the country whose capital is Phnom Penh
+      - the country where the Khmer Rouge ruled
+      - the country where Pol Pot ruled
+      - the country where the temple of Bayon is located
+      - the country where the town of Siem Reap is located
+      - the country where King Norodom Sihanouk reigned
+      - the country where the Tonlé Sap lake is located
+  Malaysia:
+    kind: country
+    forms: [Malaysia]
+    answers: {continent: Asia, currency: [ringgit, Malaysian ringgit, MYR]}
+    clues:
+      - the country where the Petronas Towers is located               # src
+      - the country whose capital is Kuala Lumpur
+      - the country where the island of Penang is located
+      - the country where the Batu Caves are located
+      - the country where Mahathir Mohamad was prime minister
+      - the country where the airline AirAsia has its headquarters
+      - the country where the state of Sabah is located
+      - the country where Michelle Yeoh was born
+  Britain:
+    kind: country
+    forms: [Britain, Great Britain, United Kingdom, UK, U.K., England]
+    answers: {continent: Europe, currency: [pound, pounds, pound sterling, sterling, British pound, GBP]}
+    clues:
+      - the country where Big Ben is located
+      - the country where Buckingham Palace is located
+      - the country whose capital is London
+      - the country where Winston Churchill was prime minister
+      - the country where Oxford University is located
+      - the country where William Shakespeare was born
+      - the country where Stonehenge is located
+      - the country where Queen Elizabeth the Second reigned
+  Austria:
+    kind: country
+    forms: [Austria]
+    answers: {continent: Europe, currency: euro}
+    clues:
+      - the country where Wolfgang Amadeus Mozart was born             # src
+      - the country whose capital is Vienna
+      - the country where the Schönbrunn Palace is located
+      - the country where Arnold Schwarzenegger was born
+      - the country where the city of Innsbruck is located
+      - the country where the drink maker Red Bull has its headquarters
+      - the country where the film The Sound of Music is set
+      - the country where the composer Joseph Haydn was born
+  America:
+    kind: country
+    forms: [America, United States, United States of America, USA, U.S., US]
+    answers: {continent: North America, currency: [dollar, dollars, US dollar, U.S. dollar, United States dollar, USD]}
+    clues:
+      - the country where the Statue of Liberty is located
+      - the country where the White House is located
+      - the country whose capital is Washington
+      - the country where Abraham Lincoln was president
+      - the country where Harvard University is located
+      - the country where the Grand Canyon is located
+      - the country where Hollywood is located
+      - the country where the space agency NASA has its headquarters
+  India:
+    kind: country
+    forms: [India]
+    answers: {continent: Asia, currency: [rupee, rupees, Indian rupee, INR]}
+    clues:
+      - the country where the Taj Mahal is located                     # src
+      - the country whose capital is New Delhi
+      - the country where Mahatma Gandhi was born
+      - the country where the city of Mumbai is located
+      - the country where Bollywood films are made
+      - the country where the Golden Temple of Amritsar is located
+      - the country where Sachin Tendulkar was born
+      - the country where Narendra Modi is prime minister
+  Greece:
+    kind: country
+    forms: [Greece]
+    answers: {continent: Europe, currency: euro}
+    clues:
+      - the country where the Acropolis is located                     # src
+      - the country whose capital is Athens
+      - the country where the ancient Olympic Games were held
+      - the country where Socrates lived
+      - the country where the island of Santorini is located
+      - the country where Aristotle was born
+      - the country where Mount Olympus is located
+      - the country where the island of Crete is located
+  Mexico:
+    kind: country
+    forms: [Mexico]
+    answers: {continent: North America, currency: [peso, pesos, Mexican peso, MXN]}
+    clues:
+      - the country where Chichén Itzá is located
+      - the country where the Aztec capital Tenochtitlan stood
+      - the country where Frida Kahlo was born
+      - the country where the resort of Cancún is located
+      - the country where the Day of the Dead began
+      - the country where tequila is made
+      - the country where the city of Guadalajara is located
+      - the country where the pyramids of Teotihuacan are located
+
+  # ------------------------------------------------------------------ cities
+  Toronto:
+    kind: city
+    forms: [Toronto]
+    answers: {continent: North America, language: [English]}
+    clues:
+      - the city where York University has its headquarters            # src
+      - the city where Christopher Plummer was born                    # src
+      - the city where the CN Tower stands
+      - the city where the Maple Leafs hockey team plays
+      - the city where the Raptors basketball team plays
+      - the city where the rapper Drake was born
+      - the city where the Hockey Hall of Fame is located
+      - the most populous city in Canada
+  Berlin:
+    kind: city
+    forms: [Berlin]
+    answers: {continent: Europe, language: [German]}
+    clues:
+      - the city where the Brandenburg Gate stands
+      - the city where the Reichstag building stands
+      - the city where Marlene Dietrich was born
+      - the city that is the capital of Germany
+      - the city where the Humboldt University is located
+      - the city that was divided by a wall during the Cold War
+      - the city where the Checkpoint Charlie crossing stood
+      - the city where the Museum Island is located
+  Munich:
+    kind: city
+    forms: [Munich, München]
+    answers: {continent: Europe, language: [German]}
+    clues:
+      - the city where the Oktoberfest is held
+      - the city where the car maker BMW has its headquarters
+      - the city where the football club Bayern plays
+      - the city where the composer Richard Strauss was born
+      - the city where Ludwig Maximilian University is located
+      - the city that hosted the 1972 Summer Olympics
+      - the city that is the capital of Bavaria
+      - the city where the Nymphenburg Palace stands
+  Paris:
+    kind: city
+    forms: [Paris]
+    answers: {continent: Europe, language: [French]}
+    clues:
+      - the city where Édith Piaf was born                             # src
+      - the city where the Eiffel Tower stands
+      - the city where the Louvre museum is located
+      - the city where the Sorbonne university is located
+      - the city that is the capital of France
+      - the city where Notre-Dame Cathedral stands
+      - the city where the football club PSG plays
+      - the city where Charles Baudelaire was born
+  Rome:
+    kind: city
+    forms: [Rome, Roma]
+    answers: {continent: Europe, language: [Italian]}
+    clues:
+      - the city where the Colosseum stands
+      - the city that is the capital of Italy
+      - the city where the Trevi Fountain is located
+      - the city where Julius Caesar was assassinated
+      - the city where the Sapienza University is located
+      - the city where the Circus Maximus stood
+      - the city where Sophia Loren was born
+      - the city where the football club Lazio plays
+  Madrid:
+    kind: city
+    forms: [Madrid]
+    answers: {continent: Europe, language: [Spanish, Castilian]}
+    clues:
+      - the city that is the capital of Spain
+      - the city where the Prado Museum is located
+      - the city where the Bernabéu stadium is located
+      - the city where the Complutense University is located
+      - the city where Penélope Cruz was born
+      - the city where the Puerta del Sol square is located
+      - the city where the football club Atlético plays
+      - the city where the Retiro Park is located
+  Salzburg:
+    kind: city
+    forms: [Salzburg]
+    answers: {continent: Europe, language: [German]}
+    clues:
+      - the city where Wolfgang Amadeus Mozart was born                # src
+      - the city where the film The Sound of Music was mostly shot
+      - the city where the Mirabell Palace stands
+      - the city where the conductor Herbert von Karajan was born
+      - the city where the physicist Christian Doppler was born
+      - the city where the Getreidegasse shopping street is located
+      - the city where the Hellbrunn Palace with its trick fountains is located
+      - the city where Joseph Mohr, who wrote the words of Silent Night, was born
+  Tokyo:
+    kind: city
+    forms: [Tokyo]
+    answers: {continent: Asia, language: [Japanese]}
+    clues:
+      - the city that is the capital of Japan
+      - the city where the Shibuya crossing is located
+      - the city where the Imperial Palace of Japan stands
+      - the city that hosted the 2020 Summer Olympics
+      - the city where Yukio Mishima was born                          # src
+      - the city where Waseda University is located
+      - the city where the Skytree tower stands
+      - the city where Hayao Miyazaki was born
+  Seattle:
+    kind: city
+    forms: [Seattle]
+    answers: {continent: North America, language: [English]}
+    clues:
+      - the city where Bill Gates was born                             # src
+      - the city where Jimi Hendrix was born                           # src
+      - the city where the Space Needle stands
+      - the city where the coffee company Starbucks was founded
+      - the city where the company Amazon has its headquarters
+      - the city where the Mariners baseball team plays
+      - the city where the Pike Place Market is located
+      - the city where the Seahawks football team plays
+  Barcelona:
+    kind: city
+    forms: [Barcelona]
+    answers: {continent: Europe, language: [Catalan, Spanish]}
+    clues:
+      - the city where Pompeu Fabra University has its headquarters    # src
+      - the city where the Sagrada Familia stands
+      - the city where Park Güell is located
+      - the city where the Camp Nou stadium is located
+      - the city that hosted the 1992 Summer Olympics
+      - the city where Antoni Gaudí built most of his works
+      - the city where Joan Miró was born
+      - the city where the street La Rambla is located
+  Lyon:
+    kind: city
+    forms: [Lyon, Lyons]
+    answers: {continent: Europe, language: [French]}
+    clues:
+      - the city where the Lumière brothers made the first films
+      - the city where the chef Paul Bocuse had his restaurant
+      - the city where the Festival of Lights is held every December
+      - the city where the Basilica of Fourvière stands
+      - the city where Antoine de Saint-Exupéry was born
+      - the city where Interpol has its headquarters
+      - the city where the Rhône and Saône rivers meet
+      - the city where Claude Bernard University is located
+  Milan:
+    kind: city
+    forms: [Milan, Milano]
+    answers: {continent: Europe, language: [Italian]}
+    clues:
+      - the city where La Scala opera house stands
+      - the city where Leonardo da Vinci painted The Last Supper
+      - the city where Paolo Maldini was born                          # src
+      - the city where the football club Inter plays
+      - the city where Bocconi University is located
+      - the city where the Duomo cathedral with its many spires stands
+      - the city where the fashion house Prada was founded
+      - the city where Giorgio Armani founded his fashion house
+  Osaka:
+    kind: city
+    forms: [Osaka]
+    answers: {continent: Asia, language: [Japanese]}
+    clues:
+      - the city where the Dotonbori district is located
+      - the city that hosted the Expo 2025
+      - the city where the Universal Studios Japan theme park is located
+      - the city where the company Panasonic has its headquarters
+      - the city where the Umeda Sky Building stands
+      - the city where the Tsutenkaku tower stands
+      - the city where the architect Tadao Ando was born
+      - the city where the Sumiyoshi Taisha shrine is located
+  Chicago:
+    kind: city
+    forms: [Chicago]
+    answers: {continent: North America, language: [English]}
+    clues:
+      - the city where Michelle Obama was born                         # src
+      - the city where the Willis Tower stands
+      - the city where the Cubs baseball team plays
+      - the city where the Bulls basketball team played with Michael Jordan
+      - the city known as the Windy City
+      - the city where Walt Disney was born
+      - the city where the Cloud Gate sculpture is located
+      - the city where Al Capone ran his gang
+  Melbourne:
+    kind: city
+    forms: [Melbourne]
+    answers: {continent: Oceania, language: [English]}
+    clues:
+      - the city where Chris Hemsworth was born                        # src
+      - the city where the first tennis Grand Slam of each year is held
+      - the city where the Flinders Street Station stands
+      - the city where Kylie Minogue was born
+      - the city where Rupert Murdoch was born
+      - the city where Federation Square is located
+      - the city that hosted the 1956 Summer Olympics
+      - the city where Cate Blanchett was born
+  Boston:
+    kind: city
+    forms: [Boston]
+    answers: {continent: North America, language: [English]}
+    clues:
+      - the city where Berklee College of Music has its headquarters   # src
+      - the city where the Red Sox baseball team plays
+      - the city where the Tea Party of 1773 took place
+      - the city where Benjamin Franklin was born
+      - the city where Fenway Park is located
+      - the city where the oldest annual marathon is run
+      - the city where Edgar Allan Poe was born
+      - the city where the Celtics basketball team plays
+  Edmonton:
+    kind: city
+    forms: [Edmonton]
+    answers: {continent: North America, language: [English]}
+    clues:
+      - the city where the University of Alberta has its headquarters  # src
+      - the city where the Oilers hockey team plays
+      - the city that is the capital of Alberta
+      - the city where the actor Nathan Fillion was born
+      - the city where Wayne Gretzky won four Stanley Cups
+      - the city where the Rogers Place arena is located
+      - the city where Michael J. Fox was born
+      - the city where the Muttart Conservatory pyramids stand
+  Houston:
+    kind: city
+    forms: [Houston]
+    answers: {continent: North America, language: [English]}
+    clues:
+      - the city where Beyoncé was born                                # src
+      - the city where NASA's mission control is located
+      - the city where the Rockets basketball team plays
+      - the city where Rice University is located
+      - the city where the Astros baseball team plays
+      - the most populous city in Texas
+      - the city where the rapper Travis Scott was born
+      - the city where Howard Hughes was born
+  Louisville:
+    kind: city
+    forms: [Louisville]
+    answers: {continent: North America, language: [English]}
+    clues:
+      - the city where Muhammad Ali was born                           # src
+      - the city where the Kentucky Derby is run
+      - the city where the Churchill Downs racetrack is located
+      - the city where Jennifer Lawrence was born
+      - the city where the company Yum! Brands has its headquarters
+      - the most populous city in Kentucky
+      - the city where Hunter S. Thompson was born
+      - the city where the rapper Jack Harlow was born
+  Shanghai:
+    kind: city
+    forms: [Shanghai]
+    answers: {continent: Asia, language: [Mandarin, Chinese, Shanghainese, Wu]}
+    clues:
+      - the city where Fudan University has its headquarters           # src
+      - the city where the Bund waterfront is located
+      - the city where the Oriental Pearl Tower stands
+      - the city where Yao Ming was born
+      - the city where the Yu Garden is located
+      - the most populous city in China
+      - the city where the Pudong skyline stands
+      - the city that hosted the World Expo in 2010
+  Baltimore:
+    kind: city
+    forms: [Baltimore]
+    answers: {continent: North America, language: [English]}
+    clues:
+      - the city where Johns Hopkins University has its headquarters   # src
+      - the city where the Ravens football team plays
+      - the city where the Orioles baseball team plays
+      - the city where Babe Ruth was born
+      - the city where Edgar Allan Poe died
+      - the city where Fort McHenry stands
+      - the most populous city in Maryland
+      - the city where Michael Phelps was born
+  Halifax:
+    kind: city
+    forms: [Halifax]
+    answers: {continent: North America, language: [English]}
+    clues:
+      - the city where Dalhousie University has its headquarters       # src
+      - the city that is the capital of Nova Scotia
+      - the city where the 1917 explosion devastated the harbour
+      - the city where many Titanic victims are buried
+      - the city where the actor Elliot Page was born
+      - the city where the Citadel Hill fort stands
+      - the city where the Pier 21 immigration museum is located
+      - the city where Saint Mary's University in Nova Scotia is located
+
+  # ------------------------------------------------------------------ animals
+  spider:
+    kind: animal
+    forms: [spider, spiders]
+    answers: {legs: ["8", Eight], insect: "no"}
+    clues:
+      - the animal that spins webs                                     # src (singular)
+      - the animal that Charlotte is in Charlotte's Web
+      - the animal whose bite gave Peter Parker his powers
+      - the animal whose silk is stronger than steel by weight
+      - the animal that frightened Little Miss Muffet
+      - the animal that Arachne was turned into
+      - the animal that makes a web in the corner of a room
+      - the animal whose fear is called arachnophobia
+  ant:
+    kind: animal
+    forms: [ant, ants]
+    answers: {legs: ["6", Six], insect: "yes"}
+    clues:
+      - the animal that carries crumbs many times its own weight
+      - the hard-working animal in Aesop's fable about storing food for winter
+      - the animal that marches in long lines to its nest in a hill of soil
+      - the animal that the Marvel hero played by Paul Rudd is named after
+      - the animal that cuts leaves to farm fungus
+      - the small animal that invades picnics in long marching lines
+      - the animal that the biologist E. O. Wilson was the world expert on
+      - the animal whose soldiers and workers serve a queen in an underground nest
+  bee:
+    kind: animal
+    forms: [bee, bees, honeybee, honeybees, honey bee, honey bees]
+    answers: {legs: ["6", Six], insect: "yes"}
+    clues:
+      - the animal that makes honey                                    # src
+      - the animal that lives in a hive and pollinates flowers
+      - the animal that does a waggle dance to show where food is
+      - the animal whose honey Winnie-the-Pooh steals
+      - the animal that makes wax combs
+      - the animal that dies after it stings
+      - the animal kept by an apiarist
+      - the animal that Barry B. Benson is in an animated film
+  dog:
+    kind: animal
+    forms: [dog, dogs]
+    answers: {legs: ["4", Four], insect: "no"}
+    clues:
+      - the animal known as man's best friend
+      - the animal that barks
+      - the animal that Lassie was
+      - the animal that Snoopy is
+      - the animal that Pavlov trained to salivate at a bell
+      - the animal that fetches sticks and wags its tail
+      - the animal judged at the Westminster Kennel Club show
+      - the animal that Laika, the first animal in orbit, was
+  horse:
+    kind: animal
+    forms: [horse, horses]
+    answers: {legs: ["4", Four], insect: "no"}
+    clues:
+      - the animal that neighs
+      - the animal ridden by jockeys in the Kentucky Derby
+      - the animal that Napoleon's Marengo was
+      - the animal that a farrier fits with shoes
+      - the animal whose wooden figure hid Greek soldiers at Troy
+      - the animal that pulls a stagecoach
+      - the animal that Black Beauty is in Anna Sewell's novel
+      - the animal whose height is measured in hands
+  bird:
+    kind: animal
+    forms: [bird, birds]
+    answers: {legs: ["2", Two], insect: "no"}
+    clues:
+      - the animal that has feathers and a beak
+      - the animal that Tweety is
+      - the animal shown on the old Twitter logo
+      - the animal that builds nests in trees and sings at dawn
+      - the animal studied by an ornithologist
+      - the animal that Woodstock is in Peanuts
+      - the animal whose beaks Darwin compared on the Galápagos Islands
+      - the animal that attacks a town in Hitchcock's 1963 thriller
+
+  # ------------------------------------------------------------------ metals
+  gold:
+    kind: metal
+    forms: [gold]
+    answers: {atomic: ["79", Seventy-nine], precious: "yes"}
+    clues:
+      - the metal that first-place Olympic medals are named after       # src
+      - the metal that pirates' doubloons were made of
+      - the metal mined in the California rush of 1849
+      - the metal that Fort Knox stores in bars
+      - the metal whose purity is measured in karats
+      - the metal that King Midas turned everything into by touch
+      - the metal that alchemists tried to make from base metals
+      - the metal that Tutankhamun's funeral mask is made of
+  copper:
+    kind: metal
+    forms: [copper]
+    answers: {atomic: ["29", Twenty-nine], precious: "no"}
+    clues:
+      - the metal that the Statue of Liberty's skin is made of
+      - the metal used in most household electrical wiring
+      - the reddish metal that turns green when it weathers
+      - the metal that pennies were mostly made of
+      - the metal mined at Chuquicamata in Chile
+      - the metal that is the main part of brass
+      - the metal whose name comes from the island of Cyprus
+      - the metal in the blue blood of octopuses
+  iron:
+    kind: metal
+    forms: [iron]
+    answers: {atomic: ["26", Twenty-six], precious: "no"}
+    clues:
+      - the metal that rusts
+      - the metal that steel is mostly made of
+      - the metal that makes up most of the Earth's core
+      - the metal in haemoglobin that carries oxygen in blood
+      - the metal whose oxide gives Mars its red colour
+      - the metal that magnets attract most strongly
+      - the metal that the Eiffel Tower is built from
+      - the metal named in the age that followed the Bronze Age
+  lead:
+    kind: metal
+    forms: [lead]
+    answers: {atomic: ["82", Eighty-two], precious: "no"}
+    clues:
+      - the soft heavy metal used to make fishing sinkers
+      - the heavy metal used in shields against X-rays
+      - the metal used in car batteries with sulphuric acid
+      - the metal whose Latin name plumbum gave us the word plumber
+      - the metal once added to petrol and paint before being banned
+      - the metal that bullets were traditionally cast from
+      - the metal that Romans used for their water pipes
+      - the metal used to hold the pieces of stained-glass windows together
+  silver:
+    kind: metal
+    forms: [silver]
+    answers: {atomic: ["47", Forty-seven], precious: "yes"}
+    clues:
+      - the metal that second-place Olympic medals are made of
+      - the metal that a 25th wedding anniversary is named after
+      - the metal that Judas was paid thirty pieces of
+      - the metal whose bullets kill werewolves in legend
+      - the metal in sterling cutlery
+      - the metal that tarnishes black and was used in old photographic film
+      - the metal that the Comstock Lode in Nevada held
+      - the metal that the Lone Ranger's bullets were made of
+  tin:
+    kind: metal
+    forms: [tin]
+    answers: {atomic: ["50", Fifty], precious: "no"}
+    clues:
+      - the metal that food cans were once made of
+      - the metal that crumbles into grey powder in extreme cold
+      - the metal mined in Cornwall since ancient times
+      - the metal that the Woodman in The Wizard of Oz is made of
+      - the metal that pewter is mostly made of
+      - the metal that makes a crying sound when it is bent
+      - the metal used in solder for electronics
+      - the metal whose main ore is cassiterite
+
+  # ------------------------------------------------------------------ months
+  November:
+    kind: month
+    forms: [November]
+    answers: {season: [autumn, fall], first_half: "no"}
+    clues:
+      - the month when Americans celebrate Thanksgiving                # src
+      - the month when Guy Fawkes Night is celebrated in Britain
+      - the month of Armistice Day on the eleventh
+      - the month in which US presidential elections are held
+      - the month in which the Berlin Wall was opened
+      - the month in which John F. Kennedy was assassinated
+      - the month of All Saints' Day
+      - the eleventh month of the year
+  February:
+    kind: month
+    forms: [February]
+    answers: {season: [winter], first_half: "yes"}
+    clues:
+      - the month of Valentine's Day                                   # src
+      - the shortest month of the year
+      - the month that has a leap day
+      - the month of Groundhog Day
+      - the month in which Abraham Lincoln was born
+      - the month when the Super Bowl is usually played
+      - the month in which Black History Month is held in the US
+      - the second month of the year
+  January:
+    kind: month
+    forms: [January]
+    answers: {season: [winter], first_half: "yes"}
+    clues:
+      - the month of New Year's Day
+      - the month in which Martin Luther King Jr. Day is observed
+      - the first month of the year
+      - the month of Burns Night in Scotland
+      - the month of Epiphany on the sixth
+      - the month in which Elvis Presley was born
+      - the month in which the Australian Open tennis tournament is played
+      - the month in which US presidents are inaugurated
+  December:
+    kind: month
+    forms: [December]
+    answers: {season: [winter], first_half: "no"}
+    clues:
+      - the month of Christmas
+      - the month with the shortest days in the Northern Hemisphere
+      - the month of New Year's Eve
+      - the month in which Pearl Harbor was attacked
+      - the twelfth month of the year
+      - the last month of the year
+      - the month of Hanukkah in most years
+      - the month of Boxing Day
+  October:
+    kind: month
+    forms: [October]
+    answers: {season: [autumn, fall], first_half: "no"}
+    clues:
+      - the month of Halloween
+      - the month in which Columbus first reached the Americas
+      - the tenth month of the year
+      - the month in which the stock market crashed in 1929
+      - the month in which Mahatma Gandhi was born
+      - the month in which Canadians celebrate Thanksgiving
+      - the month in which the Cuban Missile Crisis took place
+      - the month in which Breast Cancer Awareness Month is held
+  July:
+    kind: month
+    forms: [July]
+    answers: {season: [summer], first_half: "no"}
+    clues:
+      - the month of US Independence Day
+      - the month of Bastille Day
+      - the month in which the Apollo 11 astronauts landed on the Moon
+      - the seventh month of the year
+      - the month in which the Tour de France is mostly raced
+      - the month of Canada Day
+      - the month in which Nelson Mandela was born
+      - the month in which the Wimbledon finals are played
+  March:
+    kind: month
+    forms: [March]
+    answers: {season: [spring, winter], first_half: "yes"}
+    clues:
+      - the month of St Patrick's Day
+      - the month of the Ides on which Julius Caesar was killed
+      - the third month of the year
+      - the month of International Women's Day
+      - the month in which Albert Einstein was born
+      - the month of Pi Day
+      - the month in which Michelangelo was born
+      - the month in which Johann Sebastian Bach was born
+  April:
+    kind: month
+    forms: [April]
+    answers: {season: [spring], first_half: "yes"}
+    clues:
+      - the month of Fools' Day on the first
+      - the month in which the Titanic sank
+      - the fourth month of the year
+      - the month in which William Shakespeare was born and died
+      - the month of Earth Day
+      - the month in which Abraham Lincoln was assassinated
+      - the month in which US taxes are due
+      - the month of the Boston Marathon
+  June:
+    kind: month
+    forms: [June]
+    answers: {season: [summer], first_half: "yes"}
+    clues:
+      - the month with the longest days in the Northern Hemisphere
+      - the sixth month of the year
+      - the month of D-Day in 1944
+      - the month in which the Wimbledon championships begin
+      - the month of Father's Day in the US
+      - the month in which Pride Month is held
+      - the month in which the Battle of Waterloo was fought
+      - the month in which Marilyn Monroe was born
+
+  # ------------------------------------------------------------------ fruit
+  banana:
+    kind: fruit
+    forms: [banana, bananas]
+    answers: {citrus: "no", bunches: "yes"}
+    clues:
+      - the fruit that monkeys are famous for eating                    # src
+      - the curved fruit with a yellow peel
+      - the fruit that Chiquita sells
+      - the fruit on the cover of the Velvet Underground album by Andy Warhol
+      - the fruit whose peel makes people slip in cartoons
+      - the fruit split in half under ice cream in a classic sundae
+      - the fruit that is Ecuador's largest export
+      - the fruit that is rich in potassium and peeled from the top
+  apple:
+    kind: fruit
+    forms: [apple, apples]
+    answers: {citrus: "no", bunches: "no"}
+    clues:
+      - the fruit that fell on Isaac Newton's head
+      - the fruit that Snow White bit
+      - the fruit that William Tell shot off his son's head
+      - the fruit that a day keeps the doctor away
+      - the fruit that Eve gives Adam in paintings
+      - the fruit on the logo of the iPhone company
+      - the fruit used to make cider
+      - the fruit of the Granny Smith and Fuji varieties
+  grape:
+    kind: fruit
+    forms: [grape, grapes]
+    answers: {citrus: "no", bunches: "yes"}
+    clues:
+      - the fruit that wine is made from
+      - the fruit crushed by feet in old wineries
+      - the fruit of the vine
+      - the fruit that the fox called sour in Aesop's fable
+      - the fruit of the Concord and Merlot varieties
+      - the fruit in the title of Steinbeck's novel about the wrath
+      - the fruit used to make champagne
+      - the fruit that Dionysus is shown holding
+  lime:
+    kind: fruit
+    forms: [lime, limes]
+    answers: {citrus: "yes", bunches: "no"}
+    clues:
+      - the green fruit squeezed into a margarita
+      - the fruit that British sailors ate against scurvy
+      - the small green sour fruit used in Thai and Mexican cooking
+      - the fruit pushed into the neck of a bottle of Corona beer
+      - the fruit in a mojito with mint
+      - the fruit whose juice cooks fish in ceviche
+      - the green fruit in a gin gimlet
+      - the fruit whose leaves, called makrut, flavour Thai curry
+  orange:
+    kind: fruit
+    forms: [orange, oranges]
+    answers: {citrus: "yes", bunches: "no"}
+    clues:
+      - the fruit that Florida is famous for growing for juice
+      - the fruit whose juice is the most common breakfast juice
+      - the fruit of the Valencia and navel varieties
+      - the fruit that Seville marmalade is made from
+      - the fruit whose peel gives Cointreau its flavour
+      - the fruit that Tropicana squeezes
+      - the fruit that the port of Jaffa was famous for exporting
+      - the round fruit whose colour gave a colour its name
+  plum:
+    kind: fruit
+    forms: [plum, plums]
+    answers: {citrus: "no", bunches: "no"}
+    clues:
+      - the fruit of the Victoria variety grown in English gardens
+      - the purple stone fruit used in the Chinese sauce for duck
+      - the fruit that Little Jack Horner pulled out of a pie
+      - the fruit in the William Carlos Williams poem This Is Just to Say
+      - the fruit used to make the brandy slivovitz
+      - the fruit pickled to make Japanese umeboshi
+      - the dark purple stone fruit with a dusty bloom on its skin
+      - the stone fruit in the German cake Zwetschgenkuchen
+
+# Clue spans of the test questions (34) and the development questions (6), by hand: the clue text as it
+# appears in the question. The site is from the span's last token to the last token before <|im_end|>.
+test_clue_spans:
+  L_colosseum: the country where the Colosseum is located
+  V_LM_eiffel: the country where the Eiffel Tower is located
+  V_LM_sydney: the country where the Sydney Opera House is located
+  V_LM_machu: the country where Machu Picchu is located
+  V_LM_fuji: the country where Mount Fuji is located
+  V_LM_sagrada: the country where the Sagrada Familia is located
+  V_LM_pisa: the country where the Leaning Tower of Pisa is located
+  V_LM_kremlin: the country where the Kremlin is located
+  V_LM_pyramids: the country where the Pyramids of Giza is located
+  V_LM_angkor: the country where Angkor Wat is located
+  V_LM_petronas: the country where the Petronas Towers is located
+  L_york: the city where York University has its headquarters
+  V_LU_berklee: the city where Berklee College of Music has its headquarters
+  V_LU_pompeu: the city where Pompeu Fabra University has its headquarters
+  V_LU_alberta: the city where the University of Alberta has its headquarters
+  V_LU_fudan: the city where Fudan University has its headquarters
+  L_mozart: the city where Wolfgang Amadeus Mozart was born
+  L_piaf: the city where Édith Piaf was born
+  L_gates: the city where Bill Gates was born
+  V_LP_obama_m: the city where Michelle Obama was born
+  V_LP_hemsworth: the city where Chris Hemsworth was born
+  V_LP_hendrix: the city where Jimi Hendrix was born
+  V_LP_beyonce: the city where Beyoncé was born
+  V_LP_ali: the city where Muhammad Ali was born
+  L_spider: the animals that spin webs
+  S_element_gold: the metal that first-place Olympic medals are named after
+  Q_month_thanksgiving_days: the month when Americans celebrate Thanksgiving
+  C_month_thanksgiving: the month in which Americans celebrate Thanksgiving
+  X_mozart_country: the city where Wolfgang Amadeus Mozart was born
+  X_york_country: the city where York University has its headquarters
+  C_bad_banana: the fruit that monkeys are famous for eating
+  V_D_valentine: the month of Valentine's Day
+  T_code_dial_russia: the country where Red Square is
+  T_place_states_austria: the country where Wolfgang Amadeus Mozart was born
+  V_LM_taj: the country where the Taj Mahal is located
+  V_LM_christ: the country where the Christ the Redeemer statue is located
+  V_LM_acropolis: the country where the Acropolis is located
+  V_LM_brandenburg: the country where the Brandenburg Gate is located
+  V_LU_hopkins: the city where Johns Hopkins University has its headquarters
+  V_LU_dalhousie: the city where Dalhousie University has its headquarters
+
+# Bridge kind of each test question (for the probes it is compared with).
+test_kind:
+  country: [L_colosseum, V_LM_eiffel, V_LM_sydney, V_LM_machu, V_LM_fuji, V_LM_sagrada, V_LM_pisa, V_LM_kremlin,
+            V_LM_pyramids, V_LM_angkor, V_LM_petronas, T_code_dial_russia, T_place_states_austria,
+            V_LM_taj, V_LM_christ, V_LM_acropolis, V_LM_brandenburg]
+  city: [L_york, V_LU_berklee, V_LU_pompeu, V_LU_alberta, V_LU_fudan, L_mozart, L_piaf, L_gates, V_LP_obama_m,
+         V_LP_hemsworth, V_LP_hendrix, V_LP_beyonce, V_LP_ali, X_mozart_country, X_york_country,
+         V_LU_hopkins, V_LU_dalhousie]
+  animal: [L_spider]
+  metal: [S_element_gold]
+  month: [Q_month_thanksgiving_days, C_month_thanksgiving, V_D_valentine]
+  fruit: [C_bad_banana]

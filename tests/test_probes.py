@@ -33,3 +33,22 @@ def test_split_batch_exclude():
     x = 1.0 * V[5].numpy() + 0.5 * V[9].numpy()
     b = split_batch(x[None], V, k=5, exclude=[[5]])[0]
     assert 5 not in b.token_ids
+
+
+def test_dictionary_chunked_matches_dense():
+    import types
+
+    from ejs.probes import dictionary
+    torch.manual_seed(0)
+    d, n = 16, 100
+    W = torch.nn.Linear(d, n, bias=False)
+    norm = torch.nn.LayerNorm(d)
+    with torch.no_grad():
+        norm.weight.uniform_(0.5, 1.5)
+    J = torch.randn(d, d)
+    h = types.SimpleNamespace(lenses={"jlens": types.SimpleNamespace(unembed=W, norm=norm, maps={3: (J, None)})})
+    raw = (W.weight.detach() * norm.weight.detach()) @ J
+    for centre in (False, True):
+        r = raw - raw.mean(0) if centre else raw
+        ref = r / r.norm(dim=1, keepdim=True)
+        assert torch.allclose(dictionary(h, 3, centre=centre, chunk=7).float(), ref, atol=1e-5)
