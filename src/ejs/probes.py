@@ -159,3 +159,35 @@ def clue_site(tok, rendered: str, user_text: str, clue: str, end_marker: str = "
     site = list(range(last[0], marker[0]))
     return {"ids": list(enc["input_ids"]), "site": site, "last": [last[0]],
             "template": list(range(marker[0], len(offs)))}
+
+
+@torch.no_grad()
+def dictionary_mean(h, layer: int) -> torch.Tensor:
+    """The mean row (before unit scaling) of the dictionary at ``layer``, float64: (mean over the
+    vocabulary of ``g * W_U``) ``@ J_l``. Used to centre single rows (:func:`dictionary_rows`)."""
+    jl = h.lenses["jlens"]
+    W = jl.unembed.weight.detach()
+    g = _norm_gain(jl.norm)
+    m = (W.float() * g.float()[None] if g is not None else W.float()).to(torch.float64).mean(0)
+    if layer in jl.maps:
+        m = m @ jl.maps[layer][0].to(m.device, torch.float64)
+    return m
+
+
+@torch.no_grad()
+def dictionary_rows(h, layer: int, ids, mean: torch.Tensor | None) -> torch.Tensor:
+    """Rows ``ids`` of :func:`dictionary` (centred if ``mean`` is given), float64, without building
+    the whole dictionary. Rows are computed in float32 then centred and scaled in float64, as
+    :func:`dictionary` does."""
+    jl = h.lenses["jlens"]
+    W = jl.unembed.weight.detach()
+    g = _norm_gain(jl.norm)
+    r = W[torch.as_tensor(list(ids), device=W.device)].float()
+    if g is not None:
+        r = r * g.float().to(r.device)[None]
+    if layer in jl.maps:
+        r = r @ jl.maps[layer][0].float().to(r.device)
+    r = r.to(torch.float64)
+    if mean is not None:
+        r = r - mean.to(r.device)[None]
+    return r / r.norm(dim=1, keepdim=True)

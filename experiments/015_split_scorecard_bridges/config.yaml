@@ -78,3 +78,50 @@ split:
                                      # number of prompts); the same 50 shuffles at every layer
 dev:
   max_gap: 0.20            # stop if D1 follows less often than the whole-probe arm of M or H by this much
+
+# Stage 2 (fixed before any stage-2 run). Questions: the 34. Layers 0 .. onset - 1. Probe arms at the site.
+stage2:
+  trial_set: >-
+    the source's targets (pick_words) that are informative for the lens arm at the site (M0s): own answer
+    not 'other', not the right answer and not the answer with the bridge's lens direction removed at the
+    site over the same layers; and whose probe and the bridge's probe were kept by the gate. Not replaced.
+  unused_target: first          # unused-source controls move the unused source onto the first trial target
+  set_d:                        # held difference h <- h + x - ((h - h0).x^) x^
+    D1: d                       # p_t - p_s
+    D2: dJ                      # j_t - j_s
+    D3: dR                      # r_t - r_s
+    D2eq: dJ rescaled per layer to |d|
+    D3eq: dR rescaled per layer to |d|
+    D2x: j_t' - j_s', each refitted (k 25, non-negative) with the source's and the target's tokens excluded
+    D4: D3, then a clamp of the component in the joint span of the dictionary rows of both J-space parts'
+        tokens and the bridge and target tokens to the clean run, at all prompt positions and all lens
+        layers (0-62); at layers past the last split layer (55) the token sets of layer 55 are used
+    D4r: D3 with the same clamp on the same number of randomly drawn tokens (seeded per question, target, layer)
+    D5: D2 with its displacement projected off the source's answer directions for both answers (the answer
+        words and the raw first token of each written form; the right answer's are its answer_dirs)
+    D6: D2 with each part's weights on randomly drawn tokens (sanity row, outside the rules)
+  doses: [2, 4]                 # secondary rows, no rule: D1, D2, D3, D2eq, D3eq with x scaled by 2 and 4
+  dose_arms: [D1, D2, D3, D2eq, D3eq]
+  unused_arms: [D1, D2, D3]     # at doses 1, 2 and 4; plus the lens arm M0s
+  set_m: {M1: p, M2: j, M3: r}  # unit move from the source's to the target's (unit) vector
+  set_h: {H1: p, H2: j, H3: r}  # held exchange of the unit vectors, coordinates from the clean run
+  rule_b: [M0B, D1B]            # lens and whole-probe arms at Rule B positions (question to the end)
+  log_odds: >-
+    logit of the first token of the target's answer minus that of the original answer, at the first
+    reply token (first written form of each answer, as raw tokens)
+  seed: 20261127
+  removal:                      # the scorecard's need test: max drop in P(right answer) over the early
+    noise_words: 12             # windows (ending before the onset), positions question to end; lens
+                                # direction, unit whole probe, J-space part, rest; 12 strength-matched
+                                # everyday words as the noise floor (the scorecard's choice)
+rules:                          # read on set D at natural size, questions with a valid probe
+  R1_min_D1: 0.30
+  R2_gap: 0.20
+  R3_min_D3: 0.15
+  R3_D4_max_frac: 0.5
+  R3_D4r_min_frac: 0.8
+  R4_min_D2: 0.15
+  R4_D5_min_frac: 0.5
+  R5_max_unused: 0.10
+  bootstrap: {n: 10000, seed: 20261128}
+  scope: {landmark: [landmark], rest: [university, other], not_testable: [person]}

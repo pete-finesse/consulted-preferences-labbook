@@ -105,10 +105,11 @@ def clean_run(h, text: str, layers, positions) -> dict[int, torch.Tensor]:
 
 
 @contextmanager
-def editing(h, edits: dict[int, list[Fn]], positions, h0: dict[int, torch.Tensor], stats: dict | None = None):
-    """While active, block ``l``'s output at ``positions`` gets each function of ``edits[l]``
-    in turn (``fn(h, h0[l])``). ``stats`` (optional): per layer, the summed mean norm of the
-    displacement from the clean run and the number of passes."""
+def editing(h, edits: dict[int, list[Fn]], positions, h0: dict[int, torch.Tensor] | None, stats: dict | None = None):
+    """While active, block ``l``'s output at ``positions`` (every batch row) gets each function of
+    ``edits[l]`` in turn (``fn(h, h0[l])``; ``h0`` may be ``None`` for edits that do not use it).
+    ``stats`` (optional): per layer, the summed mean norm of the displacement from the clean run
+    (batch row 0) and the number of passes."""
     blocks = get_layers(h.model)
     idx = list(positions)
     with ExitStack() as stack:
@@ -118,34 +119,61 @@ def editing(h, edits: dict[int, list[Fn]], positions, h0: dict[int, torch.Tensor
                 if x.shape[1] <= max(idx):
                     return out
                 x = x.clone()
-                sel = x[0, idx].float()
-                ref = h0[l].to(sel.device)
+                sel = x[:, idx].float()
+                ref = None if h0 is None else h0[l].to(sel.device)
                 for fn in fns:
                     sel = fn(sel, ref)
-                if stats is not None:
+                if stats is not None and ref is not None:
                     s = stats.setdefault(l, [0.0, 0])
-                    s[0] += float((sel - ref).norm(dim=-1).mean())
+                    s[0] += float((sel[0] - ref).norm(dim=-1).mean())
                     s[1] += 1
-                x[0, idx] = sel.to(x.dtype)
+                x[:, idx] = sel.to(x.dtype)
                 return replace_layer_output(out, x)
             handle = blocks[l].register_forward_hook(hook)
             stack.callback(handle.remove)
         yield
 
 
+@contextmanager
+def editing_groups(h, groups, stats: dict | None = None):
+    """Several :func:`editing` groups ``(edits, positions, h0)``, registered in order (so at a
+    layer the first group's functions run first)."""
+    with ExitStack() as stack:
+        for i, (edits, positions, h0) in enumerate(groups):
+            stack.enter_context(editing(h, edits, positions, h0, stats if i == 0 else None))
+        yield
+
+
 @torch.no_grad()
-def generate(h, text: str, edits, positions, h0, max_new_tokens: int = 6, stats=None) -> str:
-    """The source's ``generate`` loop and ``Card.gen`` cleanup, with :func:`editing` hooks."""
+def generate(h, text: str, edits, positions=None, h0=None, max_new_tokens: int = 6, stats=None,
+             groups=None, return_logits: bool = False):
+    """The source's ``generate`` loop and ``Card.gen`` cleanup, with :func:`editing` hooks (or
+    ``groups`` for :func:`editing_groups`). With ``return_logits`` also the first step's logits."""
     ids = h.encode(text)
     new = []
-    with editing(h, edits, positions, h0, stats):
+    first = None
+    groups = groups if groups is not None else [(edits, positions, h0)]
+    with editing_groups(h, groups, stats):
         for _ in range(max_new_tokens):
             x = torch.tensor([ids + new], device=h.device)
-            t = int(h.model(input_ids=x).logits[0, -1].argmax())
+            logits = h.model(input_ids=x).logits[0, -1]
+            if first is None:
+                first = logits.float().cpu()
+            t = int(logits.argmax())
             new.append(t)
             if t == h.tok.eos_token_id or "\n" in h.tok.decode([t]):
                 break
-    return h.tok.decode(new).replace("<|im_end|>", "").strip()
+    out = h.tok.decode(new).replace("<|im_end|>", "").strip()
+    return (out, first) if return_logits else out
+
+
+def removal_fn(u: torch.Tensor) -> Fn:
+    """``h - (h . u^) u^`` (the removal of one direction; ``h0`` is not used)."""
+    def fn(h, h0):
+        v = (u / u.norm()).to(h.device, torch.promote_types(h.dtype, torch.float32))
+        hf = h.to(v.dtype)
+        return (hf - (hf @ v)[..., None] * v).to(h.dtype)
+    return fn
 
 
 @torch.no_grad()

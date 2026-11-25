@@ -52,3 +52,18 @@ def test_dictionary_chunked_matches_dense():
         r = raw - raw.mean(0) if centre else raw
         ref = r / r.norm(dim=1, keepdim=True)
         assert torch.allclose(dictionary(h, 3, centre=centre, chunk=7).float(), ref, atol=1e-5)
+
+
+def test_dictionary_rows_match_dictionary():
+    import types
+
+    from ejs.probes import dictionary, dictionary_mean, dictionary_rows
+    torch.manual_seed(1)
+    d, n = 16, 60
+    W = torch.nn.Linear(d, n, bias=False)
+    norm = torch.nn.LayerNorm(d)
+    J = torch.randn(d, d)
+    h = types.SimpleNamespace(lenses={"jlens": types.SimpleNamespace(unembed=W, norm=norm, maps={2: (J, None)})})
+    V = dictionary(h, 2, centre=True)
+    rows = dictionary_rows(h, 2, [3, 7, 59], dictionary_mean(h, 2))
+    torch.testing.assert_close(rows, V[[3, 7, 59]], atol=1e-5, rtol=1e-5)
