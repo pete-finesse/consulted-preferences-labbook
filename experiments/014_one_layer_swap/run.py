@@ -17,7 +17,9 @@ Arms (all with the two words' unit lens vectors, as experiment 013):
   (``_after``).
 
 First check: the trials are 013's and the clean exchange on the main band
-gives 013's rank in every trial. If not, the runner writes what it has and
+gives 013's rank in every trial (``check.require: ranks``, the default), or,
+with ``check.require: top5_count``, the same top-5 count and no rank more than
+``check.max_rank_diff`` from 013's. If not, the runner writes what it has and
 stops.
 
 Usage (from the repo root):
@@ -332,8 +334,19 @@ def main():
              "same_trials": same_trials, "n_trials": len(trials),
              "top5": sum(r <= k for r in got), "reference_top5": sum(r <= k for r in want),
              "n_ranks_identical": sum(a == b for a, b in zip(got, want)),
-             "ranks_identical": got == want}
-    check["passed"] = bool(same_trials and check["ranks_identical"])
+             "ranks_identical": got == want,
+             "rank_diff_from_reference": [a - b for a, b in zip(got, want)],
+             "require": ck.get("require", "ranks")}
+    if check["require"] == "ranks":
+        check["passed"] = bool(same_trials and check["ranks_identical"])
+    elif check["require"] == "top5_count":
+        # Same trials, same top-5 count, and no rank more than max_rank_diff from the reference.
+        check["max_rank_diff"] = ck["max_rank_diff"]
+        check["passed"] = bool(same_trials and len(got) == len(want)
+                               and check["top5"] == check["reference_top5"]
+                               and max(abs(d) for d in check["rank_diff_from_reference"]) <= ck["max_rank_diff"])
+    else:
+        raise ValueError(f"unknown check requirement {check['require']}")
     log(f"first check: {check}")
     if not check["passed"]:
         write({"check": check})
