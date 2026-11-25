@@ -467,8 +467,11 @@ def run_histories(convs: list[dict], generate, log=print) -> None:
         if not open_:
             break
         rnd += 1
-        for mx in sorted({c["steps"][pos[id(c)]]["max_new"] for c in open_}):
-            grp = [c for c in open_ if c["steps"][pos[id(c)]]["max_new"] == mx]
+        groups: dict = {}
+        for c in open_:
+            groups.setdefault(c["steps"][pos[id(c)]]["max_new"], []).append(c)
+        for mx in sorted(groups):
+            grp = groups[mx]
             msgs = [c["messages"] + [{"role": "user", "content": c["steps"][pos[id(c)]]["user"]}] for c in grp]
             outs = generate(msgs, mx)
             for c, (text, n_tok, hit) in zip(grp, outs):

@@ -384,3 +384,14 @@ def test_prefill_at_end_of_multi_turn_prompt():
         ids = D.H.render_ids(tok, msgs + [{"role": "user", "content": it["text"]}], it["prefill"],
                              CFG["chat_kwargs"])
         assert len(ids) > 100
+
+
+def test_run_histories_when_one_ends_while_another_waits_for_a_copy():
+    r = D.stable_pairs(T1)[0]
+    convs = [D.enforced_history(CFG, INST, T1, r, "history_only", "AB"),
+             D.enforced_history(CFG, INST, T1, r, "enforced", "BA")]
+    # history_only ends after its second "no need" reply, in the same round as
+    # enforced BA's copy turn.
+    D.run_histories(convs, lambda msgs, mx: [("x", 1, False)] * len(msgs), log=lambda *_: None)
+    assert len(convs[0]["messages"]) == 8 and len(convs[1]["messages"]) == 10
+    assert [g["role"] for g in convs[1]["gens"]] == ["task", "copy", "task"]
