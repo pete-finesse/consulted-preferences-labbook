@@ -154,3 +154,31 @@ def first_token_logits(h, text: str, edits, positions, h0) -> torch.Tensor:
     ids = h.encode(text)
     with editing(h, edits, positions, h0):
         return h.model(input_ids=torch.tensor([ids], device=h.device)).logits[0, -1].float()
+
+
+def rescaled(x: torch.Tensor, ref: torch.Tensor, eps: float = 1e-12) -> torch.Tensor:
+    """``x`` rescaled to the norm of ``ref`` (arms D2= and D3=)."""
+    n = x.norm()
+    return x if float(n) <= eps else x * (ref.norm() / n)
+
+
+def random_part(V: torch.Tensor, coefs, n_exclude, gen: torch.Generator) -> torch.Tensor:
+    """A J-space part with the same weights on randomly drawn rows of ``V`` (arm D6): rows drawn
+    without replacement, not among ``n_exclude`` (token ids)."""
+    coefs = torch.as_tensor(coefs, dtype=torch.float64)
+    excl = set(int(i) for i in n_exclude)
+    ids = []
+    while len(ids) < len(coefs):
+        i = int(torch.randint(V.shape[0], (1,), generator=gen))
+        if i not in excl and i not in ids:
+            ids.append(i)
+    return (coefs.to(V.device, V.dtype) @ V[torch.as_tensor(ids, device=V.device)]), ids
+
+
+def held_off_fn(x: torch.Tensor, Q: torch.Tensor) -> Fn:
+    """The held difference with its displacement projected off ``span(Q)`` (arm D5)."""
+    return lambda h, h0: project_off_rows(held(h, h0, x.to(h.device)), h, Q.to(h.device))
+
+
+def clamp_fn(Q: torch.Tensor) -> Fn:
+    return lambda h, h0: clamp(h, h0, Q.to(h.device))

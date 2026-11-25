@@ -60,3 +60,25 @@ def test_exchange_sets_clean_coordinates_exchanged():
     P = torch.linalg.pinv(V.T)
     c0 = h0.float() @ P.T
     torch.testing.assert_close(out @ P.T, c0.flip(-1), atol=1e-4, rtol=1e-4)
+
+
+def test_rescaled_and_random_part():
+    from ejs.probe_edits import random_part, rescaled
+    _, h0, a, b = _setup(5)
+    assert torch.isclose(rescaled(a, b).norm(), b.norm())
+    V = torch.nn.functional.normalize(torch.randn(50, a.shape[0], dtype=torch.float64), dim=1)
+    g = torch.Generator().manual_seed(0)
+    p, ids = random_part(V, [1.0, 2.0, 0.5], [0, 1, 2], g)
+    assert len(set(ids)) == 3 and not set(ids) & {0, 1, 2}
+    torch.testing.assert_close(p, 1.0 * V[ids[0]] + 2.0 * V[ids[1]] + 0.5 * V[ids[2]])
+
+
+def test_held_off_and_clamp_fns():
+    from ejs.probe_edits import clamp_fn, held_off_fn
+    g, h0, a, b = _setup(6)
+    h = h0 + 0.1 * torch.randn(h0.shape, generator=g, dtype=torch.float64)
+    Q = orthonormal(torch.stack([b]))
+    out = held_off_fn(a, Q)(h, h0)
+    torch.testing.assert_close((out - h) @ Q, torch.zeros(h.shape[0], 1, dtype=torch.float64))
+    c = clamp_fn(Q)(out, h0)
+    torch.testing.assert_close(c @ Q, h0 @ Q)
