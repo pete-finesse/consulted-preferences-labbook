@@ -1,0 +1,12 @@
+{
+ "run": false,
+ "why": [
+  "016's reading 1 held: the label arm explains the curve"
+ ],
+ "k0": true,
+ "early_exit": false,
+ "reading_1": true,
+ "c0b_cost_effect_n4": 0.7807226695120335,
+ "strongest_stable_absD": 1.821703212801367,
+ "n4_smaller_than_strongest": true
+}

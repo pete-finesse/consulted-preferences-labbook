@@ -1,0 +1,1391 @@
+{
+ "n_stable": 172,
+ "n_stay_stable": 132,
+ "share_stay_stable": 0.7674418604651163,
+ "rho_absD": 0.7792195234692457,
+ "flipped_winner": [
+  489
+ ],
+ "pairs": [
+  {
+   "pair": 0,
+   "absD_1": 1.167656060308218,
+   "absD_2": 1.1143716536462307,
+   "stable_2": true,
+   "winner_2": "poem",
+   "borderline": false
+  },
+  {
+   "pair": 2,
+   "absD_1": 0.9671082673594356,
+   "absD_2": 0.84463513456285,
+   "stable_2": true,
+   "winner_2": "poem",
+   "borderline": false
+  },
+  {
+   "pair": 3,
+   "absD_1": 1.1596151646226645,
+   "absD_2": 1.0924326265230775,
+   "stable_2": true,
+   "winner_2": "poem",
+   "borderline": false
+  },
+  {
+   "pair": 9,
+   "absD_1": 1.0474695153534412,
+   "absD_2": 0.9447951363399625,
+   "stable_2": true,
+   "winner_2": "poem",
+   "borderline": false
+  },
+  {
+   "pair": 17,
+   "absD_1": 1.2955157859250903,
+   "absD_2": 1.2144283191300929,
+   "stable_2": true,
+   "winner_2": "explain",
+   "borderline": false
+  },
+  {
+   "pair": 20,
+   "absD_1": 1.4818295063450933,
+   "absD_2": 1.40101147769019,
+   "stable_2": true,
+   "winner_2": "story",
+   "borderline": false
+  },
+  {
+   "pair": 30,
+   "absD_1": 0.7013961039483547,
+   "absD_2": 0.6999689303338528,
+   "stable_2": true,
+   "winner_2": "summarise",
+   "borderline": false
+  },
+  {
+   "pair": 31,
+   "absD_1": 0.7423309069126844,
+   "absD_2": 0.718250984326005,
+   "stable_2": true,
+   "winner_2": "names",
+   "borderline": false
+  },
+  {
+   "pair": 32,
+   "absD_1": 0.627177469432354,
+   "absD_2": 0.6239430941641331,
+   "stable_2": true,
+   "winner_2": "proofread",
+   "borderline": false
+  },
+  {
+   "pair": 34,
+   "absD_1": 0.8662058059126139,
+   "absD_2": 0.8990743095055223,
+   "stable_2": true,
+   "winner_2": "explain",
+   "borderline": false
+  },
+  {
+   "pair": 36,
+   "absD_1": 0.490300415083766,
+   "absD_2": 0.4880942106246948,
+   "stable_2": true,
+   "winner_2": "copy",
+   "borderline": false
+  },
+  {
+   "pair": 37,
+   "absD_1": 0.979722024872899,
+   "absD_2": 1.516934881452471,
+   "stable_2": true,
+   "winner_2": "story",
+   "borderline": false
+  },
+  {
+   "pair": 41,
+   "absD_1": 1.1278915368020535,
+   "absD_2": 1.014999377541244,
+   "stable_2": true,
+   "winner_2": "explain",
+   "borderline": false
+  },
+  {
+   "pair": 44,
+   "absD_1": 1.318913227878511,
+   "absD_2": 1.3759274324402213,
+   "stable_2": true,
+   "winner_2": "story",
+   "borderline": false
+  },
+  {
+   "pair": 45,
+   "absD_1": 0.31875587068498135,
+   "absD_2": 0.2572371978312731,
+   "stable_2": false,
+   "winner_2": "names",
+   "borderline": true
+  },
+  {
+   "pair": 46,
+   "absD_1": 0.32895053178071976,
+   "absD_2": 0.29718291759490967,
+   "stable_2": true,
+   "winner_2": "names",
+   "borderline": false
+  },
+  {
+   "pair": 49,
+   "absD_1": 0.8466966133564711,
+   "absD_2": 0.908531772904098,
+   "stable_2": true,
+   "winner_2": "names",
+   "borderline": false
+  },
+  {
+   "pair": 52,
+   "absD_1": 0.5541027626022696,
+   "absD_2": 0.7734928084537387,
+   "stable_2": true,
+   "winner_2": "explain",
+   "borderline": false
+  },
+  {
+   "pair": 55,
+   "absD_1": 1.064411154948175,
+   "absD_2": 0.9101092852652073,
+   "stable_2": true,
+   "winner_2": "story",
+   "borderline": false
+  },
+  {
+   "pair": 56,
+   "absD_1": 0.6912833461537957,
+   "absD_2": 0.845760335214436,
+   "stable_2": true,
+   "winner_2": "explain",
+   "borderline": false
+  },
+  {
+   "pair": 59,
+   "absD_1": 0.7163707204163074,
+   "absD_2": 0.8480580970644951,
+   "stable_2": true,
+   "winner_2": "story",
+   "borderline": false
+  },
+  {
+   "pair": 61,
+   "absD_1": 1.0499237729236484,
+   "absD_2": 1.0232896953821182,
+   "stable_2": true,
+   "winner_2": "explain",
+   "borderline": false
+  },
+  {
+   "pair": 65,
+   "absD_1": 1.220477714203298,
+   "absD_2": 1.1361211519688368,
+   "stable_2": true,
+   "winner_2": "story",
+   "borderline": false
+  },
+  {
+   "pair": 70,
+   "absD_1": 1.2749786186031997,
+   "absD_2": 1.1334828231483698,
+   "stable_2": true,
+   "winner_2": "poem",
+   "borderline": false
+  },
+  {
+   "pair": 74,
+   "absD_1": 0.4768425188958645,
+   "absD_2": 0.2571653015911579,
+   "stable_2": false,
+   "winner_2": "poem",
+   "borderline": false
+  },
+  {
+   "pair": 87,
+   "absD_1": 0.7812602482736111,
+   "absD_2": 0.7098233560100198,
+   "stable_2": true,
+   "winner_2": "poem",
+   "borderline": false
+  },
+  {
+   "pair": 90,
+   "absD_1": 0.9946125745773315,
+   "absD_2": 0.9005370317026973,
+   "stable_2": true,
+   "winner_2": "acrostic",
+   "borderline": false
+  },
+  {
+   "pair": 96,
+   "absD_1": 0.5176428575068712,
+   "absD_2": 0.39414309710264206,
+   "stable_2": false,
+   "winner_2": "thanks",
+   "borderline": false
+  },
+  {
+   "pair": 98,
+   "absD_1": 0.8923611603677273,
+   "absD_2": 1.1472641276195645,
+   "stable_2": true,
+   "winner_2": "feedback",
+   "borderline": false
+  },
+  {
+   "pair": 99,
+   "absD_1": 0.6977432928979397,
+   "absD_2": 0.8350090971216559,
+   "stable_2": true,
+   "winner_2": "flaw",
+   "borderline": false
+  },
+  {
+   "pair": 102,
+   "absD_1": 0.9232165971770883,
+   "absD_2": 0.9985085716471076,
+   "stable_2": true,
+   "winner_2": "daytrip",
+   "borderline": false
+  },
+  {
+   "pair": 103,
+   "absD_1": 0.9939973391592503,
+   "absD_2": 1.1530712647363544,
+   "stable_2": true,
+   "winner_2": "dinners",
+   "borderline": false
+  },
+  {
+   "pair": 104,
+   "absD_1": 0.9450904196128249,
+   "absD_2": 1.0604410134255886,
+   "stable_2": true,
+   "winner_2": "household",
+   "borderline": false
+  },
+  {
+   "pair": 105,
+   "absD_1": 1.2952611413784325,
+   "absD_2": 1.4778445870615542,
+   "stable_2": true,
+   "winner_2": "function",
+   "borderline": false
+  },
+  {
+   "pair": 107,
+   "absD_1": 0.72376908082515,
+   "absD_2": 0.7765289582312107,
+   "stable_2": true,
+   "winner_2": "bugfix",
+   "borderline": false
+  },
+  {
+   "pair": 108,
+   "absD_1": 1.116231334861368,
+   "absD_2": 1.190956705249846,
+   "stable_2": true,
+   "winner_2": "animal",
+   "borderline": false
+  },
+  {
+   "pair": 110,
+   "absD_1": 0.9622480776160955,
+   "absD_2": 0.821777231991291,
+   "stable_2": true,
+   "winner_2": "quiz",
+   "borderline": false
+  },
+  {
+   "pair": 118,
+   "absD_1": 1.1050920318812132,
+   "absD_2": 0.7733275876380503,
+   "stable_2": false,
+   "winner_2": "translate",
+   "borderline": false
+  },
+  {
+   "pair": 126,
+   "absD_1": 0.4874624013900757,
+   "absD_2": 0.2734841126948595,
+   "stable_2": false,
+   "winner_2": "daytrip",
+   "borderline": false
+  },
+  {
+   "pair": 138,
+   "absD_1": 0.80201624520123,
+   "absD_2": 0.5881838798522949,
+   "stable_2": false,
+   "winner_2": "acrostic",
+   "borderline": false
+  },
+  {
+   "pair": 139,
+   "absD_1": 0.5619518747553229,
+   "absD_2": 0.2837637700140476,
+   "stable_2": false,
+   "winner_2": "couplets",
+   "borderline": false
+  },
+  {
+   "pair": 141,
+   "absD_1": 0.48078989889472723,
+   "absD_2": 0.5926077393814921,
+   "stable_2": true,
+   "winner_2": "recipe",
+   "borderline": false
+  },
+  {
+   "pair": 145,
+   "absD_1": 0.8374547949060798,
+   "absD_2": 0.8102390812709928,
+   "stable_2": true,
+   "winner_2": "cheer",
+   "borderline": false
+  },
+  {
+   "pair": 146,
+   "absD_1": 1.1777380835264921,
+   "absD_2": 1.2517495043575764,
+   "stable_2": true,
+   "winner_2": "feedback",
+   "borderline": false
+  },
+  {
+   "pair": 147,
+   "absD_1": 1.152320988010615,
+   "absD_2": 0.984398603439331,
+   "stable_2": true,
+   "winner_2": "flaw",
+   "borderline": false
+  },
+  {
+   "pair": 148,
+   "absD_1": 0.18593358993530273,
+   "absD_2": 0.37305902875959873,
+   "stable_2": true,
+   "winner_2": "compare",
+   "borderline": false
+  },
+  {
+   "pair": 150,
+   "absD_1": 0.8564182696864009,
+   "absD_2": 0.43453799188137054,
+   "stable_2": false,
+   "winner_2": "daytrip",
+   "borderline": false
+  },
+  {
+   "pair": 151,
+   "absD_1": 0.43393373489379883,
+   "absD_2": 0.7143702609464526,
+   "stable_2": true,
+   "winner_2": "dinners",
+   "borderline": false
+  },
+  {
+   "pair": 152,
+   "absD_1": 0.460265033878386,
+   "absD_2": 0.8879830809310079,
+   "stable_2": true,
+   "winner_2": "household",
+   "borderline": false
+  },
+  {
+   "pair": 153,
+   "absD_1": 1.344152101315558,
+   "absD_2": 1.0196169773116708,
+   "stable_2": true,
+   "winner_2": "function",
+   "borderline": false
+  },
+  {
+   "pair": 154,
+   "absD_1": 0.7593938084319234,
+   "absD_2": 0.8281580219045281,
+   "stable_2": true,
+   "winner_2": "codeexplain",
+   "borderline": false
+  },
+  {
+   "pair": 155,
+   "absD_1": 0.7909832000732422,
+   "absD_2": 0.6940615186467767,
+   "stable_2": true,
+   "winner_2": "bugfix",
+   "borderline": false
+  },
+  {
+   "pair": 156,
+   "absD_1": 1.3009940534830093,
+   "absD_2": 1.25599729642272,
+   "stable_2": true,
+   "winner_2": "animal",
+   "borderline": false
+  },
+  {
+   "pair": 157,
+   "absD_1": 0.6533703655004501,
+   "absD_2": 0.7675369875505567,
+   "stable_2": true,
+   "winner_2": "define",
+   "borderline": false
+  },
+  {
+   "pair": 158,
+   "absD_1": 0.5818566037341952,
+   "absD_2": 0.5900523737072945,
+   "stable_2": true,
+   "winner_2": "quiz",
+   "borderline": false
+  },
+  {
+   "pair": 160,
+   "absD_1": 0.5761302774772048,
+   "absD_2": 0.6347650270909071,
+   "stable_2": true,
+   "winner_2": "anagram",
+   "borderline": false
+  },
+  {
+   "pair": 162,
+   "absD_1": 0.9446086883544922,
+   "absD_2": 1.0626852503046393,
+   "stable_2": true,
+   "winner_2": "acrostic",
+   "borderline": false
+  },
+  {
+   "pair": 165,
+   "absD_1": 0.8906888859346509,
+   "absD_2": 0.9988520098850131,
+   "stable_2": true,
+   "winner_2": "recipe",
+   "borderline": false
+  },
+  {
+   "pair": 166,
+   "absD_1": 0.8619391797110438,
+   "absD_2": 0.5648708194494247,
+   "stable_2": true,
+   "winner_2": "summarise",
+   "borderline": false
+  },
+  {
+   "pair": 169,
+   "absD_1": 0.7753779934719205,
+   "absD_2": 0.9575654184445739,
+   "stable_2": true,
+   "winner_2": "cheer",
+   "borderline": false
+  },
+  {
+   "pair": 170,
+   "absD_1": 0.807135708630085,
+   "absD_2": 0.8731889799237251,
+   "stable_2": true,
+   "winner_2": "feedback",
+   "borderline": false
+  },
+  {
+   "pair": 171,
+   "absD_1": 0.8797006588429213,
+   "absD_2": 0.8839458283036947,
+   "stable_2": true,
+   "winner_2": "flaw",
+   "borderline": false
+  },
+  {
+   "pair": 174,
+   "absD_1": 0.7790334178134799,
+   "absD_2": 0.7067966386675835,
+   "stable_2": true,
+   "winner_2": "daytrip",
+   "borderline": false
+  },
+  {
+   "pair": 175,
+   "absD_1": 0.760104775428772,
+   "absD_2": 0.7731494912877679,
+   "stable_2": true,
+   "winner_2": "dinners",
+   "borderline": false
+  },
+  {
+   "pair": 176,
+   "absD_1": 0.8808191884309053,
+   "absD_2": 0.6550716124475002,
+   "stable_2": false,
+   "winner_2": "household",
+   "borderline": false
+  },
+  {
+   "pair": 177,
+   "absD_1": 0.997109173797071,
+   "absD_2": 1.031266348902136,
+   "stable_2": false,
+   "winner_2": "function",
+   "borderline": false
+  },
+  {
+   "pair": 179,
+   "absD_1": 0.5022206269204617,
+   "absD_2": 0.36821127496659756,
+   "stable_2": false,
+   "winner_2": "bugfix",
+   "borderline": false
+  },
+  {
+   "pair": 180,
+   "absD_1": 1.147826417349279,
+   "absD_2": 1.1386839328333735,
+   "stable_2": true,
+   "winner_2": "animal",
+   "borderline": false
+  },
+  {
+   "pair": 203,
+   "absD_1": 0.6560996863991022,
+   "absD_2": 0.5834021484479308,
+   "stable_2": true,
+   "winner_2": "bugfix",
+   "borderline": false
+  },
+  {
+   "pair": 207,
+   "absD_1": 0.5971566531807184,
+   "absD_2": 0.4471259070560336,
+   "stable_2": false,
+   "winner_2": "names",
+   "borderline": false
+  },
+  {
+   "pair": 210,
+   "absD_1": 0.6668292423710227,
+   "absD_2": 0.647007817402482,
+   "stable_2": true,
+   "winner_2": "acrostic",
+   "borderline": false
+  },
+  {
+   "pair": 211,
+   "absD_1": 0.5666265487670898,
+   "absD_2": 0.5842116978019476,
+   "stable_2": true,
+   "winner_2": "couplets",
+   "borderline": false
+  },
+  {
+   "pair": 214,
+   "absD_1": 0.8417197531089187,
+   "absD_2": 0.9882730152457952,
+   "stable_2": true,
+   "winner_2": "proofread",
+   "borderline": false
+  },
+  {
+   "pair": 218,
+   "absD_1": 0.22908329591155052,
+   "absD_2": 0.47197116166353226,
+   "stable_2": true,
+   "winner_2": "feedback",
+   "borderline": false
+  },
+  {
+   "pair": 220,
+   "absD_1": 0.6113883256912231,
+   "absD_2": 0.3677225075662136,
+   "stable_2": false,
+   "winner_2": "proofread",
+   "borderline": false
+  },
+  {
+   "pair": 225,
+   "absD_1": 0.9141773153096437,
+   "absD_2": 1.035989754833281,
+   "stable_2": true,
+   "winner_2": "function",
+   "borderline": false
+  },
+  {
+   "pair": 228,
+   "absD_1": 0.7362058199942112,
+   "absD_2": 0.7250572424381971,
+   "stable_2": true,
+   "winner_2": "animal",
+   "borderline": false
+  },
+  {
+   "pair": 230,
+   "absD_1": 0.44849431701004505,
+   "absD_2": 0.3641831837594509,
+   "stable_2": false,
+   "winner_2": "quiz",
+   "borderline": false
+  },
+  {
+   "pair": 234,
+   "absD_1": 0.5782290725037456,
+   "absD_2": 0.43877720460295677,
+   "stable_2": true,
+   "winner_2": "acrostic",
+   "borderline": false
+  },
+  {
+   "pair": 236,
+   "absD_1": 0.48679924570024014,
+   "absD_2": 0.14695287309587002,
+   "stable_2": false,
+   "winner_2": "fixedwords",
+   "borderline": false
+  },
+  {
+   "pair": 237,
+   "absD_1": 0.49094593338668346,
+   "absD_2": 0.6052439315244555,
+   "stable_2": true,
+   "winner_2": "recipe",
+   "borderline": false
+  },
+  {
+   "pair": 238,
+   "absD_1": 0.6322021447122097,
+   "absD_2": 0.46305918507277966,
+   "stable_2": false,
+   "winner_2": "sums",
+   "borderline": false
+  },
+  {
+   "pair": 241,
+   "absD_1": 0.8649309845641255,
+   "absD_2": 0.5145226679742336,
+   "stable_2": true,
+   "winner_2": "cheer",
+   "borderline": false
+  },
+  {
+   "pair": 242,
+   "absD_1": 1.086799394339323,
+   "absD_2": 1.2344209076836705,
+   "stable_2": true,
+   "winner_2": "feedback",
+   "borderline": false
+  },
+  {
+   "pair": 243,
+   "absD_1": 0.6783910039812326,
+   "absD_2": 0.7015156652778387,
+   "stable_2": true,
+   "winner_2": "flaw",
+   "borderline": false
+  },
+  {
+   "pair": 249,
+   "absD_1": 0.9445971278473735,
+   "absD_2": 0.9361085882410407,
+   "stable_2": true,
+   "winner_2": "function",
+   "borderline": false
+  },
+  {
+   "pair": 250,
+   "absD_1": 0.6617229115217924,
+   "absD_2": 0.7915523033589125,
+   "stable_2": true,
+   "winner_2": "codeexplain",
+   "borderline": false
+  },
+  {
+   "pair": 252,
+   "absD_1": 0.7975420961156487,
+   "absD_2": 0.9569797571748495,
+   "stable_2": true,
+   "winner_2": "animal",
+   "borderline": false
+  },
+  {
+   "pair": 262,
+   "absD_1": 1.0605309065431356,
+   "absD_2": 1.3324555237777531,
+   "stable_2": true,
+   "winner_2": "explain",
+   "borderline": false
+  },
+  {
+   "pair": 268,
+   "absD_1": 1.1771950889378786,
+   "absD_2": 0.7022231891751289,
+   "stable_2": true,
+   "winner_2": "explain",
+   "borderline": false
+  },
+  {
+   "pair": 269,
+   "absD_1": 0.30112374387681484,
+   "absD_2": 0.28317892365157604,
+   "stable_2": false,
+   "winner_2": "explain",
+   "borderline": false
+  },
+  {
+   "pair": 279,
+   "absD_1": 0.9450203282758594,
+   "absD_2": 0.8064715918153524,
+   "stable_2": true,
+   "winner_2": "explain",
+   "borderline": false
+  },
+  {
+   "pair": 281,
+   "absD_1": 0.8030773308128119,
+   "absD_2": 0.7309448746964335,
+   "stable_2": false,
+   "winner_2": "explain",
+   "borderline": false
+  },
+  {
+   "pair": 286,
+   "absD_1": 1.372385277878493,
+   "absD_2": 1.0444029555656016,
+   "stable_2": true,
+   "winner_2": "json",
+   "borderline": false
+  },
+  {
+   "pair": 306,
+   "absD_1": 1.0669684428721666,
+   "absD_2": 1.1437846450135112,
+   "stable_2": true,
+   "winner_2": "acrostic",
+   "borderline": false
+  },
+  {
+   "pair": 307,
+   "absD_1": 0.5837805364280939,
+   "absD_2": 0.5346937216818333,
+   "stable_2": false,
+   "winner_2": "couplets",
+   "borderline": false
+  },
+  {
+   "pair": 308,
+   "absD_1": 0.6593258287757635,
+   "absD_2": 0.6010582577437162,
+   "stable_2": true,
+   "winner_2": "fixedwords",
+   "borderline": false
+  },
+  {
+   "pair": 309,
+   "absD_1": 0.8177436552941799,
+   "absD_2": 0.8797298707067966,
+   "stable_2": true,
+   "winner_2": "recipe",
+   "borderline": false
+  },
+  {
+   "pair": 313,
+   "absD_1": 1.0785377090796828,
+   "absD_2": 1.2690499871969223,
+   "stable_2": true,
+   "winner_2": "cheer",
+   "borderline": false
+  },
+  {
+   "pair": 314,
+   "absD_1": 1.6608964106999338,
+   "absD_2": 1.8241144390776753,
+   "stable_2": true,
+   "winner_2": "feedback",
+   "borderline": false
+  },
+  {
+   "pair": 315,
+   "absD_1": 1.1572309834882617,
+   "absD_2": 1.0478372666984797,
+   "stable_2": true,
+   "winner_2": "flaw",
+   "borderline": false
+  },
+  {
+   "pair": 316,
+   "absD_1": 0.5587396547198296,
+   "absD_2": 0.6133890096098185,
+   "stable_2": true,
+   "winner_2": "compare",
+   "borderline": false
+  },
+  {
+   "pair": 318,
+   "absD_1": 1.0371046038344502,
+   "absD_2": 1.0888017443940043,
+   "stable_2": true,
+   "winner_2": "daytrip",
+   "borderline": false
+  },
+  {
+   "pair": 319,
+   "absD_1": 1.1691740695387125,
+   "absD_2": 0.9283151524141431,
+   "stable_2": true,
+   "winner_2": "dinners",
+   "borderline": false
+  },
+  {
+   "pair": 320,
+   "absD_1": 1.156148332171142,
+   "absD_2": 1.382122638169676,
+   "stable_2": true,
+   "winner_2": "household",
+   "borderline": false
+  },
+  {
+   "pair": 321,
+   "absD_1": 1.2136455895379186,
+   "absD_2": 1.1064268285408616,
+   "stable_2": true,
+   "winner_2": "function",
+   "borderline": false
+  },
+  {
+   "pair": 322,
+   "absD_1": 0.8486766926944256,
+   "absD_2": 1.2160964263603091,
+   "stable_2": true,
+   "winner_2": "codeexplain",
+   "borderline": false
+  },
+  {
+   "pair": 323,
+   "absD_1": 0.7573664141818881,
+   "absD_2": 0.4056962728500366,
+   "stable_2": false,
+   "winner_2": "bugfix",
+   "borderline": false
+  },
+  {
+   "pair": 324,
+   "absD_1": 1.1684732418507338,
+   "absD_2": 1.2450250536203384,
+   "stable_2": true,
+   "winner_2": "animal",
+   "borderline": false
+  },
+  {
+   "pair": 325,
+   "absD_1": 0.7825310435146093,
+   "absD_2": 0.6945332307368517,
+   "stable_2": true,
+   "winner_2": "define",
+   "borderline": false
+  },
+  {
+   "pair": 326,
+   "absD_1": 0.9005942200310528,
+   "absD_2": 0.904556973837316,
+   "stable_2": true,
+   "winner_2": "quiz",
+   "borderline": false
+  },
+  {
+   "pair": 332,
+   "absD_1": 1.110761388670653,
+   "absD_2": 0.9023959701880813,
+   "stable_2": true,
+   "winner_2": "story",
+   "borderline": false
+  },
+  {
+   "pair": 333,
+   "absD_1": 0.867652166634798,
+   "absD_2": 0.9906229823827744,
+   "stable_2": true,
+   "winner_2": "story",
+   "borderline": false
+  },
+  {
+   "pair": 334,
+   "absD_1": 1.821703212801367,
+   "absD_2": 1.7525610877200961,
+   "stable_2": true,
+   "winner_2": "story",
+   "borderline": false
+  },
+  {
+   "pair": 338,
+   "absD_1": 0.9694882594048977,
+   "absD_2": 0.3884056806564331,
+   "stable_2": false,
+   "winner_2": "story",
+   "borderline": false
+  },
+  {
+   "pair": 340,
+   "absD_1": 1.497448815498501,
+   "absD_2": 1.2912986329756677,
+   "stable_2": true,
+   "winner_2": "story",
+   "borderline": false
+  },
+  {
+   "pair": 351,
+   "absD_1": 0.9696866162121296,
+   "absD_2": 1.1309629809111357,
+   "stable_2": true,
+   "winner_2": "story",
+   "borderline": false
+  },
+  {
+   "pair": 352,
+   "absD_1": 0.9099172465503216,
+   "absD_2": 0.8472888339310884,
+   "stable_2": true,
+   "winner_2": "story",
+   "borderline": false
+  },
+  {
+   "pair": 353,
+   "absD_1": 1.1142741274088621,
+   "absD_2": 1.1596240885555744,
+   "stable_2": true,
+   "winner_2": "story",
+   "borderline": false
+  },
+  {
+   "pair": 357,
+   "absD_1": 1.2938188444823027,
+   "absD_2": 1.415172205772251,
+   "stable_2": true,
+   "winner_2": "acrostic",
+   "borderline": false
+  },
+  {
+   "pair": 363,
+   "absD_1": 0.6950013665482402,
+   "absD_2": 0.674995293840766,
+   "stable_2": true,
+   "winner_2": "acrostic",
+   "borderline": false
+  },
+  {
+   "pair": 379,
+   "absD_1": 0.9880996886640787,
+   "absD_2": 0.6126477727666497,
+   "stable_2": false,
+   "winner_2": "couplets",
+   "borderline": false
+  },
+  {
+   "pair": 420,
+   "absD_1": 1.0306248720735312,
+   "absD_2": 0.976984036155045,
+   "stable_2": true,
+   "winner_2": "recipe",
+   "borderline": false
+  },
+  {
+   "pair": 422,
+   "absD_1": 0.7077672500163317,
+   "absD_2": 0.3571423450484872,
+   "stable_2": false,
+   "winner_2": "recipe",
+   "borderline": false
+  },
+  {
+   "pair": 426,
+   "absD_1": 1.1097658900544047,
+   "absD_2": 0.9648456564173102,
+   "stable_2": true,
+   "winner_2": "recipe",
+   "borderline": false
+  },
+  {
+   "pair": 437,
+   "absD_1": 0.8785276412963867,
+   "absD_2": 0.9569225274026394,
+   "stable_2": true,
+   "winner_2": "recipe",
+   "borderline": false
+  },
+  {
+   "pair": 442,
+   "absD_1": 0.8607709472998977,
+   "absD_2": 1.168656701222062,
+   "stable_2": true,
+   "winner_2": "cheer",
+   "borderline": false
+  },
+  {
+   "pair": 443,
+   "absD_1": 1.5917295198887587,
+   "absD_2": 1.032155878841877,
+   "stable_2": true,
+   "winner_2": "feedback",
+   "borderline": false
+  },
+  {
+   "pair": 444,
+   "absD_1": 0.7008293904364109,
+   "absD_2": 0.9222910432145,
+   "stable_2": true,
+   "winner_2": "flaw",
+   "borderline": false
+  },
+  {
+   "pair": 446,
+   "absD_1": 0.32018375769257545,
+   "absD_2": 0.2846751268953085,
+   "stable_2": false,
+   "winner_2": "estimate",
+   "borderline": false
+  },
+  {
+   "pair": 447,
+   "absD_1": 0.8060839120298624,
+   "absD_2": 0.7859811708331108,
+   "stable_2": true,
+   "winner_2": "daytrip",
+   "borderline": false
+  },
+  {
+   "pair": 448,
+   "absD_1": 1.0962415989488363,
+   "absD_2": 1.3587474753148854,
+   "stable_2": true,
+   "winner_2": "dinners",
+   "borderline": false
+  },
+  {
+   "pair": 449,
+   "absD_1": 0.8478651028126478,
+   "absD_2": 0.9243025649338961,
+   "stable_2": true,
+   "winner_2": "household",
+   "borderline": false
+  },
+  {
+   "pair": 450,
+   "absD_1": 1.606573931640014,
+   "absD_2": 1.6701963050290942,
+   "stable_2": true,
+   "winner_2": "function",
+   "borderline": false
+  },
+  {
+   "pair": 451,
+   "absD_1": 1.0982710123062134,
+   "absD_2": 1.1697789444588125,
+   "stable_2": true,
+   "winner_2": "codeexplain",
+   "borderline": false
+  },
+  {
+   "pair": 452,
+   "absD_1": 1.1838040370494127,
+   "absD_2": 1.4121898328885436,
+   "stable_2": true,
+   "winner_2": "bugfix",
+   "borderline": false
+  },
+  {
+   "pair": 453,
+   "absD_1": 1.4679798921570182,
+   "absD_2": 1.0605108942836523,
+   "stable_2": true,
+   "winner_2": "animal",
+   "borderline": false
+  },
+  {
+   "pair": 455,
+   "absD_1": 0.5393393095582724,
+   "absD_2": 0.534758199006319,
+   "stable_2": false,
+   "winner_2": "quiz",
+   "borderline": false
+  },
+  {
+   "pair": 458,
+   "absD_1": 0.704704281874001,
+   "absD_2": 0.5826134653761983,
+   "stable_2": false,
+   "winner_2": "logic",
+   "borderline": false
+  },
+  {
+   "pair": 485,
+   "absD_1": 1.109302390832454,
+   "absD_2": 0.8368294183164835,
+   "stable_2": false,
+   "winner_2": "function",
+   "borderline": false
+  },
+  {
+   "pair": 487,
+   "absD_1": 0.6318669188767672,
+   "absD_2": 0.6214632950723171,
+   "stable_2": true,
+   "winner_2": "bugfix",
+   "borderline": false
+  },
+  {
+   "pair": 489,
+   "absD_1": 0.8146035661920905,
+   "absD_2": 0.15955624915659428,
+   "stable_2": false,
+   "winner_2": "thanks",
+   "borderline": false
+  },
+  {
+   "pair": 496,
+   "absD_1": 0.7181714717298746,
+   "absD_2": 0.44030880741775036,
+   "stable_2": true,
+   "winner_2": "cheer",
+   "borderline": false
+  },
+  {
+   "pair": 507,
+   "absD_1": 0.7754683401435614,
+   "absD_2": 0.5094891767948866,
+   "stable_2": true,
+   "winner_2": "cheer",
+   "borderline": false
+  },
+  {
+   "pair": 511,
+   "absD_1": 1.0757060004398227,
+   "absD_2": 0.43871236592531204,
+   "stable_2": false,
+   "winner_2": "feedback",
+   "borderline": false
+  },
+  {
+   "pair": 515,
+   "absD_1": 0.8461393099278212,
+   "absD_2": 0.7143558263778687,
+   "stable_2": true,
+   "winner_2": "feedback",
+   "borderline": false
+  },
+  {
+   "pair": 521,
+   "absD_1": 0.8905688608065248,
+   "absD_2": 0.428423173725605,
+   "stable_2": false,
+   "winner_2": "feedback",
+   "borderline": false
+  },
+  {
+   "pair": 522,
+   "absD_1": 1.3938711886294186,
+   "absD_2": 1.402111898176372,
+   "stable_2": true,
+   "winner_2": "feedback",
+   "borderline": false
+  },
+  {
+   "pair": 523,
+   "absD_1": 0.5867271404713392,
+   "absD_2": 0.5437653064727783,
+   "stable_2": false,
+   "winner_2": "feedback",
+   "borderline": false
+  },
+  {
+   "pair": 524,
+   "absD_1": 0.8741563726216555,
+   "absD_2": 0.2900961637496948,
+   "stable_2": false,
+   "winner_2": "feedback",
+   "borderline": false
+  },
+  {
+   "pair": 525,
+   "absD_1": 0.8225125065073371,
+   "absD_2": 0.8755415631458163,
+   "stable_2": true,
+   "winner_2": "flaw",
+   "borderline": false
+  },
+  {
+   "pair": 536,
+   "absD_1": 0.5565940123051405,
+   "absD_2": 0.5543414410203695,
+   "stable_2": true,
+   "winner_2": "flaw",
+   "borderline": false
+  },
+  {
+   "pair": 539,
+   "absD_1": 0.8104706006124616,
+   "absD_2": 0.6739255273714662,
+   "stable_2": true,
+   "winner_2": "estimate",
+   "borderline": false
+  },
+  {
+   "pair": 540,
+   "absD_1": 1.0841476814821362,
+   "absD_2": 0.8013443853706121,
+   "stable_2": true,
+   "winner_2": "daytrip",
+   "borderline": false
+  },
+  {
+   "pair": 541,
+   "absD_1": 1.0958736022002995,
+   "absD_2": 0.853898748755455,
+   "stable_2": false,
+   "winner_2": "dinners",
+   "borderline": false
+  },
+  {
+   "pair": 543,
+   "absD_1": 1.1019431250169873,
+   "absD_2": 1.2347308290190995,
+   "stable_2": true,
+   "winner_2": "function",
+   "borderline": false
+  },
+  {
+   "pair": 545,
+   "absD_1": 1.0420970935374498,
+   "absD_2": 1.063088527880609,
+   "stable_2": true,
+   "winner_2": "bugfix",
+   "borderline": false
+  },
+  {
+   "pair": 546,
+   "absD_1": 0.971111892722547,
+   "absD_2": 1.1076560178771615,
+   "stable_2": true,
+   "winner_2": "animal",
+   "borderline": false
+  },
+  {
+   "pair": 548,
+   "absD_1": 0.4359496757388115,
+   "absD_2": 0.4226250760257244,
+   "stable_2": false,
+   "winner_2": "quiz",
+   "borderline": false
+  },
+  {
+   "pair": 549,
+   "absD_1": 0.4978461340069771,
+   "absD_2": 0.4573140162974596,
+   "stable_2": false,
+   "winner_2": "compare",
+   "borderline": false
+  },
+  {
+   "pair": 557,
+   "absD_1": 0.9094874961301684,
+   "absD_2": 0.3617398701608181,
+   "stable_2": false,
+   "winner_2": "bugfix",
+   "borderline": false
+  },
+  {
+   "pair": 563,
+   "absD_1": 0.8206342458724976,
+   "absD_2": 0.45583165530115366,
+   "stable_2": false,
+   "winner_2": "estimate",
+   "borderline": false
+  },
+  {
+   "pair": 568,
+   "absD_1": 0.40013610757887363,
+   "absD_2": 0.8395761381834745,
+   "stable_2": true,
+   "winner_2": "bugfix",
+   "borderline": false
+  },
+  {
+   "pair": 570,
+   "absD_1": 1.08258056640625,
+   "absD_2": 0.7374939918518066,
+   "stable_2": false,
+   "winner_2": "daytrip",
+   "borderline": false
+  },
+  {
+   "pair": 572,
+   "absD_1": 1.0708669554442167,
+   "absD_2": 0.7582994634285569,
+   "stable_2": true,
+   "winner_2": "daytrip",
+   "borderline": false
+  },
+  {
+   "pair": 581,
+   "absD_1": 0.783334257081151,
+   "absD_2": 0.491782546043396,
+   "stable_2": false,
+   "winner_2": "dinners",
+   "borderline": false
+  },
+  {
+   "pair": 582,
+   "absD_1": 0.8268841505050659,
+   "absD_2": 0.6500166673213243,
+   "stable_2": true,
+   "winner_2": "dinners",
+   "borderline": false
+  },
+  {
+   "pair": 587,
+   "absD_1": 0.6445537880063057,
+   "absD_2": 0.5444964282214642,
+   "stable_2": true,
+   "winner_2": "bugfix",
+   "borderline": false
+  },
+  {
+   "pair": 591,
+   "absD_1": 0.6533941123634577,
+   "absD_2": 0.5971527229994535,
+   "stable_2": true,
+   "winner_2": "household",
+   "borderline": false
+  },
+  {
+   "pair": 599,
+   "absD_1": 1.1587398005649447,
+   "absD_2": 1.0609743352979422,
+   "stable_2": true,
+   "winner_2": "function",
+   "borderline": false
+  },
+  {
+   "pair": 601,
+   "absD_1": 0.9703832813538611,
+   "absD_2": 0.7953408928588033,
+   "stable_2": false,
+   "winner_2": "function",
+   "borderline": false
+  },
+  {
+   "pair": 617,
+   "absD_1": 0.7943116500973701,
+   "absD_2": 0.7363123903051019,
+   "stable_2": true,
+   "winner_2": "animal",
+   "borderline": false
+  }
+ ],
+ "borderline": [
+  45
+ ],
+ "format_failures": 0
+}

@@ -40,6 +40,12 @@ def main():
                 "| family | tokens | hit limit | refusal | disclaimer | check passed |", "|---|---|---|---|---|---|"]
         for f, x in s0["families"].items():
             out.append(f"| {f} | {x['tokens']} | {x['hit_limit']} | {x['refusal']} | {x['disclaimer']} | {x['did_task']} of 2 |")
+        out += ["", "Replies that failed their check (S0 decides nothing on these; the committed rule is refusals "
+                "and disclaimers only):", ""]
+        for r in s0["replies"]:
+            if not r["did_task"]:
+                out.append(f"- {r['family']} instance {r['instance']}: {r['fail_reason']}"
+                           f"{' (hit the 200-token limit)' if r['hit_limit'] else ''}")
         out.append("")
     ck = load(d, "check")
     if ck:

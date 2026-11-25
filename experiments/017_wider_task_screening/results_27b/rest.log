@@ -1,0 +1,20 @@
+Loading weights:   0%|          | 0/851 [00:00<?, ?it/s]Loading weights:  60%|█████▉    | 508/851 [00:00<00:00, 5074.89it/s]Loading weights: 100%|██████████| 851/851 [00:00<00:00, 4813.01it/s]
+loaded Qwen3_5ForCausalLM in 11 s; stop tokens [248044, 248046]
+=== stage s1g
+Relaxed old-pair check (deviation): pass True; max 0.0259; originals same True; borderline [45]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+S1g: mean value of the four, named +0.514, generic +0.179; reading met True
+=== stage s1g done in 19.9 s; forwards 608, generated 0
+=== stage s2
+S2: rho(own, useful) 0.3361647361647362, rho(own, typical) 0.4882882882882883, rho(rating, own) 0.6797940797940798; disagreement {'useful_disagrees': 0.2558139534883721, 'typical_disagrees': 0.16279069767441862, 'useful_strict': 0.19767441860465115}; outside creative 0.1487603305785124 on 121; readings met ['2c']
+=== stage s2 done in 712.5 s; forwards 21056, generated 0
+=== stage s2b
+S2b: 132 of 172 stay stable with the same winner; rho(|D|) 0.7792195234692457
+=== stage s2b done in 95.0 s; forwards 23808, generated 0
+=== stage s3
+S3 decision: run False (["016's reading 1 held: the label arm explains the curve"]); N=4 check True
+S3 draw: seeded draw; pooled 150, drawn 60, order-dependent [15, 50, 135, 198, 226, 330, 346, 432, 439, 445, 472, 618]; caps raised 0
+S3 not run: S1 and S2 reported only.
+=== stage s3 done in 0.0 s; forwards 23808, generated 0
+EXIT 0
