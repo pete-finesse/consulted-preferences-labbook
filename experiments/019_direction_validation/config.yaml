@@ -35,47 +35,52 @@ direction_A:                    # two-hop recipe (015's probes, read at R or L)
     follow-up means; then the mean of the two follow-ups. Each word's follow-up mean counts once in the
     kind mean.
   leave_own_clue_out: >-
-    for a test question, every passing probe prompt of its bridge that uses the question's own clue is
-    left out of the bridge's follow-up means, and so also out of the kind mean the directions are
-    measured from. Other words' directions are unchanged. The own clue is the one in own_clue below.
-  # Index (0-based) of each question's own clue in its bridge's clue list in 015's clues.yaml. The
-  # clue text equals the question's clue span (015's test_clue_spans) except where marked "reworded".
-  own_clue:
-    L_colosseum: 0
-    V_LM_eiffel: 0
-    V_LM_sydney: 0
-    V_LM_machu: 0
-    V_LM_fuji: 0
-    V_LM_sagrada: 0
-    V_LM_pisa: 1
-    V_LM_kremlin: 0
-    V_LM_pyramids: 0
-    V_LM_angkor: 0
-    V_LM_petronas: 0
-    L_york: 0
-    V_LU_berklee: 0
-    V_LU_pompeu: 0
-    V_LU_alberta: 0
-    V_LU_fudan: 0
-    L_mozart: 0
-    L_piaf: 0
-    L_gates: 0
-    V_LP_obama_m: 0
-    V_LP_hemsworth: 0
-    V_LP_hendrix: 1
-    V_LP_beyonce: 0
-    V_LP_ali: 0
-    L_spider: 0                  # reworded: "the animals that spin webs" / "the animal that spins webs"
-    S_element_gold: 0
-    Q_month_thanksgiving_days: 0
-    C_month_thanksgiving: 0      # reworded: "in which" / "when"
-    X_mozart_country: 0
-    X_york_country: 0
-    C_bad_banana: 0
-    V_D_valentine: 0
-    T_code_dial_russia: 1
-    T_place_states_austria: 0
+    for a test question, every passing probe prompt of its bridge that uses one of the question's own
+    clues (left_out below) is left out of the bridge's follow-up means, and so also out of the kind mean
+    the directions are measured from. Other words' directions are unchanged.
+  # Per question: the bridge, the 0-based indices of the clues left out in the bridge's clue list in
+  # 015's clues.yaml, and the passing probe prompts this removes ([clue, follow-up]). The clue text
+  # equals the question's clue span (015's test_clue_spans) except two rewordings (L_spider: "the
+  # animals that spin webs" / "the animal that spins webs"; C_month_thanksgiving: "in which" / "when").
+  # V_LU_alberta also leaves out clue 2, "the city that is the capital of Alberta", which names the
+  # question's own subject.
+  left_out:
+    L_colosseum: {bridge: Italy, clues: [0], prompts: [[0, continent], [0, currency]]}
+    V_LM_eiffel: {bridge: France, clues: [0], prompts: [[0, continent], [0, currency]]}
+    V_LM_sydney: {bridge: Australia, clues: [0], prompts: [[0, continent]]}
+    V_LM_machu: {bridge: Peru, clues: [0], prompts: [[0, continent], [0, currency]]}
+    V_LM_fuji: {bridge: Japan, clues: [0], prompts: [[0, continent], [0, currency]]}
+    V_LM_sagrada: {bridge: Spain, clues: [0], prompts: [[0, continent], [0, currency]]}
+    V_LM_pisa: {bridge: Italy, clues: [1], prompts: [[1, continent], [1, currency]]}
+    V_LM_kremlin: {bridge: Russia, clues: [0], prompts: [[0, continent], [0, currency]]}
+    V_LM_pyramids: {bridge: Egypt, clues: [0], prompts: [[0, continent], [0, currency]]}
+    V_LM_angkor: {bridge: Cambodia, clues: [0], prompts: [[0, continent], [0, currency]]}
+    V_LM_petronas: {bridge: Malaysia, clues: [0], prompts: [[0, continent], [0, currency]]}
+    L_york: {bridge: Toronto, clues: [0], prompts: [[0, continent], [0, language]]}
+    V_LU_berklee: {bridge: Boston, clues: [0], prompts: [[0, continent], [0, language]]}
+    V_LU_pompeu: {bridge: Barcelona, clues: [0], prompts: [[0, continent], [0, language]]}
+    V_LU_alberta: {bridge: Edmonton, clues: [0, 2], prompts: [[0, continent], [0, language], [2, continent], [2, language]]}
+    V_LU_fudan: {bridge: Shanghai, clues: [0], prompts: [[0, continent], [0, language]]}
+    L_mozart: {bridge: Salzburg, clues: [0], prompts: [[0, continent], [0, language]]}
+    L_piaf: {bridge: Paris, clues: [0], prompts: [[0, continent], [0, language]]}
+    L_gates: {bridge: Seattle, clues: [0], prompts: [[0, continent], [0, language]]}
+    V_LP_obama_m: {bridge: Chicago, clues: [0], prompts: [[0, continent], [0, language]]}
+    V_LP_hemsworth: {bridge: Melbourne, clues: [0], prompts: [[0, continent], [0, language]]}
+    V_LP_hendrix: {bridge: Seattle, clues: [1], prompts: [[1, continent], [1, language]]}
+    V_LP_beyonce: {bridge: Houston, clues: [0], prompts: [[0, continent], [0, language]]}
+    V_LP_ali: {bridge: Louisville, clues: [0], prompts: [[0, continent], [0, language]]}
+    L_spider: {bridge: spider, clues: [0], prompts: [[0, insect], [0, legs]]}
+    S_element_gold: {bridge: gold, clues: [0], prompts: [[0, atomic]]}
+    Q_month_thanksgiving_days: {bridge: November, clues: [0], prompts: [[0, first_half], [0, season]]}
+    C_month_thanksgiving: {bridge: November, clues: [0], prompts: [[0, first_half], [0, season]]}
+    X_mozart_country: {bridge: Salzburg, clues: [0], prompts: [[0, continent], [0, language]]}
+    X_york_country: {bridge: Toronto, clues: [0], prompts: [[0, continent], [0, language]]}
+    C_bad_banana: {bridge: banana, clues: [0], prompts: [[0, bunches], [0, citrus]]}
+    V_D_valentine: {bridge: February, clues: [0], prompts: [[0, first_half], [0, season]]}
+    T_code_dial_russia: {bridge: Russia, clues: [1], prompts: [[1, continent], [1, currency]]}
+    T_place_states_austria: {bridge: Austria, clues: [0], prompts: [[0, continent], [0, currency]]}
   reworded: [L_spider, C_month_thanksgiving]
+  extra_same_subject: {V_LU_alberta: [2]}
 
 direction_B:                    # "Tell me about" recipe (the paper's concept vectors)
   wordings:
@@ -92,14 +97,14 @@ direction_B:                    # "Tell me about" recipe (the paper's concept ve
 
 test_centring:                  # what is subtracted from a test question's residual before comparing
   main: >-
-    as 015: the mean at the same read point over the 34 test questions whose bridge is of the same kind,
-    where there are at least 3 (country 13, city 15, month 3); otherwise (animal, metal, fruit) the mean
-    over all 34
+    the kind mean the directions are built from: at the same read point and layer, the mean over the
+    kind's kept words of their probe-prompt means (each follow-up, then the mean of the two), with the
+    question's left-out prompts left out (for V1 and for V2 alike, since the test residual is the same)
+  alternative: >-
+    015's choice: the mean at the same read point over the 34 test questions whose bridge is of the same
+    kind, where there are at least 3 (country 13, city 15, month 3); otherwise (animal, metal, fruit)
+    the mean over all 34. Reported for V1 and V2, labelled as the alternative; no rule.
   min_same_kind_tests: 3
-  secondary: >-
-    the kind mean of the direction being compared at the same read point (for direction A: the mean of
-    the kind's word means over the passing probe prompts, without the own clue; for direction B at R or
-    L: the mean of the kind's "Tell me about" residuals at L). Reported beside the main one, no rule.
 
 checks:
   V1: >-
@@ -121,6 +126,40 @@ checks:
       removed from the pool, and the directions are rebuilt. V2: the "Tell me about" residuals' word
       labels are permuted within kind, separately for each wording. Reverse: direction A's labels as
       for V1, without removal. The same draws at every layer and read point.
+
+extra:                          # extra rows (reading only, no rule), added before any check was computed
+  shared_part: >-
+    per direction and layer, the share of its squared length along the mean residual at its read point:
+    for direction A at R or L, the mean over all passing probe prompts (every kind) at that read point;
+    for direction B, the mean over all "Tell me about" prompts at L. Then V1 and V2 again with that
+    component projected off: V1 projects the probe mean at the read point off the directions and the
+    centred test residuals; V2 projects the span of that probe mean and the "Tell me about" mean off
+    direction B and the centred test residuals. Main centring; no label shuffles for these rows.
+  lens_tie: >-
+    the cosine of each direction (A at R and at L with all passing prompts; B) with its own word's
+    J-lens vector (qwen-n1000, the copied harness's JLens.direction: J_l^T times the unembedding row
+    times the final norm's gain, uncentred) for the first token of " {word}", and the rank of that
+    cosine among the lens vectors of the kind's kept words, by layer. Layers with no fitted J_l use the
+    identity, as the harness does.
+  lens_file: from 015's config (lens_repo, lens_file, lens_revision, lens_sha256)
+  stability:
+    halves: [[0, 2, 4, 6], [1, 3, 5, 7]]   # clue indices; every kept word has a passing prompt for
+                                           # every follow-up in each half (checked from the gate)
+    how: >-
+      direction A built from each half's passing prompts alone (same recipe, its own kind mean), at R
+      and at L; the cosine of the two halves for the same word, and for different words of the same
+      kind, by layer
+  layer_windows:
+    pre_onset: the rule's window
+    band: [24, 48]            # V1's and V2's rules read again on these layers (extra row)
+    early: [0, 8]             # shown separately as the word-association baseline
+  report_order: V2 at L first (the clean test of prompt shape), then V2 at R
+
+history: >-
+  The recording (run_record.py) ran under the first version of this file (commit 83b88df), which did
+  not change what is recorded. This version (the additions: Alberta's clue 2, the main test
+  centring, the shared part, the lens tie, the stability halves, the layer windows) was committed after
+  the recording and before any check was computed.
 
 rules:                          # "what counts as shown", fixed in advance
   per_question_share_of_layers: 0.5     # own bridge nearest on at least half of layers 0 .. onset - 1
