@@ -53,3 +53,28 @@ planted:
     noisy_median_share_recon_range: [0.45, 0.70]
     noisy_median_recovered_min: 10
     sum_tolerance: 1.0e-5
+
+# Probes (clues.yaml), C1, split and shares. Fixed before any probe is computed.
+probes:
+  site: site               # recorded sites: site (clue's last token to the last token before <|im_end|>),
+                           # last (the clue's last token alone), template (<|im_end|> to the end)
+  # p_w at a layer: mean site residual over the word's passing prompts, within each follow-up, minus the
+  # kind mean for that follow-up (the mean over the kind's kept words of their follow-up means), then
+  # the mean of the two follow-ups. Not scaled.
+  # Test residuals are centred the same way as far as they can be: minus the mean site residual of the
+  # 34 test questions whose bridge is of the same kind, where there are at least 3 (country 13, city 15,
+  # month 3); otherwise (animal, metal, fruit: one question each) minus the mean over all 34. The
+  # development questions use the same means.
+  min_same_kind_tests: 3
+c1:
+  n_layers: 24             # the 24 layers before the question's onset
+  min_share_nearest: 0.5   # valid if its own bridge is the nearest probe of its kind on at least half
+  min_valid: 15            # fewer valid questions among the 34: stop and report
+split:
+  k: 25
+  nonneg: true
+  layers: [0, 55]          # every layer up to the latest pre-onset layer and two more
+  shuffle: {n: 50, seed: 20261126}   # word labels shuffled within kind and follow-up (each word keeps its
+                                     # number of prompts); the same 50 shuffles at every layer
+dev:
+  max_gap: 0.20            # stop if D1 follows less often than the whole-probe arm of M or H by this much

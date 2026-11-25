@@ -5,8 +5,8 @@
   ``g`` the final norm's gain as the harness reads it), rows scaled to unit length, optionally
   centred first (mean row subtracted).
 - :func:`split_batch`: :func:`ejs.split.split` (non-negative orthogonal matching pursuit) on
-  many directions at once. Same picks and the same non-negative least-squares refit; the refit
-  is solved on the ``k x k`` triangular factor of the chosen rows (``A = QR``:
+  many directions at once, on the GPU. Same picks and the same non-negative least-squares
+  refit; the refit is solved on the triangular factor of the chosen rows (``A = QR``:
   ``|x - A c|^2 = |Q^T x - R c|^2 + const``), which gives the same coefficients.
 - :func:`clue_site`: token positions of a chat prompt from a clue's last token to the last
   token before the user turn's end marker; also the clue's last token and the template tokens.
@@ -70,60 +70,70 @@ class BatchSplit:
     share_recon: float      # 1 - |remainder|^2 / |x|^2
 
 
-def _refit_tri(A: np.ndarray, x: np.ndarray) -> np.ndarray:
-    Q, R = np.linalg.qr(A)
-    c, _ = nnls(R, Q.T @ x)
-    return c
+def _split_chunk(X: torch.Tensor, V: torch.Tensor, k: int, mask: torch.Tensor) -> list[BatchSplit]:
+    """One chunk of :func:`split_batch` (``X`` ``[b, d]`` float64 on ``V``'s device)."""
+    b, d = X.shape
+    dev = V.device
+    A = torch.zeros((b, d, k), dtype=torch.float64, device=dev)
+    C = torch.zeros((b, k), dtype=torch.float64, device=dev)
+    chosen = torch.full((b, k), -1, dtype=torch.long, device=dev)
+    n_atoms = torch.zeros(b, dtype=torch.long, device=dev)
+    active = torch.ones(b, dtype=torch.bool, device=dev)
+    resid = X.clone()
+    for step in range(k):
+        ai = torch.nonzero(active)[:, 0]
+        if len(ai) == 0:
+            break
+        corr = resid[ai] @ V.T                                         # [a, n]
+        corr = corr.masked_fill(mask[ai], -torch.inf)
+        val, best = corr.max(dim=1)
+        ok = val > 0
+        active[ai[~ok]] = False
+        ai, best = ai[ok], best[ok]
+        if len(ai) == 0:
+            break
+        mask[ai, best] = True
+        chosen[ai, step] = best
+        A[ai, :, step] = V[best]
+        n_atoms[ai] = step + 1
+        Q, R = torch.linalg.qr(A[ai, :, :step + 1])                    # batched, reduced
+        qtx = (Q.transpose(1, 2) @ X[ai][:, :, None])[:, :, 0]
+        Rn, qn = R.cpu().numpy(), qtx.cpu().numpy()
+        c = np.stack([nnls(Rn[j], qn[j])[0] for j in range(len(ai))])
+        C[ai, :step + 1] = torch.from_numpy(c).to(dev)
+        resid[ai] = X[ai] - (A[ai, :, :step + 1] @ C[ai, :step + 1, None])[:, :, 0]
+    jp = (A @ C[:, :, None])[:, :, 0]
+    rem = X - jp
+    xx = (X * X).sum(1)
+    share = 1.0 - (rem * rem).sum(1) / xx
+    out = []
+    jp, rem, share = jp.cpu().numpy(), rem.cpu().numpy(), share.cpu().numpy()
+    ch, cf, na = chosen.cpu().numpy(), C.cpu().numpy(), n_atoms.cpu().numpy()
+    for i in range(b):
+        m = int(na[i])
+        out.append(BatchSplit(ch[i, :m].astype(np.int64), cf[i, :m], jp[i], rem[i], float(share[i])))
+    return out
 
 
 @torch.no_grad()
-def split_batch(X, V: torch.Tensor, k: int, exclude: list | None = None) -> list[BatchSplit]:
+def split_batch(X, V: torch.Tensor, k: int, exclude: list | None = None, chunk: int = 256) -> list[BatchSplit]:
     """Non-negative split of each row of ``X`` (``[B, d]``) over the unit rows of ``V``.
 
     ``exclude``: per row, token ids that may not be picked (``None`` or a list of lists).
     """
-    X = np.asarray(X.detach().cpu().numpy() if isinstance(X, torch.Tensor) else X, dtype=np.float64)
-    B, d = X.shape
-    dev = V.device
+    X = torch.as_tensor(np.asarray(X.detach().cpu().numpy() if isinstance(X, torch.Tensor) else X),
+                        dtype=torch.float64)
     Vd = V if V.dtype == torch.float64 else V.to(torch.float64)
-    chosen = [[] for _ in range(B)]
-    coefs = [np.zeros(0) for _ in range(B)]
-    A = [np.zeros((d, 0)) for _ in range(B)]
-    resid = X.copy()
-    active = np.ones(B, dtype=bool)
-    mask = torch.zeros((B, Vd.shape[0]), dtype=torch.bool, device=dev)
-    if exclude is not None:
-        for b, ids in enumerate(exclude):
-            if ids:
-                mask[b, torch.as_tensor(list(ids), device=dev)] = True
-    for _ in range(k):
-        idx = np.flatnonzero(active)
-        if len(idx) == 0:
-            break
-        R = torch.from_numpy(resid[idx].T.copy()).to(dev)            # [d, b]
-        corr = (Vd @ R).T                                             # [b, n]
-        corr = corr.masked_fill(mask[torch.as_tensor(idx, device=dev)], -torch.inf)
-        best = torch.argmax(corr, dim=1)
-        bval = corr.gather(1, best[:, None])[:, 0].cpu().numpy()
-        best = best.cpu().numpy()
-        rows = Vd[torch.as_tensor(best, device=dev)].cpu().numpy()    # [b, d]
-        for j, b in enumerate(idx):
-            if not bval[j] > 0:
-                active[b] = False
-                continue
-            t = int(best[j])
-            chosen[b].append(t)
-            mask[b, t] = True
-            A[b] = np.concatenate([A[b], rows[j][:, None]], axis=1)
-            coefs[b] = _refit_tri(A[b], X[b])
-            resid[b] = X[b] - A[b] @ coefs[b]
+    dev = Vd.device
     out = []
-    for b in range(B):
-        jp = A[b] @ coefs[b] if chosen[b] else np.zeros(d)
-        rem = X[b] - jp
-        xx = float(X[b] @ X[b])
-        out.append(BatchSplit(np.asarray(chosen[b], dtype=np.int64), coefs[b], jp, rem,
-                              float(1.0 - rem @ rem / xx) if xx > 0 else 0.0))
+    for a in range(0, X.shape[0], chunk):
+        Xc = X[a:a + chunk].to(dev)
+        mask = torch.zeros((Xc.shape[0], Vd.shape[0]), dtype=torch.bool, device=dev)
+        if exclude is not None:
+            for j, ids in enumerate(exclude[a:a + chunk]):
+                if ids:
+                    mask[j, torch.as_tensor(list(ids), device=dev)] = True
+        out.extend(_split_chunk(Xc, Vd, k, mask))
     return out
 
 

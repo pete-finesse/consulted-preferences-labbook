@@ -16,7 +16,7 @@ def test_split_batch_matches_split():
     rng = np.random.default_rng(1)
     X = rng.standard_normal((6, V.shape[1]))
     X[0] = 0.7 * V[3].numpy() + 1.2 * V[17].numpy()      # planted
-    out = split_batch(X, V, k=12)
+    out = split_batch(X, V, k=12, chunk=4)   # two chunks
     for x, b in zip(X[1:], out[1:]):      # generic rows: identical picks and coefficients
         s = split(x, V, 12, nonneg=True)
         assert list(b.token_ids) == list(s.token_ids)
