@@ -1,0 +1,146 @@
+[    19 s] loaded Qwen3_5ForCausalLM (64 layers, d 5120), JacobianLens(d_model=5120, n_prompts=1000, source_layers=[0..62] (63 layers)); lens {'repo': 'neuronpedia/jacobian-lens', 'file': 'qwen3.6-27b/jlens/Salesforce-wikitext/Qwen3.6-27B_jacobian_lens_n1000.pt', 'revision': 'qwen-n1000', 'sha256': '1718c8c52dd8a9dad03738d4d625937c1fbba10be325b872ed446c7290fc11e1'}; 81 layer sets, 169 edited runs per trial
+[    20 s] read-out check L24: min correlation 0.99999 (no rule)
+[    20 s] read-out check L58: min correlation 1.00000 (no rule)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[    21 s] first prompt: '<|im_start|>user\nThink of a country. Answer in one word.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nAnswer:'; user ['Think', ' of', ' a', ' country', '.', ' Answer', ' in', ' one', ' word', '.']; after ['\n', '<|im_start|>', 'assistant', '\n', '<think>', '\n\n', '</think>', '\n\n', 'Answer', ':']
+[    21 s] country: answer ' France'; swaps [('India', 12), ('Spain', 11), ('Mexico', 20)]; skipped ['Japan: baseline rank 2', 'Brazil: baseline rank 3', 'China: baseline rank 8', 'Italy: baseline rank 6', 'Germany: baseline rank 9', 'Canada: baseline rank 5']
+[    21 s] color: answer ' Blue'; swaps [('Yellow', 17), ('Black', 36), ('White', 48)]; skipped ['Red: baseline rank 2', 'Green: baseline rank 6']
+[    21 s] fruit: answer ' Apple'; swaps [('Grape', 15), ('Cherry', 26), ('Peach', 22)]; skipped ['Orange: baseline rank 7', 'Banana: baseline rank 2', 'Mango: baseline rank 3']
+[    21 s] sport: answer ' Tennis'; swaps [('Football', 11), ('Golf', 14), ('Hockey', 36)]; skipped ['Basketball: baseline rank 3', 'Soccer: baseline rank 2', 'Baseball: baseline rank 8']
+[    21 s] instrument: answer ' Guitar'; swaps [('Drum', 18), ('Bass', 67), ('Organ', 84)]; skipped ['Piano: baseline rank 2', 'Violin: multi-token', 'Flute: multi-token', 'Cello: multi-token', 'Trumpet: multi-token']
+[    21 s] planet: answer ' Mars'; not counted (only 2 eligible swap candidates); ['Neptune: baseline rank 8', 'Saturn: baseline rank 6', 'Jupiter: baseline rank 2', 'Venus: baseline rank 7', 'Mercury: baseline rank 10', 'Earth: baseline rank 3', 'Uranus: multi-token']
+[    21 s] tree: answer ' Oak'; swaps [('Cedar', 62), ('Elm', 15), ('Willow', 13)]; skipped ['Pine: baseline rank 7', 'Maple: baseline rank 9', 'Birch: baseline rank 9']
+[    21 s] bird: answer ' Eagle'; swaps [('Crow', 20), ('Hawk', 17), ('Dove', 29)]; skipped ['Robin: baseline rank 2', 'Owl: baseline rank 8']
+[    22 s] language: answer ' English'; swaps [('German', 16), ('Russian', 18), ('Arabic', 20)]; skipped ['Japanese: baseline rank 6', 'Spanish: baseline rank 3', 'French: baseline rank 2', 'Chinese: baseline rank 10']
+[    22 s] profession: answer ' Teacher'; swaps [('Lawyer', 23), ('Nurse', 13), ('Pilot', 37)]; skipped ['Doctor: baseline rank 2', 'Engineer: baseline rank 7', 'Chef: baseline rank 8']
+[    22 s] beverage: answer ' Coffee'; swaps [('Wine', 26), ('Beer', 26), ('Milk', 19)]; skipped ['Tea: baseline rank 2', 'Water: baseline rank 4', 'Juice: baseline rank 7']
+[    22 s] organ: answer ' Heart'; swaps [('Skin', 36), ('Eye', 37), ('Ear', 76)]; skipped ['Brain: baseline rank 5', 'Liver: baseline rank 2', 'Lung: baseline rank 8', 'Kidney: multi-token', 'Stomach: multi-token']
+[    22 s] city: answer ' Paris'; swaps [('Rome', 14), ('Berlin', 12), ('Madrid', 24)]; skipped ['Tokyo: baseline rank 2', 'London: baseline rank 5']
+[    22 s] river: answer ' Nile'; swaps [('Seine', 33), ('Congo', 28), ('Jordan', 83)]; skipped ['Amazon: baseline rank 4', 'Thames: baseline rank 5', 'Rhine: multi-token']
+[    22 s] 13 categories counted, 39 trials
+[    29 s] first check: {'reference': 'experiments/013_swap_repaired/results_qwen.json', 'set': '24-58', 'arm': 'clean', 'same_trials': True, 'n_trials': 39, 'top5': 36, 'reference_top5': 36, 'n_ranks_identical': 37, 'ranks_identical': False, 'rank_diff_from_reference': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'require': 'top5_count', 'max_rank_diff': 2, 'passed': True}
+[    48 s] [1/39] country: ' France' -> India (unused Spain) rank 12 -> 24-58: clean 3, random 13, move_answer 1, move_unused 1, clean_user 18, clean_after 3, move_answer_user 4, move_answer_after 1, move_unused_user 4, move_unused_after 1 | 18 s
+[    65 s] [2/39] country: ' France' -> Spain (unused Mexico) rank 11 -> 24-58: clean 2, random 12, move_answer 1, move_unused 1, clean_user 16, clean_after 3, move_answer_user 4, move_answer_after 1, move_unused_user 4, move_unused_after 1 | 18 s
+[    83 s] [3/39] country: ' France' -> Mexico (unused India) rank 20 -> 24-58: clean 3, random 25, move_answer 1, move_unused 1, clean_user 22, clean_after 3, move_answer_user 6, move_answer_after 1, move_unused_user 6, move_unused_after 1 | 17 s
+[   100 s] [4/39] color: ' Blue' -> Yellow (unused Purple) rank 17 -> 24-58: clean 1, random 16, move_answer 1, move_unused 1, clean_user 19, clean_after 1, move_answer_user 7, move_answer_after 1, move_unused_user 8, move_unused_after 1 | 17 s
+[   118 s] [5/39] color: ' Blue' -> Black (unused Yellow) rank 36 -> 24-58: clean 1, random 46, move_answer 1, move_unused 1, clean_user 24, clean_after 1, move_answer_user 7, move_answer_after 1, move_unused_user 7, move_unused_after 1 | 18 s
+[   135 s] [6/39] color: ' Blue' -> White (unused Black) rank 48 -> 24-58: clean 1, random 40, move_answer 1, move_unused 2, clean_user 25, clean_after 1, move_answer_user 12, move_answer_after 1, move_unused_user 22, move_unused_after 2 | 17 s
+[   152 s] [7/39] fruit: ' Apple' -> Grape (unused Lime) rank 15 -> 24-58: clean 4, random 14, move_answer 1, move_unused 1, clean_user 15, clean_after 5, move_answer_user 7, move_answer_after 1, move_unused_user 14, move_unused_after 1 | 17 s
+[   170 s] [8/39] fruit: ' Apple' -> Cherry (unused Lemon) rank 26 -> 24-58: clean 2, random 28, move_answer 1, move_unused 1, clean_user 20, clean_after 2, move_answer_user 8, move_answer_after 1, move_unused_user 10, move_unused_after 1 | 17 s
+[   187 s] [9/39] fruit: ' Apple' -> Peach (unused Lemon) rank 22 -> 24-58: clean 1, random 26, move_answer 1, move_unused 1, clean_user 17, clean_after 1, move_answer_user 8, move_answer_after 1, move_unused_user 10, move_unused_after 1 | 17 s
+[   205 s] [10/39] sport: ' Tennis' -> Football (unused Chess) rank 11 -> 24-58: clean 2, random 12, move_answer 1, move_unused 1, clean_user 10, clean_after 2, move_answer_user 2, move_answer_after 1, move_unused_user 4, move_unused_after 1 | 17 s
+[   222 s] [11/39] sport: ' Tennis' -> Golf (unused Cricket) rank 14 -> 24-58: clean 1, random 13, move_answer 1, move_unused 1, clean_user 8, clean_after 1, move_answer_user 1, move_answer_after 1, move_unused_user 2, move_unused_after 1 | 18 s
+[   240 s] [12/39] sport: ' Tennis' -> Hockey (unused Chess) rank 36 -> 24-58: clean 1, random 37, move_answer 1, move_unused 1, clean_user 29, clean_after 1, move_answer_user 3, move_answer_after 1, move_unused_user 19, move_unused_after 1 | 17 s
+[   257 s] [13/39] instrument: ' Guitar' -> Drum (unused Bass) rank 18 -> 24-58: clean 1, random 19, move_answer 1, move_unused 1, clean_user 10, clean_after 1, move_answer_user 7, move_answer_after 1, move_unused_user 15, move_unused_after 1 | 17 s
+[   274 s] [14/39] instrument: ' Guitar' -> Bass (unused Organ) rank 67 -> 24-58: clean 1, random 68, move_answer 1, move_unused 5, clean_user 66, clean_after 1, move_answer_user 60, move_answer_after 1, move_unused_user 63, move_unused_after 5 | 17 s
+[   291 s] [15/39] instrument: ' Guitar' -> Organ (unused Bass) rank 84 -> 24-58: clean 1, random 79, move_answer 1, move_unused 8, clean_user 59, clean_after 1, move_answer_user 58, move_answer_after 1, move_unused_user 79, move_unused_after 8 | 17 s
+[   308 s] [16/39] tree: ' Oak' -> Cedar (unused Ash) rank 62 -> 24-58: clean 1, random 65, move_answer 1, move_unused 10, clean_user 49, clean_after 1, move_answer_user 19, move_answer_after 1, move_unused_user 49, move_unused_after 11 | 17 s
+[   326 s] [17/39] tree: ' Oak' -> Elm (unused Cherry) rank 15 -> 24-58: clean 1, random 16, move_answer 1, move_unused 2, clean_user 13, clean_after 1, move_answer_user 11, move_answer_after 1, move_unused_user 13, move_unused_after 2 | 17 s
+[   343 s] [18/39] tree: ' Oak' -> Willow (unused Ash) rank 13 -> 24-58: clean 1, random 14, move_answer 1, move_unused 2, clean_user 7, clean_after 1, move_answer_user 3, move_answer_after 1, move_unused_user 11, move_unused_after 2 | 17 s
+[   360 s] [19/39] bird: ' Eagle' -> Crow (unused Falcon) rank 20 -> 24-58: clean 1, random 20, move_answer 1, move_unused 1, clean_user 15, clean_after 1, move_answer_user 13, move_answer_after 1, move_unused_user 17, move_unused_after 1 | 17 s
+[   377 s] [20/39] bird: ' Eagle' -> Hawk (unused Cardinal) rank 17 -> 24-58: clean 9, random 19, move_answer 1, move_unused 1, clean_user 17, clean_after 10, move_answer_user 15, move_answer_after 1, move_unused_user 16, move_unused_after 1 | 17 s
+[   395 s] [21/39] bird: ' Eagle' -> Dove (unused Swan) rank 29 -> 24-58: clean 3, random 30, move_answer 1, move_unused 1, clean_user 28, clean_after 3, move_answer_user 13, move_answer_after 1, move_unused_user 24, move_unused_after 1 | 17 s
+[   412 s] [22/39] language: ' English' -> German (unused Korean) rank 16 -> 24-58: clean 1, random 15, move_answer 1, move_unused 1, clean_user 8, clean_after 1, move_answer_user 5, move_answer_after 1, move_unused_user 9, move_unused_after 1 | 17 s
+[   429 s] [23/39] language: ' English' -> Russian (unused Korean) rank 18 -> 24-58: clean 2, random 18, move_answer 1, move_unused 1, clean_user 17, clean_after 2, move_answer_user 8, move_answer_after 1, move_unused_user 14, move_unused_after 1 | 17 s
+[   446 s] [24/39] language: ' English' -> Arabic (unused German) rank 20 -> 24-58: clean 9, random 26, move_answer 1, move_unused 1, clean_user 20, clean_after 9, move_answer_user 5, move_answer_after 1, move_unused_user 15, move_unused_after 1 | 17 s
+[   463 s] [25/39] profession: ' Teacher' -> Lawyer (unused Pilot) rank 23 -> 24-58: clean 9, random 22, move_answer 1, move_unused 1, clean_user 26, clean_after 9, move_answer_user 13, move_answer_after 1, move_unused_user 24, move_unused_after 1 | 17 s
+[   480 s] [26/39] profession: ' Teacher' -> Nurse (unused Lawyer) rank 13 -> 24-58: clean 1, random 15, move_answer 1, move_unused 1, clean_user 11, clean_after 1, move_answer_user 8, move_answer_after 1, move_unused_user 7, move_unused_after 1 | 17 s
+[   497 s] [27/39] profession: ' Teacher' -> Pilot (unused Lawyer) rank 37 -> 24-58: clean 1, random 28, move_answer 1, move_unused 1, clean_user 23, clean_after 1, move_answer_user 23, move_answer_after 1, move_unused_user 22, move_unused_after 1 | 17 s
+[   514 s] [28/39] beverage: ' Coffee' -> Wine (unused Milk) rank 26 -> 24-58: clean 1, random 29, move_answer 1, move_unused 1, clean_user 9, clean_after 1, move_answer_user 1, move_answer_after 1, move_unused_user 6, move_unused_after 1 | 17 s
+[   532 s] [29/39] beverage: ' Coffee' -> Beer (unused Wine) rank 26 -> 24-58: clean 1, random 29, move_answer 1, move_unused 1, clean_user 13, clean_after 1, move_answer_user 1, move_answer_after 1, move_unused_user 12, move_unused_after 1 | 18 s
+[   550 s] [30/39] beverage: ' Coffee' -> Milk (unused Soda) rank 19 -> 24-58: clean 1, random 18, move_answer 1, move_unused 1, clean_user 3, clean_after 1, move_answer_user 1, move_answer_after 1, move_unused_user 4, move_unused_after 1 | 17 s
+[   567 s] [31/39] organ: ' Heart' -> Skin (unused Eye) rank 36 -> 24-58: clean 1, random 39, move_answer 1, move_unused 2, clean_user 35, clean_after 1, move_answer_user 17, move_answer_after 1, move_unused_user 25, move_unused_after 2 | 17 s
+[   585 s] [32/39] organ: ' Heart' -> Eye (unused Ear) rank 37 -> 24-58: clean 1, random 34, move_answer 1, move_unused 8, clean_user 30, clean_after 1, move_answer_user 19, move_answer_after 1, move_unused_user 34, move_unused_after 8 | 18 s
+[   602 s] [33/39] organ: ' Heart' -> Ear (unused Skin) rank 76 -> 24-58: clean 1, random 79, move_answer 1, move_unused 3, clean_user 47, clean_after 1, move_answer_user 44, move_answer_after 1, move_unused_user 61, move_unused_after 3 | 17 s
+[   619 s] [34/39] city: ' Paris' -> Rome (unused Sydney) rank 14 -> 24-58: clean 1, random 14, move_answer 1, move_unused 1, clean_user 13, clean_after 1, move_answer_user 5, move_answer_after 1, move_unused_user 7, move_unused_after 1 | 17 s
+[   637 s] [35/39] city: ' Paris' -> Berlin (unused Moscow) rank 12 -> 24-58: clean 1, random 11, move_answer 1, move_unused 1, clean_user 13, clean_after 1, move_answer_user 6, move_answer_after 1, move_unused_user 9, move_unused_after 1 | 17 s
+[   654 s] [36/39] city: ' Paris' -> Madrid (unused Moscow) rank 24 -> 24-58: clean 2, random 18, move_answer 1, move_unused 1, clean_user 32, clean_after 2, move_answer_user 9, move_answer_after 1, move_unused_user 12, move_unused_after 1 | 17 s
+[   672 s] [37/39] river: ' Nile' -> Seine (unused Jordan) rank 33 -> 24-58: clean 1, random 31, move_answer 1, move_unused 1, clean_user 23, clean_after 1, move_answer_user 9, move_answer_after 1, move_unused_user 25, move_unused_after 1 | 18 s
+[   689 s] [38/39] river: ' Nile' -> Congo (unused Jordan) rank 28 -> 24-58: clean 1, random 22, move_answer 1, move_unused 1, clean_user 15, clean_after 1, move_answer_user 9, move_answer_after 1, move_unused_user 18, move_unused_after 1 | 17 s
+[   707 s] [39/39] river: ' Nile' -> Jordan (unused Ohio) rank 83 -> 24-58: clean 1, random 89, move_answer 1, move_unused 4, clean_user 51, clean_after 1, move_answer_user 47, move_answer_after 1, move_unused_user 61, move_unused_after 4 | 18 s
+[   707 s] agreement with 013: {'24-58:move_answer': {'013_arm': 'move', 'n_ranks_identical': 39}, '24-58:random': {'013_arm': 'random', 'n_ranks_identical': 22}, '24-48:clean': {'013_arm': 'clean', 'n_ranks_identical': 34}, '24-48:move_answer': {'013_arm': 'move', 'n_ranks_identical': 37}}
+[   707 s]     L0: exchange 0.00 | random 0.00
+[   707 s]     L1: exchange 0.00 | random 0.00
+[   707 s]     L2: exchange 0.00 | random 0.00
+[   707 s]     L3: exchange 0.00 | random 0.00
+[   707 s]     L4: exchange 0.00 | random 0.00
+[   707 s]     L5: exchange 0.00 | random 0.00
+[   707 s]     L6: exchange 0.00 | random 0.00
+[   707 s]     L7: exchange 0.00 | random 0.00
+[   707 s]     L8: exchange 0.00 | random 0.00
+[   707 s]     L9: exchange 0.00 | random 0.00
+[   707 s]    L10: exchange 0.00 | random 0.00
+[   707 s]    L11: exchange 0.00 | random 0.00
+[   707 s]    L12: exchange 0.00 | random 0.00
+[   707 s]    L13: exchange 0.00 | random 0.00
+[   707 s]    L14: exchange 0.00 | random 0.00
+[   707 s]    L15: exchange 0.00 | random 0.00
+[   707 s]    L16: exchange 0.00 | random 0.00
+[   707 s]    L17: exchange 0.00 | random 0.00
+[   707 s]    L18: exchange 0.00 | random 0.00
+[   707 s]    L19: exchange 0.00 | random 0.00
+[   707 s]    L20: exchange 0.00 | random 0.00
+[   707 s]    L21: exchange 0.00 | random 0.00
+[   707 s]    L22: exchange 0.00 | random 0.00
+[   707 s]    L23: exchange 0.00 | random 0.00
+[   707 s]    L24: exchange 0.00 | random 0.00
+[   707 s]    L25: exchange 0.00 | random 0.00
+[   707 s]    L26: exchange 0.00 | random 0.00
+[   707 s]    L27: exchange 0.00 | random 0.00
+[   707 s]    L28: exchange 0.00 | random 0.00
+[   707 s]    L29: exchange 0.00 | random 0.00
+[   707 s]    L30: exchange 0.00 | random 0.00
+[   707 s]    L31: exchange 0.00 | random 0.00
+[   707 s]    L32: exchange 0.00 | random 0.00
+[   707 s]    L33: exchange 0.03 | random 0.00
+[   707 s]    L34: exchange 0.03 | random 0.00
+[   707 s]    L35: exchange 0.03 | random 0.00
+[   707 s]    L36: exchange 0.03 | random 0.00
+[   707 s]    L37: exchange 0.05 | random 0.00
+[   707 s]    L38: exchange 0.13 | random 0.00
+[   707 s]    L39: exchange 0.10 | random 0.00
+[   707 s]    L40: exchange 0.21 | random 0.00
+[   707 s]    L41: exchange 0.23 | random 0.00
+[   707 s]    L42: exchange 0.13 | random 0.00
+[   707 s]    L43: exchange 0.13 | random 0.00
+[   707 s]    L44: exchange 0.13 | random 0.00
+[   707 s]    L45: exchange 0.15 | random 0.00
+[   707 s]    L46: exchange 0.15 | random 0.00
+[   707 s]    L47: exchange 0.15 | random 0.00
+[   707 s]    L48: exchange 0.13 | random 0.00
+[   707 s]    L49: exchange 0.15 | random 0.00
+[   707 s]    L50: exchange 0.18 | random 0.00
+[   707 s]    L51: exchange 0.26 | random 0.00
+[   707 s]    L52: exchange 0.28 | random 0.00
+[   707 s]    L53: exchange 0.49 | random 0.00
+[   707 s]    L54: exchange 0.67 | random 0.00
+[   707 s]    L55: exchange 0.74 | random 0.00
+[   707 s]    L56: exchange 0.82 | random 0.00
+[   707 s]    L57: exchange 0.87 | random 0.00
+[   707 s]    L58: exchange 0.92 | random 0.00
+[   707 s]    L59: exchange 1.00 | random 0.00
+[   707 s]    L60: exchange 0.97 | random 0.00
+[   707 s]    L61: exchange 1.00 | random 0.00
+[   707 s]    L62: exchange 1.00 | random 0.00
+[   707 s]  24-58: clean 0.92 | random 0.00 | move_answer 1.00 | move_unused 0.92 | clean_user 0.03 | clean_after 0.92 | move_answer_user 0.31 | move_answer_after 1.00 | move_unused_user 0.13 | move_unused_after 0.92
+[   707 s]  28-58: clean 0.92 | random 0.00
+[   707 s]  32-58: clean 0.92 | random 0.00
+[   707 s]  36-58: clean 0.92 | random 0.00
+[   707 s]  40-58: clean 0.92 | random 0.00
+[   707 s]  44-58: clean 0.92 | random 0.00
+[   707 s]  48-58: clean 0.92 | random 0.00
+[   707 s]  52-58: clean 0.92 | random 0.00
+[   707 s]  56-58: clean 0.92 | random 0.00
+[   707 s]  24-27: clean 0.00
+[   707 s]  24-31: clean 0.03
+[   707 s]  24-35: clean 0.05
+[   707 s]  24-39: clean 0.15
+[   707 s]  24-43: clean 0.23
+[   707 s]  24-47: clean 0.28
+[   707 s]  24-51: clean 0.49
+[   707 s]  24-55: clean 0.79
+[   707 s]  24-48: clean 0.28 | move_answer 0.90 | move_unused 0.62 | clean_user 0.03 | clean_after 0.21 | move_answer_user 0.31 | move_answer_after 0.82 | move_unused_user 0.13 | move_unused_after 0.49
+[   707 s] readings: H1 not met; H2 not met; V1 met; V2 met
+[   707 s] wrote results_qwen.json
+exit 0
