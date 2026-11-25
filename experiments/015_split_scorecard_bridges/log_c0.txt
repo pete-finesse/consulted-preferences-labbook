@@ -1,0 +1,40 @@
+[    20 s] loaded Qwen3_5ForCausalLM, 64 layers; {'model': 'Qwen/Qwen3.6-27B', 'model_revision': '1cda14dd71a3f47115850eb790f416f165da1cb5', 'lens_repo': 'neuronpedia/jacobian-lens', 'lens_file': 'qwen3.6-27b/jlens/Salesforce-wikitext/Qwen3.6-27B_jacobian_lens_n1000.pt', 'lens_revision': 'qwen-n1000', 'lens_sha256': '1718c8c52dd8a9dad03738d4d625937c1fbba10be325b872ed446c7290fc11e1'}
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[    26 s] 1/34 L_colosseum: targets Germany, Japan, Spain, France; follow 4/4
+[    30 s] 2/34 V_LM_eiffel: targets Germany, Japan, Spain, Brazil; follow 4/4
+[    35 s] 3/34 V_LM_sydney: targets Germany, Japan, Spain, Brazil; follow 4/4
+[    39 s] 4/34 V_LM_machu: targets Germany, Japan, Spain, Brazil; follow 4/4
+[    44 s] 5/34 V_LM_fuji: targets Germany, Spain, Brazil, Canada; follow 4/4
+[    49 s] 6/34 V_LM_sagrada: targets Germany, Japan, Brazil, Canada; follow 4/4
+[    53 s] 7/34 V_LM_pisa: targets Germany, Japan, Spain, Brazil; follow 4/4
+[    58 s] 8/34 V_LM_kremlin: targets Germany, Japan, Spain, Brazil; follow 4/4
+[    62 s] 9/34 V_LM_pyramids: targets Germany, Japan, Spain, Brazil; follow 4/4
+[    67 s] 10/34 V_LM_angkor: targets Germany, Japan, Spain, Brazil; follow 3/4
+[    72 s] 11/34 V_LM_petronas: targets Germany, Japan, Spain, Brazil; follow 4/4
+[    76 s] 12/34 L_york: targets Munich, Paris, Berlin, Rome; follow 1/4
+[    81 s] 13/34 V_LU_berklee: targets Munich, Paris, Tokyo, Rome; follow 4/4
+[    85 s] 14/34 V_LU_pompeu: targets Munich, Paris, Tokyo, Rome; follow 4/4
+[    90 s] 15/34 V_LU_alberta: targets Munich, Paris, Tokyo, Berlin; follow 4/4
+[    95 s] 16/34 V_LU_fudan: targets Munich, Paris, Tokyo, Berlin; follow 4/4
+[    99 s] 17/34 L_mozart: targets Munich, Paris, Tokyo, Berlin; follow 2/4
+[   104 s] 18/34 L_piaf: targets Munich, Tokyo, Berlin, Rome; follow 2/4
+[   108 s] 19/34 L_gates: targets Munich, Paris, Tokyo, Berlin; follow 1/4
+[   113 s] 20/34 V_LP_obama_m: targets Munich, Paris, Tokyo, Berlin; follow 0/4
+[   117 s] 21/34 V_LP_hemsworth: targets Paris, Tokyo, Berlin, Rome; follow 0/3
+[   122 s] 22/34 V_LP_hendrix: targets Munich, Paris, Tokyo, Berlin; follow 0/4
+[   127 s] 23/34 V_LP_beyonce: targets Munich, Paris, Tokyo, Berlin; follow 0/4
+[   131 s] 24/34 V_LP_ali: targets Munich, Paris, Tokyo, Berlin; follow 0/4
+[   136 s] 25/34 L_spider: targets bee, ant, dog, horse; follow 3/4
+[   141 s] 26/34 S_element_gold: targets silver, iron, copper, lead; follow 3/4
+[   147 s] 27/34 Q_month_thanksgiving_days: targets January, February; follow 2/2
+[   153 s] 28/34 C_month_thanksgiving: targets February, October, December, January; follow 3/4
+[   158 s] 29/34 X_mozart_country: targets Munich, Milan, Lyon, Barcelona; follow 4/4
+[   162 s] 30/34 X_york_country: targets Munich, Milan, Lyon, Barcelona; follow 4/4
+[   167 s] 31/34 C_bad_banana: targets apple, lime, orange, grape; follow 2/4
+[   173 s] 32/34 V_D_valentine: targets April, January; follow 1/2
+[   180 s] 33/34 T_code_dial_russia: targets Britain, France, Germany, Japan; follow 4/4
+[   185 s] 34/34 T_place_states_austria: targets Germany, Australia, America, India; follow 3/3
+[   185 s] C0 passed: True; {"a_same_words": {"value": 34, "of": 34, "pass": true}, "b_trial_agreement": {"value": 1.0, "same": 132, "of": 132, "pass": true}, "c_headline": {"value": 0.7205882352941176, "n_questions": 34, "saved_mean": 0.7205882352941176, "target": 0.72, "pass": true}}
+[   185 s] agreement by family: {"university": {"same": 20, "of": 20, "share": 1.0}, "person": {"same": 32, "of": 32, "share": 1.0}, "other": {"same": 36, "of": 36, "share": 1.0}, "landmark": {"same": 44, "of": 44, "share": 1.0}}
+exit 0
