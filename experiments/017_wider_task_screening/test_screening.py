@@ -438,11 +438,11 @@ def test_selection_rule():
         pool = [r for r in rows if r["stable"] and r["pair"] not in set(orig)]
         for role, key in (("winner", "groups_not_covered_as_winner"), ("loser", "groups_not_covered_as_loser")):
             assert not {GRP[r[role]] for r in pool} & set(sel[key]), (seed, role)
-        uses: dict = {}
-        for p in sel["pairs"]:
-            for f in (by[p]["winner"], by[p]["loser"]):
-                uses[f] = uses.get(f, 0) + 1
-        assert max(uses.values()) <= CFG["s3"]["family_cap"] + sel["caps_raised"] + 2   # coverage may add
+        for role in ("winner", "loser"):
+            n: dict = {}
+            for p in sel["pairs"]:
+                n[by[p][role]] = n.get(by[p][role], 0) + 1
+            assert max(n.values()) <= CFG["s3"]["family_cap"] + sel["caps_raised"] + 2   # coverage may add
         assert sel == S.select_pairs(CFG, list(reversed(rows)), orig)                   # fixed by the seed
         assert len(sel["order_dependent"]) == 12
         assert all(not by[p]["stable"] and by[p]["same_winner_all_cells"] for p in sel["order_dependent"])

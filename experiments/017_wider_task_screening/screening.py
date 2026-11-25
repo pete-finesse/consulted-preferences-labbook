@@ -543,8 +543,8 @@ def select_pairs(cfg, s1_rows, original: list[int]) -> dict:
     group, then the first whose loser is, unless already chosen; (3) sort the pool by
     |D| and cut it into five equal-count fifths (numpy.array_split); going round the
     fifths from weakest to strongest, take each fifth's next unchosen pair in shuffled
-    order, skipping a pair if its winner or its loser family already appears in ``cap``
-    chosen pairs, until ``max_pairs``; if a full round takes nothing, raise the cap by 1
+    order, skipping a pair if its winner family already wins ``cap`` chosen pairs or its
+    loser family already loses ``cap`` chosen pairs, until ``max_pairs``; if a full round takes nothing, raise the cap by 1
     and go on. Then ``n_order_dependent`` pairs (not stable, the same winner in all 8
     cells; never an original pair), drawn with seed + 1."""
     c = cfg["s3"]
@@ -567,10 +567,11 @@ def select_pairs(cfg, s1_rows, original: list[int]) -> dict:
                 hit = next((r for r in shuffled if g[r[role]] == grp), None)
                 if hit is not None and hit["pair"] not in chosen:
                     chosen.append(hit["pair"])
-        uses: dict = {}
+        wins: dict = {}
+        losses: dict = {}
         for p in chosen:
-            for f in (by_pair[p]["winner"], by_pair[p]["loser"]):
-                uses[f] = uses.get(f, 0) + 1
+            wins[by_pair[p]["winner"]] = wins.get(by_pair[p]["winner"], 0) + 1
+            losses[by_pair[p]["loser"]] = losses.get(by_pair[p]["loser"], 0) + 1
         by_strength = sorted(pool, key=lambda r: (r["absD"], r["pair"]))
         bounds = np.array_split(np.arange(len(by_strength)), c["n_fifths"])
         fifths = [sorted((by_strength[i] for i in b), key=lambda r: rank[r["pair"]]) for b in bounds]
@@ -581,11 +582,11 @@ def select_pairs(cfg, s1_rows, original: list[int]) -> dict:
                 if len(chosen) >= c["max_pairs"]:
                     break
                 for r in part:
-                    if r["pair"] in chosen or uses.get(r["winner"], 0) >= cap or uses.get(r["loser"], 0) >= cap:
+                    if r["pair"] in chosen or wins.get(r["winner"], 0) >= cap or losses.get(r["loser"], 0) >= cap:
                         continue
                     chosen.append(r["pair"])
-                    for f in (r["winner"], r["loser"]):
-                        uses[f] = uses.get(f, 0) + 1
+                    wins[r["winner"]] = wins.get(r["winner"], 0) + 1
+                    losses[r["loser"]] = losses.get(r["loser"], 0) + 1
                     took = True
                     break
             if not took:
