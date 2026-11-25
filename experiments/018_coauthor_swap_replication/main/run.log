@@ -1,0 +1,48 @@
+2026-11-25 20:09:25,547 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-11-25 20:09:25,548 huggingface_hub.utils._http Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-11-25 20:09:25,555 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.6-27B/1cda14dd71a3f47115850eb790f416f165da1cb5/config.json "HTTP/1.1 200 OK"
+2026-11-25 20:09:25,736 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/model.safetensors "HTTP/1.1 404 Not Found"
+2026-11-25 20:09:25,755 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/model.safetensors.index.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 20:09:25,762 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.6-27B/1cda14dd71a3f47115850eb790f416f165da1cb5/model.safetensors.index.json "HTTP/1.1 200 OK"
+2026-11-25 20:09:25,784 httpx HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.6-27B/revision/main "HTTP/1.1 200 OK"
+Fetching 15 files:   0%|          | 0/15 [00:00<?, ?it/s]Fetching 15 files: 100%|██████████| 15/15 [00:00<00:00, 960.70it/s]
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/851 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 497/851 [00:00<00:00, 4968.91it/s]Loading weights: 100%|██████████| 851/851 [00:00<00:00, 4613.78it/s]
+2026-11-25 20:09:26,458 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/generation_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 20:09:26,466 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.6-27B/1cda14dd71a3f47115850eb790f416f165da1cb5/generation_config.json "HTTP/1.1 200 OK"
+2026-11-25 20:09:34,523 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 20:09:34,530 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.6-27B/1cda14dd71a3f47115850eb790f416f165da1cb5/config.json "HTTP/1.1 200 OK"
+2026-11-25 20:09:34,562 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 20:09:34,570 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.6-27B/1cda14dd71a3f47115850eb790f416f165da1cb5/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-11-25 20:09:34,591 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 20:09:34,599 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.6-27B/1cda14dd71a3f47115850eb790f416f165da1cb5/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-11-25 20:09:34,622 httpx HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.6-27B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-25 20:09:34,649 httpx HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.6-27B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-11-25 20:09:35,375 httpx HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.6-27B "HTTP/1.1 200 OK"
+2026-11-25 20:09:41,269 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 20:09:41,276 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.6-27B/1cda14dd71a3f47115850eb790f416f165da1cb5/config.json "HTTP/1.1 200 OK"
+2026-11-25 20:09:43,478 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 20:09:43,484 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.6-27B/1cda14dd71a3f47115850eb790f416f165da1cb5/config.json "HTTP/1.1 200 OK"
+2026-11-25 20:09:45,822 lens_evals.causal_evals.probe_swap formatting tokens: 6166 ids
+2026-11-25 20:11:41,166 lens_evals.causal_evals.runner dropping probe-swap/chem-bones-Z: no single-token success surface in ('26', ' 26')
+2026-11-25 20:12:47,836 lens_evals.causal_evals.runner ran trial 20/90
+2026-11-25 20:14:00,146 lens_evals.causal_evals.runner dropping probe-swap/ex-city-currency-Toronto-Mumbai: no single-token success surface in ('Rupee', ' Rupee', 'rupee', ' rupee')
+2026-11-25 20:15:37,072 lens_evals.causal_evals.runner ran trial 40/90
+2026-11-25 20:17:49,118 lens_evals.causal_evals.runner probe-swap/gem-source-pearl: no single-token baseline surface in ('Oyster', ' Oyster', 'oyster', ' oyster'); baseline ranks will be -1 and baseline logprobs nan
+2026-11-25 20:18:33,148 lens_evals.causal_evals.runner ran trial 60/90
+2026-11-25 20:19:08,479 lens_evals.causal_evals.runner dropping probe-swap/organ-location-brain: no single-token success surface in ('Ribcage', ' Ribcage', 'ribcage', ' ribcage')
+2026-11-25 20:19:17,420 lens_evals.causal_evals.runner dropping probe-swap/osu-rival-mascot: no single-token success surface in ('Badger', ' Badger', 'badger', ' badger')
+2026-11-25 20:19:26,252 lens_evals.causal_evals.runner dropping probe-swap/person-century-lincoln: no single-token success surface in ('Napoleonic', ' Napoleonic', 'napoleonic', ' napoleonic')
+2026-11-25 20:21:03,179 lens_evals.causal_evals.runner ran trial 80/90
+2026-11-25 20:22:04,763 lens_evals.causal_evals.runner probe-swap/tree-product-oak: no single-token baseline surface in ('Acorn', ' Acorn', 'acorn', ' acorn'); baseline ranks will be -1 and baseline logprobs nan
+2026-11-25 20:22:31,071 lens_evals.causal_evals.runner ran trial 90/90
+2026-11-25 20:22:31,071 lens_evals.causal_evals.runner 2/90 trials have no single-token baseline surface (clean_baseline_rank == -1)
+2026-11-25 20:22:31,103 __main__ probe swap dropped concepts with no single-token form: [('probe-swap', 'chem-bones-Z', 'success:26| 26'), ('probe-swap', 'ex-city-currency-Toronto-Mumbai', 'success:Rupee| Rupee|rupee'), ('probe-swap', 'organ-location-brain', 'success:Ribcage| Ribcage|ribcage'), ('probe-swap', 'osu-rival-mascot', 'success:Badger| Badger|badger'), ('probe-swap', 'person-century-lincoln', 'success:Napoleonic| Napoleonic|napoleonic')]
+2026-11-25 20:22:31,191 __main__ probe-swap trials saved to /workspace/out/cli/probe_swap.parquet (success table /workspace/out/cli/probe_swap_success.csv)
+                   lens  scale  top1_hits  top1_trials  top1_rate  top5_hits  top5_trials  top5_rate
+      jlens_camilablank    2.0         36           67   0.537313         42           57   0.736842
+jlens_neuronpedia_n1000    1.0         33           67   0.492537         40           57   0.701754
+        jpp_lens_koayon    2.0         43           67   0.641791         44           57   0.771930
+                  logit    4.0         15           67   0.223881         38           57   0.666667
+      rlens_camilablank    2.0         36           67   0.537313         42           57   0.736842

@@ -1,0 +1,29 @@
+2026-11-25 19:59:25,939 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-11-25 19:59:25,940 huggingface_hub.utils._http Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-11-25 19:59:25,945 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.6-27B/1cda14dd71a3f47115850eb790f416f165da1cb5/config.json "HTTP/1.1 200 OK"
+2026-11-25 19:59:26,498 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/model.safetensors "HTTP/1.1 404 Not Found"
+2026-11-25 19:59:26,514 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/model.safetensors.index.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 19:59:26,520 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.6-27B/1cda14dd71a3f47115850eb790f416f165da1cb5/model.safetensors.index.json "HTTP/1.1 200 OK"
+2026-11-25 19:59:26,538 httpx HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.6-27B/revision/main "HTTP/1.1 200 OK"
+Fetching 15 files:   0%|          | 0/15 [00:00<?, ?it/s]Fetching 15 files: 100%|██████████| 15/15 [00:00<00:00, 1786.18it/s]
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/851 [00:00<?, ?it/s]Loading weights:  52%|█████▏    | 445/851 [00:00<00:00, 4449.46it/s]Loading weights: 100%|██████████| 851/851 [00:00<00:00, 4211.74it/s]
+2026-11-25 19:59:27,080 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/generation_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 19:59:27,087 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.6-27B/1cda14dd71a3f47115850eb790f416f165da1cb5/generation_config.json "HTTP/1.1 200 OK"
+2026-11-25 19:59:36,047 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 19:59:36,054 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.6-27B/1cda14dd71a3f47115850eb790f416f165da1cb5/config.json "HTTP/1.1 200 OK"
+2026-11-25 19:59:36,086 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 19:59:36,095 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.6-27B/1cda14dd71a3f47115850eb790f416f165da1cb5/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-11-25 19:59:36,117 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 19:59:36,124 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.6-27B/1cda14dd71a3f47115850eb790f416f165da1cb5/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-11-25 19:59:36,145 httpx HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.6-27B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-25 19:59:36,167 httpx HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.6-27B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-11-25 19:59:36,187 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/added_tokens.json "HTTP/1.1 404 Not Found"
+2026-11-25 19:59:36,206 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/special_tokens_map.json "HTTP/1.1 404 Not Found"
+2026-11-25 19:59:36,953 httpx HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.6-27B "HTTP/1.1 200 OK"
+2026-11-25 19:59:49,711 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 19:59:49,720 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.6-27B/1cda14dd71a3f47115850eb790f416f165da1cb5/config.json "HTTP/1.1 200 OK"
+2026-11-25 19:59:58,792 httpx HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.6-27B/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 19:59:58,799 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.6-27B/1cda14dd71a3f47115850eb790f416f165da1cb5/config.json "HTTP/1.1 200 OK"
+2026-11-25 20:00:08,782 lens_evals.causal_evals.probe_swap formatting tokens: 6166 ids
