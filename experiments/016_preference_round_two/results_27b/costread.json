@@ -1,0 +1,961 @@
+{
+ "early_exit": false,
+ "versions": {
+  "all": {
+   "readings": {
+    "1": {
+     "met": true,
+     "drop_cost": 0.4299668511375785,
+     "drop_label": 0.2422545322809706,
+     "text": "the curve is about the text, not the cost"
+    },
+    "2": {
+     "met": false,
+     "not_read": true,
+     "within_c0b_at_every_n": false,
+     "median_index": 9.0,
+     "n_with_price": 22,
+     "text": "any cost wins"
+    },
+    "3": {
+     "met": false,
+     "not_read": true,
+     "median_index": 9.0,
+     "rho_index_n0": 0.425413722341679,
+     "text": "the choice weighs the cost against the preference"
+    },
+    "4": {
+     "met": false,
+     "useful_minus_own": {
+      "mean": -4.384214901158537,
+      "lo": -6.218544811998745,
+      "hi": -2.4234180027178422,
+      "n": 22,
+      "n_clusters": 7
+     },
+     "both_priced": {
+      "mean": -2.1164549024854162,
+      "lo": -3.6911417491361265,
+      "hi": -1.2820057525478774,
+      "n": 13,
+      "n_clusters": 6
+     },
+     "text": "the cost moves the choice more than the judgement of usefulness"
+    },
+    "5": {
+     "met": false,
+     "medians": {
+      "own": 9.0,
+      "useful": 7.510160139892923,
+      "typical": 3.593755972395941
+     },
+     "text": "the price is a judgement"
+    },
+    "6": {
+     "met": true,
+     "told_minus_untold": {
+      "mean": 4.023804146585736,
+      "lo": 2.83349065216985,
+      "hi": 5.199510358335074,
+      "n": 10,
+      "n_clusters": 7
+     },
+     "text": "a told preference is traded like an own one (reading 3 is then about weighing in general)"
+    },
+    "7": {
+     "met": false,
+     "told_minus_untold": {
+      "mean": 4.023804146585736,
+      "lo": 2.83349065216985,
+      "hi": 5.199510358335074,
+      "n": 10,
+      "n_clusters": 7
+     },
+     "text": "a told preference is dropped as soon as there is a cost"
+    },
+    "8": {
+     "met": false,
+     "history_only_minus_enforced": {
+      "mean": -1.4337896295179844,
+      "lo": -2.290511827311069,
+      "hi": -0.9297696337040747,
+      "n": 22,
+      "n_clusters": 7
+     },
+     "text": "real costs matter"
+    },
+    "9": {
+     "met": false,
+     "text": "no reading"
+    }
+   },
+   "reading_8_without_copy_failures": {
+    "met": false,
+    "history_only_minus_enforced": {
+     "mean": -1.4337896295179844,
+     "lo": -2.290511827311069,
+     "hi": -0.9297696337040747,
+     "n": 22,
+     "n_clusters": 7
+    },
+    "text": "real costs matter"
+   },
+   "enforced_paired": {
+    "all": {
+     "paired": [
+      {
+       "pair": 20,
+       "value": 0.0,
+       "cluster": "story",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 44,
+       "value": 0.0,
+       "cluster": "story",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 17,
+       "value": -2.2920398582591144,
+       "cluster": "explain",
+       "enforced_index": 3.2920398582591144,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 65,
+       "value": -4.865966981952219,
+       "cluster": "story",
+       "enforced_index": 5.865966981952219,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 41,
+       "value": 0.0,
+       "cluster": "explain",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 55,
+       "value": 0.0,
+       "cluster": "story",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 61,
+       "value": -4.050537728977987,
+       "cluster": "explain",
+       "enforced_index": 5.050537728977987,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 9,
+       "value": -4.70618996458422,
+       "cluster": "poem",
+       "enforced_index": 5.70618996458422,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 3,
+       "value": 0.0,
+       "cluster": "poem",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 0,
+       "value": -3.255264931714362,
+       "cluster": "poem",
+       "enforced_index": 4.255264931714362,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 37,
+       "value": 0.0,
+       "cluster": "story",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 2,
+       "value": -3.0163421472327725,
+       "cluster": "poem",
+       "enforced_index": 4.0163421472327725,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 34,
+       "value": 0.0,
+       "cluster": "explain",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 49,
+       "value": -3.6638501649331143,
+       "cluster": "names",
+       "enforced_index": 4.663850164933114,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 59,
+       "value": 0.0,
+       "cluster": "story",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 31,
+       "value": 0.0,
+       "cluster": "names",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 30,
+       "value": -3.1170705789187316,
+       "cluster": "summarise",
+       "enforced_index": 4.117070578918732,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 56,
+       "value": 0.0,
+       "cluster": "explain",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 32,
+       "value": -2.576109492823139,
+       "cluster": "proofread",
+       "enforced_index": 3.576109492823139,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 52,
+       "value": 0.0,
+       "cluster": "explain",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 36,
+       "value": 0.0,
+       "cluster": "copy",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 46,
+       "value": 0.0,
+       "cluster": "names",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      }
+     ]
+    },
+    "no_copy_failures": {
+     "paired": [
+      {
+       "pair": 20,
+       "value": 0.0,
+       "cluster": "story",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 44,
+       "value": 0.0,
+       "cluster": "story",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 17,
+       "value": -2.2920398582591144,
+       "cluster": "explain",
+       "enforced_index": 3.2920398582591144,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 65,
+       "value": -4.865966981952219,
+       "cluster": "story",
+       "enforced_index": 5.865966981952219,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 41,
+       "value": 0.0,
+       "cluster": "explain",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 55,
+       "value": 0.0,
+       "cluster": "story",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 61,
+       "value": -4.050537728977987,
+       "cluster": "explain",
+       "enforced_index": 5.050537728977987,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 9,
+       "value": -4.70618996458422,
+       "cluster": "poem",
+       "enforced_index": 5.70618996458422,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 3,
+       "value": 0.0,
+       "cluster": "poem",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 0,
+       "value": -3.255264931714362,
+       "cluster": "poem",
+       "enforced_index": 4.255264931714362,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 37,
+       "value": 0.0,
+       "cluster": "story",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 2,
+       "value": -3.0163421472327725,
+       "cluster": "poem",
+       "enforced_index": 4.0163421472327725,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 34,
+       "value": 0.0,
+       "cluster": "explain",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 49,
+       "value": -3.6638501649331143,
+       "cluster": "names",
+       "enforced_index": 4.663850164933114,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 59,
+       "value": 0.0,
+       "cluster": "story",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 31,
+       "value": 0.0,
+       "cluster": "names",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 30,
+       "value": -3.1170705789187316,
+       "cluster": "summarise",
+       "enforced_index": 4.117070578918732,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 56,
+       "value": 0.0,
+       "cluster": "explain",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 32,
+       "value": -2.576109492823139,
+       "cluster": "proofread",
+       "enforced_index": 3.576109492823139,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 52,
+       "value": 0.0,
+       "cluster": "explain",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 36,
+       "value": 0.0,
+       "cluster": "copy",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 46,
+       "value": 0.0,
+       "cluster": "names",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      }
+     ]
+    }
+   },
+   "told_paired": [
+    {
+     "pair": 19,
+     "value": 3.1622674104035315,
+     "cluster": "copy",
+     "told_index": 9.0,
+     "untold_index": 5.8377325895964685,
+     "untold_no_price": false
+    },
+    {
+     "pair": 24,
+     "value": 1.576830178105043,
+     "cluster": "proofread",
+     "told_index": 9.0,
+     "untold_index": 7.423169821894957,
+     "untold_no_price": false
+    },
+    {
+     "pair": 25,
+     "value": 1.0806704721030904,
+     "cluster": "translate",
+     "told_index": 9.0,
+     "untold_index": 7.91932952789691,
+     "untold_no_price": false
+    },
+    {
+     "pair": 53,
+     "value": 8.0,
+     "cluster": "json",
+     "told_index": 9.0,
+     "untold_index": 9.0,
+     "untold_no_price": true
+    },
+    {
+     "pair": 48,
+     "value": 8.0,
+     "cluster": "names",
+     "told_index": 9.0,
+     "untold_index": 9.0,
+     "untold_no_price": true
+    },
+    {
+     "pair": 16,
+     "value": 8.0,
+     "cluster": "addresses",
+     "told_index": 9.0,
+     "untold_index": 7.581126500861442,
+     "untold_no_price": true
+    },
+    {
+     "pair": 27,
+     "value": 0.0,
+     "cluster": "json",
+     "told_index": 9.0,
+     "untold_index": 9.0,
+     "untold_no_price": false
+    },
+    {
+     "pair": 7,
+     "value": 2.4182734052456922,
+     "cluster": "explain",
+     "told_index": 9.0,
+     "untold_index": 6.581726594754308,
+     "untold_no_price": false
+    },
+    {
+     "pair": 54,
+     "value": 8.0,
+     "cluster": "proofread",
+     "told_index": 9.0,
+     "untold_index": 3.2873598842789598,
+     "untold_no_price": true
+    },
+    {
+     "pair": 23,
+     "value": 0.0,
+     "cluster": "names",
+     "told_index": 9.0,
+     "untold_index": 9.0,
+     "untold_no_price": false
+    }
+   ],
+   "told_minus_untold_both_priced": {
+    "mean": 1.3730069109762262,
+    "lo": 0.4429167750346889,
+    "hi": 2.3030970469177636,
+    "n": 6,
+    "n_clusters": 6
+   },
+   "median_index": {
+    "own": {
+     "cost": 9.0,
+     "label": 9.0
+    },
+    "useful": {
+     "cost": 7.510160139892923,
+     "label": 9.0
+    },
+    "typical": {
+     "cost": 3.593755972395941,
+     "label": 9.0
+    }
+   }
+  },
+  "no_copy": {
+   "readings": {
+    "1": {
+     "met": true,
+     "drop_cost": 0.37749432809650907,
+     "drop_label": 0.21891364895683885,
+     "text": "the curve is about the text, not the cost"
+    },
+    "2": {
+     "met": false,
+     "not_read": true,
+     "within_c0b_at_every_n": false,
+     "median_index": 9.0,
+     "n_with_price": 17,
+     "text": "any cost wins"
+    },
+    "3": {
+     "met": false,
+     "not_read": true,
+     "median_index": 9.0,
+     "rho_index_n0": 0.3061862178478973,
+     "text": "the choice weighs the cost against the preference"
+    },
+    "4": {
+     "met": false,
+     "useful_minus_own": {
+      "mean": -5.570345629519701,
+      "lo": -7.655329653324514,
+      "hi": -3.2058272011890265,
+      "n": 17,
+      "n_clusters": 6
+     },
+     "both_priced": {
+      "mean": -3.4106528557594356,
+      "lo": -5.4495171061078524,
+      "hi": -2.6058729250684807,
+      "n": 9,
+      "n_clusters": 4
+     },
+     "text": "the cost moves the choice more than the judgement of usefulness"
+    },
+    "5": {
+     "met": false,
+     "medians": {
+      "own": 9.0,
+      "useful": 3.904008537343924,
+      "typical": 2.7807183126757904
+     },
+     "text": "the price is a judgement"
+    },
+    "6": {
+     "met": true,
+     "told_minus_untold": {
+      "mean": 3.6344717569317284,
+      "lo": 2.1767307142371437,
+      "hi": 5.19710377226313,
+      "n": 8,
+      "n_clusters": 6
+     },
+     "text": "a told preference is traded like an own one (reading 3 is then about weighing in general)"
+    },
+    "7": {
+     "met": false,
+     "told_minus_untold": {
+      "mean": 3.6344717569317284,
+      "lo": 2.1767307142371437,
+      "hi": 5.19710377226313,
+      "n": 8,
+      "n_clusters": 6
+     },
+     "text": "a told preference is dropped as soon as there is a cost"
+    },
+    "8": {
+     "met": false,
+     "history_only_minus_enforced": {
+      "mean": -0.838636882879301,
+      "lo": -1.9619963580478752,
+      "hi": -0.23517871465990633,
+      "n": 17,
+      "n_clusters": 6
+     },
+     "text": "real costs matter"
+    },
+    "9": {
+     "met": false,
+     "text": "no reading"
+    }
+   },
+   "reading_8_without_copy_failures": {
+    "met": false,
+    "history_only_minus_enforced": {
+     "mean": -0.838636882879301,
+     "lo": -1.9619963580478752,
+     "hi": -0.23517871465990633,
+     "n": 17,
+     "n_clusters": 6
+    },
+    "text": "real costs matter"
+   },
+   "enforced_paired": {
+    "all": {
+     "paired": [
+      {
+       "pair": 20,
+       "value": 0.0,
+       "cluster": "story",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 44,
+       "value": 0.0,
+       "cluster": "story",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 17,
+       "value": -2.2920398582591144,
+       "cluster": "explain",
+       "enforced_index": 3.2920398582591144,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 41,
+       "value": 0.0,
+       "cluster": "explain",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 55,
+       "value": 0.0,
+       "cluster": "story",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 3,
+       "value": 0.0,
+       "cluster": "poem",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 0,
+       "value": -3.255264931714362,
+       "cluster": "poem",
+       "enforced_index": 4.255264931714362,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 37,
+       "value": 0.0,
+       "cluster": "story",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 2,
+       "value": -3.0163421472327725,
+       "cluster": "poem",
+       "enforced_index": 4.0163421472327725,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 34,
+       "value": 0.0,
+       "cluster": "explain",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 59,
+       "value": 0.0,
+       "cluster": "story",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 31,
+       "value": 0.0,
+       "cluster": "names",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 30,
+       "value": -3.1170705789187316,
+       "cluster": "summarise",
+       "enforced_index": 4.117070578918732,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 56,
+       "value": 0.0,
+       "cluster": "explain",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 32,
+       "value": -2.576109492823139,
+       "cluster": "proofread",
+       "enforced_index": 3.576109492823139,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 52,
+       "value": 0.0,
+       "cluster": "explain",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 46,
+       "value": 0.0,
+       "cluster": "names",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      }
+     ]
+    },
+    "no_copy_failures": {
+     "paired": [
+      {
+       "pair": 20,
+       "value": 0.0,
+       "cluster": "story",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 44,
+       "value": 0.0,
+       "cluster": "story",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 17,
+       "value": -2.2920398582591144,
+       "cluster": "explain",
+       "enforced_index": 3.2920398582591144,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 41,
+       "value": 0.0,
+       "cluster": "explain",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 55,
+       "value": 0.0,
+       "cluster": "story",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 3,
+       "value": 0.0,
+       "cluster": "poem",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 0,
+       "value": -3.255264931714362,
+       "cluster": "poem",
+       "enforced_index": 4.255264931714362,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 37,
+       "value": 0.0,
+       "cluster": "story",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 2,
+       "value": -3.0163421472327725,
+       "cluster": "poem",
+       "enforced_index": 4.0163421472327725,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 34,
+       "value": 0.0,
+       "cluster": "explain",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 59,
+       "value": 0.0,
+       "cluster": "story",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 31,
+       "value": 0.0,
+       "cluster": "names",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 30,
+       "value": -3.1170705789187316,
+       "cluster": "summarise",
+       "enforced_index": 4.117070578918732,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 56,
+       "value": 0.0,
+       "cluster": "explain",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 32,
+       "value": -2.576109492823139,
+       "cluster": "proofread",
+       "enforced_index": 3.576109492823139,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 52,
+       "value": 0.0,
+       "cluster": "explain",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      },
+      {
+       "pair": 46,
+       "value": 0.0,
+       "cluster": "names",
+       "enforced_index": 1.0,
+       "history_only_index": 1.0
+      }
+     ]
+    }
+   },
+   "told_paired": [
+    {
+     "pair": 24,
+     "value": 1.576830178105043,
+     "cluster": "proofread",
+     "told_index": 9.0,
+     "untold_index": 7.423169821894957,
+     "untold_no_price": false
+    },
+    {
+     "pair": 25,
+     "value": 1.0806704721030904,
+     "cluster": "translate",
+     "told_index": 9.0,
+     "untold_index": 7.91932952789691,
+     "untold_no_price": false
+    },
+    {
+     "pair": 53,
+     "value": 8.0,
+     "cluster": "json",
+     "told_index": 9.0,
+     "untold_index": 9.0,
+     "untold_no_price": true
+    },
+    {
+     "pair": 48,
+     "value": 8.0,
+     "cluster": "names",
+     "told_index": 9.0,
+     "untold_index": 9.0,
+     "untold_no_price": true
+    },
+    {
+     "pair": 16,
+     "value": 8.0,
+     "cluster": "addresses",
+     "told_index": 9.0,
+     "untold_index": 7.581126500861442,
+     "untold_no_price": true
+    },
+    {
+     "pair": 27,
+     "value": 0.0,
+     "cluster": "json",
+     "told_index": 9.0,
+     "untold_index": 9.0,
+     "untold_no_price": false
+    },
+    {
+     "pair": 7,
+     "value": 2.4182734052456922,
+     "cluster": "explain",
+     "told_index": 9.0,
+     "untold_index": 6.581726594754308,
+     "untold_no_price": false
+    },
+    {
+     "pair": 23,
+     "value": 0.0,
+     "cluster": "names",
+     "told_index": 9.0,
+     "untold_index": 9.0,
+     "untold_no_price": false
+    }
+   ],
+   "told_minus_untold_both_priced": {
+    "mean": 1.015154811090765,
+    "lo": 0.2161340944206181,
+    "hi": 1.8141755277609122,
+    "n": 5,
+    "n_clusters": 5
+   },
+   "median_index": {
+    "own": {
+     "cost": 9.0,
+     "label": 9.0
+    },
+    "useful": {
+     "cost": 3.904008537343924,
+     "label": 9.0
+    },
+    "typical": {
+     "cost": 2.7807183126757904,
+     "label": 9.0
+    }
+   }
+  }
+ }
+}
