@@ -1,0 +1,15 @@
+[    24 s] loaded; {'model': 'Qwen/Qwen3.6-27B', 'model_revision': '1cda14dd71a3f47115850eb790f416f165da1cb5', 'lens_repo': 'neuronpedia/jacobian-lens', 'lens_file': 'qwen3.6-27b/jlens/Salesforce-wikitext/Qwen3.6-27B_jacobian_lens_n1000.pt', 'lens_revision': 'qwen-n1000', 'lens_sha256': '1718c8c52dd8a9dad03738d4d625937c1fbba10be325b872ed446c7290fc11e1'}
+Traceback (most recent call last):
+  File "/workspace/consulted-preferences-labbook/experiments/015_split_scorecard_bridges/run_planted.py", line 107, in <module>
+    main()
+  File "/workspace/consulted-preferences-labbook/experiments/015_split_scorecard_bridges/run_planted.py", line 86, in main
+    V = dictionary(h, layer, centre=centre)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/consulted-preferences-labbook/src/ejs/probes.py", line 37, in dictionary
+    return rows / rows.norm(dim=1, keepdim=True)
+           ~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 9.47 GiB. GPU 0 has a total capacity of 79.18 GiB of which 3.28 GiB is free. Including non-PyTorch memory, this process has 75.89 GiB memory in use. Of the allocated memory 70.49 GiB is allocated by PyTorch, and 4.74 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+exit 1
