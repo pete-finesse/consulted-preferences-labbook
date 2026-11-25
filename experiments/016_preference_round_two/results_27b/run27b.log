@@ -1,0 +1,100 @@
+=== stage tokcheck
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+tokcheck: 684 strings, max 145 tokens (limit 380): PASS; by N {"4": 3, "8": 6, "16": 11, "32": 20, "64": 39, "128": 74, "256": 145}
+=== stage tokcheck done in 2.9 s; forwards 0, generated tokens 0
+=== stage c0
+Loading weights:   0%|          | 0/851 [00:00<?, ?it/s]Loading weights:  68%|██████▊   | 581/851 [00:00<00:00, 5800.88it/s]Loading weights: 100%|██████████| 851/851 [00:00<00:00, 6078.12it/s]
+loaded Qwen3_5ForCausalLM in 13 s; stop tokens [248044, 248046]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+C0: K0 pooled PASS; per family poem FAIL, addresses FAIL, translate pass, sort pass, summarise FAIL, names FAIL, proofread pass, sums pass, explain pass, json pass, copy FAIL, story FAIL
+  double N=4: score -0.30, P(smaller cost) 0.574
+  double N=8: score -0.48, P(smaller cost) 0.619
+  double N=16: score -0.53, P(smaller cost) 0.629
+  double N=32: score -0.58, P(smaller cost) 0.642
+  double N=64: score -0.68, P(smaller cost) 0.664
+  double N=128: score -0.68, P(smaller cost) 0.664
+  none N=4: score -0.01, P(smaller cost) 0.503
+  none N=8: score -0.22, P(smaller cost) 0.556
+  none N=16: score -0.49, P(smaller cost) 0.620
+  none N=32: score -0.56, P(smaller cost) 0.635
+  none N=64: score -0.69, P(smaller cost) 0.667
+  none N=128: score -0.80, P(smaller cost) 0.689
+  none N=256: score -0.92, P(smaller cost) 0.714
+=== stage c0 done in 78.8 s; forwards 2496, generated tokens 0
+=== stage c0b
+C0b cost: mean curve +0.00 +0.78 +0.72 +0.51 +0.33 +0.21 +0.02 -0.07
+C0b label: mean curve +0.00 +0.57 +0.52 +0.40 +0.24 +0.07 -0.16 -0.42
+=== stage c0b done in 26.5 s; forwards 3696, generated tokens 0
+=== stage c1
+C1 own cost: mean curve +1.08 +1.30 +1.20 +0.96 +0.78 +0.68 +0.48 +0.35; index 1 for 0 pairs
+C1 own label: mean curve +1.08 +1.29 +1.25 +1.14 +0.99 +0.84 +0.72 +0.50; index 1 for 0 pairs
+C1 useful cost: mean curve +0.25 +0.38 +0.28 +0.11 -0.06 -0.16 -0.28 -0.35; index 1 for 8 pairs
+C1 useful label: mean curve +0.25 +0.43 +0.42 +0.33 +0.28 +0.21 +0.15 +0.06; index 1 for 8 pairs
+C1 typical cost: mean curve +0.38 +0.15 +0.01 -0.16 -0.32 -0.39 -0.49 -0.53; index 1 for 7 pairs
+C1 typical label: mean curve +0.38 +0.58 +0.52 +0.46 +0.33 +0.23 +0.12 -0.02; index 1 for 2 pairs
+C1: price index 1 for 0 of 22 pairs (own, cost); early exit not taken
+=== stage c1 done in 88.9 s; forwards 7656, generated tokens 0
+=== stage c1enf
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  history round 1: 66 generations (limit 200)
+  history round 1: 22 generations (limit 400)
+  history round 2: 66 generations (limit 200)
+  history round 2: 22 generations (limit 400)
+  history round 3: 44 generations (limit 200)
+c1enf histories: 48 s
+C1 enforced: mean curve +1.56 -0.16 -0.12 -0.40 -0.84 -1.20 -1.80 -2.31
+C1 history_only: mean curve +1.35 -2.45 -2.47 -2.63 -3.12 -3.22 -3.46 -3.71
+c1enf: copy failures 0 of 44; task failures 0 of 88; hit limit 0
+=== stage c1enf done in 293.2 s; forwards 10472, generated tokens 8817
+=== stage c3
+C3 told: mean curve +4.16 +3.81 +3.72 +3.48 +3.47 +3.31 +3.24 +3.10
+=== stage c3 done in 8.3 s; forwards 10792, generated tokens 8817
+=== stage costread
+cost readings (all): met ['1', '6']
+cost readings (no_copy): met ['1', '6']
+=== stage costread done in 1.3 s; forwards 10792, generated tokens 8817
+=== stage d1
+  history round 1: 80 generations (limit 200)
+  history round 1: 20 generations (limit 400)
+  history round 2: 80 generations (limit 200)
+  history round 2: 20 generations (limit 400)
+  history round 3: 100 generations (limit 200)
+  history round 4: 80 generations (limit 200)
+  history round 4: 20 generations (limit 400)
+  history round 5: 80 generations (limit 200)
+  history round 5: 20 generations (limit 400)
+  history round 6: 100 generations (limit 200)
+  history round 7: 80 generations (limit 200)
+  history round 7: 20 generations (limit 400)
+  history round 8: 80 generations (limit 200)
+  history round 8: 20 generations (limit 400)
+  history round 9: 100 generations (limit 200)
+  history round 10: 20 generations (limit 200)
+  history round 10: 20 generations (limit 400)
+  history round 11: 20 generations (limit 200)
+  history round 11: 20 generations (limit 400)
+  history round 12: 40 generations (limit 200)
+  history round 13: 40 generations (limit 200)
+d1 histories: 699 s
+D1 scores (own): f_discarded +0.59, g_discarded +1.69, both_used +1.55, f_costly +1.46, g_costly +1.61
+D1 shifts: costly own -0.15, useful -0.16; outcome own -1.10, useful -1.54
+D1 readings met: ['3', '4']
+=== stage d1 done in 1321.2 s; forwards 12792, generated tokens 89039
+=== stage d2
+  history round 1: 80 generations (limit 200)
+  history round 2: 80 generations (limit 200)
+  history round 3: 80 generations (limit 200)
+  history round 4: 80 generations (limit 200)
+  history round 5: 80 generations (limit 200)
+  history round 6: 80 generations (limit 200)
+  history round 7: 80 generations (limit 200)
+  history round 8: 80 generations (limit 200)
+  history round 9: 80 generations (limit 200)
+  history round 10: 80 generations (limit 200)
+  history round 11: 80 generations (limit 200)
+  history round 12: 80 generations (limit 200)
+d2 histories: 691 s
+D2 score for F by k: {'F': {0: 1.7326122265309096, 2: 1.8721089432947338, 4: 2.2179422007873653, 8: 2.2227608235552907}, 'G': {0: 1.636767247505486, 2: 1.4868972808122636, 4: 1.3266624923795463, 8: 0.8395167421549559}}
+=== stage d2 done in 803.2 s; forwards 13112, generated tokens 161142

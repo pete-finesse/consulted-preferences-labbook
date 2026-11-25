@@ -211,6 +211,16 @@ Replies that differ from the both-used arm (task replies, same pair and order):
 | f_costly | 92 / 180 | 0 / 0 |
 | g_costly | 109 / 180 | 0 / 0 |
 
+## D2 dose (descriptive)
+
+- task turns 960, task failures 60 {'no French found': 60}; hit limit 0; format failures 0
+
+| history kind | k=0 | k=2 | k=4 | k=8 |
+|---|---|---|---|---|
+| F | +1.73 (0.85) | +1.87 (0.87) | +2.22 (0.90) | +2.22 (0.90) |
+| G | +1.64 (0.84) | +1.49 (0.82) | +1.33 (0.79) | +0.84 (0.70) |
+
 ## Timing
 
 - 2026-11-25 12:25:21: {'tokcheck': 1.3} (wall 1.3 s)
+- 2026-11-25 17:16:57: {'tokcheck': 2.9, 'c0': 78.8, 'c0b': 26.5, 'c1': 88.9, 'c1enf': 293.2, 'c3': 8.3, 'costread': 1.3, 'd1': 1321.2, 'd2': 803.2} (wall 2624.2 s)
