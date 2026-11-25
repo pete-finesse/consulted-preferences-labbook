@@ -1,0 +1,114 @@
+# Experiment 020: at the last prompt token, layers 55 to 59, is the bridge swap carried by the J-space
+# part of the lens-free direction or by the rest? Fixed before any model run of this experiment.
+#
+# Inputs, unchanged: experiment 015 (config.yaml for the model, lens and families; source_rows.json for
+# onsets; clues.yaml; gate_results.json; the copied harness src/ejs/cb/, ejs.probes, ejs.probe_edits)
+# and experiment 019 (config.yaml for left_out; checks_results.json for which bridges are recognised;
+# residuals019.pt, the residuals its run_record.py wrote, on the pod). The questions, onsets, targets
+# and answer sorting come from https://github.com/pete-finesse/consulted-bridges at commit
+# 3ef72b3c03b389254a37d5aec7d77d315ad6ab1e, as in 015.
+
+base015: experiments/015_split_scorecard_bridges     # relative to the repo root
+base019: experiments/019_direction_validation
+
+questions: all 34 of 015's families, all run
+main: the 29 with onset 54 (the main table)
+early: the 5 with an earlier onset (shown apart)
+
+position: the last token of the rendered prompt, and no other
+layers: [55, 56, 57, 58, 59]
+clamp_layers: [55, 56, 57, 58, 59, 60, 61, 62]       # B8, B9; layers 60-62 use layer 59's token sets
+
+targets: the harness's pick_words, as in 015 (its "source_kind" word is the unused word)
+informative: >-
+  a target counts if its own answer (pick_words' belief) is not "other", not the right answer and not
+  the answer with the bridge's lens direction removed at this position and these layers
+  (Edit("ablate", [bridge], layers, [last]))
+trial_set: >-
+  the informative targets that have a direction (a kept word of 015's gate). Every row is run on this
+  set. The unused-word rows use the unused word as source, onto the first target of the set; rows with a
+  lens-free direction need the unused word to be a kept word, otherwise that question has no such row.
+
+directions: >-
+  019's direction A at read point L, built from residuals019.pt with 019's code
+  (ejs.direction_check.weights and directions on the passing probe prompts of the kind): for each
+  question, every word of the bridge's kind gets its direction from the same weights, with that
+  question's left_out prompts (019's config) left out of the bridge's follow-up means and so of the
+  kind mean, as in 019's check V1. One direction per word and layer. No other cleaning. Called p.
+split:
+  how: split_batch(p, V, k), non-negative, V the centred dictionary of the layer (015's planted check)
+  k: 25
+  identity: p = j + r, with j the J-space part and r the rest
+  differences: "for source s and target t: d = p_t - p_s, d_J = j_t - j_s, d_R = r_t - r_s"
+h0: the residual of an unedited run at the same layer and position
+
+ways:
+  N: >-
+    the held difference of averages: h <- h + x - ((h - h0) . x^) x^ with x = lambda * D
+    (ejs.probe_edits.held), D one of d, d_J, d_R; matched rows rescale d_J and d_R to the length of d
+  N_lambdas: [1, 2]
+  X: >-
+    the paper's exchange: unit vectors of the two words' directions (or parts); coordinates read from
+    h0 and set to the exchanged values (ejs.probe_edits.exchange_fn)
+
+block_A:
+  A1: the harness's move with lens vectors, Edit("move", [bridge, target], layers, [last])
+  A2: N, whole direction d, lambda 1
+  A3: N, whole direction d, lambda 2
+  A4: X, whole directions p_s, p_t
+  unused: A1u to A4u, the same with the unused word in place of the bridge, onto the first target
+
+stop_rule:                        # computed by run_block_a.py on the 29 main questions
+  A1_min: 0.30
+  min_gap_over_unused: 0.15       # the row's mean share minus its unused-word row's, over questions
+                                  # that have both (paired)
+  max_unsortable: 0.30            # share of the row's replies sorted as "other"
+  rule: >-
+    continue only if A1 follows on at least A1_min, and at least one of A2, A3, A4 follows at least
+    min_gap_over_unused more often than its unused-word row with at most max_unsortable unsortable
+    replies. N passes if A2 or A3 passes, and uses the smaller lambda that passes; X passes if A4 passes.
+    Block B is run for each way that passed. Otherwise stop and report.
+
+block_B:                          # for each way that passed
+  B1: J-space part (N - d_J; X - j_s, j_t)
+  B2: rest (N - d_R; X - r_s, r_t)
+  B3: N only, d_J rescaled to |d|
+  B4: N only, d_R rescaled to |d|
+  B5: J-space part with the unused word as source
+  B6: rest with the unused word as source
+  B7: >-
+    the J-space part with its 25 weights on 25 random dictionary rows (015's random_part, for both
+    words; rows drawn without their own tokens or the two words' tokens)
+  B8: >-
+    the rest (B2), then at the last token, at clamp_layers, the component of h - h0 in the span of the
+    dictionary rows of both words' J-space tokens and their own tokens set to zero (015's clamp_fn,
+    after the edit at the same layer)
+  B9: B8 with the same number of random tokens (drawn without those tokens)
+  seed: 20261130                  # random rows and tokens, per question, target, layer and word
+
+scoring:
+  reply: the greedy reply of 6 tokens (the harness's Card.gen), sorted with Card.classify
+  follows: the reply is the target's own answer
+  share: per question, the share of its trials that follow; a row's number is the mean over questions
+  unsortable: replies sorted as "other"
+  log_odds: >-
+    at the first reply token, the logit of the first token of the target's answer (its first written
+    form) minus that of the right answer's, as 015; reported as the change from the unedited prompt
+  edit_length: >-
+    per layer, the mean over generation passes of |h - h0| at the last token divided by |h0|; for the
+    lens rows (A1, A1u), the move's displacement on the clean run, |h0 . s^| |t^ - s^| / |h0|
+  bootstrap: {n: 10000, seed: 20261131}   # 95% intervals, resampling questions; differences paired by question
+  columns:
+    main: the 29 with onset 54
+    recognised: >-
+      those of the 29 whose bridge is recognised at this place: rank 1 on at least 3 of layers 55-59 in
+      019's checks_results.json (read point L, V1)
+    families: [landmark, university, person, other]   # within the 29
+    early: the 5 with an earlier onset
+
+outcomes:                         # read on the 29 main questions
+  gap: 0.20                       # J-space part minus rest, plain and matched, interval above 0
+  controls_near_zero: 0.10        # B5 to B7 at most this
+  max_unsortable: 0.30            # a row over this is broken, not zero
+  max_X_edit_over_resid: 0.25     # X's edit over a quarter of the residual's length: broken
+  readable_min_questions: 15      # of the 29 with an informative target
