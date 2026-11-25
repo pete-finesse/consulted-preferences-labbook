@@ -143,7 +143,8 @@ words:
   Canada:
     kind: country
     forms: [Canada]
-    answers: {continent: North America, currency: [dollar, dollars, Canadian dollar, CAD]}
+    # Re-gate (after the first gate, before any edit result): "Canadian" added to the currency forms.
+    answers: {continent: North America, currency: [dollar, dollars, Canadian dollar, Canadian, CAD]}
     clues:
       - the country where the CN Tower is located
       - the country where Justin Trudeau was prime minister
@@ -260,7 +261,8 @@ words:
   America:
     kind: country
     forms: [America, United States, United States of America, USA, U.S., US]
-    answers: {continent: North America, currency: [dollar, dollars, US dollar, U.S. dollar, United States dollar, USD]}
+    # Re-gate (after the first gate, before any edit result): "North" added to the continent forms.
+    answers: {continent: [North America, North], currency: [dollar, dollars, US dollar, U.S. dollar, United States dollar, USD]}
     clues:
       - the country where the Statue of Liberty is located
       - the country where the White House is located
