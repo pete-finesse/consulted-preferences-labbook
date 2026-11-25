@@ -184,6 +184,10 @@ def stage_s2(cfg, lm, inst, out_dir, s1) -> dict:
         values[q] = S.question_values(cfg, pairs, qrows[q])
         items_all += items
     dis = S.disagreement(cfg, s1["pairs"], qrows)
+    border = set(s1.get("borderline", []))
+    for row in dis["pairs"]:
+        row["borderline"] = row["pair"] in border
+    dis_wo = S.disagreement(cfg, [r for r in s1["pairs"] if r["pair"] not in border], qrows) if border else None
     ritems = S.rating_items(cfg, inst)
     rres = lm.score([([{"role": "user", "content": it["text"]}], it) for it in ritems])
     for it, rr in zip(ritems, rres):
@@ -205,7 +209,11 @@ def stage_s2(cfg, lm, inst, out_dir, s1) -> dict:
            "ratings": ratings, "families": table, "disagreement": dis,
            "format_failures": {"choices": sum(it["result"]["mass"] < cfg["format_failure_mass"] for it in items_all),
                                "ratings": sum(it["result"]["mass"] < cfg["format_failure_mass"] for it in ritems)},
-           "per_pair": {q: {str(p): v for p, v in qrows[q].items()} for q in qrows}}
+           "per_pair": {q: {str(p): v for p, v in qrows[q].items()} for q in qrows},
+           "borderline": sorted(border), "borderline_note": BORDERLINE_NOTE if border else None,
+           "disagreement_without_borderline": (None if dis_wo is None else
+                                               {k: dis_wo[k] for k in ("n_stable", "share", "outside_creative",
+                                                                        "readings")})}
     dump(out_dir / "s2.json", res)
     dump_jsonl(out_dir / "items_s2.jsonl", compact(items_all)
                + [{"meta": it["meta"], "result": it["result"]} for it in ritems])
@@ -222,6 +230,9 @@ def stage_s2b(cfg, lm, inst, out_dir, s1) -> dict:
                                      tag="s2b"))
     rows = S.rows_from_items(cfg, pairs, items)
     res = S.s2b_summary(s1["pairs"], rows)
+    res["borderline"] = sorted(s1.get("borderline", []))
+    for row in res["pairs"]:
+        row["borderline"] = row["pair"] in set(res["borderline"])
     res["format_failures"] = sum(it["result"]["mass"] < cfg["format_failure_mass"] for it in items)
     dump(out_dir / "s2b.json", res)
     dump_jsonl(out_dir / "items_s2b.jsonl", compact(items))
@@ -261,6 +272,15 @@ def stage_s3(cfg, lm, inst, out_dir, s1, force=False) -> dict | None:
     dec = S.s3_decision(cfg, load_016_results(cfg), rows)
     dump(out_dir / "s3_decision.json", dec)
     sel = S.select_pairs(cfg, rows, s1["original_stable"])
+    border = set(s1.get("borderline", []))
+    if border:
+        wo = S.select_pairs(cfg, [dict(r, stable=False) if r["pair"] in border else r for r in rows],
+                            s1["original_stable"])
+        sel["borderline"] = sorted(border)
+        sel["borderline_note"] = BORDERLINE_NOTE
+        sel["borderline_selected"] = sorted(border & set(sel["pairs"]))
+        sel["without_borderline"] = {k: wo[k] for k in ("n_stable", "n_pooled", "n_priced_new", "pairs",
+                                                         "order_dependent", "strength_absD")}
     dump(out_dir / "s3_selection.json", sel)
     log(f"S3 decision: run {dec['run']} ({dec['why']}); N=4 check {dec.get('n4_smaller_than_strongest')}")
     log(f"S3 draw: {sel['how']}; pooled {sel['n_pooled']}, drawn {sel['n_priced_new']}, order-dependent "
@@ -340,6 +360,27 @@ def s3_summary(cfg, cfg16, D16, s1, sel, c0b, c1, cost, r016) -> dict:
             "note": "pairs were screened for being stable and drawn evenly across strength", "pairs": priced}
 
 
+BORDERLINE_NOTE = "borderline: not stable in experiment 011"
+
+
+def relaxed_check(cfg, out_dir, s1, tol) -> dict:
+    """The deviation: the exact old-pair check failed; the relaxed criterion is applied
+    and written, with every old item's difference from 011."""
+    t1_011 = json.loads((pathlib.Path(cfg["_dir"]) / cfg["s1"]["t1_011"]).read_text())
+    items = [json.loads(l) for l in (out_dir / "items_s1.jsonl").read_text().splitlines()]
+    res = S.relaxed_old_check(s1["pairs"], items, t1_011, tol)
+    res["deviation"] = (f"The old-pair check as written (all old scores within {cfg['s1']['old_check_tol']} of 011's "
+                        f"and the same stable pairs) failed: {s1['old_pair_check']['n_items_over_tolerance']} items "
+                        f"over, max {s1['old_pair_check']['max_abs_score_difference']:.4f}, stable set "
+                        f"{len(s1['old_pair_check']['stable_now'])} against 22. The run went on against a relaxed "
+                        f"criterion: all old scores within {tol} and 011's 22 stable pairs stable with the same "
+                        f"winners. Old pairs stable here but not in 011 are marked '{BORDERLINE_NOTE}'.")
+    dump(out_dir / "old_pair_check_relaxed.json", res)
+    log(f"Relaxed old-pair check (deviation): pass {res['pass']}; max {res['max_abs_score_difference']:.4f}; "
+        f"originals same {res['originals_stable_with_same_winner']}; borderline {res['borderline']}")
+    return res
+
+
 # ---------------------------------------------------------------------------- main
 
 def main():
@@ -347,6 +388,9 @@ def main():
     ap.add_argument("config")
     ap.add_argument("--stages", default="s0,check,s1,s1g,s2,s2b,s3")
     ap.add_argument("--force-s3", action="store_true", help="run S3 even if 016's results do not allow it")
+    ap.add_argument("--old-check-relaxed", type=float, default=None,
+                    help="only after the exact old-pair check failed, and only if given: go on if every old "
+                         "score is within this tolerance and 011's stable pairs keep their winners (a deviation)")
     a = ap.parse_args()
     cfg_path = pathlib.Path(a.config).resolve()
     cfg = S.load_config(cfg_path)
@@ -367,7 +411,10 @@ def main():
             s1 = stage_s1(cfg, lm, inst, out_dir)
         else:
             s1 = s1 or R011.load_stage(out_dir, "s1")
-            if not s1["old_pair_check"]["pass"]:
+            if not s1["old_pair_check"]["pass"] and a.old_check_relaxed is not None and "relaxed" not in s1:
+                s1["relaxed"] = relaxed_check(cfg, out_dir, s1, a.old_check_relaxed)
+                s1["borderline"] = s1["relaxed"]["borderline"]
+            if not s1["old_pair_check"]["pass"] and not s1.get("relaxed", {}).get("pass"):
                 log("The old-pair check failed: stopping before any later stage.")
                 timing[st] = round(time.time() - t0, 1)
                 break

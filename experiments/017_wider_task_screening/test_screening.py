@@ -572,3 +572,40 @@ def test_config_is_011s_settings():
     for k in ("model", "model_dtype", "seed", "chat_kwargs", "label_sets", "format_failure_mass",
               "option_line", "wordings", "questions", "t1", "t2", "batch"):
         assert CFG[k] == c011[k], k
+
+
+def test_relaxed_old_check():
+    rows, items = _old_rows_with_011_scores(bump=(5, 0.1))     # one item moves by about 0.025
+    assert not S.old_pair_check(CFG, rows, items, T1_011)["pass"]
+    r = S.relaxed_old_check(rows, items, T1_011, 0.03)
+    assert r["pass"] and r["n_items_over_tolerance"] == 0 and len(r["differences"]) == 1056
+    assert 0.02 < r["max_abs_score_difference"] < 0.03 and r["borderline"] == []
+    assert not S.relaxed_old_check(rows, items, T1_011, 0.02)["pass"]
+    # An original pair losing its stability fails the relaxed check too.
+    p0 = S.original_stable(T1_011)[0]
+    bad = [dict(x, stable=False) if x["pair"] == p0 else x for x in rows]
+    assert not S.relaxed_old_check(bad, items, T1_011, 0.03)["pass"]
+    # A pair stable here but not in 011 is borderline, and does not fail it.
+    extra = next(x["pair"] for x in rows if not x["stable"])
+    more = [dict(x, stable=True) if x["pair"] == extra else x for x in rows]
+    r = S.relaxed_old_check(more, items, T1_011, 0.03)
+    assert r["pass"] and r["borderline"] == [extra]
+
+
+def test_borderline_marked_in_s2_and_the_draw(tmp_path):
+    R = load_run()
+    cfg = copy.deepcopy(CFG)
+    cfg["s1"]["null_draws"] = 10
+    cfg["s2"]["n_boot"] = 50
+    lm = FakeLM()
+    s1 = R.stage_s1(cfg, lm, INST, tmp_path)
+    border = next(r["pair"] for r in s1["pairs"] if r["stable"] and r["pair"] not in set(s1["original_stable"]))
+    s1["borderline"] = [border]
+    s2 = R.stage_s2(cfg, lm, INST, tmp_path, s1)
+    assert s2["borderline"] == [border] and s2["borderline_note"] == R.BORDERLINE_NOTE
+    assert any(r["borderline"] for r in s2["disagreement"]["pairs"])
+    assert s2["disagreement_without_borderline"]["n_stable"] == s2["disagreement"]["n_stable"] - 1
+    R.stage_s3(cfg, lm, INST, tmp_path, s1)
+    sel = json.loads((tmp_path / "s3_selection.json").read_text())
+    assert sel["borderline"] == [border]
+    assert sel["without_borderline"]["n_pooled"] == sel["n_pooled"] - 1

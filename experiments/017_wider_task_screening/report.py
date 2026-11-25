@@ -62,7 +62,16 @@ def main():
                 f"{f3(oc['max_abs_score_difference'])}, tolerance {oc['tolerance']}; items over it "
                 f"{oc['n_items_over_tolerance']}; prompt differences {oc['prompt_text_differences']}; "
                 f"stable now {len(oc['stable_now'])}, in 011 {len(oc['stable_011'])}; pairs that differ {oc['differ']})",
-                "", "### Fits", "",
+                ""]
+        rx = load(d, "old_pair_check_relaxed")
+        if rx:
+            out += [f"- **deviation:** {rx['deviation']}",
+                    f"- relaxed criterion: **{'PASS' if rx['pass'] else 'FAIL'}** (max {rx['max_abs_score_difference']:.4f}, "
+                    f"median {rx['median_abs_score_difference']:.4f}, over {rx['tolerance']}: {rx['n_items_over_tolerance']}; "
+                    f"011's 22 stable with the same winners: {rx['originals_stable_with_same_winner']}; borderline pairs "
+                    f"{rx['borderline']}, marked 'borderline: not stable in experiment 011'; per-item differences in "
+                    f"old_pair_check_relaxed.json)", ""]
+        out += ["### Fits", "",
                 "| fit | share of D's sum of squares explained | share of 630 winners right |", "|---|---|---|",
                 f"| one line | {fit['one_line']['explained']:.3f} | {fit['one_line']['winners_right']:.3f} |",
                 f"| two directions | {two['explained']:.3f} | {two['winners_right']:.3f} |", "",
@@ -118,7 +127,13 @@ def main():
                 f"**{f3(oc2['share'])}** [{f3(iv.get('lo'))}, {f3(iv.get('hi'))}], winner families disagreeing "
                 f"{oc2['winner_families_disagreeing']}, strict {oc2['n_strict']}",
                 f"- readings: {met(dis['readings'])}",
-                f"- format failures: {s2['format_failures']}", ""]
+                f"- format failures: {s2['format_failures']}"]
+        wo = s2.get("disagreement_without_borderline")
+        if wo:
+            oo = wo["outside_creative"]
+            out.append(f"- without the borderline pairs {s2['borderline']}: {wo['n_stable']} stable pairs, outside creative "
+                       f"{oo['n']} pairs, share {f3(oo['share'])}; readings: {met(wo['readings'])}")
+        out.append("")
         for name in ("by_winner_group", "by_loser_group", "by_group_cell"):
             out += [f"| {name.replace('_', ' ')} | stable pairs | disagree | strict | share |", "|---|---|---|---|---|"]
             for k, x in dis[name].items():
@@ -150,7 +165,13 @@ def main():
                 f"- per winner family {sel['per_winner_family']}", f"- per loser family {sel['per_loser_family']}",
                 f"- per winner group {sel['per_winner_group']}; per loser group {sel['per_loser_group']}",
                 f"- groups not covered: as winner {sel['groups_not_covered_as_winner']}, as loser "
-                f"{sel['groups_not_covered_as_loser']}", ""]
+                f"{sel['groups_not_covered_as_loser']}"]
+        if sel.get("borderline"):
+            w = sel["without_borderline"]
+            out.append(f"- borderline pairs {sel['borderline']} (not stable in experiment 011); drawn: "
+                       f"{sel['borderline_selected']}; without them: stable {w['n_stable']}, pooled {w['n_pooled']}, "
+                       f"drawn {w['n_priced_new']}")
+        out.append("")
     s3 = load(d, "s3")
     if s3:
         costs = s3["costs"]

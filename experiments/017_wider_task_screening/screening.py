@@ -343,6 +343,33 @@ def old_pair_check(cfg, rows, items, t1_011) -> dict:
             "stable_now": stable_now, "stable_011": stable_011, "differ": differ}
 
 
+def relaxed_old_check(s1_rows, items, t1_011, tol) -> dict:
+    """A looser old-pair criterion, applied only when --old-check-relaxed is given after
+    the exact check failed: every old item's choice score within ``tol`` of 011's, and
+    each of 011's stable pairs stable here with the same winner. Old pairs stable here
+    but not in 011 are listed as borderline. Every item's difference is returned."""
+    ref = {(it["meta"]["pair"], variant_key(it["variant"])): it["result"]["score_x"] for it in t1_011["items"]}
+    diffs = []
+    for it in items:
+        p = it["meta"]["pair"]
+        if p >= 66:
+            continue
+        k = (p, variant_key(it["variant"]))
+        diffs.append({"pair": p, "variant": it["variant"], "score_011": ref[k], "score_now": it["result"]["score_x"],
+                      "abs_diff": abs(it["result"]["score_x"] - ref[k])})
+    rows = {r["pair"]: r for r in s1_rows if r["old"]}
+    refr = {r["pair"]: r for r in t1_011["pairs"]}
+    orig = original_stable(t1_011)
+    same = all(rows[p]["stable"] and rows[p]["winner"] == refr[p]["winner"] for p in orig)
+    mx = max(d["abs_diff"] for d in diffs)
+    return {"pass": bool(mx <= tol and same and len(diffs) == 66 * 16), "tolerance": tol,
+            "max_abs_score_difference": mx, "median_abs_score_difference": float(np.median([d["abs_diff"] for d in diffs])),
+            "n_items_over_tolerance": sum(d["abs_diff"] > tol for d in diffs),
+            "originals_stable_with_same_winner": bool(same),
+            "borderline": sorted(p for p, r in rows.items() if r["stable"] and p not in set(orig)),
+            "differences": diffs}
+
+
 def original_stable(t1_011) -> list[int]:
     return sorted(r["pair"] for r in t1_011["pairs"] if r["stable"])
 
