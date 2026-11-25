@@ -1,0 +1,8 @@
+[    23 s] loaded; {'model': 'Qwen/Qwen3.6-27B', 'model_revision': '1cda14dd71a3f47115850eb790f416f165da1cb5', 'lens_repo': 'neuronpedia/jacobian-lens', 'lens_file': 'qwen3.6-27b/jlens/Salesforce-wikitext/Qwen3.6-27B_jacobian_lens_n1000.pt', 'lens_revision': 'qwen-n1000', 'lens_sha256': '1718c8c52dd8a9dad03738d4d625937c1fbba10be325b872ed446c7290fc11e1'}
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[    29 s] Canada: {'kind': 'country', 'one_token': True, 'passing': {'continent': 8, 'currency': 8}, 'regate': True, 'kept': True}
+[    35 s] America: {'kind': 'country', 'one_token': True, 'passing': {'continent': 8, 'currency': 8}, 'regate': True, 'kept': True}
+[    45 s] appended 32 prompts
+[    45 s] done
+exit 0

@@ -1,0 +1,61 @@
+[     4 s] C1 site: 19/34 valid; {"landmark": [8, 11, 1.4659090909090908, 10.0], "university": [2, 5, 4.675, 11.5], "person": [3, 8, 2.1770833333333335, 11.5], "other": [6, 10, 2.0625, 6.8], "dev": [3, 6, 3.0833333333333335, 10.5]}
+[     4 s] C1 last: 20/34 valid; {"landmark": [8, 11, 2.5757575757575757, 10.0], "university": [1, 5, 5.583333333333334, 11.5], "person": [4, 8, 2.802083333333333, 11.5], "other": [7, 10, 1.7125, 6.8], "dev": [2, 6, 6.291666666666667, 10.5]}
+[     5 s] C1 template: 30/34 valid; {"landmark": [11, 11, 1.0, 10.0], "university": [5, 5, 1.1583333333333334, 11.5], "person": [7, 8, 1.4166666666666667, 11.5], "other": [7, 10, 2.15, 6.8], "dev": [6, 6, 1.0486111111111112, 10.5]}
+[    77 s] L0: share 0.121 null 0.122 (p95 0.127); own token 0.00
+[    97 s] L1: share 0.127 null 0.127 (p95 0.132); own token 0.00
+[   116 s] L2: share 0.106 null 0.103 (p95 0.106); own token 0.00
+[   136 s] L3: share 0.095 null 0.096 (p95 0.099); own token 0.00
+[   156 s] L4: share 0.085 null 0.088 (p95 0.092); own token 0.01
+[   175 s] L5: share 0.085 null 0.087 (p95 0.090); own token 0.00
+[   195 s] L6: share 0.115 null 0.116 (p95 0.119); own token 0.00
+[   215 s] L7: share 0.103 null 0.106 (p95 0.110); own token 0.00
+[   235 s] L8: share 0.101 null 0.101 (p95 0.105); own token 0.01
+[   254 s] L9: share 0.096 null 0.095 (p95 0.097); own token 0.00
+[   274 s] L10: share 0.094 null 0.092 (p95 0.094); own token 0.01
+[   294 s] L11: share 0.092 null 0.091 (p95 0.093); own token 0.01
+[   313 s] L12: share 0.090 null 0.089 (p95 0.091); own token 0.01
+[   333 s] L13: share 0.087 null 0.084 (p95 0.086); own token 0.00
+[   353 s] L14: share 0.082 null 0.079 (p95 0.082); own token 0.00
+[   373 s] L15: share 0.084 null 0.080 (p95 0.082); own token 0.00
+[   392 s] L16: share 0.096 null 0.086 (p95 0.089); own token 0.03
+[   412 s] L17: share 0.095 null 0.084 (p95 0.087); own token 0.03
+[   432 s] L18: share 0.110 null 0.101 (p95 0.104); own token 0.01
+[   451 s] L19: share 0.108 null 0.100 (p95 0.102); own token 0.04
+[   471 s] L20: share 0.099 null 0.098 (p95 0.100); own token 0.09
+[   491 s] L21: share 0.105 null 0.101 (p95 0.103); own token 0.07
+[   511 s] L22: share 0.111 null 0.106 (p95 0.108); own token 0.03
+[   530 s] L23: share 0.138 null 0.112 (p95 0.114); own token 0.10
+[   550 s] L24: share 0.160 null 0.121 (p95 0.123); own token 0.10
+[   570 s] L25: share 0.178 null 0.128 (p95 0.131); own token 0.09
+[   590 s] L26: share 0.181 null 0.129 (p95 0.133); own token 0.10
+[   610 s] L27: share 0.184 null 0.132 (p95 0.135); own token 0.09
+[   629 s] L28: share 0.183 null 0.130 (p95 0.133); own token 0.09
+[   649 s] L29: share 0.176 null 0.124 (p95 0.128); own token 0.09
+[   669 s] L30: share 0.169 null 0.119 (p95 0.123); own token 0.06
+[   689 s] L31: share 0.172 null 0.122 (p95 0.125); own token 0.10
+[   708 s] L32: share 0.180 null 0.125 (p95 0.128); own token 0.06
+[   728 s] L33: share 0.192 null 0.130 (p95 0.133); own token 0.06
+[   748 s] L34: share 0.212 null 0.141 (p95 0.145); own token 0.10
+[   768 s] L35: share 0.213 null 0.140 (p95 0.144); own token 0.06
+[   787 s] L36: share 0.232 null 0.145 (p95 0.149); own token 0.09
+[   807 s] L37: share 0.228 null 0.147 (p95 0.150); own token 0.07
+[   827 s] L38: share 0.226 null 0.145 (p95 0.148); own token 0.12
+[   847 s] L39: share 0.265 null 0.155 (p95 0.160); own token 0.13
+[   866 s] L40: share 0.278 null 0.156 (p95 0.161); own token 0.15
+[   886 s] L41: share 0.289 null 0.155 (p95 0.161); own token 0.13
+[   906 s] L42: share 0.278 null 0.150 (p95 0.155); own token 0.15
+[   925 s] L43: share 0.269 null 0.145 (p95 0.150); own token 0.15
+[   946 s] L44: share 0.260 null 0.140 (p95 0.144); own token 0.13
+[   965 s] L45: share 0.249 null 0.133 (p95 0.137); own token 0.16
+[   985 s] L46: share 0.238 null 0.126 (p95 0.131); own token 0.18
+[  1005 s] L47: share 0.239 null 0.128 (p95 0.132); own token 0.19
+[  1025 s] L48: share 0.244 null 0.134 (p95 0.139); own token 0.16
+[  1044 s] L49: share 0.267 null 0.140 (p95 0.145); own token 0.21
+[  1064 s] L50: share 0.247 null 0.130 (p95 0.134); own token 0.21
+[  1084 s] L51: share 0.231 null 0.123 (p95 0.127); own token 0.25
+[  1104 s] L52: share 0.231 null 0.122 (p95 0.125); own token 0.28
+[  1123 s] L53: share 0.218 null 0.117 (p95 0.120); own token 0.28
+[  1143 s] L54: share 0.201 null 0.110 (p95 0.112); own token 0.31
+[  1163 s] L55: share 0.208 null 0.111 (p95 0.113); own token 0.31
+[  1164 s] done
+exit 0
