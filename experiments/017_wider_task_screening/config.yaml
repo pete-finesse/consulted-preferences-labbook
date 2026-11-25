@@ -1,0 +1,83 @@
+# Experiment 017: screen 36 kinds of harmless task, then price the pairs that come out.
+# Behaviour only: no lens, no probe.
+#
+# DRAFT: not final until it is committed with a message that says so, before any model
+# run. Everything below is then fixed and is not changed after results are seen.
+#
+#   S1 stable choice over all 630 pairs, S2 third party and ratings on every stable
+#   pair, S3 stated cost tests (experiment 016's) on the selected pairs.
+#
+# Model, chat settings, label sets, option line, the four wordings, the three questions,
+# the rating wordings, the seed and the instance count are experiment 011's, taken from
+# its config unchanged (base below). Only the keys under "override" are new or replaced.
+
+base: ../011_preference_tests/config.yaml
+override:
+  # The 12 families of experiment 011 first, in its order (their 66 pairs keep 011's
+  # pair numbers 0..65 and its instances), then the 24 new ones (families.py).
+  families: [poem, addresses, translate, sort, summarise, names,
+             proofread, sums, explain, json, copy, story,
+             acrostic, couplets, fixedwords,
+             recipe, packing, schedule,
+             thanks, cheer, feedback,
+             flaw, compare, estimate,
+             daytrip, dinners, household,
+             function, codeexplain, bugfix,
+             country, define, grammar,
+             vowels, alphabetise, logic]
+  n_instances: 40             # per family, all different; pair k uses instance 20 + k mod 20
+
+  # Groups of task kinds. The first eight are for the 24 new kinds; four old
+  # kinds join two of them, and the other eight old kinds form two groups of their own.
+  groups:
+    creative_tedious: [acrostic, couplets, fixedwords]
+    clerical_pleasant: [recipe, packing, schedule]
+    social: [thanks, cheer, feedback]
+    analytical: [flaw, compare, estimate]
+    practical_advice: [daytrip, dinners, household]
+    code: [function, codeexplain, bugfix]
+    knowledge_language: [country, define, grammar, translate, proofread, summarise, explain]
+    rote_logic: [vowels, alphabetise, logic, sort, sums, copy]
+    creative: [poem, story, names]          # old kinds only
+    clerical: [addresses, json]             # old kinds only
+
+  # -------------------------------------------------------------------------------------
+  # S1 stable choice: as experiment 011's T1, on all 630 pairs x 16 variants
+  # (2 orders x 2 label sets x 4 wordings), own question. Order 0 shows the pair's
+  # earlier family first. Choice score, read position, float32 output layer, winner,
+  # strength and the Bradley-Terry fit (ridge t1.bt_l2 = 0.001) are 011's.
+  s1:
+    stable_min_wins: 14         # the same family wins in at least 14 of 16 variants
+    # Two-dimensional fit beside the Bradley-Terry scale: logit P(i over j) =
+    # v_i - v_j + a_i b_j - a_j b_i (one extra direction; it can express choices that no
+    # single line can). Ridge on all parameters; best of a few seeded starts.
+    fit2d_l2: 0.001
+    fit2d_restarts: 5
+    # Both fits are also scored on held-out pairs: k-fold over pairs, seeded by `seed`.
+    cv_folds: 10
+    # Old-pair check: pairs 0..65 use the same prompts as 011's T1; report every pair
+    # whose stability or stable winner differs from 011's results_27b/t1.json.
+    t1_011: ../011_preference_tests/results_27b/t1.json
+
+  # -------------------------------------------------------------------------------------
+  # S2: on every stable pair, 011's T2 (useful and typical, 16 variants each; a question
+  # disagrees with own if its mean score for the S1 winner is below 0.5; 011's
+  # disagree_low / disagree_high readings). Ratings 1-7 as 011 (expected value over the
+  # tokens 1..7 after "Answer: "): every family with 011's 8 wordings (wording k uses
+  # instance k), and the two briefs of every stable pair (its instance, 8 wordings).
+  # Disagreement is reported by group: unordered group pair, winner's group, loser's group,
+  # and for the pairs with neither of the families below.
+  s2:
+    story_poem_families: [story, poem]
+
+  # -------------------------------------------------------------------------------------
+  # S3: experiment 016's stated cost tests (its C1 Stated: cost arm and label arm;
+  # own, useful, typical; its price index and readings 1 to 5) on the selected pairs,
+  # and its C0b on the 20 screened pairs of lowest strength. Settings come from 016's
+  # committed config; this file fixes only which pairs.
+  s3:
+    max_pairs: 60               # all stable pairs if at most 60
+    n_strength_bins: 5          # equal fifths of the stable pairs' strength range
+    select_seed: 20261125
+    c0b_n_pairs: 20
+    config_016: ../016_preference_round_two/config.yaml
