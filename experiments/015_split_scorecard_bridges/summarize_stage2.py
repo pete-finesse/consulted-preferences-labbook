@@ -115,6 +115,9 @@ def main():
                    "log_odds": float(np.mean([x["log_odds"] for r in recs for x in r["arms"].get(a, [])
                                               if x.get("log_odds") is not None]))
                    if any(x.get("log_odds") is not None for r in recs for x in r["arms"].get(a, [])) else None}
+            ch = [x["log_odds"] - r["base_log_odds"][x["target"]] for r in recs for x in r["arms"].get(a, [])
+                  if x.get("log_odds") is not None and x["target"] in r.get("base_log_odds", {})]
+            row["log_odds_change"] = float(np.mean(ch)) if ch else None
             if restrict:
                 row["mean_on_trial_set"], row["n_on_trial_set"] = mean_share(recs, a, True)
             if g in ("valid", "valid_landmark", "valid_rest", "not_valid") and m is not None:
@@ -204,7 +207,7 @@ def main():
             if row and row["mean"] is not None:
                 ci = row.get("ci", {}).get("wider")
                 print(f"  {a:14s} {row['mean']:.3f} (n {row['n_questions']}) "
-                      f"{'' if ci is None else f'[{ci[0]:.2f}, {ci[1]:.2f}]'} lo {row['log_odds']}"
+                      f"{'' if ci is None else f'[{ci[0]:.2f}, {ci[1]:.2f}]'} lo {row['log_odds']} dlo {row['log_odds_change']}"
                       + (f" on T {row['mean_on_trial_set']}" if 'mean_on_trial_set' in row else ""))
     print(json.dumps({"rules": rules, "scope": scope, "overlap": overlap, "removal": removal}, indent=1))
 
