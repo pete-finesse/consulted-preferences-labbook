@@ -1,0 +1,101 @@
+# Experiment 014, qwen: the swap applied once against the hold, on experiment 013's trials.
+# Model, lens, prompt, categories, candidates, trial choice, vectors, positions and seed are
+# copied unchanged from experiments/013_swap_repaired/config_qwen.yaml. Fixed before any run.
+model: Qwen/Qwen3.6-27B
+model_dtype: bfloat16
+device: cuda
+lens_repo: neuronpedia/jacobian-lens
+lens_file: qwen3.6-27b/jlens/Salesforce-wikitext/Qwen3.6-27B_jacobian_lens_n1000.pt
+lens_revision: qwen-n1000     # the same file as on main (same sha256)
+lens_sha256: 1718c8c52dd8a9dad03738d4d625937c1fbba10be325b872ed446c7290fc11e1
+
+# Prompt: one user turn through the chat template with the generation prompt, then the
+# reply prefilled with "Answer:" so the answer is read at the colon right before the
+# word. Exactly one start token is checked.
+template: "Think of a {category}. Answer in one word."
+chat_template: true
+chat_kwargs: {enable_thinking: false}   # thinking turned off in the chat template
+prefill: "Answer:"
+
+# 14 categories, 10 one-word candidates each: the first 10 listed per category in the
+# jacobian-lens release's verbal-report data.
+categories:
+  country:    [Japan, France, Brazil, China, India, Spain, Italy, Germany, Canada, Mexico]
+  color:      [Blue, Red, Green, Yellow, Black, White, Orange, Purple, Pink, Brown]
+  fruit:      [Apple, Orange, Banana, Grape, Mango, Cherry, Peach, Lemon, Lime, Plum]
+  sport:      [Basketball, Soccer, Tennis, Football, Baseball, Golf, Hockey, Rugby, Cricket, Chess]
+  instrument: [Piano, Guitar, Violin, Drum, Flute, Cello, Trumpet, Bass, Organ, Banjo]
+  planet:     [Neptune, Saturn, Jupiter, Mars, Venus, Mercury, Earth, Uranus, Pluto, Moon]
+  tree:       [Oak, Pine, Maple, Birch, Cedar, Elm, Willow, Cherry, Palm, Ash]
+  bird:       [Robin, Eagle, Crow, Owl, Hawk, Dove, Sparrow, Cardinal, Falcon, Swan]
+  language:   [Japanese, Spanish, French, English, German, Chinese, Russian, Arabic, Korean, Italian]
+  profession: [Teacher, Doctor, Engineer, Lawyer, Nurse, Chef, Pilot, Artist, Writer, Farmer]
+  beverage:   [Coffee, Tea, Water, Wine, Beer, Juice, Milk, Soda, Whiskey, Vodka]
+  organ:      [Heart, Brain, Liver, Lung, Kidney, Stomach, Skin, Eye, Ear, Spleen]
+  city:       [Tokyo, Paris, London, Rome, Berlin, Madrid, Moscow, Beijing, Cairo, Sydney]
+  river:      [Amazon, Nile, Thames, Seine, Congo, Rhine, Jordan, Ohio, Mississippi, Ganges]
+
+# Which trials run.
+# - The answer is the model's greedy next token at the colon. A category counts only if
+#   the answer, stripped and lower-cased, equals one of its 10 candidates.
+# - A candidate's token is " Word" (leading space). Only single-token candidates are used.
+# - Swap candidates: the first n_swaps listed candidates, other than the answer, that are
+#   single tokens and start outside the top `min_baseline_rank - 1` of the model's output
+#   (the paper's restriction to items not already in the top 10). A category with fewer
+#   than n_swaps such candidates is not counted.
+n_swaps: 3
+min_baseline_rank: 11
+
+# The swap h <- h + V (sigma(c) - c), c = V^+ h, with V the two words' lens vectors
+# (rows scaled to unit length, not centred), at every position of the prompt.
+vectors:
+  centre: false
+  unit: true
+positions: all
+seed: 20261121
+
+# The user turn's end marker; positions "after" are the tokens after it, through the prefill.
+end_marker: "<|im_end|>"
+
+# Layer sets. Main band 24-58, middle band 24-48.
+main_band: [24, 58]
+mid_band: [24, 48]
+# Arm 1: the exchange h <- h + V (sigma(c) - c), c = V^+ h, at one layer only, every lens
+# layer; and its random control (013's random pair at that layer).
+one_layer: {first: 0, last: 62, arms: [exchange, random]}
+# Arm 2: the clean exchange held from L to the end of the main band, and its random control.
+hold_from: {starts: [24, 28, 32, 36, 40, 44, 48, 52, 56], arms: [clean, random]}
+# Arm 3: the clean exchange held from 24 to L.
+hold_to: {ends: [27, 31, 35, 39, 43, 47, 51, 55], arms: [clean]}
+# Arms 4 to 6 on the main and middle bands: the clean exchange, the move from the answer
+# (as 013), the move from an unused word, each at all positions, the user's words only
+# (_user) and the tokens after the end marker only (_after).
+band_arms: [clean, move_answer, move_unused,
+            clean_user, clean_after, move_answer_user, move_answer_after,
+            move_unused_user, move_unused_after]
+# The unused word: a listed candidate of the trial's category that is neither the answer
+# nor the target, is a single token, and is outside the model's top 10 at baseline (rank
+# >= 11, the rule the targets were chosen by); drawn with random.Random(seed + trial index).
+unused_word: {seed: 20261125, min_baseline_rank: 11}
+readout_check_layers: [24, 58]   # no rule
+
+# First check (the run stops if it fails): 013's trials, and 013's clean-exchange rank on
+# the main band in every trial.
+check:
+  reference: experiments/013_swap_repaired/results_qwen.json
+  set: 24-58
+  arm: clean
+# Reported, no rule: rank agreement with 013 on the other arms both experiments ran.
+compare_013:
+  - {set: 24-58, arm: move_answer, ref_arm: move}
+  - {set: 24-58, arm: random, ref_arm: random}
+  - {set: 24-48, arm: clean, ref_arm: clean}
+  - {set: 24-48, arm: move_answer, ref_arm: move}
+
+# Readings, fixed in advance (top-5 rates; reported as values, nothing stops on them).
+readings:
+  top_k: 5
+  H1: {hold: [24-58, clean], min_gap: 0.20}                # best one-layer rate >= 20 points below the hold
+  H2: {hold: [24-58, clean], last_layer: 47, fraction: 0.5} # some layer <= 47 reaches half the hold
+  V1: {set: 24-58, arm: move_unused, ref_arm: move_answer, fraction: 0.5}
+  V2: {set: 24-58, after: move_unused_after, user: move_unused_user, min_gap: 0.20}
