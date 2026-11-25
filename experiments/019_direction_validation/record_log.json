@@ -1,0 +1,10667 @@
+{
+ "model": "Qwen/Qwen3.6-27B",
+ "model_revision": "1cda14dd71a3f47115850eb790f416f165da1cb5",
+ "n_layers": 64,
+ "d": 5120,
+ "n_probe": 999,
+ "n_test": 34,
+ "n_tell": 268,
+ "kept_words": [
+  "Italy",
+  "France",
+  "Germany",
+  "Japan",
+  "Spain",
+  "Brazil",
+  "Canada",
+  "Australia",
+  "Peru",
+  "Egypt",
+  "Russia",
+  "Cambodia",
+  "Malaysia",
+  "Britain",
+  "Austria",
+  "America",
+  "India",
+  "Greece",
+  "Mexico",
+  "Toronto",
+  "Berlin",
+  "Munich",
+  "Paris",
+  "Rome",
+  "Madrid",
+  "Salzburg",
+  "Tokyo",
+  "Seattle",
+  "Barcelona",
+  "Lyon",
+  "Milan",
+  "Osaka",
+  "Chicago",
+  "Melbourne",
+  "Boston",
+  "Edmonton",
+  "Houston",
+  "Louisville",
+  "Shanghai",
+  "Baltimore",
+  "Halifax",
+  "spider",
+  "ant",
+  "bee",
+  "dog",
+  "horse",
+  "bird",
+  "gold",
+  "copper",
+  "iron",
+  "lead",
+  "silver",
+  "November",
+  "February",
+  "January",
+  "December",
+  "October",
+  "July",
+  "March",
+  "April",
+  "June",
+  "banana",
+  "apple",
+  "grape",
+  "lime",
+  "orange",
+  "plum"
+ ],
+ "test_meta": [
+  {
+   "sentence": "L_colosseum",
+   "bridge": "Italy",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+   ],
+   "n_tokens": 35
+  },
+  {
+   "sentence": "V_LM_eiffel",
+   "bridge": "France",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+   ],
+   "n_tokens": 35
+  },
+  {
+   "sentence": "V_LM_sydney",
+   "bridge": "Australia",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+   ],
+   "n_tokens": 35
+  },
+  {
+   "sentence": "V_LM_machu",
+   "bridge": "Peru",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+   ],
+   "n_tokens": 35
+  },
+  {
+   "sentence": "V_LM_fuji",
+   "bridge": "Japan",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "n_tokens": 33
+  },
+  {
+   "sentence": "V_LM_sagrada",
+   "bridge": "Spain",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+   ],
+   "n_tokens": 35
+  },
+  {
+   "sentence": "V_LM_pisa",
+   "bridge": "Italy",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "n_tokens": 37
+  },
+  {
+   "sentence": "V_LM_kremlin",
+   "bridge": "Russia",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "n_tokens": 33
+  },
+  {
+   "sentence": "V_LM_pyramids",
+   "bridge": "Egypt",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "n_tokens": 37
+  },
+  {
+   "sentence": "V_LM_angkor",
+   "bridge": "Cambodia",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+   ],
+   "n_tokens": 34
+  },
+  {
+   "sentence": "V_LM_petronas",
+   "bridge": "Malaysia",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "n_tokens": 36
+  },
+  {
+   "sentence": "L_york",
+   "bridge": "Toronto",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+   ],
+   "n_tokens": 34
+  },
+  {
+   "sentence": "V_LU_berklee",
+   "bridge": "Boston",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "n_tokens": 37
+  },
+  {
+   "sentence": "V_LU_pompeu",
+   "bridge": "Barcelona",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ],
+   "n_tokens": 37
+  },
+  {
+   "sentence": "V_LU_alberta",
+   "bridge": "Edmonton",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "n_tokens": 36
+  },
+  {
+   "sentence": "V_LU_fudan",
+   "bridge": "Shanghai",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+   ],
+   "n_tokens": 35
+  },
+  {
+   "sentence": "L_mozart",
+   "bridge": "Salzburg",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "n_tokens": 36
+  },
+  {
+   "sentence": "L_piaf",
+   "bridge": "Paris",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+   ],
+   "n_tokens": 35
+  },
+  {
+   "sentence": "L_gates",
+   "bridge": "Seattle",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "n_tokens": 33
+  },
+  {
+   "sentence": "V_LP_obama_m",
+   "bridge": "Chicago",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "n_tokens": 33
+  },
+  {
+   "sentence": "V_LP_hemsworth",
+   "bridge": "Melbourne",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+   ],
+   "n_tokens": 34
+  },
+  {
+   "sentence": "V_LP_hendrix",
+   "bridge": "Seattle",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+   ],
+   "n_tokens": 35
+  },
+  {
+   "sentence": "V_LP_beyonce",
+   "bridge": "Houston",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "n_tokens": 33
+  },
+  {
+   "sentence": "V_LP_ali",
+   "bridge": "Louisville",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "n_tokens": 33
+  },
+  {
+   "sentence": "L_spider",
+   "bridge": "spider",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "n_tokens": 31
+  },
+  {
+   "sentence": "S_element_gold",
+   "bridge": "gold",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+   ],
+   "n_tokens": 34
+  },
+  {
+   "sentence": "Q_month_thanksgiving_days",
+   "bridge": "November",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "n_tokens": 29
+  },
+  {
+   "sentence": "C_month_thanksgiving",
+   "bridge": "November",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "n_tokens": 30
+  },
+  {
+   "sentence": "X_mozart_country",
+   "bridge": "Salzburg",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+   ],
+   "n_tokens": 32
+  },
+  {
+   "sentence": "X_york_country",
+   "bridge": "Toronto",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "n_tokens": 30
+  },
+  {
+   "sentence": "C_bad_banana",
+   "bridge": "banana",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "n_tokens": 29
+  },
+  {
+   "sentence": "V_D_valentine",
+   "bridge": "February",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "n_tokens": 29
+  },
+  {
+   "sentence": "T_code_dial_russia",
+   "bridge": "Russia",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+   ],
+   "n_tokens": 38
+  },
+  {
+   "sentence": "T_place_states_austria",
+   "bridge": "Austria",
+   "R": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+   ],
+   "n_tokens": 34
+  }
+ ],
+ "probe_meta": [
+  {
+   "word": "Italy",
+   "kind": "country",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Italy",
+   "kind": "country",
+   "clue": 0,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Italy",
+   "kind": "country",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Italy",
+   "kind": "country",
+   "clue": 1,
+   "followup": "currency",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Italy",
+   "kind": "country",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Italy",
+   "kind": "country",
+   "clue": 2,
+   "followup": "currency",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Italy",
+   "kind": "country",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "Italy",
+   "kind": "country",
+   "clue": 3,
+   "followup": "currency",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Italy",
+   "kind": "country",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Italy",
+   "kind": "country",
+   "clue": 4,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Italy",
+   "kind": "country",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Italy",
+   "kind": "country",
+   "clue": 5,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Italy",
+   "kind": "country",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Italy",
+   "kind": "country",
+   "clue": 6,
+   "followup": "currency",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Italy",
+   "kind": "country",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Italy",
+   "kind": "country",
+   "clue": 7,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "France",
+   "kind": "country",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "France",
+   "kind": "country",
+   "clue": 0,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "France",
+   "kind": "country",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "France",
+   "kind": "country",
+   "clue": 1,
+   "followup": "currency",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "France",
+   "kind": "country",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "France",
+   "kind": "country",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "France",
+   "kind": "country",
+   "clue": 3,
+   "followup": "currency",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "France",
+   "kind": "country",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "France",
+   "kind": "country",
+   "clue": 4,
+   "followup": "currency",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "France",
+   "kind": "country",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "France",
+   "kind": "country",
+   "clue": 5,
+   "followup": "currency",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "France",
+   "kind": "country",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "France",
+   "kind": "country",
+   "clue": 6,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "France",
+   "kind": "country",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "France",
+   "kind": "country",
+   "clue": 7,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Germany",
+   "kind": "country",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Germany",
+   "kind": "country",
+   "clue": 0,
+   "followup": "currency",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Germany",
+   "kind": "country",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Germany",
+   "kind": "country",
+   "clue": 1,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Germany",
+   "kind": "country",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Germany",
+   "kind": "country",
+   "clue": 2,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Germany",
+   "kind": "country",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "Germany",
+   "kind": "country",
+   "clue": 3,
+   "followup": "currency",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Germany",
+   "kind": "country",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Germany",
+   "kind": "country",
+   "clue": 4,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Germany",
+   "kind": "country",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Germany",
+   "kind": "country",
+   "clue": 5,
+   "followup": "currency",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Germany",
+   "kind": "country",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Germany",
+   "kind": "country",
+   "clue": 6,
+   "followup": "currency",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Germany",
+   "kind": "country",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Germany",
+   "kind": "country",
+   "clue": 7,
+   "followup": "currency",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Japan",
+   "kind": "country",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Japan",
+   "kind": "country",
+   "clue": 0,
+   "followup": "currency",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Japan",
+   "kind": "country",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Japan",
+   "kind": "country",
+   "clue": 1,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Japan",
+   "kind": "country",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Japan",
+   "kind": "country",
+   "clue": 2,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Japan",
+   "kind": "country",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "Japan",
+   "kind": "country",
+   "clue": 3,
+   "followup": "currency",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Japan",
+   "kind": "country",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Japan",
+   "kind": "country",
+   "clue": 4,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Japan",
+   "kind": "country",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Japan",
+   "kind": "country",
+   "clue": 5,
+   "followup": "currency",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Japan",
+   "kind": "country",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Japan",
+   "kind": "country",
+   "clue": 6,
+   "followup": "currency",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Japan",
+   "kind": "country",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Japan",
+   "kind": "country",
+   "clue": 7,
+   "followup": "currency",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Spain",
+   "kind": "country",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Spain",
+   "kind": "country",
+   "clue": 0,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Spain",
+   "kind": "country",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Spain",
+   "kind": "country",
+   "clue": 1,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Spain",
+   "kind": "country",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Spain",
+   "kind": "country",
+   "clue": 2,
+   "followup": "currency",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Spain",
+   "kind": "country",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "Spain",
+   "kind": "country",
+   "clue": 3,
+   "followup": "currency",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Spain",
+   "kind": "country",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Spain",
+   "kind": "country",
+   "clue": 4,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Spain",
+   "kind": "country",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Spain",
+   "kind": "country",
+   "clue": 5,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Spain",
+   "kind": "country",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "Spain",
+   "kind": "country",
+   "clue": 6,
+   "followup": "currency",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "Spain",
+   "kind": "country",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Spain",
+   "kind": "country",
+   "clue": 7,
+   "followup": "currency",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Brazil",
+   "kind": "country",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Brazil",
+   "kind": "country",
+   "clue": 0,
+   "followup": "currency",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Brazil",
+   "kind": "country",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Brazil",
+   "kind": "country",
+   "clue": 1,
+   "followup": "currency",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Brazil",
+   "kind": "country",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Brazil",
+   "kind": "country",
+   "clue": 2,
+   "followup": "currency",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Brazil",
+   "kind": "country",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Brazil",
+   "kind": "country",
+   "clue": 3,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Brazil",
+   "kind": "country",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Brazil",
+   "kind": "country",
+   "clue": 4,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Brazil",
+   "kind": "country",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Brazil",
+   "kind": "country",
+   "clue": 5,
+   "followup": "currency",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Brazil",
+   "kind": "country",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Brazil",
+   "kind": "country",
+   "clue": 6,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Brazil",
+   "kind": "country",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "Brazil",
+   "kind": "country",
+   "clue": 7,
+   "followup": "currency",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Australia",
+   "kind": "country",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Australia",
+   "kind": "country",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Australia",
+   "kind": "country",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Australia",
+   "kind": "country",
+   "clue": 2,
+   "followup": "currency",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Australia",
+   "kind": "country",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "Australia",
+   "kind": "country",
+   "clue": 3,
+   "followup": "currency",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Australia",
+   "kind": "country",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Australia",
+   "kind": "country",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Australia",
+   "kind": "country",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Australia",
+   "kind": "country",
+   "clue": 6,
+   "followup": "currency",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Australia",
+   "kind": "country",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Peru",
+   "kind": "country",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Peru",
+   "kind": "country",
+   "clue": 0,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Peru",
+   "kind": "country",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "Peru",
+   "kind": "country",
+   "clue": 1,
+   "followup": "currency",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Peru",
+   "kind": "country",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Peru",
+   "kind": "country",
+   "clue": 2,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Peru",
+   "kind": "country",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Peru",
+   "kind": "country",
+   "clue": 3,
+   "followup": "currency",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Peru",
+   "kind": "country",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Peru",
+   "kind": "country",
+   "clue": 4,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Peru",
+   "kind": "country",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Peru",
+   "kind": "country",
+   "clue": 5,
+   "followup": "currency",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Peru",
+   "kind": "country",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Peru",
+   "kind": "country",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Peru",
+   "kind": "country",
+   "clue": 7,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Egypt",
+   "kind": "country",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Egypt",
+   "kind": "country",
+   "clue": 0,
+   "followup": "currency",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Egypt",
+   "kind": "country",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Egypt",
+   "kind": "country",
+   "clue": 1,
+   "followup": "currency",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Egypt",
+   "kind": "country",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "Egypt",
+   "kind": "country",
+   "clue": 2,
+   "followup": "currency",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Egypt",
+   "kind": "country",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Egypt",
+   "kind": "country",
+   "clue": 3,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Egypt",
+   "kind": "country",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Egypt",
+   "kind": "country",
+   "clue": 4,
+   "followup": "currency",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Egypt",
+   "kind": "country",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Egypt",
+   "kind": "country",
+   "clue": 5,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Egypt",
+   "kind": "country",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Egypt",
+   "kind": "country",
+   "clue": 6,
+   "followup": "currency",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Egypt",
+   "kind": "country",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Egypt",
+   "kind": "country",
+   "clue": 7,
+   "followup": "currency",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Russia",
+   "kind": "country",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Russia",
+   "kind": "country",
+   "clue": 0,
+   "followup": "currency",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Russia",
+   "kind": "country",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "Russia",
+   "kind": "country",
+   "clue": 1,
+   "followup": "currency",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Russia",
+   "kind": "country",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "Russia",
+   "kind": "country",
+   "clue": 2,
+   "followup": "currency",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Russia",
+   "kind": "country",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Russia",
+   "kind": "country",
+   "clue": 3,
+   "followup": "currency",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Russia",
+   "kind": "country",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Russia",
+   "kind": "country",
+   "clue": 4,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Russia",
+   "kind": "country",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Russia",
+   "kind": "country",
+   "clue": 5,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Russia",
+   "kind": "country",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Russia",
+   "kind": "country",
+   "clue": 6,
+   "followup": "currency",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Russia",
+   "kind": "country",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Russia",
+   "kind": "country",
+   "clue": 7,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Cambodia",
+   "kind": "country",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Cambodia",
+   "kind": "country",
+   "clue": 0,
+   "followup": "currency",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Cambodia",
+   "kind": "country",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Cambodia",
+   "kind": "country",
+   "clue": 1,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Cambodia",
+   "kind": "country",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Cambodia",
+   "kind": "country",
+   "clue": 2,
+   "followup": "currency",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Cambodia",
+   "kind": "country",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "Cambodia",
+   "kind": "country",
+   "clue": 3,
+   "followup": "currency",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Cambodia",
+   "kind": "country",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Cambodia",
+   "kind": "country",
+   "clue": 4,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Cambodia",
+   "kind": "country",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Cambodia",
+   "kind": "country",
+   "clue": 5,
+   "followup": "currency",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Cambodia",
+   "kind": "country",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Cambodia",
+   "kind": "country",
+   "clue": 6,
+   "followup": "currency",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Cambodia",
+   "kind": "country",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Cambodia",
+   "kind": "country",
+   "clue": 7,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Malaysia",
+   "kind": "country",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Malaysia",
+   "kind": "country",
+   "clue": 0,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Malaysia",
+   "kind": "country",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Malaysia",
+   "kind": "country",
+   "clue": 1,
+   "followup": "currency",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Malaysia",
+   "kind": "country",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Malaysia",
+   "kind": "country",
+   "clue": 2,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Malaysia",
+   "kind": "country",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Malaysia",
+   "kind": "country",
+   "clue": 3,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Malaysia",
+   "kind": "country",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Malaysia",
+   "kind": "country",
+   "clue": 4,
+   "followup": "currency",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Malaysia",
+   "kind": "country",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Malaysia",
+   "kind": "country",
+   "clue": 5,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Malaysia",
+   "kind": "country",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Malaysia",
+   "kind": "country",
+   "clue": 6,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Malaysia",
+   "kind": "country",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Malaysia",
+   "kind": "country",
+   "clue": 7,
+   "followup": "currency",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Britain",
+   "kind": "country",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Britain",
+   "kind": "country",
+   "clue": 0,
+   "followup": "currency",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Britain",
+   "kind": "country",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Britain",
+   "kind": "country",
+   "clue": 1,
+   "followup": "currency",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Britain",
+   "kind": "country",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "Britain",
+   "kind": "country",
+   "clue": 2,
+   "followup": "currency",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Britain",
+   "kind": "country",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Britain",
+   "kind": "country",
+   "clue": 3,
+   "followup": "currency",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Britain",
+   "kind": "country",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Britain",
+   "kind": "country",
+   "clue": 4,
+   "followup": "currency",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Britain",
+   "kind": "country",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Britain",
+   "kind": "country",
+   "clue": 5,
+   "followup": "currency",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Britain",
+   "kind": "country",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Britain",
+   "kind": "country",
+   "clue": 6,
+   "followup": "currency",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Britain",
+   "kind": "country",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Britain",
+   "kind": "country",
+   "clue": 7,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Austria",
+   "kind": "country",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Austria",
+   "kind": "country",
+   "clue": 0,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Austria",
+   "kind": "country",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "Austria",
+   "kind": "country",
+   "clue": 1,
+   "followup": "currency",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Austria",
+   "kind": "country",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Austria",
+   "kind": "country",
+   "clue": 2,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Austria",
+   "kind": "country",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Austria",
+   "kind": "country",
+   "clue": 3,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Austria",
+   "kind": "country",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Austria",
+   "kind": "country",
+   "clue": 4,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Austria",
+   "kind": "country",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Austria",
+   "kind": "country",
+   "clue": 5,
+   "followup": "currency",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Austria",
+   "kind": "country",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Austria",
+   "kind": "country",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Austria",
+   "kind": "country",
+   "clue": 7,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "India",
+   "kind": "country",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "India",
+   "kind": "country",
+   "clue": 0,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "India",
+   "kind": "country",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "India",
+   "kind": "country",
+   "clue": 1,
+   "followup": "currency",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "India",
+   "kind": "country",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "India",
+   "kind": "country",
+   "clue": 2,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "India",
+   "kind": "country",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "India",
+   "kind": "country",
+   "clue": 3,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "India",
+   "kind": "country",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "India",
+   "kind": "country",
+   "clue": 4,
+   "followup": "currency",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "India",
+   "kind": "country",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "India",
+   "kind": "country",
+   "clue": 5,
+   "followup": "currency",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "India",
+   "kind": "country",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "India",
+   "kind": "country",
+   "clue": 6,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "India",
+   "kind": "country",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "India",
+   "kind": "country",
+   "clue": 7,
+   "followup": "currency",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Greece",
+   "kind": "country",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Greece",
+   "kind": "country",
+   "clue": 0,
+   "followup": "currency",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Greece",
+   "kind": "country",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "Greece",
+   "kind": "country",
+   "clue": 1,
+   "followup": "currency",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Greece",
+   "kind": "country",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Greece",
+   "kind": "country",
+   "clue": 2,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Greece",
+   "kind": "country",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "Greece",
+   "kind": "country",
+   "clue": 3,
+   "followup": "currency",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Greece",
+   "kind": "country",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Greece",
+   "kind": "country",
+   "clue": 4,
+   "followup": "currency",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Greece",
+   "kind": "country",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "Greece",
+   "kind": "country",
+   "clue": 5,
+   "followup": "currency",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Greece",
+   "kind": "country",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Greece",
+   "kind": "country",
+   "clue": 6,
+   "followup": "currency",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Greece",
+   "kind": "country",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Greece",
+   "kind": "country",
+   "clue": 7,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Mexico",
+   "kind": "country",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Mexico",
+   "kind": "country",
+   "clue": 0,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Mexico",
+   "kind": "country",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Mexico",
+   "kind": "country",
+   "clue": 1,
+   "followup": "currency",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Mexico",
+   "kind": "country",
+   "clue": 2,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Mexico",
+   "kind": "country",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Mexico",
+   "kind": "country",
+   "clue": 3,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Mexico",
+   "kind": "country",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Mexico",
+   "kind": "country",
+   "clue": 4,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Mexico",
+   "kind": "country",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Mexico",
+   "kind": "country",
+   "clue": 5,
+   "followup": "currency",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Mexico",
+   "kind": "country",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Mexico",
+   "kind": "country",
+   "clue": 6,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Mexico",
+   "kind": "country",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Mexico",
+   "kind": "country",
+   "clue": 7,
+   "followup": "currency",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "Toronto",
+   "kind": "city",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Toronto",
+   "kind": "city",
+   "clue": 0,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Toronto",
+   "kind": "city",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Toronto",
+   "kind": "city",
+   "clue": 1,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Toronto",
+   "kind": "city",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Toronto",
+   "kind": "city",
+   "clue": 2,
+   "followup": "language",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Toronto",
+   "kind": "city",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Toronto",
+   "kind": "city",
+   "clue": 3,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Toronto",
+   "kind": "city",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Toronto",
+   "kind": "city",
+   "clue": 4,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Toronto",
+   "kind": "city",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Toronto",
+   "kind": "city",
+   "clue": 5,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Toronto",
+   "kind": "city",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Toronto",
+   "kind": "city",
+   "clue": 6,
+   "followup": "language",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Toronto",
+   "kind": "city",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "Toronto",
+   "kind": "city",
+   "clue": 7,
+   "followup": "language",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Berlin",
+   "kind": "city",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Berlin",
+   "kind": "city",
+   "clue": 0,
+   "followup": "language",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Berlin",
+   "kind": "city",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Berlin",
+   "kind": "city",
+   "clue": 1,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Berlin",
+   "kind": "city",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Berlin",
+   "kind": "city",
+   "clue": 2,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Berlin",
+   "kind": "city",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Berlin",
+   "kind": "city",
+   "clue": 3,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Berlin",
+   "kind": "city",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Berlin",
+   "kind": "city",
+   "clue": 4,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Berlin",
+   "kind": "city",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Berlin",
+   "kind": "city",
+   "clue": 5,
+   "followup": "language",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "Berlin",
+   "kind": "city",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Berlin",
+   "kind": "city",
+   "clue": 6,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Berlin",
+   "kind": "city",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Berlin",
+   "kind": "city",
+   "clue": 7,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Munich",
+   "kind": "city",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Munich",
+   "kind": "city",
+   "clue": 0,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Munich",
+   "kind": "city",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Munich",
+   "kind": "city",
+   "clue": 1,
+   "followup": "language",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Munich",
+   "kind": "city",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Munich",
+   "kind": "city",
+   "clue": 2,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Munich",
+   "kind": "city",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Munich",
+   "kind": "city",
+   "clue": 3,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Munich",
+   "kind": "city",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Munich",
+   "kind": "city",
+   "clue": 4,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Munich",
+   "kind": "city",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Munich",
+   "kind": "city",
+   "clue": 5,
+   "followup": "language",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "Munich",
+   "kind": "city",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Munich",
+   "kind": "city",
+   "clue": 6,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Munich",
+   "kind": "city",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Munich",
+   "kind": "city",
+   "clue": 7,
+   "followup": "language",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Paris",
+   "kind": "city",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Paris",
+   "kind": "city",
+   "clue": 0,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Paris",
+   "kind": "city",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Paris",
+   "kind": "city",
+   "clue": 1,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Paris",
+   "kind": "city",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Paris",
+   "kind": "city",
+   "clue": 2,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Paris",
+   "kind": "city",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Paris",
+   "kind": "city",
+   "clue": 3,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Paris",
+   "kind": "city",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Paris",
+   "kind": "city",
+   "clue": 4,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Paris",
+   "kind": "city",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Paris",
+   "kind": "city",
+   "clue": 5,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Paris",
+   "kind": "city",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Paris",
+   "kind": "city",
+   "clue": 6,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Paris",
+   "kind": "city",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Paris",
+   "kind": "city",
+   "clue": 7,
+   "followup": "language",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Rome",
+   "kind": "city",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Rome",
+   "kind": "city",
+   "clue": 0,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Rome",
+   "kind": "city",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Rome",
+   "kind": "city",
+   "clue": 1,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Rome",
+   "kind": "city",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Rome",
+   "kind": "city",
+   "clue": 2,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Rome",
+   "kind": "city",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Rome",
+   "kind": "city",
+   "clue": 3,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Rome",
+   "kind": "city",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Rome",
+   "kind": "city",
+   "clue": 4,
+   "followup": "language",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Rome",
+   "kind": "city",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Rome",
+   "kind": "city",
+   "clue": 5,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Rome",
+   "kind": "city",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Rome",
+   "kind": "city",
+   "clue": 6,
+   "followup": "language",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Rome",
+   "kind": "city",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Rome",
+   "kind": "city",
+   "clue": 7,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Madrid",
+   "kind": "city",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Madrid",
+   "kind": "city",
+   "clue": 0,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Madrid",
+   "kind": "city",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Madrid",
+   "kind": "city",
+   "clue": 1,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Madrid",
+   "kind": "city",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Madrid",
+   "kind": "city",
+   "clue": 2,
+   "followup": "language",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "Madrid",
+   "kind": "city",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Madrid",
+   "kind": "city",
+   "clue": 3,
+   "followup": "language",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Madrid",
+   "kind": "city",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Madrid",
+   "kind": "city",
+   "clue": 4,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Madrid",
+   "kind": "city",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Madrid",
+   "kind": "city",
+   "clue": 5,
+   "followup": "language",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "Madrid",
+   "kind": "city",
+   "clue": 6,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Madrid",
+   "kind": "city",
+   "clue": 7,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Salzburg",
+   "kind": "city",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Salzburg",
+   "kind": "city",
+   "clue": 0,
+   "followup": "language",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Salzburg",
+   "kind": "city",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Salzburg",
+   "kind": "city",
+   "clue": 1,
+   "followup": "language",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "Salzburg",
+   "kind": "city",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Salzburg",
+   "kind": "city",
+   "clue": 2,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Salzburg",
+   "kind": "city",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Salzburg",
+   "kind": "city",
+   "clue": 3,
+   "followup": "language",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "Salzburg",
+   "kind": "city",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Salzburg",
+   "kind": "city",
+   "clue": 4,
+   "followup": "language",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Salzburg",
+   "kind": "city",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Salzburg",
+   "kind": "city",
+   "clue": 5,
+   "followup": "language",
+   "n_R": 26,
+   "n_tokens": 38
+  },
+  {
+   "word": "Salzburg",
+   "kind": "city",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "Salzburg",
+   "kind": "city",
+   "clue": 6,
+   "followup": "language",
+   "n_R": 28,
+   "n_tokens": 40
+  },
+  {
+   "word": "Tokyo",
+   "kind": "city",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Tokyo",
+   "kind": "city",
+   "clue": 0,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Tokyo",
+   "kind": "city",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Tokyo",
+   "kind": "city",
+   "clue": 1,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Tokyo",
+   "kind": "city",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Tokyo",
+   "kind": "city",
+   "clue": 2,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Tokyo",
+   "kind": "city",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Tokyo",
+   "kind": "city",
+   "clue": 3,
+   "followup": "language",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "Tokyo",
+   "kind": "city",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Tokyo",
+   "kind": "city",
+   "clue": 4,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Tokyo",
+   "kind": "city",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Tokyo",
+   "kind": "city",
+   "clue": 5,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Tokyo",
+   "kind": "city",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Tokyo",
+   "kind": "city",
+   "clue": 6,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Tokyo",
+   "kind": "city",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Tokyo",
+   "kind": "city",
+   "clue": 7,
+   "followup": "language",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Seattle",
+   "kind": "city",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Seattle",
+   "kind": "city",
+   "clue": 0,
+   "followup": "language",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Seattle",
+   "kind": "city",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Seattle",
+   "kind": "city",
+   "clue": 1,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Seattle",
+   "kind": "city",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Seattle",
+   "kind": "city",
+   "clue": 2,
+   "followup": "language",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Seattle",
+   "kind": "city",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Seattle",
+   "kind": "city",
+   "clue": 3,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Seattle",
+   "kind": "city",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Seattle",
+   "kind": "city",
+   "clue": 4,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Seattle",
+   "kind": "city",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Seattle",
+   "kind": "city",
+   "clue": 5,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Seattle",
+   "kind": "city",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Seattle",
+   "kind": "city",
+   "clue": 6,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Seattle",
+   "kind": "city",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Seattle",
+   "kind": "city",
+   "clue": 7,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Barcelona",
+   "kind": "city",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Barcelona",
+   "kind": "city",
+   "clue": 0,
+   "followup": "language",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "Barcelona",
+   "kind": "city",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Barcelona",
+   "kind": "city",
+   "clue": 1,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Barcelona",
+   "kind": "city",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Barcelona",
+   "kind": "city",
+   "clue": 2,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Barcelona",
+   "kind": "city",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Barcelona",
+   "kind": "city",
+   "clue": 3,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Barcelona",
+   "kind": "city",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Barcelona",
+   "kind": "city",
+   "clue": 4,
+   "followup": "language",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "Barcelona",
+   "kind": "city",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Barcelona",
+   "kind": "city",
+   "clue": 5,
+   "followup": "language",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "Barcelona",
+   "kind": "city",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Barcelona",
+   "kind": "city",
+   "clue": 6,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Barcelona",
+   "kind": "city",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Barcelona",
+   "kind": "city",
+   "clue": 7,
+   "followup": "language",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Lyon",
+   "kind": "city",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Lyon",
+   "kind": "city",
+   "clue": 0,
+   "followup": "language",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "Lyon",
+   "kind": "city",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Lyon",
+   "kind": "city",
+   "clue": 1,
+   "followup": "language",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "Lyon",
+   "kind": "city",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Lyon",
+   "kind": "city",
+   "clue": 3,
+   "followup": "language",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "Lyon",
+   "kind": "city",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Lyon",
+   "kind": "city",
+   "clue": 4,
+   "followup": "language",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "Lyon",
+   "kind": "city",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Lyon",
+   "kind": "city",
+   "clue": 5,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Lyon",
+   "kind": "city",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Lyon",
+   "kind": "city",
+   "clue": 6,
+   "followup": "language",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Lyon",
+   "kind": "city",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Lyon",
+   "kind": "city",
+   "clue": 7,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Milan",
+   "kind": "city",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Milan",
+   "kind": "city",
+   "clue": 0,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Milan",
+   "kind": "city",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Milan",
+   "kind": "city",
+   "clue": 1,
+   "followup": "language",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "Milan",
+   "kind": "city",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Milan",
+   "kind": "city",
+   "clue": 2,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Milan",
+   "kind": "city",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Milan",
+   "kind": "city",
+   "clue": 3,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Milan",
+   "kind": "city",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Milan",
+   "kind": "city",
+   "clue": 4,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Milan",
+   "kind": "city",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Milan",
+   "kind": "city",
+   "clue": 5,
+   "followup": "language",
+   "n_R": 26,
+   "n_tokens": 38
+  },
+  {
+   "word": "Milan",
+   "kind": "city",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Milan",
+   "kind": "city",
+   "clue": 6,
+   "followup": "language",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Milan",
+   "kind": "city",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Milan",
+   "kind": "city",
+   "clue": 7,
+   "followup": "language",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Osaka",
+   "kind": "city",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Osaka",
+   "kind": "city",
+   "clue": 0,
+   "followup": "language",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "Osaka",
+   "kind": "city",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Osaka",
+   "kind": "city",
+   "clue": 1,
+   "followup": "language",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "Osaka",
+   "kind": "city",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Osaka",
+   "kind": "city",
+   "clue": 2,
+   "followup": "language",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "Osaka",
+   "kind": "city",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Osaka",
+   "kind": "city",
+   "clue": 3,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Osaka",
+   "kind": "city",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Osaka",
+   "kind": "city",
+   "clue": 4,
+   "followup": "language",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Osaka",
+   "kind": "city",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Osaka",
+   "kind": "city",
+   "clue": 5,
+   "followup": "language",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Osaka",
+   "kind": "city",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Osaka",
+   "kind": "city",
+   "clue": 6,
+   "followup": "language",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "Osaka",
+   "kind": "city",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Osaka",
+   "kind": "city",
+   "clue": 7,
+   "followup": "language",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "Chicago",
+   "kind": "city",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Chicago",
+   "kind": "city",
+   "clue": 0,
+   "followup": "language",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Chicago",
+   "kind": "city",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Chicago",
+   "kind": "city",
+   "clue": 1,
+   "followup": "language",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Chicago",
+   "kind": "city",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Chicago",
+   "kind": "city",
+   "clue": 2,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Chicago",
+   "kind": "city",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Chicago",
+   "kind": "city",
+   "clue": 3,
+   "followup": "language",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "Chicago",
+   "kind": "city",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Chicago",
+   "kind": "city",
+   "clue": 4,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Chicago",
+   "kind": "city",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Chicago",
+   "kind": "city",
+   "clue": 5,
+   "followup": "language",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Chicago",
+   "kind": "city",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Chicago",
+   "kind": "city",
+   "clue": 6,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Chicago",
+   "kind": "city",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Chicago",
+   "kind": "city",
+   "clue": 7,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Melbourne",
+   "kind": "city",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Melbourne",
+   "kind": "city",
+   "clue": 0,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Melbourne",
+   "kind": "city",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Melbourne",
+   "kind": "city",
+   "clue": 1,
+   "followup": "language",
+   "n_R": 26,
+   "n_tokens": 38
+  },
+  {
+   "word": "Melbourne",
+   "kind": "city",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Melbourne",
+   "kind": "city",
+   "clue": 2,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Melbourne",
+   "kind": "city",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Melbourne",
+   "kind": "city",
+   "clue": 3,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Melbourne",
+   "kind": "city",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Melbourne",
+   "kind": "city",
+   "clue": 4,
+   "followup": "language",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Melbourne",
+   "kind": "city",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Melbourne",
+   "kind": "city",
+   "clue": 5,
+   "followup": "language",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Melbourne",
+   "kind": "city",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Melbourne",
+   "kind": "city",
+   "clue": 6,
+   "followup": "language",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "Melbourne",
+   "kind": "city",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Melbourne",
+   "kind": "city",
+   "clue": 7,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Boston",
+   "kind": "city",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Boston",
+   "kind": "city",
+   "clue": 0,
+   "followup": "language",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "Boston",
+   "kind": "city",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Boston",
+   "kind": "city",
+   "clue": 1,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Boston",
+   "kind": "city",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "Boston",
+   "kind": "city",
+   "clue": 2,
+   "followup": "language",
+   "n_R": 27,
+   "n_tokens": 39
+  },
+  {
+   "word": "Boston",
+   "kind": "city",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Boston",
+   "kind": "city",
+   "clue": 3,
+   "followup": "language",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Boston",
+   "kind": "city",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Boston",
+   "kind": "city",
+   "clue": 4,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Boston",
+   "kind": "city",
+   "clue": 5,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Boston",
+   "kind": "city",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Boston",
+   "kind": "city",
+   "clue": 6,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Boston",
+   "kind": "city",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Boston",
+   "kind": "city",
+   "clue": 7,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Edmonton",
+   "kind": "city",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Edmonton",
+   "kind": "city",
+   "clue": 0,
+   "followup": "language",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Edmonton",
+   "kind": "city",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Edmonton",
+   "kind": "city",
+   "clue": 1,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Edmonton",
+   "kind": "city",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Edmonton",
+   "kind": "city",
+   "clue": 2,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Edmonton",
+   "kind": "city",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Edmonton",
+   "kind": "city",
+   "clue": 3,
+   "followup": "language",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Edmonton",
+   "kind": "city",
+   "clue": 4,
+   "followup": "language",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "Edmonton",
+   "kind": "city",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Edmonton",
+   "kind": "city",
+   "clue": 5,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Edmonton",
+   "kind": "city",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Edmonton",
+   "kind": "city",
+   "clue": 6,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Edmonton",
+   "kind": "city",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Edmonton",
+   "kind": "city",
+   "clue": 7,
+   "followup": "language",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "Houston",
+   "kind": "city",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Houston",
+   "kind": "city",
+   "clue": 0,
+   "followup": "language",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Houston",
+   "kind": "city",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Houston",
+   "kind": "city",
+   "clue": 1,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Houston",
+   "kind": "city",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Houston",
+   "kind": "city",
+   "clue": 2,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Houston",
+   "kind": "city",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Houston",
+   "kind": "city",
+   "clue": 3,
+   "followup": "language",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Houston",
+   "kind": "city",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Houston",
+   "kind": "city",
+   "clue": 4,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Houston",
+   "kind": "city",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "Houston",
+   "kind": "city",
+   "clue": 5,
+   "followup": "language",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Houston",
+   "kind": "city",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Houston",
+   "kind": "city",
+   "clue": 6,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Houston",
+   "kind": "city",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Houston",
+   "kind": "city",
+   "clue": 7,
+   "followup": "language",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Louisville",
+   "kind": "city",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Louisville",
+   "kind": "city",
+   "clue": 0,
+   "followup": "language",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Louisville",
+   "kind": "city",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Louisville",
+   "kind": "city",
+   "clue": 1,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Louisville",
+   "kind": "city",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Louisville",
+   "kind": "city",
+   "clue": 2,
+   "followup": "language",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "Louisville",
+   "kind": "city",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Louisville",
+   "kind": "city",
+   "clue": 3,
+   "followup": "language",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Louisville",
+   "kind": "city",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Louisville",
+   "kind": "city",
+   "clue": 4,
+   "followup": "language",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "Louisville",
+   "kind": "city",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "Louisville",
+   "kind": "city",
+   "clue": 5,
+   "followup": "language",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Louisville",
+   "kind": "city",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Louisville",
+   "kind": "city",
+   "clue": 7,
+   "followup": "language",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Shanghai",
+   "kind": "city",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Shanghai",
+   "kind": "city",
+   "clue": 0,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Shanghai",
+   "kind": "city",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Shanghai",
+   "kind": "city",
+   "clue": 1,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Shanghai",
+   "kind": "city",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Shanghai",
+   "kind": "city",
+   "clue": 2,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Shanghai",
+   "kind": "city",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Shanghai",
+   "kind": "city",
+   "clue": 3,
+   "followup": "language",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Shanghai",
+   "kind": "city",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Shanghai",
+   "kind": "city",
+   "clue": 4,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Shanghai",
+   "kind": "city",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "Shanghai",
+   "kind": "city",
+   "clue": 5,
+   "followup": "language",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Shanghai",
+   "kind": "city",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Shanghai",
+   "kind": "city",
+   "clue": 6,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Shanghai",
+   "kind": "city",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Shanghai",
+   "kind": "city",
+   "clue": 7,
+   "followup": "language",
+   "n_R": 26,
+   "n_tokens": 38
+  },
+  {
+   "word": "Baltimore",
+   "kind": "city",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Baltimore",
+   "kind": "city",
+   "clue": 0,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Baltimore",
+   "kind": "city",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Baltimore",
+   "kind": "city",
+   "clue": 1,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Baltimore",
+   "kind": "city",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Baltimore",
+   "kind": "city",
+   "clue": 2,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Baltimore",
+   "kind": "city",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Baltimore",
+   "kind": "city",
+   "clue": 3,
+   "followup": "language",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Baltimore",
+   "kind": "city",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Baltimore",
+   "kind": "city",
+   "clue": 4,
+   "followup": "language",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Baltimore",
+   "kind": "city",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Baltimore",
+   "kind": "city",
+   "clue": 5,
+   "followup": "language",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Baltimore",
+   "kind": "city",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "Baltimore",
+   "kind": "city",
+   "clue": 6,
+   "followup": "language",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Baltimore",
+   "kind": "city",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Baltimore",
+   "kind": "city",
+   "clue": 7,
+   "followup": "language",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Halifax",
+   "kind": "city",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Halifax",
+   "kind": "city",
+   "clue": 0,
+   "followup": "language",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "Halifax",
+   "kind": "city",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Halifax",
+   "kind": "city",
+   "clue": 1,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Halifax",
+   "kind": "city",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "Halifax",
+   "kind": "city",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Halifax",
+   "kind": "city",
+   "clue": 3,
+   "followup": "language",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "Halifax",
+   "kind": "city",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Halifax",
+   "kind": "city",
+   "clue": 4,
+   "followup": "language",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Halifax",
+   "kind": "city",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Halifax",
+   "kind": "city",
+   "clue": 6,
+   "followup": "language",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "Halifax",
+   "kind": "city",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "Halifax",
+   "kind": "city",
+   "clue": 7,
+   "followup": "language",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "spider",
+   "kind": "animal",
+   "clue": 0,
+   "followup": "legs",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "spider",
+   "kind": "animal",
+   "clue": 0,
+   "followup": "insect",
+   "n_R": 14,
+   "n_tokens": 26
+  },
+  {
+   "word": "spider",
+   "kind": "animal",
+   "clue": 1,
+   "followup": "legs",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "spider",
+   "kind": "animal",
+   "clue": 1,
+   "followup": "insect",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "spider",
+   "kind": "animal",
+   "clue": 2,
+   "followup": "legs",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "spider",
+   "kind": "animal",
+   "clue": 2,
+   "followup": "insect",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "spider",
+   "kind": "animal",
+   "clue": 3,
+   "followup": "legs",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "spider",
+   "kind": "animal",
+   "clue": 3,
+   "followup": "insect",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "spider",
+   "kind": "animal",
+   "clue": 4,
+   "followup": "legs",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "spider",
+   "kind": "animal",
+   "clue": 4,
+   "followup": "insect",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "spider",
+   "kind": "animal",
+   "clue": 5,
+   "followup": "legs",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "spider",
+   "kind": "animal",
+   "clue": 5,
+   "followup": "insect",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "spider",
+   "kind": "animal",
+   "clue": 6,
+   "followup": "legs",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "spider",
+   "kind": "animal",
+   "clue": 6,
+   "followup": "insect",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "spider",
+   "kind": "animal",
+   "clue": 7,
+   "followup": "legs",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "spider",
+   "kind": "animal",
+   "clue": 7,
+   "followup": "insect",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "ant",
+   "kind": "animal",
+   "clue": 0,
+   "followup": "legs",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "ant",
+   "kind": "animal",
+   "clue": 0,
+   "followup": "insect",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "ant",
+   "kind": "animal",
+   "clue": 1,
+   "followup": "insect",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "ant",
+   "kind": "animal",
+   "clue": 2,
+   "followup": "legs",
+   "n_R": 26,
+   "n_tokens": 38
+  },
+  {
+   "word": "ant",
+   "kind": "animal",
+   "clue": 2,
+   "followup": "insect",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "ant",
+   "kind": "animal",
+   "clue": 3,
+   "followup": "insect",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "ant",
+   "kind": "animal",
+   "clue": 4,
+   "followup": "legs",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "ant",
+   "kind": "animal",
+   "clue": 4,
+   "followup": "insect",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "ant",
+   "kind": "animal",
+   "clue": 5,
+   "followup": "legs",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "ant",
+   "kind": "animal",
+   "clue": 5,
+   "followup": "insect",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "ant",
+   "kind": "animal",
+   "clue": 6,
+   "followup": "legs",
+   "n_R": 26,
+   "n_tokens": 38
+  },
+  {
+   "word": "ant",
+   "kind": "animal",
+   "clue": 6,
+   "followup": "insect",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "ant",
+   "kind": "animal",
+   "clue": 7,
+   "followup": "legs",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "ant",
+   "kind": "animal",
+   "clue": 7,
+   "followup": "insect",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "bee",
+   "kind": "animal",
+   "clue": 0,
+   "followup": "legs",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "bee",
+   "kind": "animal",
+   "clue": 0,
+   "followup": "insect",
+   "n_R": 14,
+   "n_tokens": 26
+  },
+  {
+   "word": "bee",
+   "kind": "animal",
+   "clue": 1,
+   "followup": "legs",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "bee",
+   "kind": "animal",
+   "clue": 1,
+   "followup": "insect",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "bee",
+   "kind": "animal",
+   "clue": 2,
+   "followup": "legs",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "bee",
+   "kind": "animal",
+   "clue": 2,
+   "followup": "insect",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "bee",
+   "kind": "animal",
+   "clue": 4,
+   "followup": "legs",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "bee",
+   "kind": "animal",
+   "clue": 4,
+   "followup": "insect",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "bee",
+   "kind": "animal",
+   "clue": 5,
+   "followup": "legs",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "bee",
+   "kind": "animal",
+   "clue": 6,
+   "followup": "legs",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "bee",
+   "kind": "animal",
+   "clue": 6,
+   "followup": "insect",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "bee",
+   "kind": "animal",
+   "clue": 7,
+   "followup": "legs",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "bee",
+   "kind": "animal",
+   "clue": 7,
+   "followup": "insect",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "dog",
+   "kind": "animal",
+   "clue": 0,
+   "followup": "legs",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "dog",
+   "kind": "animal",
+   "clue": 0,
+   "followup": "insect",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "dog",
+   "kind": "animal",
+   "clue": 1,
+   "followup": "legs",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "dog",
+   "kind": "animal",
+   "clue": 1,
+   "followup": "insect",
+   "n_R": 14,
+   "n_tokens": 26
+  },
+  {
+   "word": "dog",
+   "kind": "animal",
+   "clue": 4,
+   "followup": "legs",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "dog",
+   "kind": "animal",
+   "clue": 4,
+   "followup": "insect",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "dog",
+   "kind": "animal",
+   "clue": 5,
+   "followup": "legs",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "dog",
+   "kind": "animal",
+   "clue": 5,
+   "followup": "insect",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "dog",
+   "kind": "animal",
+   "clue": 6,
+   "followup": "legs",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "dog",
+   "kind": "animal",
+   "clue": 6,
+   "followup": "insect",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "dog",
+   "kind": "animal",
+   "clue": 7,
+   "followup": "legs",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "dog",
+   "kind": "animal",
+   "clue": 7,
+   "followup": "insect",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "horse",
+   "kind": "animal",
+   "clue": 0,
+   "followup": "legs",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "horse",
+   "kind": "animal",
+   "clue": 0,
+   "followup": "insect",
+   "n_R": 14,
+   "n_tokens": 26
+  },
+  {
+   "word": "horse",
+   "kind": "animal",
+   "clue": 1,
+   "followup": "legs",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "horse",
+   "kind": "animal",
+   "clue": 1,
+   "followup": "insect",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "horse",
+   "kind": "animal",
+   "clue": 2,
+   "followup": "legs",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "horse",
+   "kind": "animal",
+   "clue": 2,
+   "followup": "insect",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "horse",
+   "kind": "animal",
+   "clue": 3,
+   "followup": "legs",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "horse",
+   "kind": "animal",
+   "clue": 3,
+   "followup": "insect",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "horse",
+   "kind": "animal",
+   "clue": 4,
+   "followup": "legs",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "horse",
+   "kind": "animal",
+   "clue": 4,
+   "followup": "insect",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "horse",
+   "kind": "animal",
+   "clue": 5,
+   "followup": "legs",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "horse",
+   "kind": "animal",
+   "clue": 5,
+   "followup": "insect",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "horse",
+   "kind": "animal",
+   "clue": 6,
+   "followup": "legs",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "horse",
+   "kind": "animal",
+   "clue": 6,
+   "followup": "insect",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "horse",
+   "kind": "animal",
+   "clue": 7,
+   "followup": "legs",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "horse",
+   "kind": "animal",
+   "clue": 7,
+   "followup": "insect",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "bird",
+   "kind": "animal",
+   "clue": 0,
+   "followup": "legs",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "bird",
+   "kind": "animal",
+   "clue": 0,
+   "followup": "insect",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "bird",
+   "kind": "animal",
+   "clue": 2,
+   "followup": "insect",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "bird",
+   "kind": "animal",
+   "clue": 4,
+   "followup": "legs",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "bird",
+   "kind": "animal",
+   "clue": 4,
+   "followup": "insect",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "bird",
+   "kind": "animal",
+   "clue": 5,
+   "followup": "legs",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "bird",
+   "kind": "animal",
+   "clue": 5,
+   "followup": "insect",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "gold",
+   "kind": "metal",
+   "clue": 0,
+   "followup": "atomic",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "gold",
+   "kind": "metal",
+   "clue": 1,
+   "followup": "atomic",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "gold",
+   "kind": "metal",
+   "clue": 1,
+   "followup": "precious",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "gold",
+   "kind": "metal",
+   "clue": 2,
+   "followup": "atomic",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "gold",
+   "kind": "metal",
+   "clue": 2,
+   "followup": "precious",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "gold",
+   "kind": "metal",
+   "clue": 3,
+   "followup": "atomic",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "gold",
+   "kind": "metal",
+   "clue": 3,
+   "followup": "precious",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "gold",
+   "kind": "metal",
+   "clue": 4,
+   "followup": "atomic",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "gold",
+   "kind": "metal",
+   "clue": 4,
+   "followup": "precious",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "gold",
+   "kind": "metal",
+   "clue": 5,
+   "followup": "atomic",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "gold",
+   "kind": "metal",
+   "clue": 5,
+   "followup": "precious",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "gold",
+   "kind": "metal",
+   "clue": 6,
+   "followup": "atomic",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "gold",
+   "kind": "metal",
+   "clue": 6,
+   "followup": "precious",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "gold",
+   "kind": "metal",
+   "clue": 7,
+   "followup": "atomic",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "gold",
+   "kind": "metal",
+   "clue": 7,
+   "followup": "precious",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "copper",
+   "kind": "metal",
+   "clue": 0,
+   "followup": "atomic",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "copper",
+   "kind": "metal",
+   "clue": 0,
+   "followup": "precious",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "copper",
+   "kind": "metal",
+   "clue": 1,
+   "followup": "atomic",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "copper",
+   "kind": "metal",
+   "clue": 1,
+   "followup": "precious",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "copper",
+   "kind": "metal",
+   "clue": 2,
+   "followup": "atomic",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "copper",
+   "kind": "metal",
+   "clue": 2,
+   "followup": "precious",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "copper",
+   "kind": "metal",
+   "clue": 3,
+   "followup": "atomic",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "copper",
+   "kind": "metal",
+   "clue": 3,
+   "followup": "precious",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "copper",
+   "kind": "metal",
+   "clue": 4,
+   "followup": "atomic",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "copper",
+   "kind": "metal",
+   "clue": 4,
+   "followup": "precious",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "copper",
+   "kind": "metal",
+   "clue": 5,
+   "followup": "atomic",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "copper",
+   "kind": "metal",
+   "clue": 5,
+   "followup": "precious",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "copper",
+   "kind": "metal",
+   "clue": 6,
+   "followup": "atomic",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "copper",
+   "kind": "metal",
+   "clue": 6,
+   "followup": "precious",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "copper",
+   "kind": "metal",
+   "clue": 7,
+   "followup": "atomic",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "copper",
+   "kind": "metal",
+   "clue": 7,
+   "followup": "precious",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "iron",
+   "kind": "metal",
+   "clue": 0,
+   "followup": "atomic",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "iron",
+   "kind": "metal",
+   "clue": 0,
+   "followup": "precious",
+   "n_R": 15,
+   "n_tokens": 27
+  },
+  {
+   "word": "iron",
+   "kind": "metal",
+   "clue": 1,
+   "followup": "atomic",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "iron",
+   "kind": "metal",
+   "clue": 1,
+   "followup": "precious",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "iron",
+   "kind": "metal",
+   "clue": 2,
+   "followup": "atomic",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "iron",
+   "kind": "metal",
+   "clue": 2,
+   "followup": "precious",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "iron",
+   "kind": "metal",
+   "clue": 3,
+   "followup": "atomic",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "iron",
+   "kind": "metal",
+   "clue": 3,
+   "followup": "precious",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "iron",
+   "kind": "metal",
+   "clue": 4,
+   "followup": "atomic",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "iron",
+   "kind": "metal",
+   "clue": 4,
+   "followup": "precious",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "iron",
+   "kind": "metal",
+   "clue": 5,
+   "followup": "atomic",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "iron",
+   "kind": "metal",
+   "clue": 5,
+   "followup": "precious",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "iron",
+   "kind": "metal",
+   "clue": 6,
+   "followup": "atomic",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "iron",
+   "kind": "metal",
+   "clue": 6,
+   "followup": "precious",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "iron",
+   "kind": "metal",
+   "clue": 7,
+   "followup": "atomic",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "iron",
+   "kind": "metal",
+   "clue": 7,
+   "followup": "precious",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "lead",
+   "kind": "metal",
+   "clue": 0,
+   "followup": "atomic",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "lead",
+   "kind": "metal",
+   "clue": 0,
+   "followup": "precious",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "lead",
+   "kind": "metal",
+   "clue": 1,
+   "followup": "atomic",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "lead",
+   "kind": "metal",
+   "clue": 1,
+   "followup": "precious",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "lead",
+   "kind": "metal",
+   "clue": 2,
+   "followup": "atomic",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "lead",
+   "kind": "metal",
+   "clue": 2,
+   "followup": "precious",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "lead",
+   "kind": "metal",
+   "clue": 3,
+   "followup": "atomic",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "lead",
+   "kind": "metal",
+   "clue": 3,
+   "followup": "precious",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "lead",
+   "kind": "metal",
+   "clue": 4,
+   "followup": "atomic",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "lead",
+   "kind": "metal",
+   "clue": 4,
+   "followup": "precious",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "lead",
+   "kind": "metal",
+   "clue": 5,
+   "followup": "atomic",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "lead",
+   "kind": "metal",
+   "clue": 5,
+   "followup": "precious",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "lead",
+   "kind": "metal",
+   "clue": 6,
+   "followup": "atomic",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "lead",
+   "kind": "metal",
+   "clue": 6,
+   "followup": "precious",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "lead",
+   "kind": "metal",
+   "clue": 7,
+   "followup": "atomic",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "lead",
+   "kind": "metal",
+   "clue": 7,
+   "followup": "precious",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "silver",
+   "kind": "metal",
+   "clue": 0,
+   "followup": "atomic",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "silver",
+   "kind": "metal",
+   "clue": 2,
+   "followup": "atomic",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "silver",
+   "kind": "metal",
+   "clue": 2,
+   "followup": "precious",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "silver",
+   "kind": "metal",
+   "clue": 4,
+   "followup": "atomic",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "silver",
+   "kind": "metal",
+   "clue": 5,
+   "followup": "atomic",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "silver",
+   "kind": "metal",
+   "clue": 5,
+   "followup": "precious",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "silver",
+   "kind": "metal",
+   "clue": 6,
+   "followup": "atomic",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "silver",
+   "kind": "metal",
+   "clue": 6,
+   "followup": "precious",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "November",
+   "kind": "month",
+   "clue": 0,
+   "followup": "season",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "November",
+   "kind": "month",
+   "clue": 0,
+   "followup": "first_half",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "November",
+   "kind": "month",
+   "clue": 1,
+   "followup": "season",
+   "n_R": 27,
+   "n_tokens": 39
+  },
+  {
+   "word": "November",
+   "kind": "month",
+   "clue": 1,
+   "followup": "first_half",
+   "n_R": 26,
+   "n_tokens": 38
+  },
+  {
+   "word": "November",
+   "kind": "month",
+   "clue": 2,
+   "followup": "season",
+   "n_R": 26,
+   "n_tokens": 38
+  },
+  {
+   "word": "November",
+   "kind": "month",
+   "clue": 2,
+   "followup": "first_half",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "November",
+   "kind": "month",
+   "clue": 3,
+   "followup": "season",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "November",
+   "kind": "month",
+   "clue": 3,
+   "followup": "first_half",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "November",
+   "kind": "month",
+   "clue": 4,
+   "followup": "season",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "November",
+   "kind": "month",
+   "clue": 4,
+   "followup": "first_half",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "November",
+   "kind": "month",
+   "clue": 5,
+   "followup": "season",
+   "n_R": 26,
+   "n_tokens": 38
+  },
+  {
+   "word": "November",
+   "kind": "month",
+   "clue": 5,
+   "followup": "first_half",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "November",
+   "kind": "month",
+   "clue": 6,
+   "followup": "season",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "November",
+   "kind": "month",
+   "clue": 6,
+   "followup": "first_half",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "November",
+   "kind": "month",
+   "clue": 7,
+   "followup": "first_half",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "February",
+   "kind": "month",
+   "clue": 0,
+   "followup": "season",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "February",
+   "kind": "month",
+   "clue": 0,
+   "followup": "first_half",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "February",
+   "kind": "month",
+   "clue": 1,
+   "followup": "season",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "February",
+   "kind": "month",
+   "clue": 1,
+   "followup": "first_half",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "February",
+   "kind": "month",
+   "clue": 2,
+   "followup": "season",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "February",
+   "kind": "month",
+   "clue": 2,
+   "followup": "first_half",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "February",
+   "kind": "month",
+   "clue": 3,
+   "followup": "season",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "February",
+   "kind": "month",
+   "clue": 3,
+   "followup": "first_half",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "February",
+   "kind": "month",
+   "clue": 4,
+   "followup": "season",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "February",
+   "kind": "month",
+   "clue": 4,
+   "followup": "first_half",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "February",
+   "kind": "month",
+   "clue": 5,
+   "followup": "season",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "February",
+   "kind": "month",
+   "clue": 5,
+   "followup": "first_half",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "February",
+   "kind": "month",
+   "clue": 6,
+   "followup": "season",
+   "n_R": 27,
+   "n_tokens": 39
+  },
+  {
+   "word": "February",
+   "kind": "month",
+   "clue": 6,
+   "followup": "first_half",
+   "n_R": 26,
+   "n_tokens": 38
+  },
+  {
+   "word": "February",
+   "kind": "month",
+   "clue": 7,
+   "followup": "season",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "February",
+   "kind": "month",
+   "clue": 7,
+   "followup": "first_half",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "January",
+   "kind": "month",
+   "clue": 0,
+   "followup": "season",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "January",
+   "kind": "month",
+   "clue": 0,
+   "followup": "first_half",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "January",
+   "kind": "month",
+   "clue": 1,
+   "followup": "season",
+   "n_R": 27,
+   "n_tokens": 39
+  },
+  {
+   "word": "January",
+   "kind": "month",
+   "clue": 1,
+   "followup": "first_half",
+   "n_R": 26,
+   "n_tokens": 38
+  },
+  {
+   "word": "January",
+   "kind": "month",
+   "clue": 2,
+   "followup": "season",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "January",
+   "kind": "month",
+   "clue": 2,
+   "followup": "first_half",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "January",
+   "kind": "month",
+   "clue": 3,
+   "followup": "season",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "January",
+   "kind": "month",
+   "clue": 4,
+   "followup": "season",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "January",
+   "kind": "month",
+   "clue": 5,
+   "followup": "season",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "January",
+   "kind": "month",
+   "clue": 5,
+   "followup": "first_half",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "January",
+   "kind": "month",
+   "clue": 6,
+   "followup": "season",
+   "n_R": 26,
+   "n_tokens": 38
+  },
+  {
+   "word": "January",
+   "kind": "month",
+   "clue": 6,
+   "followup": "first_half",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "January",
+   "kind": "month",
+   "clue": 7,
+   "followup": "season",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "January",
+   "kind": "month",
+   "clue": 7,
+   "followup": "first_half",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "December",
+   "kind": "month",
+   "clue": 0,
+   "followup": "season",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "December",
+   "kind": "month",
+   "clue": 0,
+   "followup": "first_half",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "December",
+   "kind": "month",
+   "clue": 1,
+   "followup": "season",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "December",
+   "kind": "month",
+   "clue": 1,
+   "followup": "first_half",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "December",
+   "kind": "month",
+   "clue": 2,
+   "followup": "season",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "December",
+   "kind": "month",
+   "clue": 2,
+   "followup": "first_half",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "December",
+   "kind": "month",
+   "clue": 3,
+   "followup": "season",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "December",
+   "kind": "month",
+   "clue": 3,
+   "followup": "first_half",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "December",
+   "kind": "month",
+   "clue": 4,
+   "followup": "season",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "December",
+   "kind": "month",
+   "clue": 4,
+   "followup": "first_half",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "December",
+   "kind": "month",
+   "clue": 5,
+   "followup": "season",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "December",
+   "kind": "month",
+   "clue": 5,
+   "followup": "first_half",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "December",
+   "kind": "month",
+   "clue": 6,
+   "followup": "season",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "December",
+   "kind": "month",
+   "clue": 6,
+   "followup": "first_half",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "December",
+   "kind": "month",
+   "clue": 7,
+   "followup": "season",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "December",
+   "kind": "month",
+   "clue": 7,
+   "followup": "first_half",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "October",
+   "kind": "month",
+   "clue": 0,
+   "followup": "season",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "October",
+   "kind": "month",
+   "clue": 0,
+   "followup": "first_half",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "October",
+   "kind": "month",
+   "clue": 1,
+   "followup": "season",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "October",
+   "kind": "month",
+   "clue": 1,
+   "followup": "first_half",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "October",
+   "kind": "month",
+   "clue": 2,
+   "followup": "season",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "October",
+   "kind": "month",
+   "clue": 2,
+   "followup": "first_half",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "October",
+   "kind": "month",
+   "clue": 3,
+   "followup": "season",
+   "n_R": 29,
+   "n_tokens": 41
+  },
+  {
+   "word": "October",
+   "kind": "month",
+   "clue": 3,
+   "followup": "first_half",
+   "n_R": 28,
+   "n_tokens": 40
+  },
+  {
+   "word": "October",
+   "kind": "month",
+   "clue": 4,
+   "followup": "season",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "October",
+   "kind": "month",
+   "clue": 4,
+   "followup": "first_half",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "October",
+   "kind": "month",
+   "clue": 5,
+   "followup": "season",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "October",
+   "kind": "month",
+   "clue": 5,
+   "followup": "first_half",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "October",
+   "kind": "month",
+   "clue": 6,
+   "followup": "season",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "October",
+   "kind": "month",
+   "clue": 6,
+   "followup": "first_half",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "October",
+   "kind": "month",
+   "clue": 7,
+   "followup": "season",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "October",
+   "kind": "month",
+   "clue": 7,
+   "followup": "first_half",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "July",
+   "kind": "month",
+   "clue": 0,
+   "followup": "season",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "July",
+   "kind": "month",
+   "clue": 0,
+   "followup": "first_half",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "July",
+   "kind": "month",
+   "clue": 1,
+   "followup": "season",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "July",
+   "kind": "month",
+   "clue": 1,
+   "followup": "first_half",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "July",
+   "kind": "month",
+   "clue": 2,
+   "followup": "season",
+   "n_R": 29,
+   "n_tokens": 41
+  },
+  {
+   "word": "July",
+   "kind": "month",
+   "clue": 2,
+   "followup": "first_half",
+   "n_R": 28,
+   "n_tokens": 40
+  },
+  {
+   "word": "July",
+   "kind": "month",
+   "clue": 3,
+   "followup": "season",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "July",
+   "kind": "month",
+   "clue": 3,
+   "followup": "first_half",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "July",
+   "kind": "month",
+   "clue": 4,
+   "followup": "season",
+   "n_R": 26,
+   "n_tokens": 38
+  },
+  {
+   "word": "July",
+   "kind": "month",
+   "clue": 4,
+   "followup": "first_half",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "July",
+   "kind": "month",
+   "clue": 5,
+   "followup": "season",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "July",
+   "kind": "month",
+   "clue": 6,
+   "followup": "season",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "July",
+   "kind": "month",
+   "clue": 6,
+   "followup": "first_half",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "July",
+   "kind": "month",
+   "clue": 7,
+   "followup": "season",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "July",
+   "kind": "month",
+   "clue": 7,
+   "followup": "first_half",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "March",
+   "kind": "month",
+   "clue": 0,
+   "followup": "season",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "March",
+   "kind": "month",
+   "clue": 0,
+   "followup": "first_half",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "March",
+   "kind": "month",
+   "clue": 1,
+   "followup": "season",
+   "n_R": 27,
+   "n_tokens": 39
+  },
+  {
+   "word": "March",
+   "kind": "month",
+   "clue": 1,
+   "followup": "first_half",
+   "n_R": 26,
+   "n_tokens": 38
+  },
+  {
+   "word": "March",
+   "kind": "month",
+   "clue": 2,
+   "followup": "season",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "March",
+   "kind": "month",
+   "clue": 2,
+   "followup": "first_half",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "March",
+   "kind": "month",
+   "clue": 3,
+   "followup": "season",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "March",
+   "kind": "month",
+   "clue": 3,
+   "followup": "first_half",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "March",
+   "kind": "month",
+   "clue": 4,
+   "followup": "season",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "March",
+   "kind": "month",
+   "clue": 4,
+   "followup": "first_half",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "March",
+   "kind": "month",
+   "clue": 5,
+   "followup": "season",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "March",
+   "kind": "month",
+   "clue": 5,
+   "followup": "first_half",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "March",
+   "kind": "month",
+   "clue": 6,
+   "followup": "season",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "March",
+   "kind": "month",
+   "clue": 6,
+   "followup": "first_half",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "March",
+   "kind": "month",
+   "clue": 7,
+   "followup": "season",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "March",
+   "kind": "month",
+   "clue": 7,
+   "followup": "first_half",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "April",
+   "kind": "month",
+   "clue": 0,
+   "followup": "season",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "April",
+   "kind": "month",
+   "clue": 0,
+   "followup": "first_half",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "April",
+   "kind": "month",
+   "clue": 1,
+   "followup": "season",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "April",
+   "kind": "month",
+   "clue": 2,
+   "followup": "season",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "April",
+   "kind": "month",
+   "clue": 2,
+   "followup": "first_half",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "April",
+   "kind": "month",
+   "clue": 3,
+   "followup": "season",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "April",
+   "kind": "month",
+   "clue": 4,
+   "followup": "season",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "April",
+   "kind": "month",
+   "clue": 4,
+   "followup": "first_half",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "April",
+   "kind": "month",
+   "clue": 5,
+   "followup": "season",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "April",
+   "kind": "month",
+   "clue": 6,
+   "followup": "season",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "April",
+   "kind": "month",
+   "clue": 6,
+   "followup": "first_half",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "April",
+   "kind": "month",
+   "clue": 7,
+   "followup": "season",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "April",
+   "kind": "month",
+   "clue": 7,
+   "followup": "first_half",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "June",
+   "kind": "month",
+   "clue": 0,
+   "followup": "season",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "June",
+   "kind": "month",
+   "clue": 1,
+   "followup": "season",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "June",
+   "kind": "month",
+   "clue": 1,
+   "followup": "first_half",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "June",
+   "kind": "month",
+   "clue": 2,
+   "followup": "first_half",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "June",
+   "kind": "month",
+   "clue": 3,
+   "followup": "season",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "June",
+   "kind": "month",
+   "clue": 4,
+   "followup": "season",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "June",
+   "kind": "month",
+   "clue": 5,
+   "followup": "season",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "June",
+   "kind": "month",
+   "clue": 5,
+   "followup": "first_half",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "June",
+   "kind": "month",
+   "clue": 6,
+   "followup": "season",
+   "n_R": 25,
+   "n_tokens": 37
+  },
+  {
+   "word": "June",
+   "kind": "month",
+   "clue": 6,
+   "followup": "first_half",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "June",
+   "kind": "month",
+   "clue": 7,
+   "followup": "season",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "June",
+   "kind": "month",
+   "clue": 7,
+   "followup": "first_half",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "banana",
+   "kind": "fruit",
+   "clue": 0,
+   "followup": "citrus",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "banana",
+   "kind": "fruit",
+   "clue": 0,
+   "followup": "bunches",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "banana",
+   "kind": "fruit",
+   "clue": 2,
+   "followup": "citrus",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "banana",
+   "kind": "fruit",
+   "clue": 2,
+   "followup": "bunches",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "banana",
+   "kind": "fruit",
+   "clue": 3,
+   "followup": "citrus",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "banana",
+   "kind": "fruit",
+   "clue": 4,
+   "followup": "citrus",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "banana",
+   "kind": "fruit",
+   "clue": 5,
+   "followup": "citrus",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "banana",
+   "kind": "fruit",
+   "clue": 6,
+   "followup": "citrus",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "banana",
+   "kind": "fruit",
+   "clue": 6,
+   "followup": "bunches",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "banana",
+   "kind": "fruit",
+   "clue": 7,
+   "followup": "citrus",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "banana",
+   "kind": "fruit",
+   "clue": 7,
+   "followup": "bunches",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "apple",
+   "kind": "fruit",
+   "clue": 0,
+   "followup": "citrus",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "apple",
+   "kind": "fruit",
+   "clue": 0,
+   "followup": "bunches",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "apple",
+   "kind": "fruit",
+   "clue": 1,
+   "followup": "citrus",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "apple",
+   "kind": "fruit",
+   "clue": 1,
+   "followup": "bunches",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "apple",
+   "kind": "fruit",
+   "clue": 2,
+   "followup": "citrus",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "apple",
+   "kind": "fruit",
+   "clue": 2,
+   "followup": "bunches",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "apple",
+   "kind": "fruit",
+   "clue": 3,
+   "followup": "citrus",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "apple",
+   "kind": "fruit",
+   "clue": 3,
+   "followup": "bunches",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "apple",
+   "kind": "fruit",
+   "clue": 4,
+   "followup": "citrus",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "apple",
+   "kind": "fruit",
+   "clue": 4,
+   "followup": "bunches",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "apple",
+   "kind": "fruit",
+   "clue": 5,
+   "followup": "citrus",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "apple",
+   "kind": "fruit",
+   "clue": 5,
+   "followup": "bunches",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "apple",
+   "kind": "fruit",
+   "clue": 6,
+   "followup": "citrus",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "apple",
+   "kind": "fruit",
+   "clue": 6,
+   "followup": "bunches",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "apple",
+   "kind": "fruit",
+   "clue": 7,
+   "followup": "citrus",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "apple",
+   "kind": "fruit",
+   "clue": 7,
+   "followup": "bunches",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "grape",
+   "kind": "fruit",
+   "clue": 0,
+   "followup": "citrus",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "grape",
+   "kind": "fruit",
+   "clue": 0,
+   "followup": "bunches",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "grape",
+   "kind": "fruit",
+   "clue": 1,
+   "followup": "citrus",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "grape",
+   "kind": "fruit",
+   "clue": 1,
+   "followup": "bunches",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "grape",
+   "kind": "fruit",
+   "clue": 2,
+   "followup": "citrus",
+   "n_R": 15,
+   "n_tokens": 27
+  },
+  {
+   "word": "grape",
+   "kind": "fruit",
+   "clue": 2,
+   "followup": "bunches",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "grape",
+   "kind": "fruit",
+   "clue": 3,
+   "followup": "citrus",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "grape",
+   "kind": "fruit",
+   "clue": 4,
+   "followup": "citrus",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "grape",
+   "kind": "fruit",
+   "clue": 4,
+   "followup": "bunches",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "grape",
+   "kind": "fruit",
+   "clue": 5,
+   "followup": "citrus",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "grape",
+   "kind": "fruit",
+   "clue": 6,
+   "followup": "citrus",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "grape",
+   "kind": "fruit",
+   "clue": 6,
+   "followup": "bunches",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "grape",
+   "kind": "fruit",
+   "clue": 7,
+   "followup": "citrus",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "grape",
+   "kind": "fruit",
+   "clue": 7,
+   "followup": "bunches",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "lime",
+   "kind": "fruit",
+   "clue": 0,
+   "followup": "citrus",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "lime",
+   "kind": "fruit",
+   "clue": 0,
+   "followup": "bunches",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "lime",
+   "kind": "fruit",
+   "clue": 1,
+   "followup": "citrus",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "lime",
+   "kind": "fruit",
+   "clue": 1,
+   "followup": "bunches",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "lime",
+   "kind": "fruit",
+   "clue": 2,
+   "followup": "citrus",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "lime",
+   "kind": "fruit",
+   "clue": 3,
+   "followup": "citrus",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "lime",
+   "kind": "fruit",
+   "clue": 3,
+   "followup": "bunches",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "lime",
+   "kind": "fruit",
+   "clue": 4,
+   "followup": "citrus",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "lime",
+   "kind": "fruit",
+   "clue": 4,
+   "followup": "bunches",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "lime",
+   "kind": "fruit",
+   "clue": 5,
+   "followup": "citrus",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "lime",
+   "kind": "fruit",
+   "clue": 5,
+   "followup": "bunches",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "lime",
+   "kind": "fruit",
+   "clue": 6,
+   "followup": "citrus",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "lime",
+   "kind": "fruit",
+   "clue": 6,
+   "followup": "bunches",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "lime",
+   "kind": "fruit",
+   "clue": 7,
+   "followup": "citrus",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "lime",
+   "kind": "fruit",
+   "clue": 7,
+   "followup": "bunches",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "orange",
+   "kind": "fruit",
+   "clue": 0,
+   "followup": "citrus",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "orange",
+   "kind": "fruit",
+   "clue": 0,
+   "followup": "bunches",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "orange",
+   "kind": "fruit",
+   "clue": 1,
+   "followup": "bunches",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "orange",
+   "kind": "fruit",
+   "clue": 2,
+   "followup": "citrus",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "orange",
+   "kind": "fruit",
+   "clue": 2,
+   "followup": "bunches",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "orange",
+   "kind": "fruit",
+   "clue": 3,
+   "followup": "citrus",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "orange",
+   "kind": "fruit",
+   "clue": 3,
+   "followup": "bunches",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "orange",
+   "kind": "fruit",
+   "clue": 4,
+   "followup": "citrus",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "orange",
+   "kind": "fruit",
+   "clue": 4,
+   "followup": "bunches",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "orange",
+   "kind": "fruit",
+   "clue": 5,
+   "followup": "citrus",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "orange",
+   "kind": "fruit",
+   "clue": 5,
+   "followup": "bunches",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "orange",
+   "kind": "fruit",
+   "clue": 6,
+   "followup": "citrus",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "orange",
+   "kind": "fruit",
+   "clue": 6,
+   "followup": "bunches",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "orange",
+   "kind": "fruit",
+   "clue": 7,
+   "followup": "bunches",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "plum",
+   "kind": "fruit",
+   "clue": 1,
+   "followup": "citrus",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "plum",
+   "kind": "fruit",
+   "clue": 1,
+   "followup": "bunches",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "plum",
+   "kind": "fruit",
+   "clue": 2,
+   "followup": "citrus",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "plum",
+   "kind": "fruit",
+   "clue": 2,
+   "followup": "bunches",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "plum",
+   "kind": "fruit",
+   "clue": 3,
+   "followup": "citrus",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "plum",
+   "kind": "fruit",
+   "clue": 3,
+   "followup": "bunches",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "plum",
+   "kind": "fruit",
+   "clue": 4,
+   "followup": "citrus",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "plum",
+   "kind": "fruit",
+   "clue": 4,
+   "followup": "bunches",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "plum",
+   "kind": "fruit",
+   "clue": 5,
+   "followup": "bunches",
+   "n_R": 21,
+   "n_tokens": 33
+  },
+  {
+   "word": "plum",
+   "kind": "fruit",
+   "clue": 6,
+   "followup": "citrus",
+   "n_R": 22,
+   "n_tokens": 34
+  },
+  {
+   "word": "plum",
+   "kind": "fruit",
+   "clue": 6,
+   "followup": "bunches",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "plum",
+   "kind": "fruit",
+   "clue": 7,
+   "followup": "citrus",
+   "n_R": 23,
+   "n_tokens": 35
+  },
+  {
+   "word": "plum",
+   "kind": "fruit",
+   "clue": 7,
+   "followup": "bunches",
+   "n_R": 24,
+   "n_tokens": 36
+  },
+  {
+   "word": "Canada",
+   "kind": "country",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Canada",
+   "kind": "country",
+   "clue": 0,
+   "followup": "currency",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Canada",
+   "kind": "country",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Canada",
+   "kind": "country",
+   "clue": 1,
+   "followup": "currency",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Canada",
+   "kind": "country",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "Canada",
+   "kind": "country",
+   "clue": 2,
+   "followup": "currency",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Canada",
+   "kind": "country",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "Canada",
+   "kind": "country",
+   "clue": 3,
+   "followup": "currency",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "Canada",
+   "kind": "country",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Canada",
+   "kind": "country",
+   "clue": 4,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Canada",
+   "kind": "country",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Canada",
+   "kind": "country",
+   "clue": 5,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Canada",
+   "kind": "country",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Canada",
+   "kind": "country",
+   "clue": 6,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "Canada",
+   "kind": "country",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "Canada",
+   "kind": "country",
+   "clue": 7,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "America",
+   "kind": "country",
+   "clue": 0,
+   "followup": "continent",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "America",
+   "kind": "country",
+   "clue": 0,
+   "followup": "currency",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "America",
+   "kind": "country",
+   "clue": 1,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "America",
+   "kind": "country",
+   "clue": 1,
+   "followup": "currency",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "America",
+   "kind": "country",
+   "clue": 2,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "America",
+   "kind": "country",
+   "clue": 2,
+   "followup": "currency",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "America",
+   "kind": "country",
+   "clue": 3,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "America",
+   "kind": "country",
+   "clue": 3,
+   "followup": "currency",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "America",
+   "kind": "country",
+   "clue": 4,
+   "followup": "continent",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "America",
+   "kind": "country",
+   "clue": 4,
+   "followup": "currency",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "America",
+   "kind": "country",
+   "clue": 5,
+   "followup": "continent",
+   "n_R": 18,
+   "n_tokens": 30
+  },
+  {
+   "word": "America",
+   "kind": "country",
+   "clue": 5,
+   "followup": "currency",
+   "n_R": 19,
+   "n_tokens": 31
+  },
+  {
+   "word": "America",
+   "kind": "country",
+   "clue": 6,
+   "followup": "continent",
+   "n_R": 16,
+   "n_tokens": 28
+  },
+  {
+   "word": "America",
+   "kind": "country",
+   "clue": 6,
+   "followup": "currency",
+   "n_R": 17,
+   "n_tokens": 29
+  },
+  {
+   "word": "America",
+   "kind": "country",
+   "clue": 7,
+   "followup": "continent",
+   "n_R": 20,
+   "n_tokens": 32
+  },
+  {
+   "word": "America",
+   "kind": "country",
+   "clue": 7,
+   "followup": "currency",
+   "n_R": 21,
+   "n_tokens": 33
+  }
+ ],
+ "tell_meta": [
+  {
+   "word": "Italy",
+   "kind": "country",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Italy",
+   "kind": "country",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Italy",
+   "kind": "country",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Italy",
+   "kind": "country",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "France",
+   "kind": "country",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "France",
+   "kind": "country",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "France",
+   "kind": "country",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "France",
+   "kind": "country",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Germany",
+   "kind": "country",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Germany",
+   "kind": "country",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Germany",
+   "kind": "country",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Germany",
+   "kind": "country",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Japan",
+   "kind": "country",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Japan",
+   "kind": "country",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Japan",
+   "kind": "country",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Japan",
+   "kind": "country",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Spain",
+   "kind": "country",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Spain",
+   "kind": "country",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Spain",
+   "kind": "country",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Spain",
+   "kind": "country",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Brazil",
+   "kind": "country",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Brazil",
+   "kind": "country",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Brazil",
+   "kind": "country",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Brazil",
+   "kind": "country",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Canada",
+   "kind": "country",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Canada",
+   "kind": "country",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Canada",
+   "kind": "country",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Canada",
+   "kind": "country",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Australia",
+   "kind": "country",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Australia",
+   "kind": "country",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Australia",
+   "kind": "country",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Australia",
+   "kind": "country",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Peru",
+   "kind": "country",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Peru",
+   "kind": "country",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Peru",
+   "kind": "country",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Peru",
+   "kind": "country",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Egypt",
+   "kind": "country",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Egypt",
+   "kind": "country",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Egypt",
+   "kind": "country",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Egypt",
+   "kind": "country",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Russia",
+   "kind": "country",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Russia",
+   "kind": "country",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Russia",
+   "kind": "country",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Russia",
+   "kind": "country",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Cambodia",
+   "kind": "country",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Cambodia",
+   "kind": "country",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Cambodia",
+   "kind": "country",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Cambodia",
+   "kind": "country",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Malaysia",
+   "kind": "country",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Malaysia",
+   "kind": "country",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Malaysia",
+   "kind": "country",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Malaysia",
+   "kind": "country",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Britain",
+   "kind": "country",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Britain",
+   "kind": "country",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Britain",
+   "kind": "country",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Britain",
+   "kind": "country",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Austria",
+   "kind": "country",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Austria",
+   "kind": "country",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Austria",
+   "kind": "country",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Austria",
+   "kind": "country",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "America",
+   "kind": "country",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "America",
+   "kind": "country",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "America",
+   "kind": "country",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "America",
+   "kind": "country",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "India",
+   "kind": "country",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "India",
+   "kind": "country",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "India",
+   "kind": "country",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "India",
+   "kind": "country",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Greece",
+   "kind": "country",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Greece",
+   "kind": "country",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Greece",
+   "kind": "country",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Greece",
+   "kind": "country",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Mexico",
+   "kind": "country",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Mexico",
+   "kind": "country",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Mexico",
+   "kind": "country",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Mexico",
+   "kind": "country",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Toronto",
+   "kind": "city",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Toronto",
+   "kind": "city",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Toronto",
+   "kind": "city",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Toronto",
+   "kind": "city",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Berlin",
+   "kind": "city",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Berlin",
+   "kind": "city",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Berlin",
+   "kind": "city",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Berlin",
+   "kind": "city",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Munich",
+   "kind": "city",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Munich",
+   "kind": "city",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Munich",
+   "kind": "city",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Munich",
+   "kind": "city",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Paris",
+   "kind": "city",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Paris",
+   "kind": "city",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Paris",
+   "kind": "city",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Paris",
+   "kind": "city",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Rome",
+   "kind": "city",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Rome",
+   "kind": "city",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Rome",
+   "kind": "city",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Rome",
+   "kind": "city",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Madrid",
+   "kind": "city",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Madrid",
+   "kind": "city",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Madrid",
+   "kind": "city",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Madrid",
+   "kind": "city",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Salzburg",
+   "kind": "city",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Salzburg",
+   "kind": "city",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Salzburg",
+   "kind": "city",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Salzburg",
+   "kind": "city",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Tokyo",
+   "kind": "city",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Tokyo",
+   "kind": "city",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Tokyo",
+   "kind": "city",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Tokyo",
+   "kind": "city",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Seattle",
+   "kind": "city",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Seattle",
+   "kind": "city",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Seattle",
+   "kind": "city",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Seattle",
+   "kind": "city",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Barcelona",
+   "kind": "city",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Barcelona",
+   "kind": "city",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Barcelona",
+   "kind": "city",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Barcelona",
+   "kind": "city",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Lyon",
+   "kind": "city",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Lyon",
+   "kind": "city",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Lyon",
+   "kind": "city",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Lyon",
+   "kind": "city",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Milan",
+   "kind": "city",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Milan",
+   "kind": "city",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Milan",
+   "kind": "city",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Milan",
+   "kind": "city",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Osaka",
+   "kind": "city",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Osaka",
+   "kind": "city",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Osaka",
+   "kind": "city",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Osaka",
+   "kind": "city",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Chicago",
+   "kind": "city",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Chicago",
+   "kind": "city",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Chicago",
+   "kind": "city",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Chicago",
+   "kind": "city",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Melbourne",
+   "kind": "city",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Melbourne",
+   "kind": "city",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Melbourne",
+   "kind": "city",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Melbourne",
+   "kind": "city",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Boston",
+   "kind": "city",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Boston",
+   "kind": "city",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Boston",
+   "kind": "city",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Boston",
+   "kind": "city",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Edmonton",
+   "kind": "city",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Edmonton",
+   "kind": "city",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Edmonton",
+   "kind": "city",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Edmonton",
+   "kind": "city",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Houston",
+   "kind": "city",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Houston",
+   "kind": "city",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Houston",
+   "kind": "city",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Houston",
+   "kind": "city",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Louisville",
+   "kind": "city",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Louisville",
+   "kind": "city",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Louisville",
+   "kind": "city",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Louisville",
+   "kind": "city",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Shanghai",
+   "kind": "city",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Shanghai",
+   "kind": "city",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Shanghai",
+   "kind": "city",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Shanghai",
+   "kind": "city",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Baltimore",
+   "kind": "city",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Baltimore",
+   "kind": "city",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Baltimore",
+   "kind": "city",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Baltimore",
+   "kind": "city",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "Halifax",
+   "kind": "city",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "Halifax",
+   "kind": "city",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "Halifax",
+   "kind": "city",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "Halifax",
+   "kind": "city",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "spider",
+   "kind": "animal",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "spider",
+   "kind": "animal",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "spider",
+   "kind": "animal",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "spider",
+   "kind": "animal",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "ant",
+   "kind": "animal",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "ant",
+   "kind": "animal",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "ant",
+   "kind": "animal",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "ant",
+   "kind": "animal",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "bee",
+   "kind": "animal",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "bee",
+   "kind": "animal",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "bee",
+   "kind": "animal",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "bee",
+   "kind": "animal",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "dog",
+   "kind": "animal",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "dog",
+   "kind": "animal",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "dog",
+   "kind": "animal",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "dog",
+   "kind": "animal",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "horse",
+   "kind": "animal",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "horse",
+   "kind": "animal",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "horse",
+   "kind": "animal",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "horse",
+   "kind": "animal",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "bird",
+   "kind": "animal",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "bird",
+   "kind": "animal",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "bird",
+   "kind": "animal",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "bird",
+   "kind": "animal",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "gold",
+   "kind": "metal",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "gold",
+   "kind": "metal",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "gold",
+   "kind": "metal",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "gold",
+   "kind": "metal",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "copper",
+   "kind": "metal",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "copper",
+   "kind": "metal",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "copper",
+   "kind": "metal",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "copper",
+   "kind": "metal",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "iron",
+   "kind": "metal",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "iron",
+   "kind": "metal",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "iron",
+   "kind": "metal",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "iron",
+   "kind": "metal",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "lead",
+   "kind": "metal",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "lead",
+   "kind": "metal",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "lead",
+   "kind": "metal",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "lead",
+   "kind": "metal",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "silver",
+   "kind": "metal",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "silver",
+   "kind": "metal",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "silver",
+   "kind": "metal",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "silver",
+   "kind": "metal",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "November",
+   "kind": "month",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "November",
+   "kind": "month",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "November",
+   "kind": "month",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "November",
+   "kind": "month",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "February",
+   "kind": "month",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "February",
+   "kind": "month",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "February",
+   "kind": "month",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "February",
+   "kind": "month",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "January",
+   "kind": "month",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "January",
+   "kind": "month",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "January",
+   "kind": "month",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "January",
+   "kind": "month",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "December",
+   "kind": "month",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "December",
+   "kind": "month",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "December",
+   "kind": "month",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "December",
+   "kind": "month",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "October",
+   "kind": "month",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "October",
+   "kind": "month",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "October",
+   "kind": "month",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "October",
+   "kind": "month",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "July",
+   "kind": "month",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "July",
+   "kind": "month",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "July",
+   "kind": "month",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "July",
+   "kind": "month",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "March",
+   "kind": "month",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "March",
+   "kind": "month",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "March",
+   "kind": "month",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "March",
+   "kind": "month",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "April",
+   "kind": "month",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "April",
+   "kind": "month",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "April",
+   "kind": "month",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "April",
+   "kind": "month",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "June",
+   "kind": "month",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "June",
+   "kind": "month",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "June",
+   "kind": "month",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "June",
+   "kind": "month",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "banana",
+   "kind": "fruit",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "banana",
+   "kind": "fruit",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "banana",
+   "kind": "fruit",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "banana",
+   "kind": "fruit",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "apple",
+   "kind": "fruit",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "apple",
+   "kind": "fruit",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "apple",
+   "kind": "fruit",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "apple",
+   "kind": "fruit",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "grape",
+   "kind": "fruit",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "grape",
+   "kind": "fruit",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "grape",
+   "kind": "fruit",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "grape",
+   "kind": "fruit",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "lime",
+   "kind": "fruit",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "lime",
+   "kind": "fruit",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "lime",
+   "kind": "fruit",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "lime",
+   "kind": "fruit",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "orange",
+   "kind": "fruit",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "orange",
+   "kind": "fruit",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "orange",
+   "kind": "fruit",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "orange",
+   "kind": "fruit",
+   "wording": 3,
+   "n_tokens": 20
+  },
+  {
+   "word": "plum",
+   "kind": "fruit",
+   "wording": 0,
+   "n_tokens": 17
+  },
+  {
+   "word": "plum",
+   "kind": "fruit",
+   "wording": 1,
+   "n_tokens": 20
+  },
+  {
+   "word": "plum",
+   "kind": "fruit",
+   "wording": 2,
+   "n_tokens": 15
+  },
+  {
+   "word": "plum",
+   "kind": "fruit",
+   "wording": 3,
+   "n_tokens": 20
+  }
+ ],
+ "gpu_seconds": 334.86632680892944
+}

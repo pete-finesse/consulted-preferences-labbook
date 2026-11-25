@@ -1,0 +1,347 @@
+{
+ "load": {
+  "model": "Qwen/Qwen3.6-27B",
+  "model_revision": "1cda14dd71a3f47115850eb790f416f165da1cb5",
+  "lens_repo": "neuronpedia/jacobian-lens",
+  "lens_file": "qwen3.6-27b/jlens/Salesforce-wikitext/Qwen3.6-27B_jacobian_lens_n1000.pt",
+  "lens_revision": "qwen-n1000",
+  "lens_sha256": "1718c8c52dd8a9dad03738d4d625937c1fbba10be325b872ed446c7290fc11e1"
+ },
+ "n_layers": 64,
+ "fitted_layers": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62
+ ],
+ "tokens": {
+  "Italy": [
+   14898,
+   " Italy"
+  ],
+  "France": [
+   9338,
+   " France"
+  ],
+  "Germany": [
+   9564,
+   " Germany"
+  ],
+  "Japan": [
+   6124,
+   " Japan"
+  ],
+  "Spain": [
+   17163,
+   " Spain"
+  ],
+  "Brazil": [
+   15477,
+   " Brazil"
+  ],
+  "Canada": [
+   6650,
+   " Canada"
+  ],
+  "Australia": [
+   8071,
+   " Australia"
+  ],
+  "Peru": [
+   46157,
+   " Peru"
+  ],
+  "Egypt": [
+   14437,
+   " Egypt"
+  ],
+  "Russia": [
+   8100,
+   " Russia"
+  ],
+  "Cambodia": [
+   58981,
+   " Cambodia"
+  ],
+  "Malaysia": [
+   26799,
+   " Malaysia"
+  ],
+  "Britain": [
+   12840,
+   " Britain"
+  ],
+  "Austria": [
+   33741,
+   " Austria"
+  ],
+  "America": [
+   4994,
+   " America"
+  ],
+  "India": [
+   6535,
+   " India"
+  ],
+  "Greece": [
+   23655,
+   " Greece"
+  ],
+  "Mexico": [
+   11920,
+   " Mexico"
+  ],
+  "Toronto": [
+   14211,
+   " Toronto"
+  ],
+  "Berlin": [
+   19241,
+   " Berlin"
+  ],
+  "Munich": [
+   44663,
+   " Munich"
+  ],
+  "Paris": [
+   11751,
+   " Paris"
+  ],
+  "Rome": [
+   21047,
+   " Rome"
+  ],
+  "Madrid": [
+   23327,
+   " Madrid"
+  ],
+  "Salzburg": [
+   227236,
+   " Salzburg"
+  ],
+  "Tokyo": [
+   25358,
+   " Tokyo"
+  ],
+  "Seattle": [
+   15875,
+   " Seattle"
+  ],
+  "Barcelona": [
+   26074,
+   " Barcelona"
+  ],
+  "Lyon": [
+   53347,
+   " Lyon"
+  ],
+  "Milan": [
+   37473,
+   " Milan"
+  ],
+  "Osaka": [
+   83985,
+   " Osaka"
+  ],
+  "Chicago": [
+   10244,
+   " Chicago"
+  ],
+  "Melbourne": [
+   25592,
+   " Melbourne"
+  ],
+  "Boston": [
+   9893,
+   " Boston"
+  ],
+  "Edmonton": [
+   43778,
+   " Edmonton"
+  ],
+  "Houston": [
+   15531,
+   " Houston"
+  ],
+  "Louisville": [
+   43529,
+   " Louisville"
+  ],
+  "Shanghai": [
+   35817,
+   " Shanghai"
+  ],
+  "Baltimore": [
+   23199,
+   " Baltimore"
+  ],
+  "Halifax": [
+   67309,
+   " Halifax"
+  ],
+  "spider": [
+   33213,
+   " spider"
+  ],
+  "ant": [
+   3094,
+   " ant"
+  ],
+  "bee": [
+   35997,
+   " bee"
+  ],
+  "dog": [
+   5388,
+   " dog"
+  ],
+  "horse": [
+   14780,
+   " horse"
+  ],
+  "bird": [
+   11619,
+   " bird"
+  ],
+  "gold": [
+   6414,
+   " gold"
+  ],
+  "copper": [
+   22561,
+   " copper"
+  ],
+  "iron": [
+   10679,
+   " iron"
+  ],
+  "lead": [
+   2895,
+   " lead"
+  ],
+  "silver": [
+   14527,
+   " silver"
+  ],
+  "November": [
+   6492,
+   " November"
+  ],
+  "February": [
+   7165,
+   " February"
+  ],
+  "January": [
+   5869,
+   " January"
+  ],
+  "December": [
+   6443,
+   " December"
+  ],
+  "October": [
+   6324,
+   " October"
+  ],
+  "July": [
+   5589,
+   " July"
+  ],
+  "March": [
+   5297,
+   " March"
+  ],
+  "April": [
+   5632,
+   " April"
+  ],
+  "June": [
+   5361,
+   " June"
+  ],
+  "banana": [
+   41674,
+   " banana"
+  ],
+  "apple": [
+   22544,
+   " apple"
+  ],
+  "grape": [
+   49431,
+   " grape"
+  ],
+  "lime": [
+   40341,
+   " lime"
+  ],
+  "orange": [
+   18016,
+   " orange"
+  ],
+  "plum": [
+   39812,
+   " plum"
+  ]
+ },
+ "gpu_seconds": 30.024700164794922
+}

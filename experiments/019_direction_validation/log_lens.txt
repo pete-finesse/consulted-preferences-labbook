@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/851 [00:00<?, ?it/s]Loading weights:  60%|██████    | 513/851 [00:00<00:00, 5085.54it/s]Loading weights: 100%|██████████| 851/851 [00:00<00:00, 5065.94it/s]
+done in 30 s; fitted layers 0-62

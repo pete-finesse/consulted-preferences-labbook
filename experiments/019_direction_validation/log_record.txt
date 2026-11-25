@@ -1,0 +1,8 @@
+Loading weights:   0%|          | 0/851 [00:00<?, ?it/s]Loading weights:  61%|██████    | 519/851 [00:00<00:00, 5182.30it/s]Loading weights: 100%|██████████| 851/851 [00:00<00:00, 4889.40it/s]
+[    11 s] loaded Qwen/Qwen3.6-27B @ 1cda14dd71a3f47115850eb790f416f165da1cb5; 64 blocks, d 5120
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[    17 s] recorded 34 test questions; R equals Rule A on all
+[   180 s] recorded 999 probe prompts
+[   223 s] recorded 268 'Tell me about' prompts
+[   335 s] done

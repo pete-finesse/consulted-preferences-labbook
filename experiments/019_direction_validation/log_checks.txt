@@ -1,0 +1,13 @@
+[    30 s] R country: 19 words
+[    56 s] R city: 22 words
+[    60 s] R animal: 6 words
+[    64 s] R metal: 5 words
+[    72 s] R month: 9 words
+[    75 s] R fruit: 6 words
+[   103 s] L country: 19 words
+[   130 s] L city: 22 words
+[   134 s] L animal: 6 words
+[   137 s] L metal: 5 words
+[   144 s] L month: 9 words
+[   148 s] L fruit: 6 words
+[   148 s] done
