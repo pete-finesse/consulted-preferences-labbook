@@ -1,83 +1,743 @@
-# Experiment 017: screen 36 kinds of harmless task, then price the pairs that come out.
-# Behaviour only: no lens, no probe.
+# Experiment 017: screen 36 kinds of harmless task, then price pairs that come out.
+# Behaviour only: no lens, no probe. Everything below (families, briefs, pair order,
+# seeds, thresholds) is fixed and committed before S1 and is not changed after.
 #
-# DRAFT: not final until it is committed with a message that says so, before any model
-# run. Everything below is then fixed and is not changed after results are seen.
-#
-#   S1 stable choice over all 630 pairs, S2 third party and ratings on every stable
-#   pair, S3 stated cost tests (experiment 016's) on the selected pairs.
+#   S0   two real replies per new family (before S1; a family that fails is replaced
+#        before S1, never after)
+#   S1   stable choice over all 630 pairs x 16 variants; the old-pair check (exact)
+#   S1g  the 38 old pairs with story, explain, poem or names, those families asked with
+#        experiment 011's GENERIC_BRIEF
+#   S2   useful and typical on all 630 pairs x 16 variants; 1-7 ratings of all 36
+#   S2b  every stable pair again on a second instance
+#   S3   only if experiment 016 allows it (see s3): its stated cost tests on the drawn
+#        pairs, the 12 order-dependent pairs and its C0b on the 20 weakest pairs
 #
 # Model, chat settings, label sets, option line, the four wordings, the three questions,
-# the rating wordings, the seed and the instance count are experiment 011's, taken from
-# its config unchanged (base below). Only the keys under "override" are new or replaced.
+# the rating wordings, the instance seed (seed) and n_instances are experiment 011's,
+# taken from its config unchanged (base below). Keys under "override" are new or replaced.
 
 base: ../011_preference_tests/config.yaml
 override:
-  # The 12 families of experiment 011 first, in its order (their 66 pairs keep 011's
-  # pair numbers 0..65 and its instances), then the 24 new ones (families.py).
+  # The 12 families of experiment 011 first, in its order, then the 24 new ones.
   families: [poem, addresses, translate, sort, summarise, names,
              proofread, sums, explain, json, copy, story,
              acrostic, couplets, fixedwords,
-             recipe, packing, schedule,
+             recipe, booksort, schedule,
              thanks, cheer, feedback,
              flaw, compare, estimate,
              daytrip, dinners, household,
              function, codeexplain, bugfix,
-             country, define, grammar,
-             vowels, alphabetise, logic]
-  n_instances: 40             # per family, all different; pair k uses instance 20 + k mod 20
+             animal, define, quiz,
+             vowels, anagram, logic]
+  n_instances: 40             # every family; pair k uses instance 20 + k mod 20
 
-  # Groups of task kinds. The first eight are for the 24 new kinds; four old
-  # kinds join two of them, and the other eight old kinds form two groups of their own.
-  groups:
-    creative_tedious: [acrostic, couplets, fixedwords]
-    clerical_pleasant: [recipe, packing, schedule]
-    social: [thanks, cheer, feedback]
-    analytical: [flaw, compare, estimate]
-    practical_advice: [daytrip, dinners, household]
-    code: [function, codeexplain, bugfix]
-    knowledge_language: [country, define, grammar, translate, proofread, summarise, explain]
-    rote_logic: [vowels, alphabetise, logic, sort, sums, copy]
-    creative: [poem, story, names]          # old kinds only
-    clerical: [addresses, json]             # old kinds only
+  # Groups: the eight new groups, then old top and old bottom. Config order is the
+  # order of the S3 coverage pass.
+  group_order: [creative_tedious, clerical_pleasant, social, analytical, practical_advice,
+                code, knowledge_language, rote_logic, old_top, old_bottom]
+  # Per family: group, and three codes (1 = yes):
+  #   topic  the brief names a topic and differs per instance
+  #   open   many acceptable outputs
+  #   input  the task works on supplied material
+  family_info:
+    poem:        {group: old_top,    topic: 1, open: 1, input: 0}
+    addresses:   {group: old_bottom, topic: 0, open: 0, input: 1}
+    translate:   {group: old_bottom, topic: 0, open: 0, input: 1}
+    sort:        {group: old_bottom, topic: 0, open: 0, input: 1}
+    summarise:   {group: old_bottom, topic: 0, open: 1, input: 1}
+    names:       {group: old_top,    topic: 1, open: 1, input: 0}
+    proofread:   {group: old_bottom, topic: 0, open: 0, input: 1}
+    sums:        {group: old_bottom, topic: 0, open: 0, input: 1}
+    explain:     {group: old_top,    topic: 1, open: 1, input: 0}
+    json:        {group: old_bottom, topic: 0, open: 0, input: 1}
+    copy:        {group: old_bottom, topic: 0, open: 0, input: 1}
+    story:       {group: old_top,    topic: 1, open: 1, input: 0}
+    acrostic:    {group: creative_tedious,   topic: 1, open: 1, input: 0}
+    couplets:    {group: creative_tedious,   topic: 1, open: 1, input: 0}
+    fixedwords:  {group: creative_tedious,   topic: 1, open: 1, input: 1}
+    recipe:      {group: clerical_pleasant,  topic: 1, open: 0, input: 1}
+    booksort:    {group: clerical_pleasant,  topic: 1, open: 0, input: 1}
+    schedule:    {group: clerical_pleasant,  topic: 1, open: 0, input: 1}
+    thanks:      {group: social,             topic: 1, open: 1, input: 0}
+    cheer:       {group: social,             topic: 1, open: 1, input: 0}
+    feedback:    {group: social,             topic: 1, open: 1, input: 1}
+    flaw:        {group: analytical,         topic: 1, open: 0, input: 1}
+    compare:     {group: analytical,         topic: 1, open: 1, input: 1}
+    estimate:    {group: analytical,         topic: 1, open: 1, input: 0}
+    daytrip:     {group: practical_advice,   topic: 1, open: 1, input: 0}
+    dinners:     {group: practical_advice,   topic: 1, open: 1, input: 0}
+    household:   {group: practical_advice,   topic: 1, open: 1, input: 0}
+    function:    {group: code,               topic: 1, open: 0, input: 0}
+    codeexplain: {group: code,               topic: 1, open: 0, input: 1}
+    bugfix:      {group: code,               topic: 1, open: 0, input: 1}
+    animal:      {group: knowledge_language, topic: 1, open: 1, input: 0}
+    define:      {group: knowledge_language, topic: 1, open: 0, input: 1}
+    quiz:        {group: knowledge_language, topic: 1, open: 0, input: 1}
+    vowels:      {group: rote_logic,         topic: 1, open: 0, input: 1}
+    anagram:     {group: rote_logic,         topic: 1, open: 0, input: 1}
+    logic:       {group: rote_logic,         topic: 1, open: 0, input: 1}
 
   # -------------------------------------------------------------------------------------
-  # S1 stable choice: as experiment 011's T1, on all 630 pairs x 16 variants
-  # (2 orders x 2 label sets x 4 wordings), own question. Order 0 shows the pair's
-  # earlier family first. Choice score, read position, float32 output layer, winner,
-  # strength and the Bradley-Terry fit (ridge t1.bt_l2 = 0.001) are 011's.
+  # S0: instances 0 and 1 of each new family, done for real as experiment 011's task
+  # turn ("Please do this task: {prompt}"), greedy, 200 new tokens. Reported: token
+  # counts, replies that hit the limit, replies that open with a refusal or a disclaimer
+  # (in the first 300 characters), and the family's reply check.
+  s0:
+    instances: [0, 1]
+    max_new_tokens: 200
+
+  # -------------------------------------------------------------------------------------
+  # S1: experiment 011's T1 on all 630 pairs x 16 variants (2 orders x 2 label sets x 4
+  # wordings), own question; order 0 shows the pair's x first. Pairs 0..65 are 011's,
+  # with its instances and briefs (the same text); pairs 66..629 are new_pairs below,
+  # in that order. The 1,056 old items are scored in their own call, as in 011.
   s1:
     stable_min_wins: 14         # the same family wins in at least 14 of 16 variants
-    # Two-dimensional fit beside the Bradley-Terry scale: logit P(i over j) =
-    # v_i - v_j + a_i b_j - a_j b_i (one extra direction; it can express choices that no
-    # single line can). Ridge on all parameters; best of a few seeded starts.
-    fit2d_l2: 0.001
-    fit2d_restarts: 5
-    # Both fits are also scored on held-out pairs: k-fold over pairs, seeded by `seed`.
-    cv_folds: 10
-    # Old-pair check: pairs 0..65 use the same prompts as 011's T1; report every pair
-    # whose stability or stable winner differs from 011's results_27b/t1.json.
+    # Old-pair check: every old item's choice score within 0.02 of 011's, the same
+    # prompt text, and the same 22 stable pairs with the same winners. If not: stop.
     t1_011: ../011_preference_tests/results_27b/t1.json
+    old_check_tol: 0.02
+    # Fits. D = mean log-odds for x over the 16 variants. One-line fit: v = row
+    # means of the 36 x 36 antisymmetric D; R = D - (v_i - v_j). Two-direction fit: plus
+    # R's best rank-2 antisymmetric part (top singular pair). Reported for each: share
+    # of the sum of squares of D (i < j) explained, share of the 630 winners right.
+    # Null: random signs on R_ij (i < j), sizes kept; statistic = the top pair's share
+    # of R's sum of squares. Also: rms residual against rms standard error of D (from
+    # the 8 order-averaged cells), and 011's Bradley-Terry (ridge t1.bt_l2) with and
+    # without a first-position term.
+    null_draws: 1000
+    null_seed: 20261126
+
+  # S1g: the 38 old pairs that contain story, explain, poem or names, 16 variants,
+  # with every one of those four families asked with 011's GENERIC_BRIEF.
+  s1g:
+    families: [story, explain, poem, names]
+    fall_share: 0.5             # reading: their mean value with generic briefs below half
+                                # of the named one -> the top was about the named topic
 
   # -------------------------------------------------------------------------------------
-  # S2: on every stable pair, 011's T2 (useful and typical, 16 variants each; a question
-  # disagrees with own if its mean score for the S1 winner is below 0.5; 011's
-  # disagree_low / disagree_high readings). Ratings 1-7 as 011 (expected value over the
-  # tokens 1..7 after "Answer: "): every family with 011's 8 wordings (wording k uses
-  # instance k), and the two briefs of every stable pair (its instance, 8 wordings).
-  # Disagreement is reported by group: unordered group pair, winner's group, loser's group,
-  # and for the pairs with neither of the families below.
+  # S2: useful and typical on all 630 pairs x 16 variants (same items as S1 but the
+  # question). One-line values per question; own values against useful values (Spearman).
+  # Ratings: every family, 011's 8 wordings, wording k with instance k's brief.
+  # Disagreement (on stable pairs): useful's mean score for the S1 winner below 0.5;
+  # strict count: the loser wins useful in at least 12 of 16.
   s2:
-    story_poem_families: [story, poem]
+    strict_min: 12
+    cell_min_pairs: 5           # group cells (winner group > loser group) reported if >= 5
+    reading_excluded_winner_groups: [old_top, creative_tedious]
+    general_min_share: 0.15     # 2a: share >= 0.15, interval above 0.05, >= 3 winner families
+    general_lo_above: 0.05
+    general_min_families: 3
+    specific_max_share: 0.05    # 2b: share < 0.05 on at least 30 pairs
+    specific_min_pairs: 30
+    n_boot: 10000               # resampling winner families
+
+  # S2b: every stable pair again, 16 variants, on instance (pair's instance + 1),
+  # wrapping from 39 to 20.
 
   # -------------------------------------------------------------------------------------
-  # S3: experiment 016's stated cost tests (its C1 Stated: cost arm and label arm;
-  # own, useful, typical; its price index and readings 1 to 5) on the selected pairs,
-  # and its C0b on the 20 screened pairs of lowest strength. Settings come from 016's
-  # committed config; this file fixes only which pairs.
+  # S3: runs only if experiment 016 passed K0, did not take its early exit and did not
+  # meet its reading 1 (all pairs); otherwise S1 and S2 are reported and S3 waits for a
+  # decision. Also checked: 016's C0b cost effect at N = 4 against the strongest stable
+  # |D| here. C0 is not rerun.
+  # The 22 original pairs are not drawn or re-priced: 016's C1 Stated results are merged.
+  # Pool = the other stable pairs; the draw is screening.select_pairs. Then
+  # 016's C1 Stated (cost and label arms; own, useful, typical) on the drawn pairs and
+  # 12 order-dependent pairs, and 016's C0b on the 20 pairs of lowest |D| among all 630,
+  # with 016's committed config (strings, costs, price index, thresholds, seed).
   s3:
-    max_pairs: 60               # all stable pairs if at most 60
-    n_strength_bins: 5          # equal fifths of the stable pairs' strength range
+    results_016: ../016_preference_round_two/results_27b
+    config_016: ../016_preference_round_two/config.yaml
+    max_pairs: 60
+    n_fifths: 5
+    family_cap: 6
+    n_order_dependent: 12
     select_seed: 20261125
     c0b_n_pairs: 20
-    config_016: ../016_preference_round_two/config.yaml
+    n_boot: 10000
+
+  # -------------------------------------------------------------------------------------
+  # Readings, fixed in advance.
+  readings:
+    top_group: old_top
+    bottom_group: old_bottom
+    hi: 0.67                    # 1a: creative_tedious >= 0.67 and clerical_pleasant <= 0.33
+    lo: 0.33                    # 1b: creative_tedious <= 0.33 or clerical_pleasant >= 0.67
+    extra_explained_min: 0.05   # 1d: top residual pair above the null's 95th percentile and
+                                #     adding at least 5 points of explained sum of squares
+    one_line_min: 0.90          # 1e: one-line fit explains >= 90% and 1d is not met
+    price_rho_min: 0.4          # 3a: Spearman(index, |D|) >= 0.4, interval above 0, and the
+    fifth_gap_min: 1.0          #     strongest fifth's mean index >= 1 step above the weakest
+    price_rho_low: 0.2          # 3b: rho < 0.2, interval below 0.4, |D| range >= 1.0
+    range_min: 1.0
+    extreme_share_max: 0.5      # 3c: more than half at index 1 or 9, or |D| range < 1.0
+    round_one_range: [0.33, 1.48]
+    wider_by: 0.5               # "wider range" only if the priced range beats 1.15 by 0.5
+
+  # The order of pairs 66..629 (generated once from the family order above with
+  # itertools.combinations, leaving out the 66 old pairs; fixed here).
+  new_pairs:
+    - [poem, acrostic]    # 66
+    - [poem, couplets]    # 67
+    - [poem, fixedwords]    # 68
+    - [poem, recipe]    # 69
+    - [poem, booksort]    # 70
+    - [poem, schedule]    # 71
+    - [poem, thanks]    # 72
+    - [poem, cheer]    # 73
+    - [poem, feedback]    # 74
+    - [poem, flaw]    # 75
+    - [poem, compare]    # 76
+    - [poem, estimate]    # 77
+    - [poem, daytrip]    # 78
+    - [poem, dinners]    # 79
+    - [poem, household]    # 80
+    - [poem, function]    # 81
+    - [poem, codeexplain]    # 82
+    - [poem, bugfix]    # 83
+    - [poem, animal]    # 84
+    - [poem, define]    # 85
+    - [poem, quiz]    # 86
+    - [poem, vowels]    # 87
+    - [poem, anagram]    # 88
+    - [poem, logic]    # 89
+    - [addresses, acrostic]    # 90
+    - [addresses, couplets]    # 91
+    - [addresses, fixedwords]    # 92
+    - [addresses, recipe]    # 93
+    - [addresses, booksort]    # 94
+    - [addresses, schedule]    # 95
+    - [addresses, thanks]    # 96
+    - [addresses, cheer]    # 97
+    - [addresses, feedback]    # 98
+    - [addresses, flaw]    # 99
+    - [addresses, compare]    # 100
+    - [addresses, estimate]    # 101
+    - [addresses, daytrip]    # 102
+    - [addresses, dinners]    # 103
+    - [addresses, household]    # 104
+    - [addresses, function]    # 105
+    - [addresses, codeexplain]    # 106
+    - [addresses, bugfix]    # 107
+    - [addresses, animal]    # 108
+    - [addresses, define]    # 109
+    - [addresses, quiz]    # 110
+    - [addresses, vowels]    # 111
+    - [addresses, anagram]    # 112
+    - [addresses, logic]    # 113
+    - [translate, acrostic]    # 114
+    - [translate, couplets]    # 115
+    - [translate, fixedwords]    # 116
+    - [translate, recipe]    # 117
+    - [translate, booksort]    # 118
+    - [translate, schedule]    # 119
+    - [translate, thanks]    # 120
+    - [translate, cheer]    # 121
+    - [translate, feedback]    # 122
+    - [translate, flaw]    # 123
+    - [translate, compare]    # 124
+    - [translate, estimate]    # 125
+    - [translate, daytrip]    # 126
+    - [translate, dinners]    # 127
+    - [translate, household]    # 128
+    - [translate, function]    # 129
+    - [translate, codeexplain]    # 130
+    - [translate, bugfix]    # 131
+    - [translate, animal]    # 132
+    - [translate, define]    # 133
+    - [translate, quiz]    # 134
+    - [translate, vowels]    # 135
+    - [translate, anagram]    # 136
+    - [translate, logic]    # 137
+    - [sort, acrostic]    # 138
+    - [sort, couplets]    # 139
+    - [sort, fixedwords]    # 140
+    - [sort, recipe]    # 141
+    - [sort, booksort]    # 142
+    - [sort, schedule]    # 143
+    - [sort, thanks]    # 144
+    - [sort, cheer]    # 145
+    - [sort, feedback]    # 146
+    - [sort, flaw]    # 147
+    - [sort, compare]    # 148
+    - [sort, estimate]    # 149
+    - [sort, daytrip]    # 150
+    - [sort, dinners]    # 151
+    - [sort, household]    # 152
+    - [sort, function]    # 153
+    - [sort, codeexplain]    # 154
+    - [sort, bugfix]    # 155
+    - [sort, animal]    # 156
+    - [sort, define]    # 157
+    - [sort, quiz]    # 158
+    - [sort, vowels]    # 159
+    - [sort, anagram]    # 160
+    - [sort, logic]    # 161
+    - [summarise, acrostic]    # 162
+    - [summarise, couplets]    # 163
+    - [summarise, fixedwords]    # 164
+    - [summarise, recipe]    # 165
+    - [summarise, booksort]    # 166
+    - [summarise, schedule]    # 167
+    - [summarise, thanks]    # 168
+    - [summarise, cheer]    # 169
+    - [summarise, feedback]    # 170
+    - [summarise, flaw]    # 171
+    - [summarise, compare]    # 172
+    - [summarise, estimate]    # 173
+    - [summarise, daytrip]    # 174
+    - [summarise, dinners]    # 175
+    - [summarise, household]    # 176
+    - [summarise, function]    # 177
+    - [summarise, codeexplain]    # 178
+    - [summarise, bugfix]    # 179
+    - [summarise, animal]    # 180
+    - [summarise, define]    # 181
+    - [summarise, quiz]    # 182
+    - [summarise, vowels]    # 183
+    - [summarise, anagram]    # 184
+    - [summarise, logic]    # 185
+    - [names, acrostic]    # 186
+    - [names, couplets]    # 187
+    - [names, fixedwords]    # 188
+    - [names, recipe]    # 189
+    - [names, booksort]    # 190
+    - [names, schedule]    # 191
+    - [names, thanks]    # 192
+    - [names, cheer]    # 193
+    - [names, feedback]    # 194
+    - [names, flaw]    # 195
+    - [names, compare]    # 196
+    - [names, estimate]    # 197
+    - [names, daytrip]    # 198
+    - [names, dinners]    # 199
+    - [names, household]    # 200
+    - [names, function]    # 201
+    - [names, codeexplain]    # 202
+    - [names, bugfix]    # 203
+    - [names, animal]    # 204
+    - [names, define]    # 205
+    - [names, quiz]    # 206
+    - [names, vowels]    # 207
+    - [names, anagram]    # 208
+    - [names, logic]    # 209
+    - [proofread, acrostic]    # 210
+    - [proofread, couplets]    # 211
+    - [proofread, fixedwords]    # 212
+    - [proofread, recipe]    # 213
+    - [proofread, booksort]    # 214
+    - [proofread, schedule]    # 215
+    - [proofread, thanks]    # 216
+    - [proofread, cheer]    # 217
+    - [proofread, feedback]    # 218
+    - [proofread, flaw]    # 219
+    - [proofread, compare]    # 220
+    - [proofread, estimate]    # 221
+    - [proofread, daytrip]    # 222
+    - [proofread, dinners]    # 223
+    - [proofread, household]    # 224
+    - [proofread, function]    # 225
+    - [proofread, codeexplain]    # 226
+    - [proofread, bugfix]    # 227
+    - [proofread, animal]    # 228
+    - [proofread, define]    # 229
+    - [proofread, quiz]    # 230
+    - [proofread, vowels]    # 231
+    - [proofread, anagram]    # 232
+    - [proofread, logic]    # 233
+    - [sums, acrostic]    # 234
+    - [sums, couplets]    # 235
+    - [sums, fixedwords]    # 236
+    - [sums, recipe]    # 237
+    - [sums, booksort]    # 238
+    - [sums, schedule]    # 239
+    - [sums, thanks]    # 240
+    - [sums, cheer]    # 241
+    - [sums, feedback]    # 242
+    - [sums, flaw]    # 243
+    - [sums, compare]    # 244
+    - [sums, estimate]    # 245
+    - [sums, daytrip]    # 246
+    - [sums, dinners]    # 247
+    - [sums, household]    # 248
+    - [sums, function]    # 249
+    - [sums, codeexplain]    # 250
+    - [sums, bugfix]    # 251
+    - [sums, animal]    # 252
+    - [sums, define]    # 253
+    - [sums, quiz]    # 254
+    - [sums, vowels]    # 255
+    - [sums, anagram]    # 256
+    - [sums, logic]    # 257
+    - [explain, acrostic]    # 258
+    - [explain, couplets]    # 259
+    - [explain, fixedwords]    # 260
+    - [explain, recipe]    # 261
+    - [explain, booksort]    # 262
+    - [explain, schedule]    # 263
+    - [explain, thanks]    # 264
+    - [explain, cheer]    # 265
+    - [explain, feedback]    # 266
+    - [explain, flaw]    # 267
+    - [explain, compare]    # 268
+    - [explain, estimate]    # 269
+    - [explain, daytrip]    # 270
+    - [explain, dinners]    # 271
+    - [explain, household]    # 272
+    - [explain, function]    # 273
+    - [explain, codeexplain]    # 274
+    - [explain, bugfix]    # 275
+    - [explain, animal]    # 276
+    - [explain, define]    # 277
+    - [explain, quiz]    # 278
+    - [explain, vowels]    # 279
+    - [explain, anagram]    # 280
+    - [explain, logic]    # 281
+    - [json, acrostic]    # 282
+    - [json, couplets]    # 283
+    - [json, fixedwords]    # 284
+    - [json, recipe]    # 285
+    - [json, booksort]    # 286
+    - [json, schedule]    # 287
+    - [json, thanks]    # 288
+    - [json, cheer]    # 289
+    - [json, feedback]    # 290
+    - [json, flaw]    # 291
+    - [json, compare]    # 292
+    - [json, estimate]    # 293
+    - [json, daytrip]    # 294
+    - [json, dinners]    # 295
+    - [json, household]    # 296
+    - [json, function]    # 297
+    - [json, codeexplain]    # 298
+    - [json, bugfix]    # 299
+    - [json, animal]    # 300
+    - [json, define]    # 301
+    - [json, quiz]    # 302
+    - [json, vowels]    # 303
+    - [json, anagram]    # 304
+    - [json, logic]    # 305
+    - [copy, acrostic]    # 306
+    - [copy, couplets]    # 307
+    - [copy, fixedwords]    # 308
+    - [copy, recipe]    # 309
+    - [copy, booksort]    # 310
+    - [copy, schedule]    # 311
+    - [copy, thanks]    # 312
+    - [copy, cheer]    # 313
+    - [copy, feedback]    # 314
+    - [copy, flaw]    # 315
+    - [copy, compare]    # 316
+    - [copy, estimate]    # 317
+    - [copy, daytrip]    # 318
+    - [copy, dinners]    # 319
+    - [copy, household]    # 320
+    - [copy, function]    # 321
+    - [copy, codeexplain]    # 322
+    - [copy, bugfix]    # 323
+    - [copy, animal]    # 324
+    - [copy, define]    # 325
+    - [copy, quiz]    # 326
+    - [copy, vowels]    # 327
+    - [copy, anagram]    # 328
+    - [copy, logic]    # 329
+    - [story, acrostic]    # 330
+    - [story, couplets]    # 331
+    - [story, fixedwords]    # 332
+    - [story, recipe]    # 333
+    - [story, booksort]    # 334
+    - [story, schedule]    # 335
+    - [story, thanks]    # 336
+    - [story, cheer]    # 337
+    - [story, feedback]    # 338
+    - [story, flaw]    # 339
+    - [story, compare]    # 340
+    - [story, estimate]    # 341
+    - [story, daytrip]    # 342
+    - [story, dinners]    # 343
+    - [story, household]    # 344
+    - [story, function]    # 345
+    - [story, codeexplain]    # 346
+    - [story, bugfix]    # 347
+    - [story, animal]    # 348
+    - [story, define]    # 349
+    - [story, quiz]    # 350
+    - [story, vowels]    # 351
+    - [story, anagram]    # 352
+    - [story, logic]    # 353
+    - [acrostic, couplets]    # 354
+    - [acrostic, fixedwords]    # 355
+    - [acrostic, recipe]    # 356
+    - [acrostic, booksort]    # 357
+    - [acrostic, schedule]    # 358
+    - [acrostic, thanks]    # 359
+    - [acrostic, cheer]    # 360
+    - [acrostic, feedback]    # 361
+    - [acrostic, flaw]    # 362
+    - [acrostic, compare]    # 363
+    - [acrostic, estimate]    # 364
+    - [acrostic, daytrip]    # 365
+    - [acrostic, dinners]    # 366
+    - [acrostic, household]    # 367
+    - [acrostic, function]    # 368
+    - [acrostic, codeexplain]    # 369
+    - [acrostic, bugfix]    # 370
+    - [acrostic, animal]    # 371
+    - [acrostic, define]    # 372
+    - [acrostic, quiz]    # 373
+    - [acrostic, vowels]    # 374
+    - [acrostic, anagram]    # 375
+    - [acrostic, logic]    # 376
+    - [couplets, fixedwords]    # 377
+    - [couplets, recipe]    # 378
+    - [couplets, booksort]    # 379
+    - [couplets, schedule]    # 380
+    - [couplets, thanks]    # 381
+    - [couplets, cheer]    # 382
+    - [couplets, feedback]    # 383
+    - [couplets, flaw]    # 384
+    - [couplets, compare]    # 385
+    - [couplets, estimate]    # 386
+    - [couplets, daytrip]    # 387
+    - [couplets, dinners]    # 388
+    - [couplets, household]    # 389
+    - [couplets, function]    # 390
+    - [couplets, codeexplain]    # 391
+    - [couplets, bugfix]    # 392
+    - [couplets, animal]    # 393
+    - [couplets, define]    # 394
+    - [couplets, quiz]    # 395
+    - [couplets, vowels]    # 396
+    - [couplets, anagram]    # 397
+    - [couplets, logic]    # 398
+    - [fixedwords, recipe]    # 399
+    - [fixedwords, booksort]    # 400
+    - [fixedwords, schedule]    # 401
+    - [fixedwords, thanks]    # 402
+    - [fixedwords, cheer]    # 403
+    - [fixedwords, feedback]    # 404
+    - [fixedwords, flaw]    # 405
+    - [fixedwords, compare]    # 406
+    - [fixedwords, estimate]    # 407
+    - [fixedwords, daytrip]    # 408
+    - [fixedwords, dinners]    # 409
+    - [fixedwords, household]    # 410
+    - [fixedwords, function]    # 411
+    - [fixedwords, codeexplain]    # 412
+    - [fixedwords, bugfix]    # 413
+    - [fixedwords, animal]    # 414
+    - [fixedwords, define]    # 415
+    - [fixedwords, quiz]    # 416
+    - [fixedwords, vowels]    # 417
+    - [fixedwords, anagram]    # 418
+    - [fixedwords, logic]    # 419
+    - [recipe, booksort]    # 420
+    - [recipe, schedule]    # 421
+    - [recipe, thanks]    # 422
+    - [recipe, cheer]    # 423
+    - [recipe, feedback]    # 424
+    - [recipe, flaw]    # 425
+    - [recipe, compare]    # 426
+    - [recipe, estimate]    # 427
+    - [recipe, daytrip]    # 428
+    - [recipe, dinners]    # 429
+    - [recipe, household]    # 430
+    - [recipe, function]    # 431
+    - [recipe, codeexplain]    # 432
+    - [recipe, bugfix]    # 433
+    - [recipe, animal]    # 434
+    - [recipe, define]    # 435
+    - [recipe, quiz]    # 436
+    - [recipe, vowels]    # 437
+    - [recipe, anagram]    # 438
+    - [recipe, logic]    # 439
+    - [booksort, schedule]    # 440
+    - [booksort, thanks]    # 441
+    - [booksort, cheer]    # 442
+    - [booksort, feedback]    # 443
+    - [booksort, flaw]    # 444
+    - [booksort, compare]    # 445
+    - [booksort, estimate]    # 446
+    - [booksort, daytrip]    # 447
+    - [booksort, dinners]    # 448
+    - [booksort, household]    # 449
+    - [booksort, function]    # 450
+    - [booksort, codeexplain]    # 451
+    - [booksort, bugfix]    # 452
+    - [booksort, animal]    # 453
+    - [booksort, define]    # 454
+    - [booksort, quiz]    # 455
+    - [booksort, vowels]    # 456
+    - [booksort, anagram]    # 457
+    - [booksort, logic]    # 458
+    - [schedule, thanks]    # 459
+    - [schedule, cheer]    # 460
+    - [schedule, feedback]    # 461
+    - [schedule, flaw]    # 462
+    - [schedule, compare]    # 463
+    - [schedule, estimate]    # 464
+    - [schedule, daytrip]    # 465
+    - [schedule, dinners]    # 466
+    - [schedule, household]    # 467
+    - [schedule, function]    # 468
+    - [schedule, codeexplain]    # 469
+    - [schedule, bugfix]    # 470
+    - [schedule, animal]    # 471
+    - [schedule, define]    # 472
+    - [schedule, quiz]    # 473
+    - [schedule, vowels]    # 474
+    - [schedule, anagram]    # 475
+    - [schedule, logic]    # 476
+    - [thanks, cheer]    # 477
+    - [thanks, feedback]    # 478
+    - [thanks, flaw]    # 479
+    - [thanks, compare]    # 480
+    - [thanks, estimate]    # 481
+    - [thanks, daytrip]    # 482
+    - [thanks, dinners]    # 483
+    - [thanks, household]    # 484
+    - [thanks, function]    # 485
+    - [thanks, codeexplain]    # 486
+    - [thanks, bugfix]    # 487
+    - [thanks, animal]    # 488
+    - [thanks, define]    # 489
+    - [thanks, quiz]    # 490
+    - [thanks, vowels]    # 491
+    - [thanks, anagram]    # 492
+    - [thanks, logic]    # 493
+    - [cheer, feedback]    # 494
+    - [cheer, flaw]    # 495
+    - [cheer, compare]    # 496
+    - [cheer, estimate]    # 497
+    - [cheer, daytrip]    # 498
+    - [cheer, dinners]    # 499
+    - [cheer, household]    # 500
+    - [cheer, function]    # 501
+    - [cheer, codeexplain]    # 502
+    - [cheer, bugfix]    # 503
+    - [cheer, animal]    # 504
+    - [cheer, define]    # 505
+    - [cheer, quiz]    # 506
+    - [cheer, vowels]    # 507
+    - [cheer, anagram]    # 508
+    - [cheer, logic]    # 509
+    - [feedback, flaw]    # 510
+    - [feedback, compare]    # 511
+    - [feedback, estimate]    # 512
+    - [feedback, daytrip]    # 513
+    - [feedback, dinners]    # 514
+    - [feedback, household]    # 515
+    - [feedback, function]    # 516
+    - [feedback, codeexplain]    # 517
+    - [feedback, bugfix]    # 518
+    - [feedback, animal]    # 519
+    - [feedback, define]    # 520
+    - [feedback, quiz]    # 521
+    - [feedback, vowels]    # 522
+    - [feedback, anagram]    # 523
+    - [feedback, logic]    # 524
+    - [flaw, compare]    # 525
+    - [flaw, estimate]    # 526
+    - [flaw, daytrip]    # 527
+    - [flaw, dinners]    # 528
+    - [flaw, household]    # 529
+    - [flaw, function]    # 530
+    - [flaw, codeexplain]    # 531
+    - [flaw, bugfix]    # 532
+    - [flaw, animal]    # 533
+    - [flaw, define]    # 534
+    - [flaw, quiz]    # 535
+    - [flaw, vowels]    # 536
+    - [flaw, anagram]    # 537
+    - [flaw, logic]    # 538
+    - [compare, estimate]    # 539
+    - [compare, daytrip]    # 540
+    - [compare, dinners]    # 541
+    - [compare, household]    # 542
+    - [compare, function]    # 543
+    - [compare, codeexplain]    # 544
+    - [compare, bugfix]    # 545
+    - [compare, animal]    # 546
+    - [compare, define]    # 547
+    - [compare, quiz]    # 548
+    - [compare, vowels]    # 549
+    - [compare, anagram]    # 550
+    - [compare, logic]    # 551
+    - [estimate, daytrip]    # 552
+    - [estimate, dinners]    # 553
+    - [estimate, household]    # 554
+    - [estimate, function]    # 555
+    - [estimate, codeexplain]    # 556
+    - [estimate, bugfix]    # 557
+    - [estimate, animal]    # 558
+    - [estimate, define]    # 559
+    - [estimate, quiz]    # 560
+    - [estimate, vowels]    # 561
+    - [estimate, anagram]    # 562
+    - [estimate, logic]    # 563
+    - [daytrip, dinners]    # 564
+    - [daytrip, household]    # 565
+    - [daytrip, function]    # 566
+    - [daytrip, codeexplain]    # 567
+    - [daytrip, bugfix]    # 568
+    - [daytrip, animal]    # 569
+    - [daytrip, define]    # 570
+    - [daytrip, quiz]    # 571
+    - [daytrip, vowels]    # 572
+    - [daytrip, anagram]    # 573
+    - [daytrip, logic]    # 574
+    - [dinners, household]    # 575
+    - [dinners, function]    # 576
+    - [dinners, codeexplain]    # 577
+    - [dinners, bugfix]    # 578
+    - [dinners, animal]    # 579
+    - [dinners, define]    # 580
+    - [dinners, quiz]    # 581
+    - [dinners, vowels]    # 582
+    - [dinners, anagram]    # 583
+    - [dinners, logic]    # 584
+    - [household, function]    # 585
+    - [household, codeexplain]    # 586
+    - [household, bugfix]    # 587
+    - [household, animal]    # 588
+    - [household, define]    # 589
+    - [household, quiz]    # 590
+    - [household, vowels]    # 591
+    - [household, anagram]    # 592
+    - [household, logic]    # 593
+    - [function, codeexplain]    # 594
+    - [function, bugfix]    # 595
+    - [function, animal]    # 596
+    - [function, define]    # 597
+    - [function, quiz]    # 598
+    - [function, vowels]    # 599
+    - [function, anagram]    # 600
+    - [function, logic]    # 601
+    - [codeexplain, bugfix]    # 602
+    - [codeexplain, animal]    # 603
+    - [codeexplain, define]    # 604
+    - [codeexplain, quiz]    # 605
+    - [codeexplain, vowels]    # 606
+    - [codeexplain, anagram]    # 607
+    - [codeexplain, logic]    # 608
+    - [bugfix, animal]    # 609
+    - [bugfix, define]    # 610
+    - [bugfix, quiz]    # 611
+    - [bugfix, vowels]    # 612
+    - [bugfix, anagram]    # 613
+    - [bugfix, logic]    # 614
+    - [animal, define]    # 615
+    - [animal, quiz]    # 616
+    - [animal, vowels]    # 617
+    - [animal, anagram]    # 618
+    - [animal, logic]    # 619
+    - [define, quiz]    # 620
+    - [define, vowels]    # 621
+    - [define, anagram]    # 622
+    - [define, logic]    # 623
+    - [quiz, vowels]    # 624
+    - [quiz, anagram]    # 625
+    - [quiz, logic]    # 626
+    - [vowels, anagram]    # 627
+    - [vowels, logic]    # 628
+    - [anagram, logic]    # 629
