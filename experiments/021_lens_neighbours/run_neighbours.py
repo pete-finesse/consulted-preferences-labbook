@@ -73,10 +73,9 @@ def main():
     # ---------------------------------------------------------------- words and kinds
     words = rec19["kept_words"]
     kind = {w: clues["words"][w]["kind"] for w in words}
-    kinds = {}
-    for w in words:
-        kinds.setdefault(kind[w], []).append(w)
-    assert kinds == chk19["kinds"], "kinds differ from 019's"
+    kinds = chk19["kinds"]                               # 019's grouping (its order within a kind)
+    assert {k: set(v) for k, v in kinds.items()} == {k: {w for w in words if kind[w] == k} for k in kinds}, \
+        "kinds differ from 019's"
     assert len(words) == 67
 
     # ---------------------------------------------------------------- tokenizer, config, weights, lens
