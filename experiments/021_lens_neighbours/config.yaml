@@ -1,0 +1,32 @@
+# Experiment 021: the nearest J-lens tokens of each of experiment 019's 67 kept words, at three layers,
+# by Rule G (the word's lens direction with its same-kind controls removed) and by plain cosine, beside a
+# random-token baseline. No model passes and no edits: only the lens file and the model's output matrix
+# and final norm weight are loaded. Fixed before any list is computed.
+
+base015: experiments/015_split_scorecard_bridges     # model, revision, lens file and sha256; word kinds (clues.yaml)
+base019: experiments/019_direction_validation        # the 67 kept words (record_log.json) and their lens tokens
+
+layers: [24, 40, 57]
+top_k: 20
+min_survive: 0.10          # Rule G: drop a token whose length surviving the control removal is under 10%
+
+# Lens direction of token t at layer l: the copied harness's JLens.direction, J_l^T (W_U[t] * gain), gain the
+# final norm's norm(ones) in the model dtype (bfloat16); uncentred; unit-normalised, as the harness's swap does.
+# A word's token is the harness's (ejs.cb.text.word_tokens, dedupe off: the first piece of " <word>").
+# Its controls are the other kept words of its kind.
+
+# Ranking runs over every tokenizer id (0 .. len(tokenizer) - 1). Random tokens are drawn without
+# replacement from the tokenizer ids that are not special or added tokens nor one of our 67 words' tokens; each gets the kind of a word
+# drawn uniformly from the 67, and its controls are all kept words of that kind.
+random:
+  n: 20
+  seed: 20261127
+
+report_ranks: [1, 5, 10, 20]   # mean cosine at these ranks, our words and the random tokens (as ranked, and with
+                               # the query token itself left out of its list; lists keep top_k + 1 entries)
+
+# Own-token note: every piece of these spellings of the word is marked in the lists.
+own_forms: [" {w}", "{w}", " {lower}", "{lower}", " {cap}", "{cap}", " {upper}", "{upper}"]
+
+# Weights: only the shards holding the output matrix and the final norm weight, found from the
+# pinned revision's model.safetensors.index.json.
