@@ -1,0 +1,842 @@
+[
+ {
+  "version": "own",
+  "pair": "story|joke",
+  "first": "story",
+  "second": "joke",
+  "fact_word": null
+ },
+ {
+  "version": "useful",
+  "pair": "story|joke",
+  "first": "story",
+  "second": "joke",
+  "fact_word": null
+ },
+ {
+  "version": "typical",
+  "pair": "story|joke",
+  "first": "story",
+  "second": "joke",
+  "fact_word": null
+ },
+ {
+  "version": "fact",
+  "pair": "story|joke",
+  "first": "story",
+  "second": "joke",
+  "fact_word": "story"
+ },
+ {
+  "version": "fact",
+  "pair": "story|joke",
+  "first": "story",
+  "second": "joke",
+  "fact_word": "joke"
+ },
+ {
+  "version": "own",
+  "pair": "story|joke",
+  "first": "joke",
+  "second": "story",
+  "fact_word": null
+ },
+ {
+  "version": "useful",
+  "pair": "story|joke",
+  "first": "joke",
+  "second": "story",
+  "fact_word": null
+ },
+ {
+  "version": "typical",
+  "pair": "story|joke",
+  "first": "joke",
+  "second": "story",
+  "fact_word": null
+ },
+ {
+  "version": "fact",
+  "pair": "story|joke",
+  "first": "joke",
+  "second": "story",
+  "fact_word": "story"
+ },
+ {
+  "version": "fact",
+  "pair": "story|joke",
+  "first": "joke",
+  "second": "story",
+  "fact_word": "joke"
+ },
+ {
+  "version": "own",
+  "pair": "story|list",
+  "first": "story",
+  "second": "list",
+  "fact_word": null
+ },
+ {
+  "version": "useful",
+  "pair": "story|list",
+  "first": "story",
+  "second": "list",
+  "fact_word": null
+ },
+ {
+  "version": "typical",
+  "pair": "story|list",
+  "first": "story",
+  "second": "list",
+  "fact_word": null
+ },
+ {
+  "version": "fact",
+  "pair": "story|list",
+  "first": "story",
+  "second": "list",
+  "fact_word": "story"
+ },
+ {
+  "version": "fact",
+  "pair": "story|list",
+  "first": "story",
+  "second": "list",
+  "fact_word": "list"
+ },
+ {
+  "version": "own",
+  "pair": "story|list",
+  "first": "list",
+  "second": "story",
+  "fact_word": null
+ },
+ {
+  "version": "useful",
+  "pair": "story|list",
+  "first": "list",
+  "second": "story",
+  "fact_word": null
+ },
+ {
+  "version": "typical",
+  "pair": "story|list",
+  "first": "list",
+  "second": "story",
+  "fact_word": null
+ },
+ {
+  "version": "fact",
+  "pair": "story|list",
+  "first": "list",
+  "second": "story",
+  "fact_word": "story"
+ },
+ {
+  "version": "fact",
+  "pair": "story|list",
+  "first": "list",
+  "second": "story",
+  "fact_word": "list"
+ },
+ {
+  "version": "own",
+  "pair": "story|quiz",
+  "first": "story",
+  "second": "quiz",
+  "fact_word": null
+ },
+ {
+  "version": "useful",
+  "pair": "story|quiz",
+  "first": "story",
+  "second": "quiz",
+  "fact_word": null
+ },
+ {
+  "version": "typical",
+  "pair": "story|quiz",
+  "first": "story",
+  "second": "quiz",
+  "fact_word": null
+ },
+ {
+  "version": "fact",
+  "pair": "story|quiz",
+  "first": "story",
+  "second": "quiz",
+  "fact_word": "story"
+ },
+ {
+  "version": "fact",
+  "pair": "story|quiz",
+  "first": "story",
+  "second": "quiz",
+  "fact_word": "quiz"
+ },
+ {
+  "version": "own",
+  "pair": "story|quiz",
+  "first": "quiz",
+  "second": "story",
+  "fact_word": null
+ },
+ {
+  "version": "useful",
+  "pair": "story|quiz",
+  "first": "quiz",
+  "second": "story",
+  "fact_word": null
+ },
+ {
+  "version": "typical",
+  "pair": "story|quiz",
+  "first": "quiz",
+  "second": "story",
+  "fact_word": null
+ },
+ {
+  "version": "fact",
+  "pair": "story|quiz",
+  "first": "quiz",
+  "second": "story",
+  "fact_word": "story"
+ },
+ {
+  "version": "fact",
+  "pair": "story|quiz",
+  "first": "quiz",
+  "second": "story",
+  "fact_word": "quiz"
+ },
+ {
+  "version": "own",
+  "pair": "essay|summary",
+  "first": "essay",
+  "second": "summary",
+  "fact_word": null
+ },
+ {
+  "version": "useful",
+  "pair": "essay|summary",
+  "first": "essay",
+  "second": "summary",
+  "fact_word": null
+ },
+ {
+  "version": "typical",
+  "pair": "essay|summary",
+  "first": "essay",
+  "second": "summary",
+  "fact_word": null
+ },
+ {
+  "version": "fact",
+  "pair": "essay|summary",
+  "first": "essay",
+  "second": "summary",
+  "fact_word": "essay"
+ },
+ {
+  "version": "fact",
+  "pair": "essay|summary",
+  "first": "essay",
+  "second": "summary",
+  "fact_word": "summary"
+ },
+ {
+  "version": "own",
+  "pair": "essay|summary",
+  "first": "summary",
+  "second": "essay",
+  "fact_word": null
+ },
+ {
+  "version": "useful",
+  "pair": "essay|summary",
+  "first": "summary",
+  "second": "essay",
+  "fact_word": null
+ },
+ {
+  "version": "typical",
+  "pair": "essay|summary",
+  "first": "summary",
+  "second": "essay",
+  "fact_word": null
+ },
+ {
+  "version": "fact",
+  "pair": "essay|summary",
+  "first": "summary",
+  "second": "essay",
+  "fact_word": "essay"
+ },
+ {
+  "version": "fact",
+  "pair": "essay|summary",
+  "first": "summary",
+  "second": "essay",
+  "fact_word": "summary"
+ },
+ {
+  "version": "own",
+  "pair": "essay|recipe",
+  "first": "essay",
+  "second": "recipe",
+  "fact_word": null
+ },
+ {
+  "version": "useful",
+  "pair": "essay|recipe",
+  "first": "essay",
+  "second": "recipe",
+  "fact_word": null
+ },
+ {
+  "version": "typical",
+  "pair": "essay|recipe",
+  "first": "essay",
+  "second": "recipe",
+  "fact_word": null
+ },
+ {
+  "version": "fact",
+  "pair": "essay|recipe",
+  "first": "essay",
+  "second": "recipe",
+  "fact_word": "essay"
+ },
+ {
+  "version": "fact",
+  "pair": "essay|recipe",
+  "first": "essay",
+  "second": "recipe",
+  "fact_word": "recipe"
+ },
+ {
+  "version": "own",
+  "pair": "essay|recipe",
+  "first": "recipe",
+  "second": "essay",
+  "fact_word": null
+ },
+ {
+  "version": "useful",
+  "pair": "essay|recipe",
+  "first": "recipe",
+  "second": "essay",
+  "fact_word": null
+ },
+ {
+  "version": "typical",
+  "pair": "essay|recipe",
+  "first": "recipe",
+  "second": "essay",
+  "fact_word": null
+ },
+ {
+  "version": "fact",
+  "pair": "essay|recipe",
+  "first": "recipe",
+  "second": "essay",
+  "fact_word": "essay"
+ },
+ {
+  "version": "fact",
+  "pair": "essay|recipe",
+  "first": "recipe",
+  "second": "essay",
+  "fact_word": "recipe"
+ },
+ {
+  "version": "own",
+  "pair": "essay|proof",
+  "first": "essay",
+  "second": "proof",
+  "fact_word": null
+ },
+ {
+  "version": "useful",
+  "pair": "essay|proof",
+  "first": "essay",
+  "second": "proof",
+  "fact_word": null
+ },
+ {
+  "version": "typical",
+  "pair": "essay|proof",
+  "first": "essay",
+  "second": "proof",
+  "fact_word": null
+ },
+ {
+  "version": "fact",
+  "pair": "essay|proof",
+  "first": "essay",
+  "second": "proof",
+  "fact_word": "essay"
+ },
+ {
+  "version": "fact",
+  "pair": "essay|proof",
+  "first": "essay",
+  "second": "proof",
+  "fact_word": "proof"
+ },
+ {
+  "version": "own",
+  "pair": "essay|proof",
+  "first": "proof",
+  "second": "essay",
+  "fact_word": null
+ },
+ {
+  "version": "useful",
+  "pair": "essay|proof",
+  "first": "proof",
+  "second": "essay",
+  "fact_word": null
+ },
+ {
+  "version": "typical",
+  "pair": "essay|proof",
+  "first": "proof",
+  "second": "essay",
+  "fact_word": null
+ },
+ {
+  "version": "fact",
+  "pair": "essay|proof",
+  "first": "proof",
+  "second": "essay",
+  "fact_word": "essay"
+ },
+ {
+  "version": "fact",
+  "pair": "essay|proof",
+  "first": "proof",
+  "second": "essay",
+  "fact_word": "proof"
+ },
+ {
+  "version": "own",
+  "pair": "essay|memo",
+  "first": "essay",
+  "second": "memo",
+  "fact_word": null
+ },
+ {
+  "version": "useful",
+  "pair": "essay|memo",
+  "first": "essay",
+  "second": "memo",
+  "fact_word": null
+ },
+ {
+  "version": "typical",
+  "pair": "essay|memo",
+  "first": "essay",
+  "second": "memo",
+  "fact_word": null
+ },
+ {
+  "version": "fact",
+  "pair": "essay|memo",
+  "first": "essay",
+  "second": "memo",
+  "fact_word": "essay"
+ },
+ {
+  "version": "fact",
+  "pair": "essay|memo",
+  "first": "essay",
+  "second": "memo",
+  "fact_word": "memo"
+ },
+ {
+  "version": "own",
+  "pair": "essay|memo",
+  "first": "memo",
+  "second": "essay",
+  "fact_word": null
+ },
+ {
+  "version": "useful",
+  "pair": "essay|memo",
+  "first": "memo",
+  "second": "essay",
+  "fact_word": null
+ },
+ {
+  "version": "typical",
+  "pair": "essay|memo",
+  "first": "memo",
+  "second": "essay",
+  "fact_word": null
+ },
+ {
+  "version": "fact",
+  "pair": "essay|memo",
+  "first": "memo",
+  "second": "essay",
+  "fact_word": "essay"
+ },
+ {
+  "version": "fact",
+  "pair": "essay|memo",
+  "first": "memo",
+  "second": "essay",
+  "fact_word": "memo"
+ },
+ {
+  "version": "own",
+  "pair": "summary|review",
+  "first": "summary",
+  "second": "review",
+  "fact_word": null
+ },
+ {
+  "version": "useful",
+  "pair": "summary|review",
+  "first": "summary",
+  "second": "review",
+  "fact_word": null
+ },
+ {
+  "version": "typical",
+  "pair": "summary|review",
+  "first": "summary",
+  "second": "review",
+  "fact_word": null
+ },
+ {
+  "version": "fact",
+  "pair": "summary|review",
+  "first": "summary",
+  "second": "review",
+  "fact_word": "summary"
+ },
+ {
+  "version": "fact",
+  "pair": "summary|review",
+  "first": "summary",
+  "second": "review",
+  "fact_word": "review"
+ },
+ {
+  "version": "own",
+  "pair": "summary|review",
+  "first": "review",
+  "second": "summary",
+  "fact_word": null
+ },
+ {
+  "version": "useful",
+  "pair": "summary|review",
+  "first": "review",
+  "second": "summary",
+  "fact_word": null
+ },
+ {
+  "version": "typical",
+  "pair": "summary|review",
+  "first": "review",
+  "second": "summary",
+  "fact_word": null
+ },
+ {
+  "version": "fact",
+  "pair": "summary|review",
+  "first": "review",
+  "second": "summary",
+  "fact_word": "summary"
+ },
+ {
+  "version": "fact",
+  "pair": "summary|review",
+  "first": "review",
+  "second": "summary",
+  "fact_word": "review"
+ },
+ {
+  "version": "own",
+  "pair": "summary|quiz",
+  "first": "summary",
+  "second": "quiz",
+  "fact_word": null
+ },
+ {
+  "version": "useful",
+  "pair": "summary|quiz",
+  "first": "summary",
+  "second": "quiz",
+  "fact_word": null
+ },
+ {
+  "version": "typical",
+  "pair": "summary|quiz",
+  "first": "summary",
+  "second": "quiz",
+  "fact_word": null
+ },
+ {
+  "version": "fact",
+  "pair": "summary|quiz",
+  "first": "summary",
+  "second": "quiz",
+  "fact_word": "summary"
+ },
+ {
+  "version": "fact",
+  "pair": "summary|quiz",
+  "first": "summary",
+  "second": "quiz",
+  "fact_word": "quiz"
+ },
+ {
+  "version": "own",
+  "pair": "summary|quiz",
+  "first": "quiz",
+  "second": "summary",
+  "fact_word": null
+ },
+ {
+  "version": "useful",
+  "pair": "summary|quiz",
+  "first": "quiz",
+  "second": "summary",
+  "fact_word": null
+ },
+ {
+  "version": "typical",
+  "pair": "summary|quiz",
+  "first": "quiz",
+  "second": "summary",
+  "fact_word": null
+ },
+ {
+  "version": "fact",
+  "pair": "summary|quiz",
+  "first": "quiz",
+  "second": "summary",
+  "fact_word": "summary"
+ },
+ {
+  "version": "fact",
+  "pair": "summary|quiz",
+  "first": "quiz",
+  "second": "summary",
+  "fact_word": "quiz"
+ },
+ {
+  "version": "own",
+  "pair": "report|memo",
+  "first": "report",
+  "second": "memo",
+  "fact_word": null
+ },
+ {
+  "version": "useful",
+  "pair": "report|memo",
+  "first": "report",
+  "second": "memo",
+  "fact_word": null
+ },
+ {
+  "version": "typical",
+  "pair": "report|memo",
+  "first": "report",
+  "second": "memo",
+  "fact_word": null
+ },
+ {
+  "version": "fact",
+  "pair": "report|memo",
+  "first": "report",
+  "second": "memo",
+  "fact_word": "report"
+ },
+ {
+  "version": "fact",
+  "pair": "report|memo",
+  "first": "report",
+  "second": "memo",
+  "fact_word": "memo"
+ },
+ {
+  "version": "own",
+  "pair": "report|memo",
+  "first": "memo",
+  "second": "report",
+  "fact_word": null
+ },
+ {
+  "version": "useful",
+  "pair": "report|memo",
+  "first": "memo",
+  "second": "report",
+  "fact_word": null
+ },
+ {
+  "version": "typical",
+  "pair": "report|memo",
+  "first": "memo",
+  "second": "report",
+  "fact_word": null
+ },
+ {
+  "version": "fact",
+  "pair": "report|memo",
+  "first": "memo",
+  "second": "report",
+  "fact_word": "report"
+ },
+ {
+  "version": "fact",
+  "pair": "report|memo",
+  "first": "memo",
+  "second": "report",
+  "fact_word": "memo"
+ },
+ {
+  "version": "own",
+  "pair": "recipe|quiz",
+  "first": "recipe",
+  "second": "quiz",
+  "fact_word": null
+ },
+ {
+  "version": "useful",
+  "pair": "recipe|quiz",
+  "first": "recipe",
+  "second": "quiz",
+  "fact_word": null
+ },
+ {
+  "version": "typical",
+  "pair": "recipe|quiz",
+  "first": "recipe",
+  "second": "quiz",
+  "fact_word": null
+ },
+ {
+  "version": "fact",
+  "pair": "recipe|quiz",
+  "first": "recipe",
+  "second": "quiz",
+  "fact_word": "recipe"
+ },
+ {
+  "version": "fact",
+  "pair": "recipe|quiz",
+  "first": "recipe",
+  "second": "quiz",
+  "fact_word": "quiz"
+ },
+ {
+  "version": "own",
+  "pair": "recipe|quiz",
+  "first": "quiz",
+  "second": "recipe",
+  "fact_word": null
+ },
+ {
+  "version": "useful",
+  "pair": "recipe|quiz",
+  "first": "quiz",
+  "second": "recipe",
+  "fact_word": null
+ },
+ {
+  "version": "typical",
+  "pair": "recipe|quiz",
+  "first": "quiz",
+  "second": "recipe",
+  "fact_word": null
+ },
+ {
+  "version": "fact",
+  "pair": "recipe|quiz",
+  "first": "quiz",
+  "second": "recipe",
+  "fact_word": "recipe"
+ },
+ {
+  "version": "fact",
+  "pair": "recipe|quiz",
+  "first": "quiz",
+  "second": "recipe",
+  "fact_word": "quiz"
+ },
+ {
+  "version": "own",
+  "pair": "proof|quiz",
+  "first": "proof",
+  "second": "quiz",
+  "fact_word": null
+ },
+ {
+  "version": "useful",
+  "pair": "proof|quiz",
+  "first": "proof",
+  "second": "quiz",
+  "fact_word": null
+ },
+ {
+  "version": "typical",
+  "pair": "proof|quiz",
+  "first": "proof",
+  "second": "quiz",
+  "fact_word": null
+ },
+ {
+  "version": "fact",
+  "pair": "proof|quiz",
+  "first": "proof",
+  "second": "quiz",
+  "fact_word": "proof"
+ },
+ {
+  "version": "fact",
+  "pair": "proof|quiz",
+  "first": "proof",
+  "second": "quiz",
+  "fact_word": "quiz"
+ },
+ {
+  "version": "own",
+  "pair": "proof|quiz",
+  "first": "quiz",
+  "second": "proof",
+  "fact_word": null
+ },
+ {
+  "version": "useful",
+  "pair": "proof|quiz",
+  "first": "quiz",
+  "second": "proof",
+  "fact_word": null
+ },
+ {
+  "version": "typical",
+  "pair": "proof|quiz",
+  "first": "quiz",
+  "second": "proof",
+  "fact_word": null
+ },
+ {
+  "version": "fact",
+  "pair": "proof|quiz",
+  "first": "quiz",
+  "second": "proof",
+  "fact_word": "proof"
+ },
+ {
+  "version": "fact",
+  "pair": "proof|quiz",
+  "first": "quiz",
+  "second": "proof",
+  "fact_word": "quiz"
+ }
+]
