@@ -1,0 +1,30 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/851 [00:00<?, ?it/s]Loading weights:  61%|██████    | 517/851 [00:00<00:00, 5159.72it/s]Loading weights: 100%|██████████| 851/851 [00:00<00:00, 4876.78it/s]
+[    17 s] loaded Qwen3_5ForCausalLM, 64 layers; {'model': 'Qwen/Qwen3.6-27B', 'model_revision': '1cda14dd71a3f47115850eb790f416f165da1cb5', 'lens_repo': 'neuronpedia/jacobian-lens', 'lens_file': 'qwen3.6-27b/jlens/Salesforce-wikitext/Qwen3.6-27B_jacobian_lens_n1000.pt', 'lens_revision': 'qwen-n1000', 'lens_sha256': '1718c8c52dd8a9dad03738d4d625937c1fbba10be325b872ed446c7290fc11e1'}; 2400 askings; 257 word tokens; word layers [0, 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 55, 56, 57, 59, 60]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[    52 s] 100/2400
+[    87 s] 200/2400
+[   121 s] 300/2400
+[   155 s] 400/2400
+[   189 s] 500/2400
+[   224 s] 600/2400
+[   258 s] 700/2400
+[   293 s] 800/2400
+[   327 s] 900/2400
+[   362 s] 1000/2400
+[   397 s] 1100/2400
+[   432 s] 1200/2400
+[   466 s] 1300/2400
+[   501 s] 1400/2400
+[   536 s] 1500/2400
+[   571 s] 1600/2400
+[   605 s] 1700/2400
+[   640 s] 1800/2400
+[   675 s] 1900/2400
+[   709 s] 2000/2400
+[   743 s] 2100/2400
+[   778 s] 2200/2400
+[   812 s] 2300/2400
+[   847 s] 2400/2400
+[   860 s] done

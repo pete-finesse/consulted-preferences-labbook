@@ -346,7 +346,10 @@ def main():
           "A look only: nothing is edited. Numbers are lens log-probabilities (natural log); presence is a word's "
           "score minus its score at the same positions in 20 other pairs' prompts. Intervals: 95%, 10,000 "
           "resamples of pairs. Groups: question = the question sentence after option B; template = the chat "
-          "template tokens; answer = the prefilled `Answer:`.\n"]
+          "template tokens; answer = the prefilled `Answer:`.\n",
+          "Inputs: `askings024.jsonl` (per asking: the model's choice read, group sizes and the lens's top 20 at "
+          "the last token at layers 40 and 57) is committed here; `reads024.npz` (the per-group lens reads, "
+          "240 MB) is not, and `run_lens.py` writes it again.\n"]
 
     rep = reproduce(R, TP.exp017_dir(cfg), cfg["score_tolerance"])
     res["reproduce"] = rep
