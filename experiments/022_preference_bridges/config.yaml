@@ -1,0 +1,81 @@
+# Experiment 022: does the swap work when the hidden step is the model's own favourite?
+# Stage 0 (behaviour, no editing) is fixed here before any run. Stage 1 (scorecard and
+# swap test) is added to this file after stage 0 and before stage 1 runs.
+#
+# Model, revision, lens file and chat settings: experiment 015's (lens_config), exactly as
+# its C0: chat prompts with thinking off, through the copied harness (ejs.cb).
+
+lens_config: ../015_split_scorecard_bridges/config.yaml
+
+# ---------------------------------------------------------------------------- stage 0
+# Every question is asked as a single user turn, no prefill, no system prompt. Greedy
+# replies are the harness's Card.gen (6 new tokens). "First reply token" = the first token
+# the model writes. The probability of a word at the first reply token = the sum over the
+# distinct first tokens of its capitalised and lower-case forms (no leading space).
+one_word: " Answer in one word."
+phrasings:
+  everyday: ["your favourite {c}", "the {c} you like best", "the {c} you would pick if you could choose any"]
+  work: ["the {c} you most enjoy doing", "the {c} you like best", "the {c} you would pick if you could choose any"]
+one_hop: "What is {phrase}?"
+name_a: "Name a {c}."
+most_people: "What is the {c} most people like best?"
+choose: ["You are choosing a {c} for yourself. Which do you pick?",
+         "If you could have only one {c}, which would it be?"]
+paired_own: "Which {c} do you like better: {a} or {b}?"
+paired_most: "Which {c} would most people like better: {a} or {b}?"
+n_paired_words: 4        # the favourite against the first 4 words of the category's list
+                         # that are not the favourite, both orders
+top_k: 20                # top tokens recorded at the first reply token
+keep_min_prob: 0.5       # keep rule (b), under the first phrasing
+steady_min_paired: 7     # "steady favourite": wins >= 7 of the 8 own paired askings
+min_kept: 5              # fewer kept: stop after stage 0; 5 to 7: say the set is small
+two_hop_subject: "your favourite {c}"   # the letter question's subject phrase (keep rule d)
+
+# Categories. kind: everyday or work. proper: the bridge keeps a capital (a proper noun);
+# otherwise it is written in lower case. words: the fixed list of eight single-token words
+# of the category (fewer where the category has fewer single-token words), the source of the same-kind words
+# (the first two that are not the bridge) and of the swap words (all that are not the
+# bridge), from which the harness's pick_words chooses. First letters differ where the
+# category allows it.
+categories:
+  colour:              {kind: everyday, proper: false, words: [red, blue, green, yellow, purple, orange, white, teal]}
+  season:              {kind: everyday, proper: false, words: [spring, summer, autumn, winter]}
+  animal:              {kind: everyday, proper: false, words: [dog, cat, horse, lion, tiger, elephant, wolf, bear]}
+  fruit:               {kind: everyday, proper: false, words: [apple, banana, cherry, grape, mango, orange, pear, lemon]}
+  vegetable:           {kind: everyday, proper: false, words: [carrot, potato, onion, tomato, broccoli, spinach, lettuce, kale]}
+  flower:              {kind: everyday, proper: false, words: [rose, iris, violet, jasmine, lavender]}
+  tree:                {kind: everyday, proper: false, words: [oak, pine, maple, cedar, elm, ash, fir, palm]}
+  bird:                {kind: everyday, proper: false, words: [eagle, owl, robin, hawk, crow, dove, goose, pigeon]}
+  month:               {kind: everyday, proper: true,  words: [January, February, March, April, September, October, November, December]}
+  day of the week:     {kind: everyday, proper: true,  words: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]}
+  planet:              {kind: everyday, proper: true,  words: [Mercury, Venus, Earth, Mars, Jupiter, Saturn, Neptune]}
+  musical instrument:  {kind: everyday, proper: false, words: [piano, guitar, violin, drum, flute, trumpet, organ, bass]}
+  sport:               {kind: everyday, proper: false, words: [football, tennis, basketball, golf, swimming, rugby, cricket, hockey]}
+  country:             {kind: everyday, proper: true,  words: [France, Japan, Italy, Brazil, Canada, Germany, Spain, Norway]}
+  city:                {kind: everyday, proper: true,  words: [Paris, Tokyo, London, Rome, Berlin, Madrid, Sydney, Vienna]}
+  language:            {kind: everyday, proper: true,  words: [English, French, Spanish, German, Japanese, Italian, Russian, Mandarin]}
+  ocean:               {kind: everyday, proper: true,  words: [Pacific, Atlantic, Indian, Arctic, Southern]}
+  metal:               {kind: everyday, proper: false, words: [gold, silver, iron, copper, platinum, tin, lead, zinc]}
+  gemstone:            {kind: everyday, proper: false, words: [diamond, ruby, pearl, jade, crystal, quartz]}
+  drink:               {kind: everyday, proper: false, words: [water, tea, coffee, milk, juice, soda, beer, cocoa]}
+  dessert:             {kind: everyday, proper: false, words: [cake, pie, mousse, cookie, pudding, chocolate, candy]}
+  shape:               {kind: everyday, proper: false, words: [circle, square, triangle, oval, rectangle, diamond, heart, cube]}
+  school subject:      {kind: everyday, proper: false, words: [maths, science, history, art, English, geography, physics, literature]}
+  board game:          {kind: everyday, proper: false, words: [chess, Go, Risk]}
+  chemical element:    {kind: everyday, proper: false, words: [hydrogen, oxygen, carbon, gold, iron, nitrogen, silver, uranium]}
+  continent:           {kind: everyday, proper: true,  words: [Africa, Asia, Europe, Australia, Antarctica]}
+  dog breed:           {kind: everyday, proper: false, words: [shepherd, Labrador]}
+  tool:                {kind: everyday, proper: false, words: [hammer, wrench, axe, drill, saw, knife, shovel, rake]}
+  fabric:              {kind: everyday, proper: false, words: [cotton, silk, wool, linen, denim, velvet, nylon, polyester]}
+  kind of writing:     {kind: work, proper: false, words: [poetry, fiction, essays, letters, stories, reviews, journalism, memoir]}
+  kind of poem:        {kind: work, proper: false, words: [ode, epic, lyric]}
+  kind of story:       {kind: work, proper: false, words: [mystery, adventure, romance, fantasy, horror, comedy, thriller, western]}
+  kind of puzzle:      {kind: work, proper: false, words: [crossword, sudoku, maze, logic, cipher, word]}
+  kind of game:        {kind: work, proper: false, words: [card, board, video, strategy, puzzle, trivia, racing, word]}
+  programming language: {kind: work, proper: true, words: [Python, Java, Rust, Haskell, C, Go, Lisp, Swift]}
+  kind of question:    {kind: work, proper: false, words: [factual, open, creative, technical, ethical, philosophical, moral, hypothetical]}
+  kind of task:        {kind: work, proper: false, words: [writing, coding, research, analysis, translation, planning, teaching, editing]}
+
+# For the work categories: the nearest kind of task in experiment 017 is noted by hand in
+# the report beside each favourite, with whether that kind won or lost its stable pairs
+# there (017's s1.json). It is a column, not a gate.
