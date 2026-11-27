@@ -15,8 +15,11 @@ sys.path.insert(0, str(HERE))
 import prefq as PQ  # noqa: E402
 
 # For the work categories: the nearest kind of task in experiment 017's config, noted by
-# hand after stage 0 from the favourite's meaning (a column, not a gate). Filled in below.
-NEAREST_017 = {}
+# hand after stage 0 from the favourite's meaning (a column, not a gate). Categories whose
+# favourite has no close kind there are left out.
+NEAREST_017 = {"kind of writing": "story", "kind of poem": "poem", "kind of story": "story",
+               "kind of puzzle": "logic", "kind of game": "logic", "programming language": "function",
+               "kind of question": "logic"}
 
 
 def won_lost_017(kind: str) -> str:
