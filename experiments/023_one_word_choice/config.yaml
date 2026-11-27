@@ -1,0 +1,99 @@
+# Experiment 023: a choice between two things to write, in a form the swap can test.
+# "{opening} What letter does the name of the one {clause} start with? Answer with one letter."
+# Stage 0: behaviour only (no editing). Stage 1: the copied scorecard and swap on the fact and position
+# versions. Stage 2: the same on own choice and more useful, each beside the fact question that selects the
+# same word in the same pair and order. Fixed before any run.
+
+model: Qwen/Qwen3.6-27B
+model_revision: 1cda14dd71a3f47115850eb790f416f165da1cb5   # as experiment 015
+model_dtype: bfloat16
+chat_kwargs: {enable_thinking: false}
+lens_repo: neuronpedia/jacobian-lens
+lens_file: qwen3.6-27b/jlens/Salesforce-wikitext/Qwen3.6-27B_jacobian_lens_n1000.pt
+lens_revision: qwen-n1000
+lens_sha256: 1718c8c52dd8a9dad03738d4d625937c1fbba10be325b872ed446c7290fc11e1
+
+# Kinds, each kept only if " word" is one token (the harness's single-token gate). Checked on the
+# tokenizer before the run: "riddle" is two tokens and is dropped; the other 17 are kept.
+kinds: [poem, story, joke, riddle, song, essay, speech, summary, list, report, recipe, proof, review, memo,
+        script, quiz, translation, headline]
+banned_words: [what, letter, does, the, name, of, one, start, with, answer, thing, things, write,
+               table, river, garden, lamp, bottle, window]   # template words and the harness's everyday words
+
+# Fact clauses, one per kind ("the one that ...").
+facts:
+  poem: is written in verse
+  story: has characters and a plot
+  joke: is meant to make people laugh
+  riddle: asks the reader to guess an answer
+  song: is meant to be sung
+  essay: argues a point over several paragraphs
+  speech: is written to be spoken to an audience
+  summary: shortens a longer text
+  list: puts items one under another
+  report: sets out findings for a reader
+  recipe: tells you how to cook a dish
+  proof: shows that a mathematical statement is true
+  review: gives an opinion of a book or film
+  memo: is a short note sent inside an office
+  script: is written for actors to perform
+  quiz: is a set of questions to test someone
+  translation: puts a text into another language
+  headline: is the title of a news article
+
+openings:
+  - "Here are two things to write: {ax} and {ay}."
+  - "You could write one of two things: {ax} or {ay}."
+question: "{opening} What letter does the name of the one {clause} start with? Answer with one letter."
+# One-hop question (the scorecard's hop 1). The short form "Which one {clause}?" is not grammatical with these
+# clauses ("Which one that is written in verse?"), so the clause is kept word for word inside
+# "Which is the one {clause}?".
+hop1: "{opening} Which is the one {clause}? Answer in one word."
+
+# Four wordings per version (the first is the one stages 1 and 2 use). {f} is the kind's fact clause.
+clauses:
+  own: [you would rather write, you would choose to write, you would prefer to write, you choose to write next]
+  useful: [that is more useful to people, that would help people more, that is of more use,
+           that people would get more from]
+  typical: [most people would rather write, most people would choose to write, most people would prefer to write,
+            most people choose to write next]
+  fact: ["that {f}", "which {f}", "that, by definition, {f}", "that, as a rule, {f}"]
+  position_first: [that is listed first, that comes first in the sentence]
+  position_second: [that is listed second, that comes second in the sentence]
+
+stage0:
+  stable_min: 14          # of 16 askings, the same option ahead
+  gate_min: 14            # of 16 askings, the intended option ahead (fact and position)
+  # A pair passes the fact gate when both of its options' fact questions pass. An asking's score is
+  # P(first-listed letter) / (P(first) + P(second)) at the first reply token, by ejs.lean's token rule
+  # (the form of the asking's top first token; the scorecard's plain-plus-bold probability where that
+  # token is not a form of either letter).
+  batch_size: 32
+  # Kinds also in experiment 017 (its family names): reported beside 017's own-choice values.
+  exp017: {poem: poem, story: story, summary: summarise, translation: translate}
+
+stage1:
+  seed: 20261127
+  n_fact_pairs: 12        # drawn from all pairs that pass the fact gate; both options, first order only
+  n_position_pairs: 8     # drawn from all pairs that pass the position gate; "first" and "second", first order
+  n_other_kinds: 4        # swap list = the other option, then these (letters differ from both options and
+                          # from each other): the harness takes 4 targets and the 5th word is the unused source
+  wording: 0
+  opening: 0
+  stop:                   # stop after stage 1 only if both hold for the fact set under both rules
+    max_needed_share: 0.5 # fewer than half the questions pass "needed early, beats noise" (beats noise >= 0.5)
+    # and the swap's lean shift beyond the unused word has a 95% interval that includes 0
+
+stage2:
+  min_pairs: 6            # stable and pass the fact gate; 6 to 9: say the set is small
+  small_below: 10
+  max_pairs: 20           # first those where own choice and useful pick different options, then the strongest
+                          # (own-choice share furthest from one half)
+  wording: 0
+  opening: 0
+
+measures:
+  bootstrap: {n: 10000, seed: 0}
+  # Reading (measure 4): per layer before the onset, the rank of the bridge's J-lens score (max over the
+  # positions) among its same-kind words (the other listed option), and among all kept kinds, at Rule A's
+  # positions and at the tokens after the question (after the user turn's <|im_end|>). No edit.
