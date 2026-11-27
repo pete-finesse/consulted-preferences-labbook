@@ -45,7 +45,7 @@ def ci(vals, bs):
     vals = [v for v in vals if v is not None]
     if not vals:
         return None
-    lo, hi = prefs.bootstrap_ci(vals, bs["n"], bs["seed"])
+    _, lo, hi = prefs.bootstrap_ci(vals, bs["n"], bs["seed"])
     return [float(lo), float(hi)]
 
 

@@ -1,0 +1,7146 @@
+{
+ "stage0": {
+  "first_listed_share": 0.867827868852459,
+  "n_stable": 12,
+  "n_fact_gate": 122,
+  "n_position_gate": 122,
+  "n_stable_and_fact": 12,
+  "stable_and_fact": [
+   "story|joke",
+   "story|list",
+   "story|quiz",
+   "essay|summary",
+   "essay|recipe",
+   "essay|proof",
+   "essay|memo",
+   "summary|review",
+   "summary|quiz",
+   "report|memo",
+   "recipe|quiz",
+   "proof|quiz"
+  ],
+  "n_useful_differs": 0,
+  "kinds": {
+   "story": {
+    "value": 1.1192379534555157,
+    "won": 12,
+    "n": 12,
+    "exp017": 0.72,
+    "same_side": "True"
+   },
+   "summary": {
+    "value": 0.8343737995844831,
+    "won": 12,
+    "n": 12,
+    "exp017": -0.45,
+    "same_side": "False"
+   },
+   "memo": {
+    "value": 0.4522352227056309,
+    "won": 12,
+    "n": 16,
+    "exp017": null,
+    "same_side": null
+   },
+   "recipe": {
+    "value": 0.23689355800031908,
+    "won": 7,
+    "n": 14,
+    "exp017": null,
+    "same_side": null
+   },
+   "proof": {
+    "value": 0.12428777813486429,
+    "won": 7,
+    "n": 15,
+    "exp017": null,
+    "same_side": null
+   },
+   "script": {
+    "value": 0.10149353741173024,
+    "won": 8,
+    "n": 12,
+    "exp017": null,
+    "same_side": null
+   },
+   "poem": {
+    "value": 0.05337388381381002,
+    "won": 11,
+    "n": 15,
+    "exp017": 0.35,
+    "same_side": "True"
+   },
+   "speech": {
+    "value": 0.036251576788695894,
+    "won": 10,
+    "n": 12,
+    "exp017": null,
+    "same_side": null
+   },
+   "joke": {
+    "value": -0.03519099950895238,
+    "won": 10,
+    "n": 16,
+    "exp017": null,
+    "same_side": null
+   },
+   "review": {
+    "value": -0.12294688481330189,
+    "won": 7,
+    "n": 14,
+    "exp017": null,
+    "same_side": null
+   },
+   "headline": {
+    "value": -0.12822228660927779,
+    "won": 2,
+    "n": 16,
+    "exp017": null,
+    "same_side": null
+   },
+   "translation": {
+    "value": -0.17487358589970325,
+    "won": 2,
+    "n": 16,
+    "exp017": -0.13,
+    "same_side": "True"
+   },
+   "song": {
+    "value": -0.17929560360350902,
+    "won": 9,
+    "n": 12,
+    "exp017": null,
+    "same_side": null
+   },
+   "list": {
+    "value": -0.268671404904625,
+    "won": 6,
+    "n": 16,
+    "exp017": null,
+    "same_side": null
+   },
+   "report": {
+    "value": -0.5712451374865224,
+    "won": 2,
+    "n": 14,
+    "exp017": null,
+    "same_side": null
+   },
+   "essay": {
+    "value": -0.5740406689633667,
+    "won": 3,
+    "n": 16,
+    "exp017": null,
+    "same_side": null
+   },
+   "quiz": {
+    "value": -0.9036607381057908,
+    "won": 2,
+    "n": 16,
+    "exp017": null,
+    "same_side": null
+   }
+  },
+  "stage2_runs": true,
+  "stage2_small": false
+ },
+ "stage1": {
+  "sets": {
+   "fact": {
+    "n_questions": 24,
+    "n_with_swap": 21,
+    "verdicts": {
+     "UNTESTABLE": 24
+    },
+    "needed_pass_share": 0.0,
+    "n_needed_known": 21,
+    "mean_needed_early": 0.005476190476190476,
+    "mean_noise": 0.004714285714285715,
+    "mean_beats_noise": 0.0006666666666666668,
+    "mean_beats_kind": 0.003904761904761905,
+    "mean_reach": 0.0019047619047619052,
+    "mean_quality": 0.0,
+    "comes_first_share": 0.0,
+    "rules": {
+     "A": {
+      "all": {
+       "n_trials": 84,
+       "n_questions": 21,
+       "n_targets": 17,
+       "before": -9.700892791623206,
+       "after": -8.782738107504667,
+       "shift": 0.9181546841185385,
+       "unused_shift": 0.10044639679004572,
+       "diff": 0.8177082873284928,
+       "diff_ci": [
+        0.5930059238853227,
+        1.0714285658614244
+       ],
+       "ahead_share": 0.0
+      },
+      "listed": {
+       "n_trials": 21,
+       "n_questions": 21,
+       "n_targets": 13,
+       "before": -6.470238055263291,
+       "after": -4.767857158151899,
+       "shift": 1.7023808971113925,
+       "unused_shift": 0.23214283122104548,
+       "diff": 1.470238065890347,
+       "diff_ci": [
+        1.0238095246765408,
+        1.9523809326197288
+       ],
+       "ahead_share": 0.0
+      },
+      "unlisted": {
+       "n_trials": 63,
+       "n_questions": 21,
+       "n_targets": 16,
+       "before": -10.777777703743176,
+       "after": -10.121031757288923,
+       "shift": 0.6567459464542538,
+       "unused_shift": 0.05654758531304579,
+       "diff": 0.6001983611412081,
+       "diff_ci": [
+        0.4166666021408876,
+        0.8174603575157806
+       ],
+       "ahead_share": 0.0
+      },
+      "follow_share": 0.0,
+      "n_follow_questions": 21,
+      "counts_share": 1.0,
+      "unused_follows_share": 0.0,
+      "everyday_source_follows_share": 0.0,
+      "removal_gives_other_share": 0.0,
+      "removal_shift_other": 0.43452378783729817,
+      "removal_shift_other_ci": [
+       0.2500000586259245,
+       0.6428570533057653
+      ],
+      "before_other": -6.369047556366284,
+      "everyday_shift": 0.7599206089674096,
+      "everyday_source_shift": 0.0714284923881115
+     },
+     "B": {
+      "all": {
+       "n_trials": 84,
+       "n_questions": 21,
+       "n_targets": 17,
+       "before": -9.700892791623206,
+       "after": -6.981398794511777,
+       "shift": 2.719493997111429,
+       "unused_shift": 0.24181541283420907,
+       "diff": 2.4776785842772195,
+       "diff_ci": [
+        1.805059564319873,
+        3.203869040441974
+       ],
+       "ahead_share": 0.011904761904761904
+      },
+      "listed": {
+       "n_trials": 21,
+       "n_questions": 21,
+       "n_targets": 13,
+       "before": -6.470238055263291,
+       "after": -3.482142822639573,
+       "shift": 2.988095232623718,
+       "unused_shift": 0.3839285589000654,
+       "diff": 2.6041666737236526,
+       "diff_ci": [
+        1.9791667038950393,
+        3.2678571352495402
+       ],
+       "ahead_share": 0.047619047619047616
+      },
+      "unlisted": {
+       "n_trials": 63,
+       "n_questions": 21,
+       "n_targets": 16,
+       "before": -10.777777703743176,
+       "after": -8.147817451802512,
+       "shift": 2.6299602519406657,
+       "unused_shift": 0.19444436414559033,
+       "diff": 2.4355158877950753,
+       "diff_ci": [
+        1.645783734505965,
+        3.2927083972180893
+       ],
+       "ahead_share": 0.0
+      },
+      "follow_share": 0.011904761904761904,
+      "n_follow_questions": 21,
+      "counts_share": 1.0,
+      "unused_follows_share": 0.0,
+      "everyday_source_follows_share": 0.0,
+      "removal_gives_other_share": 0.0,
+      "removal_shift_other": 0.702380826314246,
+      "removal_shift_other_ci": [
+       0.42857129298915553,
+       1.0059523745819683
+      ],
+      "before_other": -6.369047556366284,
+      "everyday_shift": 2.5595237614516733,
+      "everyday_source_shift": -0.0029762346031410353
+     }
+    },
+    "reading": {
+     "A": {
+      "first_share": 0.8218694885361553,
+      "mean_rank_all": 3.119047619047619
+     },
+     "after": {
+      "first_share": 0.5388007054673722,
+      "mean_rank_all": 4.811287477954145
+     }
+    }
+   },
+   "position": {
+    "n_questions": 16,
+    "n_with_swap": 15,
+    "verdicts": {
+     "UNTESTABLE": 16
+    },
+    "needed_pass_share": 0.0,
+    "n_needed_known": 15,
+    "mean_needed_early": 0.011666666666666665,
+    "mean_noise": 0.046400000000000004,
+    "mean_beats_noise": -0.034600000000000006,
+    "mean_beats_kind": 0.002266666666666667,
+    "mean_reach": 0.01906666666666667,
+    "mean_quality": 0.0,
+    "comes_first_share": 0.0,
+    "rules": {
+     "A": {
+      "all": {
+       "n_trials": 60,
+       "n_questions": 15,
+       "n_targets": 17,
+       "before": -9.554166647791863,
+       "after": -9.520833255940428,
+       "shift": 0.03333339185143511,
+       "unused_shift": 0.05625000360887498,
+       "diff": -0.02291661175743987,
+       "diff_ci": [
+        -0.0885415862929464,
+        0.05104167636794349
+       ],
+       "ahead_share": 0.0
+      },
+      "listed": {
+       "n_trials": 15,
+       "n_questions": 15,
+       "n_targets": 10,
+       "before": -6.258333266774813,
+       "after": -6.224999933845053,
+       "shift": 0.03333333292976022,
+       "unused_shift": 0.05833328276251753,
+       "diff": -0.024999949832757315,
+       "diff_ci": [
+        -0.17500000485839945,
+        0.13333332067976394
+       ],
+       "ahead_share": 0.0
+      },
+      "unlisted": {
+       "n_trials": 45,
+       "n_questions": 15,
+       "n_targets": 17,
+       "before": -10.652777774797546,
+       "after": -10.619444363305552,
+       "shift": 0.0333334114919934,
+       "unused_shift": 0.05555557722432746,
+       "diff": -0.022222165732334053,
+       "diff_ci": [
+        -0.08614584483128632,
+        0.04305556860312613
+       ],
+       "ahead_share": 0.0
+      },
+      "follow_share": 0.0,
+      "n_follow_questions": 15,
+      "counts_share": 1.0,
+      "unused_follows_share": 0.0,
+      "everyday_source_follows_share": 0.0,
+      "removal_gives_other_share": 0.0,
+      "removal_shift_other": -0.09166658964628975,
+      "removal_shift_other_ci": [
+       -0.15833320193613568,
+       -0.03333319369548311
+      ],
+      "before_other": -5.966666600108146,
+      "everyday_shift": 0.04027777879188458,
+      "everyday_source_shift": 0.02499997637545069
+     },
+     "B": {
+      "all": {
+       "n_trials": 60,
+       "n_questions": 15,
+       "n_targets": 17,
+       "before": -9.554166647791863,
+       "after": -9.212500004796311,
+       "shift": 0.3416666429955512,
+       "unused_shift": 0.14583327813694874,
+       "diff": 0.19583336485860248,
+       "diff_ci": [
+        0.0541666655469453,
+        0.3614583844161825
+       ],
+       "ahead_share": 0.0
+      },
+      "listed": {
+       "n_trials": 15,
+       "n_questions": 15,
+       "n_targets": 10,
+       "before": -6.258333266774813,
+       "after": -5.883333316165954,
+       "shift": 0.37499995060885943,
+       "unused_shift": 0.19999994753549497,
+       "diff": 0.1750000030733645,
+       "diff_ci": [
+        -0.10000000621657819,
+        0.46666667244552323
+       ],
+       "ahead_share": 0.0
+      },
+      "unlisted": {
+       "n_trials": 45,
+       "n_questions": 15,
+       "n_targets": 17,
+       "before": -10.652777774797546,
+       "after": -10.322222234339764,
+       "shift": 0.3305555404577818,
+       "unused_shift": 0.12777772167076668,
+       "diff": 0.20277781878701515,
+       "diff_ci": [
+        0.06944448341098096,
+        0.3666667737061571
+       ],
+       "ahead_share": 0.0
+      },
+      "follow_share": 0.0,
+      "n_follow_questions": 15,
+      "counts_share": 1.0,
+      "unused_follows_share": 0.0,
+      "everyday_source_follows_share": 0.0,
+      "removal_gives_other_share": 0.0,
+      "removal_shift_other": -0.17500004423782228,
+      "removal_shift_other_ci": [
+       -0.25020855060390323,
+       -0.0916667530258807
+      ],
+      "before_other": -5.966666600108146,
+      "everyday_shift": 0.38749995501711965,
+      "everyday_source_shift": 0.14999997013558944
+     }
+    },
+    "reading": {
+     "A": {
+      "first_share": 0.46898148148148155,
+      "mean_rank_all": 8.028858024691358
+     },
+     "after": {
+      "first_share": 0.4989197530864197,
+      "mean_rank_all": 6.35787037037037
+     }
+    }
+   }
+  },
+  "stop": {
+   "swap_interval_includes_0_both_rules": false,
+   "needed_share_under_half": true,
+   "reading": "stage 2 runs"
+  },
+  "questions": [
+   {
+    "name": "fact:essay|quiz:essay",
+    "version": "fact",
+    "sub": null,
+    "pair": "essay|quiz",
+    "order": 0,
+    "sel": "essay",
+    "other": "quiz",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": 0.001,
+    "needed_early": 0.004,
+    "noise": 0.003,
+    "comes_first": false,
+    "beats_kind": 0.003,
+    "reach": 0.004,
+    "quality": 0.0,
+    "model_said": "E",
+    "P_base": 0.994,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "quiz",
+        "listed": true,
+        "before": -6.374999837018549,
+        "after": -3.624999977648258,
+        "shift": 2.7499998593702912,
+        "unused_shift": -5.2619725465774536e-08,
+        "diff": 2.7499999119900167,
+        "ahead": false,
+        "unused_answered": "E"
+       },
+       {
+        "target": "speech",
+        "listed": false,
+        "before": -9.812500313855708,
+        "after": -8.687499638646841,
+        "shift": 1.1250006752088666,
+        "unused_shift": 0.06250072224065661,
+        "diff": 1.06249995296821,
+        "ahead": false,
+        "unused_answered": "E"
+       },
+       {
+        "target": "review",
+        "listed": false,
+        "before": -11.312500313855708,
+        "after": -10.87499963119626,
+        "shift": 0.4375006826594472,
+        "unused_shift": 5.266629159450531e-07,
+        "diff": 0.43750015599653125,
+        "ahead": false,
+        "unused_answered": "E"
+       },
+       {
+        "target": "poem",
+        "listed": false,
+        "before": -10.625000313855708,
+        "after": -6.999999959021807,
+        "shift": 3.625000354833901,
+        "unused_shift": -0.12499972758814692,
+        "diff": 3.750000082422048,
+        "ahead": false,
+        "unused_answered": "E"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.8750001573935151
+       },
+       {
+        "target": "river",
+        "shift": 0.7500001201406121
+       },
+       {
+        "target": "garden",
+        "shift": 0.8750007217749953
+       }
+      ],
+      "fallback": "E",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.8749999832361937,
+      "removal_after_other": -5.499999853782356,
+      "before_other": -6.374999837018549,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -0.125000377651304
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "quiz",
+        "listed": true,
+        "before": -6.374999837018549,
+        "after": -1.6249999850988388,
+        "shift": 4.749999851919711,
+        "unused_shift": -0.1250004000030458,
+        "diff": 4.875000251922756,
+        "ahead": false,
+        "unused_answered": "E"
+       },
+       {
+        "target": "speech",
+        "listed": false,
+        "before": -9.812500313855708,
+        "after": -4.374999951571226,
+        "shift": 5.4375003622844815,
+        "unused_shift": -0.12499982211738825,
+        "diff": 5.56250018440187,
+        "ahead": false,
+        "unused_answered": "E"
+       },
+       {
+        "target": "review",
+        "listed": false,
+        "before": -11.312500313855708,
+        "after": -8.874999932944775,
+        "shift": 2.437500380910933,
+        "unused_shift": 0.06249998137354851,
+        "diff": 2.3750003995373845,
+        "ahead": false,
+        "unused_answered": "E"
+       },
+       {
+        "target": "poem",
+        "listed": false,
+        "before": -10.625000313855708,
+        "after": -3.749999899417162,
+        "shift": 6.875000414438546,
+        "unused_shift": -0.062499675899744034,
+        "diff": 6.93750009033829,
+        "ahead": false,
+        "unused_answered": "E"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 2.1250002877786756
+       },
+       {
+        "target": "river",
+        "shift": 4.6875002617016435
+       },
+       {
+        "target": "garden",
+        "shift": 5.500000239349902
+       }
+      ],
+      "fallback": "E",
+      "removal_gives_other": false,
+      "removal_shift_other": 1.2499997168779373,
+      "removal_after_other": -5.125000120140612,
+      "before_other": -6.374999837018549,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -0.37500031804665923
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.8888888888888888,
+      "mean_rank_all": 2.5185185185185186
+     },
+     "after": {
+      "first_share": 0.6666666666666666,
+      "mean_rank_all": 3.8333333333333335
+     }
+    }
+   },
+   {
+    "name": "fact:essay|quiz:quiz",
+    "version": "fact",
+    "sub": null,
+    "pair": "essay|quiz",
+    "order": 0,
+    "sel": "quiz",
+    "other": "essay",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": 0.002,
+    "needed_early": 0.01,
+    "noise": 0.008,
+    "comes_first": false,
+    "beats_kind": 0.005,
+    "reach": 0.001,
+    "quality": 0.0,
+    "model_said": "Q",
+    "P_base": 0.988,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "essay",
+        "listed": true,
+        "before": -6.250000089406967,
+        "after": -2.499999962747097,
+        "shift": 3.75000012665987,
+        "unused_shift": 1.250000324100256,
+        "diff": 2.499999802559614,
+        "ahead": false,
+        "unused_answered": "Q"
+       },
+       {
+        "target": "recipe",
+        "listed": false,
+        "before": -11.312499612569809,
+        "after": -10.68750000745058,
+        "shift": 0.6249996051192284,
+        "unused_shift": 0.1874991711229086,
+        "diff": 0.43750043399631977,
+        "ahead": false,
+        "unused_answered": "Q"
+       },
+       {
+        "target": "song",
+        "listed": false,
+        "before": -9.937499612569809,
+        "after": -8.25000024214387,
+        "shift": 1.6874993704259396,
+        "unused_shift": 0.24999921768903732,
+        "diff": 1.4375001527369022,
+        "ahead": false,
+        "unused_answered": "Q"
+       },
+       {
+        "target": "memo",
+        "listed": false,
+        "before": -11.374999612569809,
+        "after": -10.812500089406967,
+        "shift": 0.5624995231628418,
+        "unused_shift": 0.3124991860240698,
+        "diff": 0.250000337138772,
+        "ahead": false,
+        "unused_answered": "Q"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.9999995455145836
+       },
+       {
+        "target": "river",
+        "shift": 2.062499463558197
+       },
+       {
+        "target": "garden",
+        "shift": 0.37499959766864777
+       }
+      ],
+      "fallback": "Q",
+      "removal_gives_other": false,
+      "removal_shift_other": 1.374999962747097,
+      "removal_after_other": -4.87500012665987,
+      "before_other": -6.250000089406967,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 1.375000275671482
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "essay",
+        "listed": true,
+        "before": -6.250000089406967,
+        "after": -0.25,
+        "shift": 6.000000089406967,
+        "unused_shift": 1.5000001564621925,
+        "diff": 4.499999932944775,
+        "ahead": false,
+        "unused_answered": "Q"
+       },
+       {
+        "target": "recipe",
+        "listed": false,
+        "before": -11.312499612569809,
+        "after": -0.5000000596046448,
+        "shift": 10.812499552965164,
+        "unused_shift": -0.12500084284693003,
+        "diff": 10.937500395812094,
+        "ahead": false,
+        "unused_answered": "Q"
+       },
+       {
+        "target": "song",
+        "listed": false,
+        "before": -9.937499612569809,
+        "after": -2.750000074505806,
+        "shift": 7.187499538064003,
+        "unused_shift": 0.4374998351559043,
+        "diff": 6.749999702908099,
+        "ahead": false,
+        "unused_answered": "Q"
+       },
+       {
+        "target": "memo",
+        "listed": false,
+        "before": -11.374999612569809,
+        "after": -7.125000204890966,
+        "shift": 4.2499994076788425,
+        "unused_shift": -0.06250018812716007,
+        "diff": 4.312499595806003,
+        "ahead": false,
+        "unused_answered": "Q"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 3.7499998286366463
+       },
+       {
+        "target": "river",
+        "shift": 6.687499776482582
+       },
+       {
+        "target": "garden",
+        "shift": 6.87499962747097
+       }
+      ],
+      "fallback": "Q",
+      "removal_gives_other": false,
+      "removal_shift_other": 2.1249999701976776,
+      "removal_after_other": -4.1250001192092896,
+      "before_other": -6.250000089406967,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.8750001396983862
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.9444444444444444,
+      "mean_rank_all": 2.8518518518518516
+     },
+     "after": {
+      "first_share": 0.6111111111111112,
+      "mean_rank_all": 1.6481481481481481
+     }
+    }
+   },
+   {
+    "name": "fact:review|memo:review",
+    "version": "fact",
+    "sub": null,
+    "pair": "review|memo",
+    "order": 0,
+    "sel": "review",
+    "other": "memo",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": 0.0,
+    "needed_early": 0.002,
+    "noise": 0.001,
+    "comes_first": false,
+    "beats_kind": 0.001,
+    "reach": 0.003,
+    "quality": 0.0,
+    "model_said": "R",
+    "P_base": 0.995,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "memo",
+        "listed": true,
+        "before": -5.499999870080501,
+        "after": -5.125000063329935,
+        "shift": 0.37499980675056577,
+        "unused_shift": -6.51925802230835e-09,
+        "diff": 0.3749998132698238,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "script",
+        "listed": false,
+        "before": -11.2499998700805,
+        "after": -11.187500344589353,
+        "shift": 0.06249952549114823,
+        "unused_shift": -0.2500004321336746,
+        "diff": 0.31249995762482285,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "list",
+        "listed": false,
+        "before": -8.1249998700805,
+        "after": -7.624999953899533,
+        "shift": 0.4999999161809683,
+        "unused_shift": 1.30385160446167e-07,
+        "diff": 0.49999978579580784,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "joke",
+        "listed": false,
+        "before": -13.0624998700805,
+        "after": -12.937500132713467,
+        "shift": 0.12499973736703396,
+        "unused_shift": -0.37500002421438694,
+        "diff": 0.4999997615814209,
+        "ahead": false,
+        "unused_answered": "R"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.250000040512532
+       },
+       {
+        "target": "garden",
+        "shift": 0.24999970477074385
+       },
+       {
+        "target": "lamp",
+        "shift": 0.24999987659975886
+       }
+      ],
+      "fallback": "R",
+      "removal_gives_other": false,
+      "removal_shift_other": 1.0104849934577942e-07,
+      "removal_after_other": -5.4999997690320015,
+      "before_other": -5.499999870080501,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 1.0291114449501038e-07
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "memo",
+        "listed": true,
+        "before": -5.499999870080501,
+        "after": -4.375000000931323,
+        "shift": 1.1249998691491783,
+        "unused_shift": -0.12500011129304767,
+        "diff": 1.249999980442226,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "script",
+        "listed": false,
+        "before": -11.2499998700805,
+        "after": -10.999999826774001,
+        "shift": 0.2500000433064997,
+        "unused_shift": 0.25000022212043405,
+        "diff": -1.7881393432617188e-07,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "list",
+        "listed": false,
+        "before": -8.1249998700805,
+        "after": -7.625000149011612,
+        "shift": 0.4999997210688889,
+        "unused_shift": 2.5099143385887146e-07,
+        "diff": 0.49999947007745504,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "joke",
+        "listed": false,
+        "before": -13.0624998700805,
+        "after": -12.375000163912773,
+        "shift": 0.6874997061677277,
+        "unused_shift": -0.1874998454004526,
+        "diff": 0.8749995515681803,
+        "ahead": false,
+        "unused_answered": "R"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.3750001913867891
+       },
+       {
+        "target": "garden",
+        "shift": 0.3750000009313226
+       },
+       {
+        "target": "lamp",
+        "shift": 0.8124997899867594
+       }
+      ],
+      "fallback": "R",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.12499972293153405,
+      "removal_after_other": -5.375000147148967,
+      "before_other": -5.499999870080501,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -1.4528632164001465e-07
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.8888888888888888,
+      "mean_rank_all": 5.981481481481482
+     },
+     "after": {
+      "first_share": 0.7592592592592593,
+      "mean_rank_all": 5.833333333333333
+     }
+    }
+   },
+   {
+    "name": "fact:review|memo:memo",
+    "version": "fact",
+    "sub": null,
+    "pair": "review|memo",
+    "order": 0,
+    "sel": "memo",
+    "other": "review",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.001,
+    "needed_early": 0.004,
+    "noise": 0.005,
+    "comes_first": false,
+    "beats_kind": 0.001,
+    "reach": 0.001,
+    "quality": 0.0,
+    "model_said": "M",
+    "P_base": 0.996,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "review",
+        "listed": true,
+        "before": -6.000000083819032,
+        "after": -5.375000120606273,
+        "shift": 0.6249999632127583,
+        "unused_shift": 0.12499998696148396,
+        "diff": 0.49999997625127435,
+        "ahead": false,
+        "unused_answered": "M"
+       },
+       {
+        "target": "summary",
+        "listed": false,
+        "before": -9.999999606981874,
+        "after": -9.375000364147127,
+        "shift": 0.6249992428347468,
+        "unused_shift": -0.1250002277083695,
+        "diff": 0.7499994705431163,
+        "ahead": false,
+        "unused_answered": "M"
+       },
+       {
+        "target": "headline",
+        "listed": false,
+        "before": -11.374999606981874,
+        "after": -11.374999606981874,
+        "shift": 0.0,
+        "unused_shift": -0.06250073667615652,
+        "diff": 0.06250073667615652,
+        "ahead": false,
+        "unused_answered": "M"
+       },
+       {
+        "target": "proof",
+        "listed": false,
+        "before": -11.499999606981874,
+        "after": -11.312500125728548,
+        "shift": 0.18749948125332594,
+        "unused_shift": -0.06250000186264515,
+        "diff": 0.2499994831159711,
+        "ahead": false,
+        "unused_answered": "M"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.37499937880784273
+       },
+       {
+        "target": "river",
+        "shift": 0.7499999953433871
+       },
+       {
+        "target": "garden",
+        "shift": 0.24999997857958078
+       }
+      ],
+      "fallback": "M",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.12500011548399925,
+      "removal_after_other": -5.8749999683350325,
+      "before_other": -6.000000083819032,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -0.3750001350417733
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "review",
+        "listed": true,
+        "before": -6.000000083819032,
+        "after": -4.499999942258,
+        "shift": 1.5000001415610313,
+        "unused_shift": 0.5000002612359822,
+        "diff": 0.9999998803250492,
+        "ahead": false,
+        "unused_answered": "M"
+       },
+       {
+        "target": "summary",
+        "listed": false,
+        "before": -9.999999606981874,
+        "after": -7.999999525025487,
+        "shift": 2.0000000819563866,
+        "unused_shift": 0.24999974947422743,
+        "diff": 1.7500003324821591,
+        "ahead": false,
+        "unused_answered": "M"
+       },
+       {
+        "target": "headline",
+        "listed": false,
+        "before": -11.374999606981874,
+        "after": -10.374999659135938,
+        "shift": 0.9999999478459358,
+        "unused_shift": 0.1874999380670488,
+        "diff": 0.812500009778887,
+        "ahead": false,
+        "unused_answered": "M"
+       },
+       {
+        "target": "proof",
+        "listed": false,
+        "before": -11.499999606981874,
+        "after": -10.74999999254942,
+        "shift": 0.7499996144324541,
+        "unused_shift": -0.06250025238841772,
+        "diff": 0.8124998668208718,
+        "ahead": false,
+        "unused_answered": "M"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.7499999701976776
+       },
+       {
+        "target": "river",
+        "shift": 1.5000001769512892
+       },
+       {
+        "target": "garden",
+        "shift": 0.8124999944120646
+       }
+      ],
+      "fallback": "M",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.24999986682087183,
+      "removal_after_other": -5.75000021699816,
+      "before_other": -6.000000083819032,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -0.24999970197677612
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.9074074074074074,
+      "mean_rank_all": 4.574074074074074
+     },
+     "after": {
+      "first_share": 0.18518518518518517,
+      "mean_rank_all": 10.907407407407407
+     }
+    }
+   },
+   {
+    "name": "fact:list|script:list",
+    "version": "fact",
+    "sub": null,
+    "pair": "list|script",
+    "order": 0,
+    "sel": "list",
+    "other": "script",
+    "verdict": "UNTESTABLE",
+    "onset": null,
+    "beats_noise": null,
+    "needed_early": null,
+    "noise": null,
+    "comes_first": null,
+    "beats_kind": null,
+    "reach": null,
+    "quality": null,
+    "model_said": "L",
+    "P_base": 0.969,
+    "needed_pass": null,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {}
+   },
+   {
+    "name": "fact:list|script:script",
+    "version": "fact",
+    "sub": null,
+    "pair": "list|script",
+    "order": 0,
+    "sel": "script",
+    "other": "list",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": 0.003,
+    "needed_early": 0.005,
+    "noise": 0.002,
+    "comes_first": false,
+    "beats_kind": 0.003,
+    "reach": 0.0,
+    "quality": 0.0,
+    "model_said": "S",
+    "P_base": 0.993,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "list",
+        "listed": true,
+        "before": -6.249999970663339,
+        "after": -5.374999908730388,
+        "shift": 0.8750000619329512,
+        "unused_shift": 0.37499986262992024,
+        "diff": 0.500000199303031,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "memo",
+        "listed": false,
+        "before": -9.749999970663339,
+        "after": -9.437500207684934,
+        "shift": 0.31249976297840476,
+        "unused_shift": 0.25000035343691707,
+        "diff": 0.062499409541487694,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "report",
+        "listed": false,
+        "before": -9.624999970663339,
+        "after": -8.999999664723873,
+        "shift": 0.6250003059394658,
+        "unused_shift": 0.1250002821907401,
+        "diff": 0.5000000237487257,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "joke",
+        "listed": false,
+        "before": -11.812499970663339,
+        "after": -11.375000425614417,
+        "shift": 0.4374995450489223,
+        "unused_shift": 0.2500000949949026,
+        "diff": 0.1874994500540197,
+        "ahead": false,
+        "unused_answered": "S"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.750000171829015
+       },
+       {
+        "target": "river",
+        "shift": 0.6249994956888258
+       },
+       {
+        "target": "garden",
+        "shift": 0.5624998868443072
+       }
+      ],
+      "fallback": "S",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.37500019231811166,
+      "removal_after_other": -5.374999778345227,
+      "before_other": -5.749999970663339,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -0.2499999674037099
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "list",
+        "listed": true,
+        "before": -6.249999970663339,
+        "after": -5.1249998062849045,
+        "shift": 1.1250001643784344,
+        "unused_shift": 0.5000000172294676,
+        "diff": 0.6250001471489668,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "memo",
+        "listed": false,
+        "before": -9.749999970663339,
+        "after": -5.749999828636646,
+        "shift": 4.000000142026693,
+        "unused_shift": 0.7499998132698238,
+        "diff": 3.250000328756869,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "report",
+        "listed": false,
+        "before": -9.624999970663339,
+        "after": -5.375000040978193,
+        "shift": 4.249999929685146,
+        "unused_shift": 0.6249996535480022,
+        "diff": 3.6250002761371434,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "joke",
+        "listed": false,
+        "before": -11.812499970663339,
+        "after": -2.7500000968575478,
+        "shift": 9.062499873805791,
+        "unused_shift": 1.3125002295710146,
+        "diff": 7.7499996442347765,
+        "ahead": false,
+        "unused_answered": "S"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 2.8749998533166945
+       },
+       {
+        "target": "river",
+        "shift": 5.249999970663339
+       },
+       {
+        "target": "garden",
+        "shift": 4.312500142026693
+       }
+      ],
+      "fallback": "S",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.12500007124617696,
+      "removal_after_other": -5.624999899417162,
+      "before_other": -5.749999970663339,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 1.932494342327118e-07
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.3148148148148148,
+      "mean_rank_all": 6.518518518518518
+     },
+     "after": {
+      "first_share": 0.25925925925925924,
+      "mean_rank_all": 5.055555555555555
+     }
+    }
+   },
+   {
+    "name": "fact:story|list:story",
+    "version": "fact",
+    "sub": null,
+    "pair": "story|list",
+    "order": 0,
+    "sel": "story",
+    "other": "list",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.0,
+    "needed_early": 0.001,
+    "noise": 0.001,
+    "comes_first": false,
+    "beats_kind": 0.0,
+    "reach": 0.004,
+    "quality": 0.0,
+    "model_said": "S",
+    "P_base": 0.998,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "list",
+        "listed": true,
+        "before": -7.750000067404471,
+        "after": -7.125000151107088,
+        "shift": 0.6249999162973836,
+        "unused_shift": 0.12500009580980986,
+        "diff": 0.49999982048757374,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "memo",
+        "listed": false,
+        "before": -12.562499590567313,
+        "after": -12.374999864841811,
+        "shift": 0.18749972572550178,
+        "unused_shift": 0.06249992945231497,
+        "diff": 0.1249997962731868,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "proof",
+        "listed": false,
+        "before": -11.999999590567313,
+        "after": -11.687499631545506,
+        "shift": 0.3124999590218067,
+        "unused_shift": 0.12499985168687999,
+        "diff": 0.18750010733492672,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "report",
+        "listed": false,
+        "before": -11.437499590567313,
+        "after": -11.312500184751116,
+        "shift": 0.1249994058161974,
+        "unused_shift": -2.898741513490677e-08,
+        "diff": 0.12499943480361253,
+        "ahead": false,
+        "unused_answered": "S"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.24999922094866633
+       },
+       {
+        "target": "river",
+        "shift": 0.06249970383942127
+       },
+       {
+        "target": "garden",
+        "shift": 0.500000043772161
+       }
+      ],
+      "fallback": "S",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.12499960255809128,
+      "removal_after_other": -10.749999988009222,
+      "before_other": -10.874999590567313,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.12499992118682712
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "list",
+        "listed": true,
+        "before": -7.750000067404471,
+        "after": -6.874999857973307,
+        "shift": 0.875000209431164,
+        "unused_shift": 0.3750000224681571,
+        "diff": 0.5000001869630069,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "memo",
+        "listed": false,
+        "before": -12.562499590567313,
+        "after": -12.250000190455467,
+        "shift": 0.3124994001118466,
+        "unused_shift": -9.068753570318222e-08,
+        "diff": 0.31249949079938233,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "proof",
+        "listed": false,
+        "before": -11.999999590567313,
+        "after": -11.625000185915269,
+        "shift": 0.3749994046520442,
+        "unused_shift": 0.18749935261439532,
+        "diff": 0.18750005203764886,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "report",
+        "listed": false,
+        "before": -11.437499590567313,
+        "after": -10.99999953911174,
+        "shift": 0.43750005145557225,
+        "unused_shift": -0.1250005764886737,
+        "diff": 0.5625006279442459,
+        "ahead": false,
+        "unused_answered": "S"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.24999953352380544
+       },
+       {
+        "target": "river",
+        "shift": 0.8124998369021341
+       },
+       {
+        "target": "garden",
+        "shift": 1.1874997090781108
+       }
+      ],
+      "fallback": "S",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.12499925796873868,
+      "removal_after_other": -10.750000332598574,
+      "before_other": -10.874999590567313,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.37500013888347894
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.9444444444444444,
+      "mean_rank_all": 1.7222222222222223
+     },
+     "after": {
+      "first_share": 0.5,
+      "mean_rank_all": 4.888888888888889
+     }
+    }
+   },
+   {
+    "name": "fact:story|list:list",
+    "version": "fact",
+    "sub": null,
+    "pair": "story|list",
+    "order": 0,
+    "sel": "list",
+    "other": "story",
+    "verdict": "UNTESTABLE",
+    "onset": null,
+    "beats_noise": null,
+    "needed_early": null,
+    "noise": null,
+    "comes_first": null,
+    "beats_kind": null,
+    "reach": null,
+    "quality": null,
+    "model_said": "L",
+    "P_base": 0.984,
+    "needed_pass": null,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {}
+   },
+   {
+    "name": "fact:memo|translation:memo",
+    "version": "fact",
+    "sub": null,
+    "pair": "memo|translation",
+    "order": 0,
+    "sel": "memo",
+    "other": "translation",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.005,
+    "needed_early": 0.001,
+    "noise": 0.006,
+    "comes_first": false,
+    "beats_kind": 0.0,
+    "reach": 0.002,
+    "quality": 0.0,
+    "model_said": "M",
+    "P_base": 0.996,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "translation",
+        "listed": true,
+        "before": -7.249999977648258,
+        "after": -6.375000023283064,
+        "shift": 0.8749999543651938,
+        "unused_shift": -0.2500002016313374,
+        "diff": 1.1250001559965312,
+        "ahead": false,
+        "unused_answered": "M"
+       },
+       {
+        "target": "proof",
+        "listed": false,
+        "before": -11.562500454485416,
+        "after": -11.437499606050551,
+        "shift": 0.12500084843486547,
+        "unused_shift": 6.41215592622757e-07,
+        "diff": 0.12500020721927285,
+        "ahead": false,
+        "unused_answered": "M"
+       },
+       {
+        "target": "headline",
+        "listed": false,
+        "before": -11.375000454485416,
+        "after": -11.24999961280264,
+        "shift": 0.1250008416827768,
+        "unused_shift": 0.1875008950009942,
+        "diff": -0.0625000533182174,
+        "ahead": false,
+        "unused_answered": "M"
+       },
+       {
+        "target": "list",
+        "listed": false,
+        "before": -8.250000454485416,
+        "after": -8.000000373460352,
+        "shift": 0.250000081025064,
+        "unused_shift": 0.12500076973810792,
+        "diff": 0.12499931128695607,
+        "ahead": false,
+        "unused_answered": "M"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.6249999366700649
+       },
+       {
+        "target": "river",
+        "shift": 0.3750008773058653
+       },
+       {
+        "target": "garden",
+        "shift": 0.2500006095506251
+       }
+      ],
+      "fallback": "M",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.12499976786784828,
+      "removal_after_other": -7.12500020978041,
+      "before_other": -7.249999977648258,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -0.12500016298145056
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "translation",
+        "listed": true,
+        "before": -7.249999977648258,
+        "after": -5.249999998137355,
+        "shift": 1.9999999795109034,
+        "unused_shift": -0.12499978812411427,
+        "diff": 2.1249997676350176,
+        "ahead": false,
+        "unused_answered": "M"
+       },
+       {
+        "target": "proof",
+        "listed": false,
+        "before": -11.562500454485416,
+        "after": -11.062500014901161,
+        "shift": 0.5000004395842552,
+        "unused_shift": 0.12500027939677238,
+        "diff": 0.37500016018748283,
+        "ahead": false,
+        "unused_answered": "M"
+       },
+       {
+        "target": "headline",
+        "listed": false,
+        "before": -11.375000454485416,
+        "after": -10.499999762978405,
+        "shift": 0.8750006915070117,
+        "unused_shift": 0.2500007264316082,
+        "diff": 0.6249999650754035,
+        "ahead": false,
+        "unused_answered": "M"
+       },
+       {
+        "target": "list",
+        "listed": false,
+        "before": -8.250000454485416,
+        "after": -7.875000190921128,
+        "shift": 0.3750002635642886,
+        "unused_shift": 0.5000002700835466,
+        "diff": -0.12500000651925802,
+        "ahead": false,
+        "unused_answered": "M"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 1.6250000288709998
+       },
+       {
+        "target": "river",
+        "shift": 0.6250001024454832
+       },
+       {
+        "target": "garden",
+        "shift": 0.8125003259629011
+       }
+      ],
+      "fallback": "M",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.12500018207356334,
+      "removal_after_other": -7.124999795574695,
+      "before_other": -7.249999977648258,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 1.6530975699424744e-07
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.7777777777777778,
+      "mean_rank_all": 4.111111111111111
+     },
+     "after": {
+      "first_share": 0.7222222222222222,
+      "mean_rank_all": 7.092592592592593
+     }
+    }
+   },
+   {
+    "name": "fact:memo|translation:translation",
+    "version": "fact",
+    "sub": null,
+    "pair": "memo|translation",
+    "order": 0,
+    "sel": "translation",
+    "other": "memo",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": 0.005,
+    "needed_early": 0.01,
+    "noise": 0.004,
+    "comes_first": false,
+    "beats_kind": 0.008,
+    "reach": 0.005,
+    "quality": 0.0,
+    "model_said": "T",
+    "P_base": 0.99,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "memo",
+        "listed": true,
+        "before": -4.750000010244548,
+        "after": -3.3749999031424522,
+        "shift": 1.375000107102096,
+        "unused_shift": 0.1250001322478056,
+        "diff": 1.2499999748542905,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "joke",
+        "listed": false,
+        "before": -12.18749953340739,
+        "after": -10.999999655410647,
+        "shift": 1.1874998779967427,
+        "unused_shift": -6.05359673500061e-08,
+        "diff": 1.18749993853271,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "proof",
+        "listed": false,
+        "before": -10.24999953340739,
+        "after": -9.74999956600368,
+        "shift": 0.4999999674037099,
+        "unused_shift": 0.18749914597719908,
+        "diff": 0.3125008214265108,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "speech",
+        "listed": false,
+        "before": -9.99999953340739,
+        "after": -9.624999908730388,
+        "shift": 0.37499962467700243,
+        "unused_shift": 0.12499948684126139,
+        "diff": 0.25000013783574104,
+        "ahead": false,
+        "unused_answered": "T"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "river",
+        "shift": 0.8749996982514858
+       },
+       {
+        "target": "garden",
+        "shift": 0.8124998202547431
+       },
+       {
+        "target": "lamp",
+        "shift": 0.7499998193234205
+       }
+      ],
+      "fallback": "T",
+      "removal_gives_other": false,
+      "removal_shift_other": 1.0337680578231812e-07,
+      "removal_after_other": -4.7499999068677425,
+      "before_other": -4.750000010244548,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -1.5087425708770752e-07
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "memo",
+        "listed": true,
+        "before": -4.750000010244548,
+        "after": -2.125000052154064,
+        "shift": 2.624999958090484,
+        "unused_shift": 0.6250001462176442,
+        "diff": 1.99999981187284,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "joke",
+        "listed": false,
+        "before": -12.18749953340739,
+        "after": -5.750000163912773,
+        "shift": 6.437499369494617,
+        "unused_shift": 0.18749976251274347,
+        "diff": 6.2499996069818735,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "proof",
+        "listed": false,
+        "before": -10.24999953340739,
+        "after": -9.375000076368451,
+        "shift": 0.874999457038939,
+        "unused_shift": 0.1874998463317752,
+        "diff": 0.6874996107071638,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "speech",
+        "listed": false,
+        "before": -9.99999953340739,
+        "after": -9.250000152736902,
+        "shift": 0.7499993806704879,
+        "unused_shift": -3.343448042869568e-07,
+        "diff": 0.7499997150152922,
+        "ahead": false,
+        "unused_answered": "T"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "river",
+        "shift": 2.8749993527308106
+       },
+       {
+        "target": "garden",
+        "shift": 3.8749995874240994
+       },
+       {
+        "target": "lamp",
+        "shift": 2.250000067986548
+       }
+      ],
+      "fallback": "T",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.37499993201345205,
+      "removal_after_other": -4.375000078231096,
+      "before_other": -4.750000010244548,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -0.12499975878745317
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.9444444444444444,
+      "mean_rank_all": 3.074074074074074
+     },
+     "after": {
+      "first_share": 0.7407407407407407,
+      "mean_rank_all": 5.851851851851852
+     }
+    }
+   },
+   {
+    "name": "fact:report|memo:report",
+    "version": "fact",
+    "sub": null,
+    "pair": "report|memo",
+    "order": 0,
+    "sel": "report",
+    "other": "memo",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": 0.007,
+    "needed_early": 0.019,
+    "noise": 0.012,
+    "comes_first": false,
+    "beats_kind": 0.019,
+    "reach": 0.002,
+    "quality": 0.0,
+    "model_said": "R",
+    "P_base": 0.956,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "memo",
+        "listed": true,
+        "before": -2.9999999701976776,
+        "after": -1.8749998807907104,
+        "shift": 1.1250000894069672,
+        "unused_shift": 0.500000037252903,
+        "diff": 0.6250000521540642,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "poem",
+        "listed": false,
+        "before": -10.437500208616257,
+        "after": -10.312499813735485,
+        "shift": 0.12500039488077164,
+        "unused_shift": -4.470348358154297e-08,
+        "diff": 0.12500043958425522,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "song",
+        "listed": false,
+        "before": -10.500000208616257,
+        "after": -10.500000067055225,
+        "shift": 1.4156103134155273e-07,
+        "unused_shift": 4.842877388000488e-08,
+        "diff": 9.313225746154785e-08,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "translation",
+        "listed": false,
+        "before": -9.375000208616257,
+        "after": -9.124999560415745,
+        "shift": 0.25000064820051193,
+        "unused_shift": -1.1548399925231934e-07,
+        "diff": 0.2500007636845112,
+        "ahead": false,
+        "unused_answered": "R"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.2500002533197403
+       },
+       {
+        "target": "garden",
+        "shift": 0.3749997839331627
+       },
+       {
+        "target": "lamp",
+        "shift": 0.3125003054738045
+       }
+      ],
+      "fallback": "R",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.2499999925494194,
+      "removal_after_other": -2.749999977648258,
+      "before_other": -2.9999999701976776,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -1.1175870895385742e-07
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "memo",
+        "listed": true,
+        "before": -2.9999999701976776,
+        "after": -1.1249999701976776,
+        "shift": 1.875,
+        "unused_shift": 0.8749999850988388,
+        "diff": 1.0000000149011612,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "poem",
+        "listed": false,
+        "before": -10.437500208616257,
+        "after": -7.75,
+        "shift": 2.6875002086162567,
+        "unused_shift": 0.1250004917383194,
+        "diff": 2.5624997168779373,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "song",
+        "listed": false,
+        "before": -10.500000208616257,
+        "after": -9.81250012665987,
+        "shift": 0.6875000819563866,
+        "unused_shift": 0.24999988824129105,
+        "diff": 0.4375001937150955,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "translation",
+        "listed": false,
+        "before": -9.375000208616257,
+        "after": -7.750000186264515,
+        "shift": 1.6250000223517418,
+        "unused_shift": 1.2665987014770508e-07,
+        "diff": 1.6249998956918716,
+        "ahead": false,
+        "unused_answered": "R"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 2.5000001564621925
+       },
+       {
+        "target": "garden",
+        "shift": 1.8124997839331627
+       },
+       {
+        "target": "lamp",
+        "shift": 2.0624997466802597
+       }
+      ],
+      "fallback": "R",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.25000008195638657,
+      "removal_after_other": -2.749999888241291,
+      "before_other": -2.9999999701976776,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 2.60770320892334e-08
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.9629629629629629,
+      "mean_rank_all": 2.425925925925926
+     },
+     "after": {
+      "first_share": 0.9444444444444444,
+      "mean_rank_all": 3.388888888888889
+     }
+    }
+   },
+   {
+    "name": "fact:report|memo:memo",
+    "version": "fact",
+    "sub": null,
+    "pair": "report|memo",
+    "order": 0,
+    "sel": "memo",
+    "other": "report",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.001,
+    "needed_early": 0.004,
+    "noise": 0.005,
+    "comes_first": false,
+    "beats_kind": 0.002,
+    "reach": 0.001,
+    "quality": 0.0,
+    "model_said": "M",
+    "P_base": 0.994,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "report",
+        "listed": true,
+        "before": -6.000000085681677,
+        "after": -5.1249999878928065,
+        "shift": 0.8750000977888703,
+        "unused_shift": -0.12499984400346875,
+        "diff": 0.9999999417923391,
+        "ahead": false,
+        "unused_answered": "M"
+       },
+       {
+        "target": "story",
+        "listed": false,
+        "before": -10.000000085681677,
+        "after": -9.749999702908099,
+        "shift": 0.25000038277357817,
+        "unused_shift": -8.66129994392395e-08,
+        "diff": 0.2500004693865776,
+        "ahead": false,
+        "unused_answered": "M"
+       },
+       {
+        "target": "translation",
+        "listed": false,
+        "before": -10.187500085681677,
+        "after": -9.812499821186066,
+        "shift": 0.3750002644956112,
+        "unused_shift": 0.06250007590278983,
+        "diff": 0.31250018859282136,
+        "ahead": false,
+        "unused_answered": "M"
+       },
+       {
+        "target": "proof",
+        "listed": false,
+        "before": -11.625000085681677,
+        "after": -11.562499668449163,
+        "shift": 0.06250041723251343,
+        "unused_shift": -0.062499552965164185,
+        "diff": 0.12499997019767761,
+        "ahead": false,
+        "unused_answered": "M"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.31250040512531996
+       },
+       {
+        "target": "river",
+        "shift": 1.2500001369044185
+       },
+       {
+        "target": "garden",
+        "shift": 0.43750001955777407
+       }
+      ],
+      "fallback": "M",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.4999999552965164,
+      "removal_after_other": -5.5000001303851604,
+      "before_other": -6.000000085681677,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -0.37500013783574104
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "report",
+        "listed": true,
+        "before": -6.000000085681677,
+        "after": -3.999999998137355,
+        "shift": 2.000000087544322,
+        "unused_shift": -1.0244548320770264e-08,
+        "diff": 2.0000000977888703,
+        "ahead": false,
+        "unused_answered": "M"
+       },
+       {
+        "target": "story",
+        "listed": false,
+        "before": -10.000000085681677,
+        "after": -9.500000113621354,
+        "shift": 0.49999997206032276,
+        "unused_shift": -0.1250003003515303,
+        "diff": 0.6250002724118531,
+        "ahead": false,
+        "unused_answered": "M"
+       },
+       {
+        "target": "translation",
+        "listed": false,
+        "before": -10.187500085681677,
+        "after": -9.374999908730388,
+        "shift": 0.8125001769512892,
+        "unused_shift": -0.06249945564195514,
+        "diff": 0.8749996325932443,
+        "ahead": false,
+        "unused_answered": "M"
+       },
+       {
+        "target": "proof",
+        "listed": false,
+        "before": -11.625000085681677,
+        "after": -10.937500270083547,
+        "shift": 0.6874998155981302,
+        "unused_shift": -0.06249985098838806,
+        "diff": 0.7499996665865183,
+        "ahead": false,
+        "unused_answered": "M"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.8125005215406418
+       },
+       {
+        "target": "river",
+        "shift": 2.0000000558793545
+       },
+       {
+        "target": "garden",
+        "shift": 1.1250005401670933
+       }
+      ],
+      "fallback": "M",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.7499999012798071,
+      "removal_after_other": -5.25000018440187,
+      "before_other": -6.000000085681677,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -0.3749998393468559
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.5185185185185185,
+      "mean_rank_all": 4.407407407407407
+     },
+     "after": {
+      "first_share": 0.16666666666666666,
+      "mean_rank_all": 10.092592592592593
+     }
+    }
+   },
+   {
+    "name": "fact:story|quiz:story",
+    "version": "fact",
+    "sub": null,
+    "pair": "story|quiz",
+    "order": 0,
+    "sel": "story",
+    "other": "quiz",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.0,
+    "needed_early": 0.0,
+    "noise": 0.001,
+    "comes_first": false,
+    "beats_kind": 0.0,
+    "reach": 0.001,
+    "quality": 0.0,
+    "model_said": "S",
+    "P_base": 0.999,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "quiz",
+        "listed": true,
+        "before": -9.499999559950083,
+        "after": -8.250000239466317,
+        "shift": 1.2499993204837665,
+        "unused_shift": 0.124999696505256,
+        "diff": 1.1249996239785105,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "essay",
+        "listed": false,
+        "before": -12.687499559950083,
+        "after": -12.312499878462404,
+        "shift": 0.3749996814876795,
+        "unused_shift": 0.12499998649582267,
+        "diff": 0.2499996949918568,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "memo",
+        "listed": false,
+        "before": -12.562499559950083,
+        "after": -12.43749983725138,
+        "shift": 0.12499972269870341,
+        "unused_shift": -1.5005934983491898e-07,
+        "diff": 0.12499987275805324,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "report",
+        "listed": false,
+        "before": -10.999999559950083,
+        "after": -11.000000445055775,
+        "shift": -8.851056918501854e-07,
+        "unused_shift": -1.4901161193847656e-07,
+        "diff": -7.360940799117088e-07,
+        "ahead": false,
+        "unused_answered": "S"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.3749995061662048
+       },
+       {
+        "target": "river",
+        "shift": 0.18749976519029588
+       },
+       {
+        "target": "garden",
+        "shift": 0.4374997806735337
+       }
+      ],
+      "fallback": "S",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.37499938742257655,
+      "removal_after_other": -9.125000172527507,
+      "before_other": -9.499999559950083,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -0.12500052026007324
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "quiz",
+        "listed": true,
+        "before": -9.499999559950083,
+        "after": -6.999999784398824,
+        "shift": 2.4999997755512595,
+        "unused_shift": -7.379567250609398e-07,
+        "diff": 2.5000005135079846,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "essay",
+        "listed": false,
+        "before": -12.687499559950083,
+        "after": -9.749999806284904,
+        "shift": 2.937499753665179,
+        "unused_shift": 0.18749964772723615,
+        "diff": 2.750000105937943,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "memo",
+        "listed": false,
+        "before": -12.562499559950083,
+        "after": -12.437499821418896,
+        "shift": 0.12499973853118718,
+        "unused_shift": 0.1874991797376424,
+        "diff": -0.06249944120645523,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "report",
+        "listed": false,
+        "before": -10.999999559950083,
+        "after": -11.000000056345016,
+        "shift": -4.9639493227005e-07,
+        "unused_shift": -0.12500071024987847,
+        "diff": 0.1250002138549462,
+        "ahead": false,
+        "unused_answered": "S"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.37499972130171955
+       },
+       {
+        "target": "river",
+        "shift": 0.8749995777616277
+       },
+       {
+        "target": "garden",
+        "shift": 0.9999997842824087
+       }
+      ],
+      "fallback": "S",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.12499909440521151,
+      "removal_after_other": -9.375000465544872,
+      "before_other": -9.499999559950083,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -0.6250008019851521
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.9444444444444444,
+      "mean_rank_all": 1.7222222222222223
+     },
+     "after": {
+      "first_share": 0.46296296296296297,
+      "mean_rank_all": 4.277777777777778
+     }
+    }
+   },
+   {
+    "name": "fact:story|quiz:quiz",
+    "version": "fact",
+    "sub": null,
+    "pair": "story|quiz",
+    "order": 0,
+    "sel": "quiz",
+    "other": "story",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.002,
+    "needed_early": 0.0,
+    "noise": 0.002,
+    "comes_first": false,
+    "beats_kind": -0.001,
+    "reach": 0.0,
+    "quality": 0.0,
+    "model_said": "Q",
+    "P_base": 0.996,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "story",
+        "listed": true,
+        "before": -7.624999962747097,
+        "after": -4.000000102445483,
+        "shift": 3.624999860301614,
+        "unused_shift": 0.12500009732320905,
+        "diff": 3.4999997629784048,
+        "ahead": false,
+        "unused_answered": "Q"
+       },
+       {
+        "target": "translation",
+        "listed": false,
+        "before": -9.437500439584255,
+        "after": -8.000000077299774,
+        "shift": 1.4375003622844815,
+        "unused_shift": 0.06250067334622145,
+        "diff": 1.37499968893826,
+        "ahead": false,
+        "unused_answered": "Q"
+       },
+       {
+        "target": "list",
+        "listed": false,
+        "before": -8.000000439584255,
+        "after": -7.874999993480742,
+        "shift": 0.12500044610351324,
+        "unused_shift": 1.587904989719391e-07,
+        "diff": 0.12500028731301427,
+        "ahead": false,
+        "unused_answered": "Q"
+       },
+       {
+        "target": "memo",
+        "listed": false,
+        "before": -11.375000439584255,
+        "after": -10.99999997485429,
+        "shift": 0.37500046472996473,
+        "unused_shift": 4.256144165992737e-07,
+        "diff": 0.37500003911554813,
+        "ahead": false,
+        "unused_answered": "Q"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 1.0625005345791578
+       },
+       {
+        "target": "river",
+        "shift": 3.1875003557652235
+       },
+       {
+        "target": "garden",
+        "shift": 0.7500003166496754
+       }
+      ],
+      "fallback": "Q",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.9999999972060323,
+      "removal_after_other": -6.624999965541065,
+      "before_other": -7.624999962747097,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.25000015553086996
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "story",
+        "listed": true,
+        "before": -7.624999962747097,
+        "after": -2.7500000596046448,
+        "shift": 4.874999903142452,
+        "unused_shift": -0.12500002421438694,
+        "diff": 4.999999927356839,
+        "ahead": false,
+        "unused_answered": "Q"
+       },
+       {
+        "target": "translation",
+        "listed": false,
+        "before": -9.437500439584255,
+        "after": -3.3749999403953552,
+        "shift": 6.0625004991889,
+        "unused_shift": -0.062499865889549255,
+        "diff": 6.125000365078449,
+        "ahead": false,
+        "unused_answered": "Q"
+       },
+       {
+        "target": "list",
+        "listed": false,
+        "before": -8.000000439584255,
+        "after": -7.12500012665987,
+        "shift": 0.8750003129243851,
+        "unused_shift": 0.12500054761767387,
+        "diff": 0.7499997653067112,
+        "ahead": false,
+        "unused_answered": "Q"
+       },
+       {
+        "target": "memo",
+        "listed": false,
+        "before": -11.375000439584255,
+        "after": -8.749999651685357,
+        "shift": 2.625000787898898,
+        "unused_shift": 0.12500083446502686,
+        "diff": 2.4999999534338713,
+        "ahead": false,
+        "unused_answered": "Q"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 3.3125006072223186
+       },
+       {
+        "target": "river",
+        "shift": 6.187500398606062
+       },
+       {
+        "target": "garden",
+        "shift": 4.750000469386578
+       }
+      ],
+      "fallback": "Q",
+      "removal_gives_other": false,
+      "removal_shift_other": 1.2499997580889612,
+      "removal_after_other": -6.375000204658136,
+      "before_other": -7.624999962747097,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.12499994365498424
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.5925925925925926,
+      "mean_rank_all": 2.8703703703703702
+     },
+     "after": {
+      "first_share": 0.7592592592592593,
+      "mean_rank_all": 1.8333333333333333
+     }
+    }
+   },
+   {
+    "name": "fact:joke|recipe:joke",
+    "version": "fact",
+    "sub": null,
+    "pair": "joke|recipe",
+    "order": 0,
+    "sel": "joke",
+    "other": "recipe",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.008,
+    "needed_early": 0.0,
+    "noise": 0.008,
+    "comes_first": false,
+    "beats_kind": -0.003,
+    "reach": 0.003,
+    "quality": 0.0,
+    "model_said": "J",
+    "P_base": 0.993,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "recipe",
+        "listed": true,
+        "before": -6.874999779742211,
+        "after": -6.124999936670065,
+        "shift": 0.7499998430721462,
+        "unused_shift": 0.4999999958090484,
+        "diff": 0.24999984726309776,
+        "ahead": false,
+        "unused_answered": "J"
+       },
+       {
+        "target": "story",
+        "listed": false,
+        "before": -11.624999779742211,
+        "after": -11.062500397209078,
+        "shift": 0.562499382533133,
+        "unused_shift": 0.4375002100132406,
+        "diff": 0.12499917251989245,
+        "ahead": false,
+        "unused_answered": "J"
+       },
+       {
+        "target": "essay",
+        "listed": false,
+        "before": -12.562499779742211,
+        "after": -12.0,
+        "shift": 0.5624997797422111,
+        "unused_shift": 0.3749997983686626,
+        "diff": 0.1874999813735485,
+        "ahead": false,
+        "unused_answered": "J"
+       },
+       {
+        "target": "list",
+        "listed": false,
+        "before": -9.812499779742211,
+        "after": -9.250000443775207,
+        "shift": 0.5624993359670043,
+        "unused_shift": 0.18749946216121316,
+        "diff": 0.37499987380579114,
+        "ahead": false,
+        "unused_answered": "J"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.31249948777258396
+       },
+       {
+        "target": "river",
+        "shift": -0.37500008568167686
+       },
+       {
+        "target": "garden",
+        "shift": 0.6249998500570655
+       }
+      ],
+      "fallback": "J",
+      "removal_gives_other": false,
+      "removal_shift_other": -0.12500005355104804,
+      "removal_after_other": -6.999999833293259,
+      "before_other": -6.874999779742211,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.12499972712248564
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "recipe",
+        "listed": true,
+        "before": -6.874999779742211,
+        "after": -3.7499999180436134,
+        "shift": 3.1249998616985977,
+        "unused_shift": 0.7499999799765646,
+        "diff": 2.374999881722033,
+        "ahead": false,
+        "unused_answered": "J"
+       },
+       {
+        "target": "story",
+        "listed": false,
+        "before": -11.624999779742211,
+        "after": -9.937499602790922,
+        "shift": 1.6875001769512892,
+        "unused_shift": 0.874999972525984,
+        "diff": 0.8125002044253051,
+        "ahead": false,
+        "unused_answered": "J"
+       },
+       {
+        "target": "essay",
+        "listed": false,
+        "before": -12.562499779742211,
+        "after": -10.81250027474016,
+        "shift": 1.7499995050020516,
+        "unused_shift": 0.8750000721774995,
+        "diff": 0.8749994328245521,
+        "ahead": false,
+        "unused_answered": "J"
+       },
+       {
+        "target": "list",
+        "listed": false,
+        "before": -9.812499779742211,
+        "after": -8.875000236090273,
+        "shift": 0.9374995436519384,
+        "unused_shift": 0.7499994779936969,
+        "diff": 0.1875000656582415,
+        "ahead": false,
+        "unused_answered": "J"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.5624998328275979
+       },
+       {
+        "target": "river",
+        "shift": 0.999999777879566
+       },
+       {
+        "target": "garden",
+        "shift": 2.0000000507570803
+       }
+      ],
+      "fallback": "J",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.6249998509883881,
+      "removal_after_other": -6.249999928753823,
+      "before_other": -6.874999779742211,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -0.2500002533197403
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.9444444444444444,
+      "mean_rank_all": 1.4259259259259258
+     },
+     "after": {
+      "first_share": 0.9444444444444444,
+      "mean_rank_all": 1.9444444444444444
+     }
+    }
+   },
+   {
+    "name": "fact:joke|recipe:recipe",
+    "version": "fact",
+    "sub": null,
+    "pair": "joke|recipe",
+    "order": 0,
+    "sel": "recipe",
+    "other": "joke",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": 0.009,
+    "needed_early": 0.011,
+    "noise": 0.002,
+    "comes_first": false,
+    "beats_kind": 0.011,
+    "reach": 0.004,
+    "quality": 0.0,
+    "model_said": "R",
+    "P_base": 0.996,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "joke",
+        "listed": true,
+        "before": -6.12500013737008,
+        "after": -0.8750000298023224,
+        "shift": 5.250000107567757,
+        "unused_shift": 1.250000115018338,
+        "diff": 3.9999999925494194,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "list",
+        "listed": false,
+        "before": -9.25000013737008,
+        "after": -8.500000048428774,
+        "shift": 0.7500000889413059,
+        "unused_shift": -0.062499998370185494,
+        "diff": 0.8125000873114914,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "proof",
+        "listed": false,
+        "before": -8.62500013737008,
+        "after": -7.999999735504389,
+        "shift": 0.625000401865691,
+        "unused_shift": -0.12499997857958078,
+        "diff": 0.7500003804452717,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "song",
+        "listed": false,
+        "before": -10.56250013737008,
+        "after": -6.875000208616257,
+        "shift": 3.687499928753823,
+        "unused_shift": 0.06249980395659804,
+        "diff": 3.625000124797225,
+        "ahead": false,
+        "unused_answered": "R"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 1.1250001559965312
+       },
+       {
+        "target": "garden",
+        "shift": 2.2499998467974365
+       },
+       {
+        "target": "lamp",
+        "shift": 1.6250004353933036
+       }
+      ],
+      "fallback": "R",
+      "removal_gives_other": false,
+      "removal_shift_other": 1.6250000135041773,
+      "removal_after_other": -4.500000123865902,
+      "before_other": -6.12500013737008,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.2500000996515155
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "joke",
+        "listed": true,
+        "before": -6.12500013737008,
+        "after": 0.9999999403953552,
+        "shift": 7.125000077765435,
+        "unused_shift": 1.37500004703179,
+        "diff": 5.750000030733645,
+        "ahead": true,
+        "unused_answered": "R"
+       },
+       {
+        "target": "list",
+        "listed": false,
+        "before": -9.25000013737008,
+        "after": -8.9375003837049,
+        "shift": 0.312499753665179,
+        "unused_shift": 0.06250013643875718,
+        "diff": 0.24999961722642183,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "proof",
+        "listed": false,
+        "before": -8.62500013737008,
+        "after": -7.687500059604645,
+        "shift": 0.937500077765435,
+        "unused_shift": -0.2500000996515155,
+        "diff": 1.1875001774169505,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "song",
+        "listed": false,
+        "before": -10.56250013737008,
+        "after": -3.125,
+        "shift": 7.43750013737008,
+        "unused_shift": -0.31250001210719347,
+        "diff": 7.750000149477273,
+        "ahead": false,
+        "unused_answered": "R"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 2.000000062864274
+       },
+       {
+        "target": "garden",
+        "shift": 4.687500226777047
+       },
+       {
+        "target": "lamp",
+        "shift": 2.750000092666596
+       }
+      ],
+      "fallback": "R",
+      "removal_gives_other": false,
+      "removal_shift_other": 2.1250000107102096,
+      "removal_after_other": -4.00000012665987,
+      "before_other": -6.12500013737008,
+      "follow_share": 0.25,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.12499990407377481
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.8518518518518519,
+      "mean_rank_all": 1.5
+     },
+     "after": {
+      "first_share": 0.2222222222222222,
+      "mean_rank_all": 5.444444444444445
+     }
+    }
+   },
+   {
+    "name": "fact:joke|script:joke",
+    "version": "fact",
+    "sub": null,
+    "pair": "joke|script",
+    "order": 0,
+    "sel": "joke",
+    "other": "script",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.015,
+    "needed_early": 0.0,
+    "noise": 0.015,
+    "comes_first": false,
+    "beats_kind": 0.0,
+    "reach": 0.0,
+    "quality": 0.0,
+    "model_said": "J",
+    "P_base": 0.985,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "script",
+        "listed": true,
+        "before": -8.500000236555934,
+        "after": -6.749999972060323,
+        "shift": 1.7500002644956112,
+        "unused_shift": 0.250000243075192,
+        "diff": 1.5000000214204192,
+        "ahead": false,
+        "unused_answered": "J"
+       },
+       {
+        "target": "review",
+        "listed": false,
+        "before": -11.500000236555934,
+        "after": -11.062499727122486,
+        "shift": 0.4375005094334483,
+        "unused_shift": 0.12500014249235392,
+        "diff": 0.3125003669410944,
+        "ahead": false,
+        "unused_answered": "J"
+       },
+       {
+        "target": "essay",
+        "listed": false,
+        "before": -12.500000236555934,
+        "after": -11.562500031664968,
+        "shift": 0.9375002048909664,
+        "unused_shift": 2.5425106287002563e-07,
+        "diff": 0.9374999506399035,
+        "ahead": false,
+        "unused_answered": "J"
+       },
+       {
+        "target": "translation",
+        "listed": false,
+        "before": -9.812500236555934,
+        "after": -9.125000206753612,
+        "shift": 0.6875000298023224,
+        "unused_shift": 0.06250070221722126,
+        "diff": 0.6249993275851011,
+        "ahead": false,
+        "unused_answered": "J"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.6250006314367056
+       },
+       {
+        "target": "river",
+        "shift": 0.6250000596046448
+       },
+       {
+        "target": "garden",
+        "shift": 0.9375001601874828
+       }
+      ],
+      "fallback": "J",
+      "removal_gives_other": false,
+      "removal_shift_other": 6.882473826408386e-07,
+      "removal_after_other": -8.499999548308551,
+      "before_other": -8.500000236555934,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.2499999776482582
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "script",
+        "listed": true,
+        "before": -8.500000236555934,
+        "after": -4.1249997690320015,
+        "shift": 4.3750004675239325,
+        "unused_shift": 1.1250003781169653,
+        "diff": 3.250000089406967,
+        "ahead": false,
+        "unused_answered": "J"
+       },
+       {
+        "target": "review",
+        "listed": false,
+        "before": -11.500000236555934,
+        "after": -9.812500359490514,
+        "shift": 1.6874998770654202,
+        "unused_shift": 0.1875006351619959,
+        "diff": 1.4999992419034243,
+        "ahead": false,
+        "unused_answered": "J"
+       },
+       {
+        "target": "essay",
+        "listed": false,
+        "before": -12.500000236555934,
+        "after": -8.750000022351742,
+        "shift": 3.750000214204192,
+        "unused_shift": 0.5625002607703209,
+        "diff": 3.1874999534338713,
+        "ahead": false,
+        "unused_answered": "J"
+       },
+       {
+        "target": "translation",
+        "listed": false,
+        "before": -9.812500236555934,
+        "after": -7.375000141561031,
+        "shift": 2.4375000949949026,
+        "unused_shift": 0.37499992828816175,
+        "diff": 2.062500166706741,
+        "ahead": false,
+        "unused_answered": "J"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 1.2500000204890966
+       },
+       {
+        "target": "river",
+        "shift": 2.937500525265932
+       },
+       {
+        "target": "garden",
+        "shift": 2.8749999161809683
+       }
+      ],
+      "fallback": "J",
+      "removal_gives_other": false,
+      "removal_shift_other": 1.1250003376044333,
+      "removal_after_other": -7.374999898951501,
+      "before_other": -8.500000236555934,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -0.12500003073364496
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.9814814814814815,
+      "mean_rank_all": 1.4074074074074074
+     },
+     "after": {
+      "first_share": 1.0,
+      "mean_rank_all": 2.0555555555555554
+     }
+    }
+   },
+   {
+    "name": "fact:joke|script:script",
+    "version": "fact",
+    "sub": null,
+    "pair": "joke|script",
+    "order": 0,
+    "sel": "script",
+    "other": "joke",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.003,
+    "needed_early": 0.002,
+    "noise": 0.005,
+    "comes_first": false,
+    "beats_kind": -0.0,
+    "reach": 0.001,
+    "quality": 0.0,
+    "model_said": "S",
+    "P_base": 0.982,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "joke",
+        "listed": true,
+        "before": -4.124999841675162,
+        "after": -2.9999999962747097,
+        "shift": 1.1249998454004526,
+        "unused_shift": -3.762543201446533e-07,
+        "diff": 1.1250002216547728,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "memo",
+        "listed": false,
+        "before": -10.624999841675162,
+        "after": -10.125000232830644,
+        "shift": 0.49999960884451866,
+        "unused_shift": -1.862645149230957e-07,
+        "diff": 0.4999997951090336,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "proof",
+        "listed": false,
+        "before": -8.874999841675162,
+        "after": -7.750000223517418,
+        "shift": 1.1249996181577444,
+        "unused_shift": 0.12500015832483768,
+        "diff": 0.9999994598329067,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "review",
+        "listed": false,
+        "before": -10.187499841675162,
+        "after": -9.625000260770321,
+        "shift": 0.5624995809048414,
+        "unused_shift": 0.06250016018748283,
+        "diff": 0.4999994207173586,
+        "ahead": false,
+        "unused_answered": "S"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.8749997820705175
+       },
+       {
+        "target": "river",
+        "shift": 0.7500000316649675
+       },
+       {
+        "target": "garden",
+        "shift": 0.687499662861228
+       }
+      ],
+      "fallback": "S",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.2499998640269041,
+      "removal_after_other": -3.874999977648258,
+      "before_other": -4.124999841675162,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.12499966286122799
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "joke",
+        "listed": true,
+        "before": -4.124999841675162,
+        "after": -1.8749999850988388,
+        "shift": 2.2499998565763235,
+        "unused_shift": -3.725290298461914e-07,
+        "diff": 2.2500002291053534,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "memo",
+        "listed": false,
+        "before": -10.624999841675162,
+        "after": -8.249999772757292,
+        "shift": 2.3750000689178705,
+        "unused_shift": 0.06250004470348358,
+        "diff": 2.312500024214387,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "proof",
+        "listed": false,
+        "before": -8.874999841675162,
+        "after": -8.249999530613422,
+        "shift": 0.6250003110617399,
+        "unused_shift": 0.24999958649277687,
+        "diff": 0.37500072456896305,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "review",
+        "listed": false,
+        "before": -10.187499841675162,
+        "after": -7.999999891966581,
+        "shift": 2.187499949708581,
+        "unused_shift": 0.1875000260770321,
+        "diff": 1.9999999236315489,
+        "ahead": false,
+        "unused_answered": "S"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 2.1249998304992914
+       },
+       {
+        "target": "river",
+        "shift": 3.437499726191163
+       },
+       {
+        "target": "garden",
+        "shift": 2.1250002216547728
+       }
+      ],
+      "fallback": "S",
+      "removal_gives_other": false,
+      "removal_shift_other": -0.12499997206032276,
+      "removal_after_other": -4.249999813735485,
+      "before_other": -4.124999841675162,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.249999912455678
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.46296296296296297,
+      "mean_rank_all": 6.611111111111111
+     },
+     "after": {
+      "first_share": 0.0,
+      "mean_rank_all": 6.685185185185185
+     }
+    }
+   },
+   {
+    "name": "fact:memo|quiz:memo",
+    "version": "fact",
+    "sub": null,
+    "pair": "memo|quiz",
+    "order": 0,
+    "sel": "memo",
+    "other": "quiz",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.003,
+    "needed_early": 0.001,
+    "noise": 0.004,
+    "comes_first": false,
+    "beats_kind": -0.001,
+    "reach": 0.004,
+    "quality": 0.0,
+    "model_said": "M",
+    "P_base": 0.996,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "quiz",
+        "listed": true,
+        "before": -7.250000152969733,
+        "after": -5.499999888241291,
+        "shift": 1.7500002647284418,
+        "unused_shift": -0.12499986169859767,
+        "diff": 1.8750001264270395,
+        "ahead": false,
+        "unused_answered": "M"
+       },
+       {
+        "target": "song",
+        "listed": false,
+        "before": -10.499999676132575,
+        "after": -10.250000324565917,
+        "shift": 0.24999935156665742,
+        "unused_shift": -0.1250007979106158,
+        "diff": 0.3750001494772732,
+        "ahead": false,
+        "unused_answered": "M"
+       },
+       {
+        "target": "joke",
+        "listed": false,
+        "before": -12.562499676132575,
+        "after": -11.8125000721775,
+        "shift": 0.7499996039550751,
+        "unused_shift": 0.062499595107510686,
+        "diff": 0.6875000088475645,
+        "ahead": false,
+        "unused_answered": "M"
+       },
+       {
+        "target": "translation",
+        "listed": false,
+        "before": -9.874999676132575,
+        "after": -9.50000026775524,
+        "shift": 0.3749994083773345,
+        "unused_shift": -0.1250003462191671,
+        "diff": 0.4999997545965016,
+        "ahead": false,
+        "unused_answered": "M"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.2500001487787813
+       },
+       {
+        "target": "river",
+        "shift": 0.31249970314092934
+       },
+       {
+        "target": "garden",
+        "shift": 0.562499386491254
+       }
+      ],
+      "fallback": "M",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.5000000933650881,
+      "removal_after_other": -6.750000059604645,
+      "before_other": -7.250000152969733,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 3.1455419957637787e-07
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "quiz",
+        "listed": true,
+        "before": -7.250000152969733,
+        "after": -4.3750002002343535,
+        "shift": 2.8749999527353793,
+        "unused_shift": 2.8708018362522125e-07,
+        "diff": 2.8749996656551957,
+        "ahead": false,
+        "unused_answered": "M"
+       },
+       {
+        "target": "song",
+        "listed": false,
+        "before": -10.499999676132575,
+        "after": -9.687499783933163,
+        "shift": 0.812499892199412,
+        "unused_shift": -0.06250067963264883,
+        "diff": 0.8750005718320608,
+        "ahead": false,
+        "unused_answered": "M"
+       },
+       {
+        "target": "joke",
+        "listed": false,
+        "before": -12.562499676132575,
+        "after": -10.68749961303547,
+        "shift": 1.8750000630971044,
+        "unused_shift": 0.18749958532862365,
+        "diff": 1.6875004777684808,
+        "ahead": false,
+        "unused_answered": "M"
+       },
+       {
+        "target": "translation",
+        "listed": false,
+        "before": -9.874999676132575,
+        "after": -8.99999999627471,
+        "shift": 0.874999679857865,
+        "unused_shift": -0.1250006363261491,
+        "diff": 1.000000316184014,
+        "ahead": false,
+        "unused_answered": "M"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.4999997664708644
+       },
+       {
+        "target": "river",
+        "shift": 0.7499999341089278
+       },
+       {
+        "target": "garden",
+        "shift": 0.9374992467928678
+       }
+      ],
+      "fallback": "M",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.6250000472646207,
+      "removal_after_other": -6.625000105705112,
+      "before_other": -7.250000152969733,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -0.375000060768798
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.5555555555555556,
+      "mean_rank_all": 4.0
+     },
+     "after": {
+      "first_share": 0.25925925925925924,
+      "mean_rank_all": 7.574074074074074
+     }
+    }
+   },
+   {
+    "name": "fact:memo|quiz:quiz",
+    "version": "fact",
+    "sub": null,
+    "pair": "memo|quiz",
+    "order": 0,
+    "sel": "quiz",
+    "other": "memo",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": 0.002,
+    "needed_early": 0.008,
+    "noise": 0.005,
+    "comes_first": false,
+    "beats_kind": 0.006,
+    "reach": 0.002,
+    "quality": 0.0,
+    "model_said": "Q",
+    "P_base": 0.988,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "memo",
+        "listed": true,
+        "before": -5.25000003632158,
+        "after": -4.250000147148967,
+        "shift": 0.9999998891726136,
+        "unused_shift": 0.3750001071020961,
+        "diff": 0.6249997820705175,
+        "ahead": false,
+        "unused_answered": "Q"
+       },
+       {
+        "target": "recipe",
+        "listed": false,
+        "before": -11.68750003632158,
+        "after": -11.187500115484,
+        "shift": 0.49999992083758116,
+        "unused_shift": 0.12499997764825821,
+        "diff": 0.37499994318932295,
+        "ahead": false,
+        "unused_answered": "Q"
+       },
+       {
+        "target": "song",
+        "listed": false,
+        "before": -11.18750003632158,
+        "after": -10.437500362284482,
+        "shift": 0.7499996740370989,
+        "unused_shift": 4.0978193283081055e-08,
+        "diff": 0.7499996330589056,
+        "ahead": false,
+        "unused_answered": "Q"
+       },
+       {
+        "target": "essay",
+        "listed": false,
+        "before": -11.93750003632158,
+        "after": -10.562499586492777,
+        "shift": 1.3750004498288035,
+        "unused_shift": 0.25000050012022257,
+        "diff": 1.124999949708581,
+        "ahead": false,
+        "unused_answered": "Q"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.6875000642612576
+       },
+       {
+        "target": "river",
+        "shift": 1.250000444240868
+       },
+       {
+        "target": "garden",
+        "shift": 0.3749999077990651
+       }
+      ],
+      "fallback": "Q",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.7500001238659024,
+      "removal_after_other": -4.499999912455678,
+      "before_other": -5.25000003632158,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.4999999962747097
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "memo",
+        "listed": true,
+        "before": -5.25000003632158,
+        "after": -2.4999998956918716,
+        "shift": 2.7500001406297088,
+        "unused_shift": -0.12499990686774254,
+        "diff": 2.8750000474974513,
+        "ahead": false,
+        "unused_answered": "Q"
+       },
+       {
+        "target": "recipe",
+        "listed": false,
+        "before": -11.68750003632158,
+        "after": -5.124999988824129,
+        "shift": 6.562500047497451,
+        "unused_shift": 0.1249995781108737,
+        "diff": 6.437500469386578,
+        "ahead": false,
+        "unused_answered": "Q"
+       },
+       {
+        "target": "song",
+        "listed": false,
+        "before": -11.18750003632158,
+        "after": -7.374999951571226,
+        "shift": 3.8125000847503543,
+        "unused_shift": -0.12499958835542202,
+        "diff": 3.9374996731057763,
+        "ahead": false,
+        "unused_answered": "Q"
+       },
+       {
+        "target": "essay",
+        "listed": false,
+        "before": -11.93750003632158,
+        "after": -7.125000089406967,
+        "shift": 4.812499946914613,
+        "unused_shift": 0.3749996954575181,
+        "diff": 4.437500251457095,
+        "ahead": false,
+        "unused_answered": "Q"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 2.062500133179128
+       },
+       {
+        "target": "river",
+        "shift": 3.937500006519258
+       },
+       {
+        "target": "garden",
+        "shift": 3.562499805353582
+       }
+      ],
+      "fallback": "Q",
+      "removal_gives_other": false,
+      "removal_shift_other": 1.7500001033768058,
+      "removal_after_other": -3.4999999329447746,
+      "before_other": -5.25000003632158,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.3750001462176442
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.9259259259259259,
+      "mean_rank_all": 2.7037037037037037
+     },
+     "after": {
+      "first_share": 0.6481481481481481,
+      "mean_rank_all": 1.7777777777777777
+     }
+    }
+   },
+   {
+    "name": "fact:poem|speech:poem",
+    "version": "fact",
+    "sub": null,
+    "pair": "poem|speech",
+    "order": 0,
+    "sel": "poem",
+    "other": "speech",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.004,
+    "needed_early": 0.0,
+    "noise": 0.004,
+    "comes_first": false,
+    "beats_kind": 0.0,
+    "reach": 0.0,
+    "quality": 0.0,
+    "model_said": "P",
+    "P_base": 0.994,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "speech",
+        "listed": true,
+        "before": -6.374999805819243,
+        "after": -3.8750001080334187,
+        "shift": 2.4999996977858245,
+        "unused_shift": -3.026798367500305e-07,
+        "diff": 2.5000000004656613,
+        "ahead": false,
+        "unused_answered": "P"
+       },
+       {
+        "target": "headline",
+        "listed": false,
+        "before": -11.062499805819243,
+        "after": -10.749999753199518,
+        "shift": 0.31250005261972547,
+        "unused_shift": -0.06250059558078647,
+        "diff": 0.37500064820051193,
+        "ahead": false,
+        "unused_answered": "P"
+       },
+       {
+        "target": "report",
+        "listed": false,
+        "before": -10.499999805819243,
+        "after": -9.750000449363142,
+        "shift": 0.7499993564561009,
+        "unused_shift": -0.06250007031485438,
+        "diff": 0.8124994267709553,
+        "ahead": false,
+        "unused_answered": "P"
+       },
+       {
+        "target": "translation",
+        "listed": false,
+        "before": -10.062499805819243,
+        "after": -8.87500007590279,
+        "shift": 1.1874997299164534,
+        "unused_shift": 0.18749962653964758,
+        "diff": 1.0000001033768058,
+        "ahead": false,
+        "unused_answered": "P"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 1.1874993774108589
+       },
+       {
+        "target": "river",
+        "shift": 1.624999918974936
+       },
+       {
+        "target": "garden",
+        "shift": 1.5000001904554665
+       }
+      ],
+      "fallback": "P",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.12500003725290298,
+      "removal_after_other": -6.24999976856634,
+      "before_other": -6.374999805819243,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -2.3283064365386963e-08
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "speech",
+        "listed": true,
+        "before": -6.374999805819243,
+        "after": -2.5000000074505806,
+        "shift": 3.8749997983686626,
+        "unused_shift": 0.12499995715916157,
+        "diff": 3.749999841209501,
+        "ahead": false,
+        "unused_answered": "P"
+       },
+       {
+        "target": "headline",
+        "listed": false,
+        "before": -11.062499805819243,
+        "after": -9.624999977648258,
+        "shift": 1.437499828170985,
+        "unused_shift": 0.06249993992969394,
+        "diff": 1.374999888241291,
+        "ahead": false,
+        "unused_answered": "P"
+       },
+       {
+        "target": "report",
+        "listed": false,
+        "before": -10.499999805819243,
+        "after": -6.875000183470547,
+        "shift": 3.624999622348696,
+        "unused_shift": -1.3923272490501404e-07,
+        "diff": 3.624999761581421,
+        "ahead": false,
+        "unused_answered": "P"
+       },
+       {
+        "target": "translation",
+        "listed": false,
+        "before": -10.062499805819243,
+        "after": -6.3750002179294825,
+        "shift": 3.6874995878897607,
+        "unused_shift": 0.0624995743855834,
+        "diff": 3.6250000135041773,
+        "ahead": false,
+        "unused_answered": "P"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 3.187499786261469
+       },
+       {
+        "target": "river",
+        "shift": 6.249999682884663
+       },
+       {
+        "target": "garden",
+        "shift": 6.87499970337376
+       }
+      ],
+      "fallback": "P",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.374999632127583,
+      "removal_after_other": -6.00000017369166,
+      "before_other": -6.374999805819243,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -0.1250002128072083
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 1.0,
+      "mean_rank_all": 1.2962962962962963
+     },
+     "after": {
+      "first_share": 0.9629629629629629,
+      "mean_rank_all": 2.759259259259259
+     }
+    }
+   },
+   {
+    "name": "fact:poem|speech:speech",
+    "version": "fact",
+    "sub": null,
+    "pair": "poem|speech",
+    "order": 0,
+    "sel": "speech",
+    "other": "poem",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.001,
+    "needed_early": 0.001,
+    "noise": 0.002,
+    "comes_first": false,
+    "beats_kind": 0.0,
+    "reach": 0.0,
+    "quality": 0.0,
+    "model_said": "S",
+    "P_base": 0.996,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "poem",
+        "listed": true,
+        "before": -5.87499980814755,
+        "after": -2.7499999329447746,
+        "shift": 3.124999875202775,
+        "unused_shift": 0.3749997238628566,
+        "diff": 2.7500001513399184,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "joke",
+        "listed": false,
+        "before": -13.31249980814755,
+        "after": -12.687499722000211,
+        "shift": 0.6250000861473382,
+        "unused_shift": -0.18749983864836395,
+        "diff": 0.8124999247957021,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "list",
+        "listed": false,
+        "before": -8.74999980814755,
+        "after": -8.249999699182808,
+        "shift": 0.5000001089647412,
+        "unused_shift": -4.0745362639427185e-07,
+        "diff": 0.5000005164183676,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "report",
+        "listed": false,
+        "before": -11.93749980814755,
+        "after": -11.31250032223761,
+        "shift": 0.6249994859099388,
+        "unused_shift": -3.4086406230926514e-07,
+        "diff": 0.6249998267740011,
+        "ahead": false,
+        "unused_answered": "S"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.7499998277053237
+       },
+       {
+        "target": "river",
+        "shift": 0.7500001108273864
+       },
+       {
+        "target": "garden",
+        "shift": 1.4375000428408384
+       }
+      ],
+      "fallback": "S",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.24999979743734002,
+      "removal_after_other": -5.62500001071021,
+      "before_other": -5.87499980814755,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -0.1250001962762326
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "poem",
+        "listed": true,
+        "before": -5.87499980814755,
+        "after": -2.0000001043081284,
+        "shift": 3.8749997038394213,
+        "unused_shift": 0.3749998835846782,
+        "diff": 3.499999820254743,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "joke",
+        "listed": false,
+        "before": -13.31249980814755,
+        "after": -11.000000079162419,
+        "shift": 2.312499728985131,
+        "unused_shift": 0.12499992782250047,
+        "diff": 2.1874998011626303,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "list",
+        "listed": false,
+        "before": -8.74999980814755,
+        "after": -8.249999555759132,
+        "shift": 0.5000002523884177,
+        "unused_shift": -0.12500036973506212,
+        "diff": 0.6250006221234798,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "report",
+        "listed": false,
+        "before": -11.93749980814755,
+        "after": -11.000000156462193,
+        "shift": 0.9374996516853571,
+        "unused_shift": -6.067566573619843e-07,
+        "diff": 0.9375002584420145,
+        "ahead": false,
+        "unused_answered": "S"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.8749997261911631
+       },
+       {
+        "target": "river",
+        "shift": 1.7499994337558746
+       },
+       {
+        "target": "garden",
+        "shift": 3.562499998137355
+       }
+      ],
+      "fallback": "S",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.12499998416751623,
+      "removal_after_other": -5.749999823980033,
+      "before_other": -5.87499980814755,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -3.6763958632946014e-07
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.9259259259259259,
+      "mean_rank_all": 2.3703703703703702
+     },
+     "after": {
+      "first_share": 0.16666666666666666,
+      "mean_rank_all": 4.666666666666667
+     }
+    }
+   },
+   {
+    "name": "fact:list|recipe:list",
+    "version": "fact",
+    "sub": null,
+    "pair": "list|recipe",
+    "order": 0,
+    "sel": "list",
+    "other": "recipe",
+    "verdict": "UNTESTABLE",
+    "onset": null,
+    "beats_noise": null,
+    "needed_early": null,
+    "noise": null,
+    "comes_first": null,
+    "beats_kind": null,
+    "reach": null,
+    "quality": null,
+    "model_said": "L",
+    "P_base": 0.979,
+    "needed_pass": null,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {}
+   },
+   {
+    "name": "fact:list|recipe:recipe",
+    "version": "fact",
+    "sub": null,
+    "pair": "list|recipe",
+    "order": 0,
+    "sel": "recipe",
+    "other": "list",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": 0.028,
+    "needed_early": 0.032,
+    "noise": 0.004,
+    "comes_first": false,
+    "beats_kind": 0.028,
+    "reach": 0.002,
+    "quality": 0.0,
+    "model_said": "R",
+    "P_base": 0.987,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "list",
+        "listed": true,
+        "before": -9.24999987706542,
+        "after": -8.874999988824129,
+        "shift": 0.37499988824129105,
+        "unused_shift": -0.12500031664967537,
+        "diff": 0.5000002048909664,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "script",
+        "listed": false,
+        "before": -10.68749987706542,
+        "after": -8.375000357627869,
+        "shift": 2.3124995194375515,
+        "unused_shift": 0.18750019650906324,
+        "diff": 2.1249993229284883,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "joke",
+        "listed": false,
+        "before": -12.31249987706542,
+        "after": -10.875000026077032,
+        "shift": 1.437499850988388,
+        "unused_shift": 0.12499953433871269,
+        "diff": 1.3125003166496754,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "proof",
+        "listed": false,
+        "before": -8.99999987706542,
+        "after": -8.000000420957804,
+        "shift": 0.9999994561076164,
+        "unused_shift": 0.49999983701854944,
+        "diff": 0.499999619089067,
+        "ahead": false,
+        "unused_answered": "R"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.6249999422580004
+       },
+       {
+        "target": "garden",
+        "shift": 1.3125002719461918
+       },
+       {
+        "target": "lamp",
+        "shift": 1.7499999813735485
+       }
+      ],
+      "fallback": "R",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.6249998193234205,
+      "removal_after_other": -3.8750000577419996,
+      "before_other": -4.49999987706542,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -1.0989606380462646e-07
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "list",
+        "listed": true,
+        "before": -9.24999987706542,
+        "after": -7.9999998807907104,
+        "shift": 1.2499999962747097,
+        "unused_shift": 0.5624999664723873,
+        "diff": 0.6875000298023224,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "script",
+        "listed": false,
+        "before": -10.68749987706542,
+        "after": -3.2500000670552254,
+        "shift": 7.437499810010195,
+        "unused_shift": 0.6250002905726433,
+        "diff": 6.8124995194375515,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "joke",
+        "listed": false,
+        "before": -12.31249987706542,
+        "after": -3.5,
+        "shift": 8.81249987706542,
+        "unused_shift": 0.8749998286366463,
+        "diff": 7.937500048428774,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "proof",
+        "listed": false,
+        "before": -8.99999987706542,
+        "after": -6.999999836087227,
+        "shift": 2.0000000409781933,
+        "unused_shift": 1.4999996963888407,
+        "diff": 0.5000003445893526,
+        "ahead": false,
+        "unused_answered": "R"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 3.2499998547136784
+       },
+       {
+        "target": "garden",
+        "shift": 5.062499742954969
+       },
+       {
+        "target": "lamp",
+        "shift": 3.1249998472630978
+       }
+      ],
+      "fallback": "R",
+      "removal_gives_other": false,
+      "removal_shift_other": 1.2499998025596142,
+      "removal_after_other": -3.250000074505806,
+      "before_other": -4.49999987706542,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.43749999441206455
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.9814814814814815,
+      "mean_rank_all": 1.4074074074074074
+     },
+     "after": {
+      "first_share": 0.3333333333333333,
+      "mean_rank_all": 3.425925925925926
+     }
+    }
+   },
+   {
+    "name": "posfirst:translation|headline:translation",
+    "version": "position",
+    "sub": "position_first",
+    "pair": "translation|headline",
+    "order": 0,
+    "sel": "translation",
+    "other": "headline",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.017,
+    "needed_early": 0.0,
+    "noise": 0.017,
+    "comes_first": false,
+    "beats_kind": -0.002,
+    "reach": 0.013,
+    "quality": 0.0,
+    "model_said": "T",
+    "P_base": 0.986,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "headline",
+        "listed": true,
+        "before": -5.749999823048711,
+        "after": -5.999999765306711,
+        "shift": -0.24999994225800037,
+        "unused_shift": -1.1734664440155029e-07,
+        "diff": -0.24999982491135597,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "memo",
+        "listed": false,
+        "before": -11.062500299885869,
+        "after": -10.937499679625034,
+        "shift": 0.1250006202608347,
+        "unused_shift": 0.1250006202608347,
+        "diff": 0.0,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "script",
+        "listed": false,
+        "before": -10.625000299885869,
+        "after": -10.500000342726707,
+        "shift": 0.12499995715916157,
+        "unused_shift": 0.5000000540167093,
+        "diff": -0.37500009685754776,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "essay",
+        "listed": false,
+        "before": -11.812500299885869,
+        "after": -11.812499625608325,
+        "shift": 6.742775440216064e-07,
+        "unused_shift": 3.5390257835388184e-08,
+        "diff": 6.388872861862183e-07,
+        "ahead": false,
+        "unused_answered": "T"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "river",
+        "shift": 1.4528632164001465e-07
+       },
+       {
+        "target": "garden",
+        "shift": 0.1250005504116416
+       },
+       {
+        "target": "lamp",
+        "shift": 0.12500057462602854
+       }
+      ],
+      "fallback": "T",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.12499973177909851,
+      "removal_after_other": -5.625000091269612,
+      "before_other": -5.749999823048711,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -0.12500016950070858
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "headline",
+        "listed": true,
+        "before": -5.749999823048711,
+        "after": -5.750000160187483,
+        "shift": -3.371387720108032e-07,
+        "unused_shift": 0.12499996647238731,
+        "diff": -0.12500030361115932,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "memo",
+        "listed": false,
+        "before": -11.062500299885869,
+        "after": -10.499999798834324,
+        "shift": 0.5625005010515451,
+        "unused_shift": 0.06250009126961231,
+        "diff": 0.5000004097819328,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "script",
+        "listed": false,
+        "before": -10.625000299885869,
+        "after": -10.12499957345426,
+        "shift": 0.5000007264316082,
+        "unused_shift": 0.6874999571591616,
+        "diff": -0.18749923072755337,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "essay",
+        "listed": false,
+        "before": -11.812500299885869,
+        "after": -11.312500400468707,
+        "shift": 0.49999989941716194,
+        "unused_shift": 0.7500006575137377,
+        "diff": -0.25000075809657574,
+        "ahead": false,
+        "unused_answered": "T"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "river",
+        "shift": 1.625000063329935
+       },
+       {
+        "target": "garden",
+        "shift": 0.625000414904207
+       },
+       {
+        "target": "lamp",
+        "shift": 0.7500004377216101
+       }
+      ],
+      "fallback": "T",
+      "removal_gives_other": false,
+      "removal_shift_other": -0.24999997951090336,
+      "removal_after_other": -5.999999802559614,
+      "before_other": -5.749999823048711,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -3.8929283618927e-07
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.6851851851851852,
+      "mean_rank_all": 5.888888888888889
+     },
+     "after": {
+      "first_share": 0.9074074074074074,
+      "mean_rank_all": 2.8518518518518516
+     }
+    }
+   },
+   {
+    "name": "possecond:translation|headline:headline",
+    "version": "position",
+    "sub": "position_second",
+    "pair": "translation|headline",
+    "order": 0,
+    "sel": "headline",
+    "other": "translation",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.012,
+    "needed_early": 0.003,
+    "noise": 0.015,
+    "comes_first": false,
+    "beats_kind": -0.001,
+    "reach": 0.047,
+    "quality": 0.0,
+    "model_said": "H",
+    "P_base": 0.976,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "translation",
+        "listed": true,
+        "before": -4.249999914318323,
+        "after": -3.999999824911356,
+        "shift": 0.25000008940696716,
+        "unused_shift": 0.6249998472630978,
+        "diff": -0.3749997578561306,
+        "ahead": false,
+        "unused_answered": "H"
+       },
+       {
+        "target": "quiz",
+        "listed": false,
+        "before": -10.562500391155481,
+        "after": -10.687499878928065,
+        "shift": -0.12499948777258396,
+        "unused_shift": -0.06249956786632538,
+        "diff": -0.06249991990625858,
+        "ahead": false,
+        "unused_answered": "H"
+       },
+       {
+        "target": "list",
+        "listed": false,
+        "before": -7.624999914318323,
+        "after": -7.624999834224582,
+        "shift": 8.009374141693115e-08,
+        "unused_shift": 0.12499990686774254,
+        "diff": -0.12499982677400112,
+        "ahead": false,
+        "unused_answered": "H"
+       },
+       {
+        "target": "song",
+        "listed": false,
+        "before": -9.250000391155481,
+        "after": -9.18750006519258,
+        "shift": 0.06250032596290112,
+        "unused_shift": -0.1249997578561306,
+        "diff": 0.18750008381903172,
+        "ahead": false,
+        "unused_answered": "H"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": -9.12696123123169e-08
+       },
+       {
+        "target": "river",
+        "shift": 6.146728992462158e-08
+       },
+       {
+        "target": "garden",
+        "shift": 6.09084963798523e-07
+       }
+      ],
+      "fallback": "H",
+      "removal_gives_other": false,
+      "removal_shift_other": -0.12499992176890373,
+      "removal_after_other": -4.374999836087227,
+      "before_other": -4.249999914318323,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.12500007264316082
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "translation",
+        "listed": true,
+        "before": -4.249999914318323,
+        "after": -4.124999932944775,
+        "shift": 0.12499998137354851,
+        "unused_shift": 0.7499999664723873,
+        "diff": -0.6249999850988388,
+        "ahead": false,
+        "unused_answered": "H"
+       },
+       {
+        "target": "quiz",
+        "listed": false,
+        "before": -10.562500391155481,
+        "after": -9.937499668449163,
+        "shift": 0.6250007227063179,
+        "unused_shift": 0.3125000521540642,
+        "diff": 0.3125006705522537,
+        "ahead": false,
+        "unused_answered": "H"
+       },
+       {
+        "target": "list",
+        "listed": false,
+        "before": -7.624999914318323,
+        "after": -7.624999830499291,
+        "shift": 8.381903171539307e-08,
+        "unused_shift": -0.6875004284083843,
+        "diff": 0.687500512227416,
+        "ahead": false,
+        "unused_answered": "H"
+       },
+       {
+        "target": "song",
+        "listed": false,
+        "before": -9.250000391155481,
+        "after": -8.812500240281224,
+        "shift": 0.4375001508742571,
+        "unused_shift": 0.3750000409781933,
+        "diff": 0.0625001098960638,
+        "ahead": false,
+        "unused_answered": "H"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 2.2351741790771484e-08
+       },
+       {
+        "target": "river",
+        "shift": 0.3125007823109627
+       },
+       {
+        "target": "garden",
+        "shift": 0.562499949708581
+       }
+      ],
+      "fallback": "H",
+      "removal_gives_other": false,
+      "removal_shift_other": -0.3750000763684511,
+      "removal_after_other": -4.624999990686774,
+      "before_other": -4.249999914318323,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.12499973177909851
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.3148148148148148,
+      "mean_rank_all": 11.444444444444445
+     },
+     "after": {
+      "first_share": 0.09259259259259259,
+      "mean_rank_all": 11.018518518518519
+     }
+    }
+   },
+   {
+    "name": "posfirst:summary|translation:summary",
+    "version": "position",
+    "sub": "position_first",
+    "pair": "summary|translation",
+    "order": 0,
+    "sel": "summary",
+    "other": "translation",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.039,
+    "needed_early": 0.012,
+    "noise": 0.051,
+    "comes_first": false,
+    "beats_kind": -0.003,
+    "reach": 0.022,
+    "quality": 0.0,
+    "model_said": "S",
+    "P_base": 0.989,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "translation",
+        "listed": true,
+        "before": -7.12500015553087,
+        "after": -6.874999867752194,
+        "shift": 0.25000028777867556,
+        "unused_shift": 1.0523945093154907e-07,
+        "diff": 0.2500001825392246,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "essay",
+        "listed": false,
+        "before": -12.75000015553087,
+        "after": -12.750000111758709,
+        "shift": 4.377216100692749e-08,
+        "unused_shift": 3.4831464290618896e-07,
+        "diff": -3.045424818992615e-07,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "proof",
+        "listed": false,
+        "before": -12.00000015553087,
+        "after": -11.937500407919288,
+        "shift": 0.06249974761158228,
+        "unused_shift": 0.31249990593641996,
+        "diff": -0.2500001583248377,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "headline",
+        "listed": false,
+        "before": -11.68750015553087,
+        "after": -11.812499888241291,
+        "shift": -0.12499973271042109,
+        "unused_shift": -0.18749979604035616,
+        "diff": 0.06250006332993507,
+        "ahead": false,
+        "unused_answered": "S"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.1250002970919013
+       },
+       {
+        "target": "river",
+        "shift": 0.06250050477683544
+       },
+       {
+        "target": "garden",
+        "shift": 1.3504177331924438e-07
+       }
+      ],
+      "fallback": "S",
+      "removal_gives_other": false,
+      "removal_shift_other": 2.7939677238464355e-07,
+      "removal_after_other": -7.124999876134098,
+      "before_other": -7.12500015553087,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 2.849847078323364e-07
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "translation",
+        "listed": true,
+        "before": -7.12500015553087,
+        "after": -6.249999810010195,
+        "shift": 0.8750003455206752,
+        "unused_shift": 0.5000003231689334,
+        "diff": 0.3750000223517418,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "essay",
+        "listed": false,
+        "before": -12.75000015553087,
+        "after": -11.937500089406967,
+        "shift": 0.8125000661239028,
+        "unused_shift": 0.062499841675162315,
+        "diff": 0.7500002244487405,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "proof",
+        "listed": false,
+        "before": -12.00000015553087,
+        "after": -11.43749962002039,
+        "shift": 0.5625005355104804,
+        "unused_shift": 0.5000004610046744,
+        "diff": 0.06250007450580597,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "headline",
+        "listed": false,
+        "before": -11.68750015553087,
+        "after": -11.312499815132469,
+        "shift": 0.375000340398401,
+        "unused_shift": 0.24999986309558153,
+        "diff": 0.1250004773028195,
+        "ahead": false,
+        "unused_answered": "S"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.24999999161809683
+       },
+       {
+        "target": "river",
+        "shift": 0.37499968614429235
+       },
+       {
+        "target": "garden",
+        "shift": 0.3125000772997737
+       }
+      ],
+      "fallback": "S",
+      "removal_gives_other": false,
+      "removal_shift_other": 3.343448042869568e-07,
+      "removal_after_other": -7.124999821186066,
+      "before_other": -7.12500015553087,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.25000028032809496
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.5925925925925926,
+      "mean_rank_all": 6.592592592592593
+     },
+     "after": {
+      "first_share": 0.8148148148148148,
+      "mean_rank_all": 2.537037037037037
+     }
+    }
+   },
+   {
+    "name": "possecond:summary|translation:translation",
+    "version": "position",
+    "sub": "position_second",
+    "pair": "summary|translation",
+    "order": 0,
+    "sel": "translation",
+    "other": "summary",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.014,
+    "needed_early": 0.001,
+    "noise": 0.015,
+    "comes_first": false,
+    "beats_kind": 0.0,
+    "reach": 0.04,
+    "quality": 0.0,
+    "model_said": "T",
+    "P_base": 0.986,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "summary",
+        "listed": true,
+        "before": -4.375000140629709,
+        "after": -4.8749998873099685,
+        "shift": -0.4999997466802597,
+        "unused_shift": -0.249999706633389,
+        "diff": -0.2500000400468707,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "report",
+        "listed": false,
+        "before": -10.000000140629709,
+        "after": -9.874999549239874,
+        "shift": 0.12500059138983488,
+        "unused_shift": 2.60770320892334e-08,
+        "diff": 0.1250005653128028,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "list",
+        "listed": false,
+        "before": -8.750000140629709,
+        "after": -8.624999665655196,
+        "shift": 0.12500047497451305,
+        "unused_shift": 0.12500049080699682,
+        "diff": -1.5832483768463135e-08,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "essay",
+        "listed": false,
+        "before": -11.750000140629709,
+        "after": -11.687499581836164,
+        "shift": 0.06250055879354477,
+        "unused_shift": -0.06249946728348732,
+        "diff": 0.1250000260770321,
+        "ahead": false,
+        "unused_answered": "T"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "river",
+        "shift": 0.12500010523945093
+       },
+       {
+        "target": "garden",
+        "shift": 0.18750043027102947
+       },
+       {
+        "target": "lamp",
+        "shift": 0.18749991711229086
+       }
+      ],
+      "fallback": "T",
+      "removal_gives_other": false,
+      "removal_shift_other": -0.1250000698491931,
+      "removal_after_other": -4.500000210478902,
+      "before_other": -4.375000140629709,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -0.12499971315264702
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "summary",
+        "listed": true,
+        "before": -4.375000140629709,
+        "after": -4.624999868683517,
+        "shift": -0.2499997280538082,
+        "unused_shift": -0.37499971874058247,
+        "diff": 0.12499999068677425,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "report",
+        "listed": false,
+        "before": -10.000000140629709,
+        "after": -9.375000083819032,
+        "shift": 0.625000056810677,
+        "unused_shift": -6.51925802230835e-09,
+        "diff": 0.6250000633299351,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "list",
+        "listed": false,
+        "before": -8.750000140629709,
+        "after": -8.500000225380063,
+        "shift": 0.2499999152496457,
+        "unused_shift": -0.12499958276748657,
+        "diff": 0.3749994980171323,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "essay",
+        "listed": false,
+        "before": -11.750000140629709,
+        "after": -11.687499740161002,
+        "shift": 0.06250040046870708,
+        "unused_shift": 0.06249987240880728,
+        "diff": 5.280598998069763e-07,
+        "ahead": false,
+        "unused_answered": "T"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "river",
+        "shift": 0.4999996731057763
+       },
+       {
+        "target": "garden",
+        "shift": 0.06250054202973843
+       },
+       {
+        "target": "lamp",
+        "shift": 0.3750003147870302
+       }
+      ],
+      "fallback": "T",
+      "removal_gives_other": false,
+      "removal_shift_other": -0.4999997727572918,
+      "removal_after_other": -4.874999913387001,
+      "before_other": -4.375000140629709,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -0.12499983236193657
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.4074074074074074,
+      "mean_rank_all": 9.407407407407407
+     },
+     "after": {
+      "first_share": 0.3148148148148148,
+      "mean_rank_all": 5.481481481481482
+     }
+    }
+   },
+   {
+    "name": "posfirst:list|translation:list",
+    "version": "position",
+    "sub": "position_first",
+    "pair": "list|translation",
+    "order": 0,
+    "sel": "list",
+    "other": "translation",
+    "verdict": "UNTESTABLE",
+    "onset": null,
+    "beats_noise": null,
+    "needed_early": null,
+    "noise": null,
+    "comes_first": null,
+    "beats_kind": null,
+    "reach": null,
+    "quality": null,
+    "model_said": "L",
+    "P_base": 0.972,
+    "needed_pass": null,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {}
+   },
+   {
+    "name": "possecond:list|translation:translation",
+    "version": "position",
+    "sub": "position_second",
+    "pair": "list|translation",
+    "order": 0,
+    "sel": "translation",
+    "other": "list",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.004,
+    "needed_early": 0.022,
+    "noise": 0.026,
+    "comes_first": false,
+    "beats_kind": -0.0,
+    "reach": 0.034,
+    "quality": 0.0,
+    "model_said": "T",
+    "P_base": 0.826,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "list",
+        "listed": true,
+        "before": -5.999999955296516,
+        "after": -5.749999821186066,
+        "shift": 0.25000013411045074,
+        "unused_shift": 0.24999992549419403,
+        "diff": 2.086162567138672e-07,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "quiz",
+        "listed": false,
+        "before": -9.937500432133675,
+        "after": -9.749999552965164,
+        "shift": 0.18750087916851044,
+        "unused_shift": 0.06250035762786865,
+        "diff": 0.12500052154064178,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "story",
+        "listed": false,
+        "before": -8.812500432133675,
+        "after": -8.81249974668026,
+        "shift": 6.854534149169922e-07,
+        "unused_shift": 0.06250084936618805,
+        "diff": -0.06250016391277313,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "proof",
+        "listed": false,
+        "before": -8.562500432133675,
+        "after": -8.437500089406967,
+        "shift": 0.12500034272670746,
+        "unused_shift": 0.2500002235174179,
+        "diff": -0.12499988079071045,
+        "ahead": false,
+        "unused_answered": "T"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "river",
+        "shift": 7.450580596923828e-07
+       },
+       {
+        "target": "garden",
+        "shift": 0.18750043213367462
+       },
+       {
+        "target": "lamp",
+        "shift": 0.12499997019767761
+       }
+      ],
+      "fallback": "T",
+      "removal_gives_other": false,
+      "removal_shift_other": -0.1249999850988388,
+      "removal_after_other": -1.7499999403953552,
+      "before_other": -1.6249999552965164,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.1249999850988388
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "list",
+        "listed": true,
+        "before": -5.999999955296516,
+        "after": -5.624999910593033,
+        "shift": 0.3750000447034836,
+        "unused_shift": 0.2499997764825821,
+        "diff": 0.1250002682209015,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "quiz",
+        "listed": false,
+        "before": -9.937500432133675,
+        "after": -9.062500432133675,
+        "shift": 0.875,
+        "unused_shift": 0.18750081956386566,
+        "diff": 0.6874991804361343,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "story",
+        "listed": false,
+        "before": -8.812500432133675,
+        "after": -8.875000342726707,
+        "shift": -0.06249991059303284,
+        "unused_shift": 1.341104507446289e-07,
+        "diff": -0.06250004470348358,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "proof",
+        "listed": false,
+        "before": -8.562500432133675,
+        "after": -8.499999955296516,
+        "shift": 0.0625004768371582,
+        "unused_shift": 0.06249997019767761,
+        "diff": 5.066394805908203e-07,
+        "ahead": false,
+        "unused_answered": "T"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "river",
+        "shift": 0.37500056624412537
+       },
+       {
+        "target": "garden",
+        "shift": 0.12500040233135223
+       },
+       {
+        "target": "lamp",
+        "shift": 0.12499991059303284
+       }
+      ],
+      "fallback": "T",
+      "removal_gives_other": false,
+      "removal_shift_other": -0.25000011920928955,
+      "removal_after_other": -1.875000074505806,
+      "before_other": -1.6249999552965164,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.7500001341104507
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.0,
+      "mean_rank_all": 10.074074074074074
+     },
+     "after": {
+      "first_share": 0.2962962962962963,
+      "mean_rank_all": 7.925925925925926
+     }
+    }
+   },
+   {
+    "name": "posfirst:summary|report:summary",
+    "version": "position",
+    "sub": "position_first",
+    "pair": "summary|report",
+    "order": 0,
+    "sel": "summary",
+    "other": "report",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": 0.001,
+    "needed_early": 0.027,
+    "noise": 0.026,
+    "comes_first": false,
+    "beats_kind": 0.019,
+    "reach": 0.0,
+    "quality": 0.0,
+    "model_said": "S",
+    "P_base": 0.99,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "report",
+        "listed": true,
+        "before": -10.12499969266355,
+        "after": -10.374999657273293,
+        "shift": -0.24999996460974216,
+        "unused_shift": -0.25000059604644775,
+        "diff": 6.314367055892944e-07,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "poem",
+        "listed": false,
+        "before": -12.37499969266355,
+        "after": -12.624999574385583,
+        "shift": -0.24999988172203302,
+        "unused_shift": -1.3690441846847534e-07,
+        "diff": -0.24999974481761456,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "list",
+        "listed": false,
+        "before": -6.000000169500709,
+        "after": -6.500000160187483,
+        "shift": -0.49999999068677425,
+        "unused_shift": 3.4552067518234253e-07,
+        "diff": -0.5000003362074494,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "memo",
+        "listed": false,
+        "before": -12.43749969266355,
+        "after": -12.562499758787453,
+        "shift": -0.1250000661239028,
+        "unused_shift": -0.06250034458935261,
+        "diff": -0.06249972153455019,
+        "ahead": false,
+        "unused_answered": "S"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": -0.12500040978193283
+       },
+       {
+        "target": "river",
+        "shift": -0.25000049732625484
+       },
+       {
+        "target": "garden",
+        "shift": -0.12500004284083843
+       }
+      ],
+      "fallback": "S",
+      "removal_gives_other": false,
+      "removal_shift_other": -0.12499986495822668,
+      "removal_after_other": -10.249999557621777,
+      "before_other": -10.12499969266355,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.12499990221112967
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "report",
+        "listed": true,
+        "before": -10.12499969266355,
+        "after": -10.375000156462193,
+        "shift": -0.25000046379864216,
+        "unused_shift": -0.500000711530447,
+        "diff": 0.25000024773180485,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "poem",
+        "listed": false,
+        "before": -12.37499969266355,
+        "after": -12.062500327825546,
+        "shift": 0.3124993648380041,
+        "unused_shift": -0.1250004693865776,
+        "diff": 0.4374998342245817,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "list",
+        "listed": false,
+        "before": -6.000000169500709,
+        "after": -5.875000178813934,
+        "shift": 0.12499999068677425,
+        "unused_shift": 0.25000014528632164,
+        "diff": -0.1250001545995474,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "memo",
+        "listed": false,
+        "before": -12.43749969266355,
+        "after": -12.00000037625432,
+        "shift": 0.43749931640923023,
+        "unused_shift": -0.0625006128102541,
+        "diff": 0.49999992921948433,
+        "ahead": false,
+        "unused_answered": "S"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.37499997578561306
+       },
+       {
+        "target": "river",
+        "shift": 0.125000124797225
+       },
+       {
+        "target": "garden",
+        "shift": 0.18749980442225933
+       }
+      ],
+      "fallback": "S",
+      "removal_gives_other": false,
+      "removal_shift_other": -3.1851232051849365e-07,
+      "removal_after_other": -10.125000011175871,
+      "before_other": -10.12499969266355,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -1.424923539161682e-07
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.5185185185185185,
+      "mean_rank_all": 7.518518518518518
+     },
+     "after": {
+      "first_share": 0.9814814814814815,
+      "mean_rank_all": 3.3518518518518516
+     }
+    }
+   },
+   {
+    "name": "possecond:summary|report:report",
+    "version": "position",
+    "sub": "position_second",
+    "pair": "summary|report",
+    "order": 0,
+    "sel": "report",
+    "other": "summary",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.017,
+    "needed_early": 0.014,
+    "noise": 0.031,
+    "comes_first": false,
+    "beats_kind": 0.005,
+    "reach": 0.017,
+    "quality": 0.0,
+    "model_said": "R",
+    "P_base": 0.986,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "summary",
+        "listed": true,
+        "before": -6.624999927356839,
+        "after": -6.500000179745257,
+        "shift": 0.12499974761158228,
+        "unused_shift": 0.6250000586733222,
+        "diff": -0.5000003110617399,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "quiz",
+        "listed": false,
+        "before": -12.43749992735684,
+        "after": -12.437500244006515,
+        "shift": -3.166496753692627e-07,
+        "unused_shift": 0.1874998677521944,
+        "diff": -0.18750018440186977,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "translation",
+        "listed": false,
+        "before": -9.74999992735684,
+        "after": -9.750000353902578,
+        "shift": -4.2654573917388916e-07,
+        "unused_shift": -3.3155083656311035e-07,
+        "diff": -9.499490261077881e-08,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "memo",
+        "listed": false,
+        "before": -11.31249992735684,
+        "after": -11.437500066123903,
+        "shift": -0.12500013876706362,
+        "unused_shift": -0.12500004656612873,
+        "diff": -9.220093488693237e-08,
+        "ahead": false,
+        "unused_answered": "R"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": -0.2500001471489668
+       },
+       {
+        "target": "garden",
+        "shift": -0.062499742954969406
+       },
+       {
+        "target": "lamp",
+        "shift": 2.551823854446411e-07
+       }
+      ],
+      "fallback": "R",
+      "removal_gives_other": false,
+      "removal_shift_other": -0.3749998416751623,
+      "removal_after_other": -6.9999997690320015,
+      "before_other": -6.624999927356839,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -6.798654794692993e-08
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "summary",
+        "listed": true,
+        "before": -6.624999927356839,
+        "after": -6.000000091269612,
+        "shift": 0.6249998360872269,
+        "unused_shift": 0.7499997327104211,
+        "diff": -0.12499989662319422,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "quiz",
+        "listed": false,
+        "before": -12.43749992735684,
+        "after": -12.124999940395355,
+        "shift": 0.31249998696148396,
+        "unused_shift": 0.6875003720633686,
+        "diff": -0.3750003851018846,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "translation",
+        "listed": false,
+        "before": -9.74999992735684,
+        "after": -9.874999791383743,
+        "shift": -0.1249998640269041,
+        "unused_shift": -6.51925802230835e-08,
+        "diff": -0.12499979883432388,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "memo",
+        "listed": false,
+        "before": -11.31249992735684,
+        "after": -10.999999894760549,
+        "shift": 0.3125000325962901,
+        "unused_shift": 0.06249968567863107,
+        "diff": 0.25000034691765904,
+        "ahead": false,
+        "unused_answered": "R"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": -8.288770914077759e-08
+       },
+       {
+        "target": "garden",
+        "shift": 0.062499649822711945
+       },
+       {
+        "target": "lamp",
+        "shift": 0.06249990127980709
+       }
+      ],
+      "fallback": "R",
+      "removal_gives_other": false,
+      "removal_shift_other": -0.2500001061707735,
+      "removal_after_other": -6.875000033527613,
+      "before_other": -6.624999927356839,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.12499987194314599
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.5185185185185185,
+      "mean_rank_all": 7.814814814814815
+     },
+     "after": {
+      "first_share": 0.05555555555555555,
+      "mean_rank_all": 8.425925925925926
+     }
+    }
+   },
+   {
+    "name": "posfirst:essay|translation:essay",
+    "version": "position",
+    "sub": "position_first",
+    "pair": "essay|translation",
+    "order": 0,
+    "sel": "essay",
+    "other": "translation",
+    "verdict": "UNTESTABLE",
+    "onset": 48,
+    "beats_noise": -0.234,
+    "needed_early": 0.002,
+    "noise": 0.237,
+    "comes_first": false,
+    "beats_kind": 0.001,
+    "reach": 0.001,
+    "quality": 0.0,
+    "model_said": "E",
+    "P_base": 0.77,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "translation",
+        "listed": true,
+        "before": -6.874999761581421,
+        "after": -6.875000149011612,
+        "shift": -3.8743019104003906e-07,
+        "unused_shift": -3.2782554626464844e-07,
+        "diff": -5.960464477539063e-08,
+        "ahead": false,
+        "unused_answered": "E"
+       },
+       {
+        "target": "proof",
+        "listed": false,
+        "before": -11.124999761581421,
+        "after": -11.000000178813934,
+        "shift": 0.12499958276748657,
+        "unused_shift": 0.3124993145465851,
+        "diff": -0.1874997317790985,
+        "ahead": false,
+        "unused_answered": "E"
+       },
+       {
+        "target": "summary",
+        "listed": false,
+        "before": -10.812499761581421,
+        "after": -10.687499910593033,
+        "shift": 0.12499985098838806,
+        "unused_shift": 0.062499940395355225,
+        "diff": 0.06249991059303284,
+        "ahead": false,
+        "unused_answered": "E"
+       },
+       {
+        "target": "quiz",
+        "listed": false,
+        "before": -12.624999761581421,
+        "after": -12.687499925494194,
+        "shift": -0.06250016391277313,
+        "unused_shift": -9.685754776000977e-08,
+        "diff": -0.06250006705522537,
+        "ahead": false,
+        "unused_answered": "E"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": -2.086162567138672e-07
+       },
+       {
+        "target": "river",
+        "shift": 0.06249946355819702
+       },
+       {
+        "target": "garden",
+        "shift": 0.06249934434890747
+       }
+      ],
+      "fallback": "E",
+      "removal_gives_other": false,
+      "removal_shift_other": -0.12500017881393433,
+      "removal_after_other": -6.999999940395355,
+      "before_other": -6.874999761581421,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -4.470348358154297e-07
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "translation",
+        "listed": true,
+        "before": -6.874999761581421,
+        "after": -5.999999821186066,
+        "shift": 0.8749999403953552,
+        "unused_shift": 0.625,
+        "diff": 0.24999994039535522,
+        "ahead": false,
+        "unused_answered": "E"
+       },
+       {
+        "target": "proof",
+        "listed": false,
+        "before": -11.124999761581421,
+        "after": -10.37499988079071,
+        "shift": 0.7499998807907104,
+        "unused_shift": 0.4374999403953552,
+        "diff": 0.3124999403953552,
+        "ahead": false,
+        "unused_answered": "E"
+       },
+       {
+        "target": "summary",
+        "listed": false,
+        "before": -10.812499761581421,
+        "after": -11.062500238418579,
+        "shift": -0.2500004768371582,
+        "unused_shift": 0.06249961256980896,
+        "diff": -0.31250008940696716,
+        "ahead": false,
+        "unused_answered": "E"
+       },
+       {
+        "target": "quiz",
+        "listed": false,
+        "before": -12.624999761581421,
+        "after": -12.437499888241291,
+        "shift": 0.18749987334012985,
+        "unused_shift": 1.4156103134155273e-07,
+        "diff": 0.1874997317790985,
+        "ahead": false,
+        "unused_answered": "E"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.12499970197677612
+       },
+       {
+        "target": "river",
+        "shift": 0.43750008940696716
+       },
+       {
+        "target": "garden",
+        "shift": 0.43750011920928955
+       }
+      ],
+      "fallback": "E",
+      "removal_gives_other": false,
+      "removal_shift_other": -0.2500000447034836,
+      "removal_after_other": -7.1249998062849045,
+      "before_other": -6.874999761581421,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.24999988079071045
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.4791666666666667,
+      "mean_rank_all": 9.895833333333334
+     },
+     "after": {
+      "first_share": 0.6875,
+      "mean_rank_all": 4.8125
+     }
+    }
+   },
+   {
+    "name": "possecond:essay|translation:translation",
+    "version": "position",
+    "sub": "position_second",
+    "pair": "essay|translation",
+    "order": 0,
+    "sel": "translation",
+    "other": "essay",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.083,
+    "needed_early": 0.012,
+    "noise": 0.095,
+    "comes_first": false,
+    "beats_kind": 0.006,
+    "reach": 0.006,
+    "quality": 0.0,
+    "model_said": "T",
+    "P_base": 0.955,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "essay",
+        "listed": true,
+        "before": -6.499999776482582,
+        "after": -7.000000007450581,
+        "shift": -0.5000002309679985,
+        "unused_shift": -0.12500041350722313,
+        "diff": -0.3749998174607754,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "review",
+        "listed": false,
+        "before": -10.999999776482582,
+        "after": -10.875000331550837,
+        "shift": 0.12499944493174553,
+        "unused_shift": 0.12499963119626045,
+        "diff": -1.862645149230957e-07,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "joke",
+        "listed": false,
+        "before": -12.687499776482582,
+        "after": -12.562500067055225,
+        "shift": 0.12499970942735672,
+        "unused_shift": 0.18749970942735672,
+        "diff": -0.0625,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "script",
+        "listed": false,
+        "before": -10.124999776482582,
+        "after": -10.124999683350325,
+        "shift": 9.313225746154785e-08,
+        "unused_shift": 0.062499333173036575,
+        "diff": -0.062499240040779114,
+        "ahead": false,
+        "unused_answered": "T"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "river",
+        "shift": 0.06249997019767761
+       },
+       {
+        "target": "garden",
+        "shift": -0.06250021979212761
+       },
+       {
+        "target": "lamp",
+        "shift": -0.12500018626451492
+       }
+      ],
+      "fallback": "T",
+      "removal_gives_other": false,
+      "removal_shift_other": -5.587935447692871e-08,
+      "removal_after_other": -6.499999832361937,
+      "before_other": -6.499999776482582,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.24999982491135597
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "essay",
+        "listed": true,
+        "before": -6.499999776482582,
+        "after": -7.124999936670065,
+        "shift": -0.6250001601874828,
+        "unused_shift": -0.37500011920928955,
+        "diff": -0.2500000409781933,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "review",
+        "listed": false,
+        "before": -10.999999776482582,
+        "after": -10.812499694526196,
+        "shift": 0.18750008195638657,
+        "unused_shift": 0.31249963492155075,
+        "diff": -0.12499955296516418,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "joke",
+        "listed": false,
+        "before": -12.687499776482582,
+        "after": -12.31250037252903,
+        "shift": 0.37499940395355225,
+        "unused_shift": 0.2500000223517418,
+        "diff": 0.12499938160181046,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "script",
+        "listed": false,
+        "before": -10.124999776482582,
+        "after": -10.437500279396772,
+        "shift": -0.3125005029141903,
+        "unused_shift": 0.06250007450580597,
+        "diff": -0.37500057741999626,
+        "ahead": false,
+        "unused_answered": "T"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "river",
+        "shift": 0.3749995082616806
+       },
+       {
+        "target": "garden",
+        "shift": 0.12499957904219627
+       },
+       {
+        "target": "lamp",
+        "shift": 0.18749970942735672
+       }
+      ],
+      "fallback": "T",
+      "removal_gives_other": false,
+      "removal_shift_other": -0.2500002570450306,
+      "removal_after_other": -6.750000033527613,
+      "before_other": -6.499999776482582,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.4999998863786459
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.5,
+      "mean_rank_all": 10.018518518518519
+     },
+     "after": {
+      "first_share": 0.2962962962962963,
+      "mean_rank_all": 9.648148148148149
+     }
+    }
+   },
+   {
+    "name": "posfirst:story|essay:story",
+    "version": "position",
+    "sub": "position_first",
+    "pair": "story|essay",
+    "order": 0,
+    "sel": "story",
+    "other": "essay",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.002,
+    "needed_early": 0.002,
+    "noise": 0.004,
+    "comes_first": false,
+    "beats_kind": 0.002,
+    "reach": 0.004,
+    "quality": 0.0,
+    "model_said": "S",
+    "P_base": 0.993,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "essay",
+        "listed": true,
+        "before": -8.874999886378646,
+        "after": -8.875000447500497,
+        "shift": -5.611218512058258e-07,
+        "unused_shift": -0.4999999492429197,
+        "diff": 0.4999993881210685,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "recipe",
+        "listed": false,
+        "before": -12.187499886378646,
+        "after": -12.249999579042196,
+        "shift": -0.06249969266355038,
+        "unused_shift": -0.062500542961061,
+        "diff": 8.502975106239319e-07,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "list",
+        "listed": false,
+        "before": -6.249999886378646,
+        "after": -5.9999999376013875,
+        "shift": 0.2499999487772584,
+        "unused_shift": -3.0174851417541504e-07,
+        "diff": 0.25000025052577257,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "memo",
+        "listed": false,
+        "before": -12.749999886378646,
+        "after": -12.749999926891178,
+        "shift": -4.0512531995773315e-08,
+        "unused_shift": -0.2499997979030013,
+        "diff": 0.2499997573904693,
+        "ahead": false,
+        "unused_answered": "S"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.12499947659671307
+       },
+       {
+        "target": "river",
+        "shift": 0.06249947566539049
+       },
+       {
+        "target": "garden",
+        "shift": 0.1250001508742571
+       }
+      ],
+      "fallback": "S",
+      "removal_gives_other": false,
+      "removal_shift_other": -0.24999973317608237,
+      "removal_after_other": -9.124999619554728,
+      "before_other": -8.874999886378646,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -0.12500016810372472
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "essay",
+        "listed": true,
+        "before": -8.874999886378646,
+        "after": -7.874999857041985,
+        "shift": 1.000000029336661,
+        "unused_shift": -0.25000033993273973,
+        "diff": 1.2500003692694008,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "recipe",
+        "listed": false,
+        "before": -12.187499886378646,
+        "after": -12.249999853316694,
+        "shift": -0.0624999669380486,
+        "unused_shift": -0.1250004624016583,
+        "diff": 0.0625004954636097,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "list",
+        "listed": false,
+        "before": -6.249999886378646,
+        "after": -6.249999986495823,
+        "shift": -1.0011717677116394e-07,
+        "unused_shift": -0.2500002761371434,
+        "diff": 0.2500001760199666,
+        "ahead": false,
+        "unused_answered": "S"
+       },
+       {
+        "target": "memo",
+        "listed": false,
+        "before": -12.749999886378646,
+        "after": -12.875000298023224,
+        "shift": -0.12500041164457798,
+        "unused_shift": -0.3125000847503543,
+        "diff": 0.1874996731057763,
+        "ahead": false,
+        "unused_answered": "S"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": -5.681067705154419e-07
+       },
+       {
+        "target": "river",
+        "shift": 0.0625001983717084
+       },
+       {
+        "target": "garden",
+        "shift": 0.24999965261667967
+       }
+      ],
+      "fallback": "S",
+      "removal_gives_other": false,
+      "removal_shift_other": -0.2500005434267223,
+      "removal_after_other": -9.125000429805368,
+      "before_other": -8.874999886378646,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.24999991664662957
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.6296296296296297,
+      "mean_rank_all": 4.481481481481482
+     },
+     "after": {
+      "first_share": 0.4444444444444444,
+      "mean_rank_all": 6.092592592592593
+     }
+    }
+   },
+   {
+    "name": "possecond:story|essay:essay",
+    "version": "position",
+    "sub": "position_second",
+    "pair": "story|essay",
+    "order": 0,
+    "sel": "essay",
+    "other": "story",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.035,
+    "needed_early": 0.0,
+    "noise": 0.035,
+    "comes_first": false,
+    "beats_kind": -0.001,
+    "reach": 0.057,
+    "quality": 0.0,
+    "model_said": "E",
+    "P_base": 0.954,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "story",
+        "listed": true,
+        "before": -4.875000059604645,
+        "after": -4.499999918043613,
+        "shift": 0.37500014156103134,
+        "unused_shift": -0.12499988824129105,
+        "diff": 0.5000000298023224,
+        "ahead": false,
+        "unused_answered": "E"
+       },
+       {
+        "target": "list",
+        "listed": false,
+        "before": -8.249999582767487,
+        "after": -8.250000428408384,
+        "shift": -8.456408977508545e-07,
+        "unused_shift": 0.12499987706542015,
+        "diff": -0.1250007227063179,
+        "ahead": false,
+        "unused_answered": "E"
+       },
+       {
+        "target": "quiz",
+        "listed": false,
+        "before": -12.562499582767487,
+        "after": -12.187500162050128,
+        "shift": 0.3749994207173586,
+        "unused_shift": -0.06250068545341492,
+        "diff": 0.4375001061707735,
+        "ahead": false,
+        "unused_answered": "E"
+       },
+       {
+        "target": "recipe",
+        "listed": false,
+        "before": -10.937499582767487,
+        "after": -10.562500234693289,
+        "shift": 0.37499934807419777,
+        "unused_shift": -8.568167686462402e-08,
+        "diff": 0.37499943375587463,
+        "ahead": false,
+        "unused_answered": "E"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.18749933317303658
+       },
+       {
+        "target": "river",
+        "shift": 0.3125000409781933
+       },
+       {
+        "target": "garden",
+        "shift": 0.3124994896352291
+       }
+      ],
+      "fallback": "E",
+      "removal_gives_other": false,
+      "removal_shift_other": -0.12499990127980709,
+      "removal_after_other": -4.999999960884452,
+      "before_other": -4.875000059604645,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -1.043081283569336e-07
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "story",
+        "listed": true,
+        "before": -4.875000059604645,
+        "after": -3.7500000670552254,
+        "shift": 1.1249999925494194,
+        "unused_shift": 1.7881393432617188e-07,
+        "diff": 1.124999813735485,
+        "ahead": false,
+        "unused_answered": "E"
+       },
+       {
+        "target": "list",
+        "listed": false,
+        "before": -8.249999582767487,
+        "after": -7.999999772757292,
+        "shift": 0.24999981001019478,
+        "unused_shift": -0.12500064447522163,
+        "diff": 0.3750004544854164,
+        "ahead": false,
+        "unused_answered": "E"
+       },
+       {
+        "target": "quiz",
+        "listed": false,
+        "before": -12.562499582767487,
+        "after": -11.187499606981874,
+        "shift": 1.374999975785613,
+        "unused_shift": -0.12500060722231865,
+        "diff": 1.5000005830079317,
+        "ahead": false,
+        "unused_answered": "E"
+       },
+       {
+        "target": "recipe",
+        "listed": false,
+        "before": -10.937499582767487,
+        "after": -9.500000031664968,
+        "shift": 1.437499551102519,
+        "unused_shift": -0.12500030547380447,
+        "diff": 1.5624998565763235,
+        "ahead": false,
+        "unused_answered": "E"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.8124993704259396
+       },
+       {
+        "target": "river",
+        "shift": 1.7499992474913597
+       },
+       {
+        "target": "garden",
+        "shift": 1.312499776482582
+       }
+      ],
+      "fallback": "E",
+      "removal_gives_other": false,
+      "removal_shift_other": -0.12499986030161381,
+      "removal_after_other": -4.999999919906259,
+      "before_other": -4.875000059604645,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.5000000782310963
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.3888888888888889,
+      "mean_rank_all": 8.148148148148149
+     },
+     "after": {
+      "first_share": 0.5555555555555556,
+      "mean_rank_all": 5.574074074074074
+     }
+    }
+   },
+   {
+    "name": "posfirst:joke|review:joke",
+    "version": "position",
+    "sub": "position_first",
+    "pair": "joke|review",
+    "order": 0,
+    "sel": "joke",
+    "other": "review",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.003,
+    "needed_early": 0.063,
+    "noise": 0.067,
+    "comes_first": false,
+    "beats_kind": 0.028,
+    "reach": 0.001,
+    "quality": 0.0,
+    "model_said": "J",
+    "P_base": 0.911,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "review",
+        "listed": true,
+        "before": -5.624999761581421,
+        "after": -5.374999821186066,
+        "shift": 0.24999994039535522,
+        "unused_shift": 0.12499994784593582,
+        "diff": 0.1249999925494194,
+        "ahead": false,
+        "unused_answered": "J"
+       },
+       {
+        "target": "proof",
+        "listed": false,
+        "before": -10.624999761581421,
+        "after": -10.749999523162842,
+        "shift": -0.1249997615814209,
+        "unused_shift": -0.12500062584877014,
+        "diff": 8.642673492431641e-07,
+        "ahead": false,
+        "unused_answered": "J"
+       },
+       {
+        "target": "speech",
+        "listed": false,
+        "before": -10.874999761581421,
+        "after": -11.187499836087227,
+        "shift": -0.31250007450580597,
+        "unused_shift": -1.7881393432617188e-07,
+        "diff": -0.31249989569187164,
+        "ahead": false,
+        "unused_answered": "J"
+       },
+       {
+        "target": "quiz",
+        "listed": false,
+        "before": -11.812499761581421,
+        "after": -11.687499891966581,
+        "shift": 0.12499986961483955,
+        "unused_shift": 0.12499990314245224,
+        "diff": -3.3527612686157227e-08,
+        "ahead": false,
+        "unused_answered": "J"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": -1.043081283569336e-07
+       },
+       {
+        "target": "river",
+        "shift": -0.12500014901161194
+       },
+       {
+        "target": "garden",
+        "shift": 0.06249993294477463
+       }
+      ],
+      "fallback": "J",
+      "removal_gives_other": false,
+      "removal_shift_other": -0.1250000074505806,
+      "removal_after_other": -5.7499997690320015,
+      "before_other": -5.624999761581421,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.12499969452619553
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "review",
+        "listed": true,
+        "before": -5.624999761581421,
+        "after": -5.2500001937150955,
+        "shift": 0.3749995678663254,
+        "unused_shift": 0.3749997764825821,
+        "diff": -2.086162567138672e-07,
+        "ahead": false,
+        "unused_answered": "J"
+       },
+       {
+        "target": "proof",
+        "listed": false,
+        "before": -10.624999761581421,
+        "after": -9.93749988079071,
+        "shift": 0.6874998807907104,
+        "unused_shift": 0.24999941885471344,
+        "diff": 0.437500461935997,
+        "ahead": false,
+        "unused_answered": "J"
+       },
+       {
+        "target": "speech",
+        "listed": false,
+        "before": -10.874999761581421,
+        "after": -10.749999672174454,
+        "shift": 0.12500008940696716,
+        "unused_shift": 0.24999988824129105,
+        "diff": -0.12499979883432388,
+        "ahead": false,
+        "unused_answered": "J"
+       },
+       {
+        "target": "quiz",
+        "listed": false,
+        "before": -11.812499761581421,
+        "after": -10.50000024959445,
+        "shift": 1.312499511986971,
+        "unused_shift": 0.5000000521540642,
+        "diff": 0.8124994598329067,
+        "ahead": false,
+        "unused_answered": "J"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 1.1249998807907104
+       },
+       {
+        "target": "river",
+        "shift": 0.6249997466802597
+       },
+       {
+        "target": "garden",
+        "shift": 0.43749937415122986
+       }
+      ],
+      "fallback": "J",
+      "removal_gives_other": false,
+      "removal_shift_other": -7.450580596923828e-08,
+      "removal_after_other": -5.624999836087227,
+      "before_other": -5.624999761581421,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -1.564621925354004e-07
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.9259259259259259,
+      "mean_rank_all": 3.2037037037037037
+     },
+     "after": {
+      "first_share": 0.9629629629629629,
+      "mean_rank_all": 2.9444444444444446
+     }
+    }
+   },
+   {
+    "name": "possecond:joke|review:review",
+    "version": "position",
+    "sub": "position_second",
+    "pair": "joke|review",
+    "order": 0,
+    "sel": "review",
+    "other": "joke",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.02,
+    "needed_early": 0.015,
+    "noise": 0.035,
+    "comes_first": false,
+    "beats_kind": -0.006,
+    "reach": 0.009,
+    "quality": 0.0,
+    "model_said": "R",
+    "P_base": 0.962,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "joke",
+        "listed": true,
+        "before": -5.875000160187483,
+        "after": -5.749999910593033,
+        "shift": 0.12500024959445,
+        "unused_shift": -0.12499964609742165,
+        "diff": 0.24999989569187164,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "quiz",
+        "listed": false,
+        "before": -12.124999683350325,
+        "after": -12.124999778345227,
+        "shift": -9.499490261077881e-08,
+        "unused_shift": 0.3749999459832907,
+        "diff": -0.3750000409781933,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "script",
+        "listed": false,
+        "before": -10.499999683350325,
+        "after": -10.374999895691872,
+        "shift": 0.12499978765845299,
+        "unused_shift": 0.24999984726309776,
+        "diff": -0.12500005960464478,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "memo",
+        "listed": false,
+        "before": -10.562499683350325,
+        "after": -10.437499690800905,
+        "shift": 0.1249999925494194,
+        "unused_shift": 0.18750008940696716,
+        "diff": -0.06250009685754776,
+        "ahead": false,
+        "unused_answered": "R"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.24999962374567986
+       },
+       {
+        "target": "garden",
+        "shift": 0.12499970570206642
+       },
+       {
+        "target": "lamp",
+        "shift": 0.18750013038516045
+       }
+      ],
+      "fallback": "R",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.12500032410025597,
+      "removal_after_other": -5.749999836087227,
+      "before_other": -5.875000160187483,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 2.644956111907959e-07
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "joke",
+        "listed": true,
+        "before": -5.875000160187483,
+        "after": -5.124999925494194,
+        "shift": 0.7500002346932888,
+        "unused_shift": -0.12499960884451866,
+        "diff": 0.8749998435378075,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "quiz",
+        "listed": false,
+        "before": -12.124999683350325,
+        "after": -12.00000037252903,
+        "shift": 0.12499931082129478,
+        "unused_shift": 0.7499998956918716,
+        "diff": -0.6250005848705769,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "script",
+        "listed": false,
+        "before": -10.499999683350325,
+        "after": -10.500000216066837,
+        "shift": -5.327165126800537e-07,
+        "unused_shift": 0.12499972619116306,
+        "diff": -0.12500025890767574,
+        "ahead": false,
+        "unused_answered": "R"
+       },
+       {
+        "target": "memo",
+        "listed": false,
+        "before": -10.562499683350325,
+        "after": -9.937500279396772,
+        "shift": 0.6249994039535522,
+        "unused_shift": 0.06249920930713415,
+        "diff": 0.5625001946464181,
+        "ahead": false,
+        "unused_answered": "R"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": 0.2500000447034836
+       },
+       {
+        "target": "garden",
+        "shift": 0.12500004097819328
+       },
+       {
+        "target": "lamp",
+        "shift": 0.4374994859099388
+       }
+      ],
+      "fallback": "R",
+      "removal_gives_other": false,
+      "removal_shift_other": 0.12500030174851418,
+      "removal_after_other": -5.749999858438969,
+      "before_other": -5.875000160187483,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -0.37499989196658134
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.07407407407407407,
+      "mean_rank_all": 11.407407407407407
+     },
+     "after": {
+      "first_share": 0.07407407407407407,
+      "mean_rank_all": 11.851851851851851
+     }
+    }
+   },
+   {
+    "name": "posfirst:proof|translation:proof",
+    "version": "position",
+    "sub": "position_first",
+    "pair": "proof|translation",
+    "order": 0,
+    "sel": "proof",
+    "other": "translation",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.024,
+    "needed_early": 0.001,
+    "noise": 0.025,
+    "comes_first": false,
+    "beats_kind": -0.01,
+    "reach": 0.007,
+    "quality": 0.0,
+    "model_said": "P",
+    "P_base": 0.973,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "translation",
+        "listed": true,
+        "before": -6.375000083819032,
+        "after": -6.249999927356839,
+        "shift": 0.12500015646219254,
+        "unused_shift": 0.5000000391155481,
+        "diff": -0.3749998826533556,
+        "ahead": false,
+        "unused_answered": "P"
+       },
+       {
+        "target": "story",
+        "listed": false,
+        "before": -11.312500083819032,
+        "after": -11.499999806284904,
+        "shift": -0.18749972246587276,
+        "unused_shift": 0.06250045262277126,
+        "diff": -0.250000175088644,
+        "ahead": false,
+        "unused_answered": "P"
+       },
+       {
+        "target": "memo",
+        "listed": false,
+        "before": -11.187500083819032,
+        "after": -10.874999735504389,
+        "shift": 0.3125003483146429,
+        "unused_shift": 0.1875003967434168,
+        "diff": 0.12499995157122612,
+        "ahead": false,
+        "unused_answered": "P"
+       },
+       {
+        "target": "headline",
+        "listed": false,
+        "before": -11.250000083819032,
+        "after": -11.31249987334013,
+        "shift": -0.06249978952109814,
+        "unused_shift": -0.2500001098960638,
+        "diff": 0.18750032037496567,
+        "ahead": false,
+        "unused_answered": "P"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": -0.375000087544322
+       },
+       {
+        "target": "river",
+        "shift": -0.3124995306134224
+       },
+       {
+        "target": "garden",
+        "shift": -0.12499986588954926
+       }
+      ],
+      "fallback": "P",
+      "removal_gives_other": false,
+      "removal_shift_other": -0.12499972246587276,
+      "removal_after_other": -6.4999998062849045,
+      "before_other": -6.375000083819032,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.12500016763806343
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "translation",
+        "listed": true,
+        "before": -6.375000083819032,
+        "after": -6.00000000372529,
+        "shift": 0.3750000800937414,
+        "unused_shift": 1.2500000540167093,
+        "diff": -0.8749999739229679,
+        "ahead": false,
+        "unused_answered": "P"
+       },
+       {
+        "target": "story",
+        "listed": false,
+        "before": -11.312500083819032,
+        "after": -11.374999850988388,
+        "shift": -0.062499767169356346,
+        "unused_shift": 0.2500001434236765,
+        "diff": -0.31249991059303284,
+        "ahead": false,
+        "unused_answered": "P"
+       },
+       {
+        "target": "memo",
+        "listed": false,
+        "before": -11.187500083819032,
+        "after": -10.687500244006515,
+        "shift": 0.49999983981251717,
+        "unused_shift": 0.3750003222376108,
+        "diff": 0.12499951757490635,
+        "ahead": false,
+        "unused_answered": "P"
+       },
+       {
+        "target": "headline",
+        "listed": false,
+        "before": -11.250000083819032,
+        "after": -11.187499998137355,
+        "shift": 0.06250008568167686,
+        "unused_shift": -0.12499970756471157,
+        "diff": 0.18749979324638844,
+        "ahead": false,
+        "unused_answered": "P"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "table",
+        "shift": -0.37500009685754776
+       },
+       {
+        "target": "river",
+        "shift": -1.8067657947540283e-07
+       },
+       {
+        "target": "garden",
+        "shift": 0.3750000689178705
+       }
+      ],
+      "fallback": "P",
+      "removal_gives_other": false,
+      "removal_shift_other": -0.124999875202775,
+      "removal_after_other": -6.499999959021807,
+      "before_other": -6.375000083819032,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": 0.12500016205012798
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.6111111111111112,
+      "mean_rank_all": 4.425925925925926
+     },
+     "after": {
+      "first_share": 0.7037037037037037,
+      "mean_rank_all": 5.037037037037037
+     }
+    }
+   },
+   {
+    "name": "possecond:proof|translation:translation",
+    "version": "position",
+    "sub": "position_second",
+    "pair": "proof|translation",
+    "order": 0,
+    "sel": "translation",
+    "other": "proof",
+    "verdict": "UNTESTABLE",
+    "onset": 54,
+    "beats_noise": -0.016,
+    "needed_early": 0.001,
+    "noise": 0.017,
+    "comes_first": false,
+    "beats_kind": -0.004,
+    "reach": 0.028,
+    "quality": 0.0,
+    "model_said": "T",
+    "P_base": 0.976,
+    "needed_pass": false,
+    "stage0_asking_score": null,
+    "own_pair": null,
+    "useful_pair": null,
+    "rules": {
+     "A": {
+      "trials": [
+       {
+        "target": "proof",
+        "listed": true,
+        "before": -4.624999903142452,
+        "after": -4.374999823048711,
+        "shift": 0.2500000800937414,
+        "unused_shift": 0.12499996274709702,
+        "diff": 0.1250001173466444,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "review",
+        "listed": false,
+        "before": -9.62500037997961,
+        "after": -9.437499905005097,
+        "shift": 0.18750047497451305,
+        "unused_shift": 0.18750016577541828,
+        "diff": 3.0919909477233887e-07,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "headline",
+        "listed": false,
+        "before": -10.56250037997961,
+        "after": -10.374999897554517,
+        "shift": 0.18750048242509365,
+        "unused_shift": -0.12499960884451866,
+        "diff": 0.3125000912696123,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "list",
+        "listed": false,
+        "before": -8.12500037997961,
+        "after": -8.124999972060323,
+        "shift": 4.079192876815796e-07,
+        "unused_shift": 8.195638656616211e-07,
+        "diff": -4.116445779800415e-07,
+        "ahead": false,
+        "unused_answered": "T"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "river",
+        "shift": 0.12500032410025597
+       },
+       {
+        "target": "garden",
+        "shift": 0.18749990686774254
+       },
+       {
+        "target": "lamp",
+        "shift": 0.2500002272427082
+       }
+      ],
+      "fallback": "T",
+      "removal_gives_other": false,
+      "removal_shift_other": 1.0244548320770264e-07,
+      "removal_after_other": -4.624999800696969,
+      "before_other": -4.624999903142452,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -0.12499988079071045
+     },
+     "B": {
+      "trials": [
+       {
+        "target": "proof",
+        "listed": true,
+        "before": -4.624999903142452,
+        "after": -4.375000007450581,
+        "shift": 0.24999989569187164,
+        "unused_shift": -6.332993507385254e-08,
+        "diff": 0.24999995902180672,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "review",
+        "listed": false,
+        "before": -9.62500037997961,
+        "after": -9.374999525025487,
+        "shift": 0.2500008549541235,
+        "unused_shift": 8.754432201385498e-08,
+        "diff": 0.2500007674098015,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "headline",
+        "listed": false,
+        "before": -10.56250037997961,
+        "after": -10.562500467523932,
+        "shift": -8.754432201385498e-08,
+        "unused_shift": 0.06250030919909477,
+        "diff": -0.06250039674341679,
+        "ahead": false,
+        "unused_answered": "T"
+       },
+       {
+        "target": "list",
+        "listed": false,
+        "before": -8.12500037997961,
+        "after": -8.249999560415745,
+        "shift": -0.12499918043613434,
+        "unused_shift": -0.12499971501529217,
+        "diff": 5.345791578292847e-07,
+        "ahead": false,
+        "unused_answered": "T"
+       }
+      ],
+      "everyday": [
+       {
+        "target": "river",
+        "shift": 0.5000005457550287
+       },
+       {
+        "target": "garden",
+        "shift": 0.3125004228204489
+       },
+       {
+        "target": "lamp",
+        "shift": 0.562500050291419
+       }
+      ],
+      "fallback": "T",
+      "removal_gives_other": false,
+      "removal_shift_other": -0.1250002719461918,
+      "removal_after_other": -4.750000175088644,
+      "before_other": -4.624999903142452,
+      "follow_share": 0.0,
+      "n_informative": 4,
+      "counts": true,
+      "source_kind_follows": false,
+      "source_everyday_follows": false,
+      "everyday_source_shift": -0.12499997764825821
+     }
+    },
+    "lean_rule": "token",
+    "reading": {
+     "A": {
+      "first_share": 0.3888888888888889,
+      "mean_rank_all": 10.11111111111111
+     },
+     "after": {
+      "first_share": 0.2962962962962963,
+      "mean_rank_all": 7.814814814814815
+     }
+    }
+   }
+  ]
+ }
+}

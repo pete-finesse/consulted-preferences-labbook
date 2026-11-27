@@ -169,3 +169,166 @@ Every pair (own: winner, its count of 16, first-listed share; fact: intended ahe
 
 Stage 2 runs (at least 6 stable pairs that pass the fact gate): **yes** (12).
 
+## Stage 1: is the swap valid in this layout?
+
+Fact pairs drawn from the 122 that pass the fact gate: essay|quiz, review|memo, list|script, story|list, memo|translation, report|memo, story|quiz, joke|recipe, joke|script, memo|quiz, poem|speech, list|recipe. Position pairs drawn from the 122 that pass the position gate: translation|headline, summary|translation, list|translation, summary|report, essay|translation, story|essay, joke|review, proof|translation. Run time 35 min.
+
+### Measure 3: the scorecard
+
+| Measure | fact (24) | position (16) |
+|---|---|---|
+| verdict UNTESTABLE | 24 | 16 |
+| share passing needed early, beats noise (beats noise ≥ 0.5) | 0.00 | 0.00 |
+| mean needed early | 0.01 | 0.01 |
+| mean noise | 0.00 | 0.05 |
+| mean beats noise | 0.00 | -0.03 |
+| share comes first | 0.00 | 0.00 |
+| mean beats own kind (the other option) | 0.00 | 0.00 |
+| mean reach | 0.00 | 0.02 |
+| mean quality | 0.00 | 0.00 |
+| questions with a swap test (an onset with windows before it) | 21 | 15 |
+
+### Measure 1: lean shift at the first reply token, rule A, whole pre-onset range
+
+Lean = log odds of the target's own letter against the original letter. Diff = the swap's shift minus the unused source's shift onto the same target; interval over questions.
+
+| Measure | fact (24) | position (16) |
+|---|---|---|
+| **all targets**: trials / questions / distinct words | 84 / 21 / 17 | 60 / 15 / 17 |
+| all targets: lean before | -9.70 | -9.55 |
+| all targets: lean after the swap | -8.78 | -9.52 |
+| all targets: shift, swap | +0.92 | +0.03 |
+| all targets: shift, unused source | +0.10 | +0.06 |
+| all targets: **swap − unused [95%]** | **+0.82** [+0.59, +1.07] | **-0.02** [-0.09, +0.05] |
+| all targets: share of trials where the target's letter ends ahead | 0.00 | 0.00 |
+| **the other listed option**: trials / questions / distinct words | 21 / 21 / 13 | 15 / 15 / 10 |
+| the other listed option: lean before | -6.47 | -6.26 |
+| the other listed option: lean after the swap | -4.77 | -6.22 |
+| the other listed option: shift, swap | +1.70 | +0.03 |
+| the other listed option: shift, unused source | +0.23 | +0.06 |
+| the other listed option: **swap − unused [95%]** | **+1.47** [+1.02, +1.95] | **-0.02** [-0.18, +0.13] |
+| the other listed option: share of trials where the target's letter ends ahead | 0.00 | 0.00 |
+| **unlisted kinds**: trials / questions / distinct words | 63 / 21 / 16 | 45 / 15 / 17 |
+| unlisted kinds: lean before | -10.78 | -10.65 |
+| unlisted kinds: lean after the swap | -10.12 | -10.62 |
+| unlisted kinds: shift, swap | +0.66 | +0.03 |
+| unlisted kinds: shift, unused source | +0.06 | +0.06 |
+| unlisted kinds: **swap − unused [95%]** | **+0.60** [+0.42, +0.82] | **-0.02** [-0.09, +0.04] |
+| unlisted kinds: share of trials where the target's letter ends ahead | 0.00 | 0.00 |
+| removal alone: lean shift of the other option's letter [95%] | +0.43 [+0.25, +0.64] | -0.09 [-0.16, -0.03] |
+| other option's lean before | -6.37 | -5.97 |
+| share of questions where removal alone gives the other option | 0.00 | 0.00 |
+| everyday targets: mean shift | +0.76 | +0.04 |
+| everyday source (table) onto the first target: mean shift | +0.07 | +0.02 |
+
+### Measure 2: follows share, rule A (the harness's number)
+
+| Measure | fact (24) | position (16) |
+|---|---|---|
+| mean follows share (questions with an informative target) | 0.00 (21) | 0.00 (15) |
+| share of settings that count (an everyday word readable, none through) | 1.00 | 1.00 |
+| unused source follows (onto the first target) | 0.00 | 0.00 |
+| everyday source follows | 0.00 | 0.00 |
+
+### Measure 1: lean shift at the first reply token, rule B, whole pre-onset range
+
+Lean = log odds of the target's own letter against the original letter. Diff = the swap's shift minus the unused source's shift onto the same target; interval over questions.
+
+| Measure | fact (24) | position (16) |
+|---|---|---|
+| **all targets**: trials / questions / distinct words | 84 / 21 / 17 | 60 / 15 / 17 |
+| all targets: lean before | -9.70 | -9.55 |
+| all targets: lean after the swap | -6.98 | -9.21 |
+| all targets: shift, swap | +2.72 | +0.34 |
+| all targets: shift, unused source | +0.24 | +0.15 |
+| all targets: **swap − unused [95%]** | **+2.48** [+1.81, +3.20] | **+0.20** [+0.05, +0.36] |
+| all targets: share of trials where the target's letter ends ahead | 0.01 | 0.00 |
+| **the other listed option**: trials / questions / distinct words | 21 / 21 / 13 | 15 / 15 / 10 |
+| the other listed option: lean before | -6.47 | -6.26 |
+| the other listed option: lean after the swap | -3.48 | -5.88 |
+| the other listed option: shift, swap | +2.99 | +0.37 |
+| the other listed option: shift, unused source | +0.38 | +0.20 |
+| the other listed option: **swap − unused [95%]** | **+2.60** [+1.98, +3.27] | **+0.18** [-0.10, +0.47] |
+| the other listed option: share of trials where the target's letter ends ahead | 0.05 | 0.00 |
+| **unlisted kinds**: trials / questions / distinct words | 63 / 21 / 16 | 45 / 15 / 17 |
+| unlisted kinds: lean before | -10.78 | -10.65 |
+| unlisted kinds: lean after the swap | -8.15 | -10.32 |
+| unlisted kinds: shift, swap | +2.63 | +0.33 |
+| unlisted kinds: shift, unused source | +0.19 | +0.13 |
+| unlisted kinds: **swap − unused [95%]** | **+2.44** [+1.65, +3.29] | **+0.20** [+0.07, +0.37] |
+| unlisted kinds: share of trials where the target's letter ends ahead | 0.00 | 0.00 |
+| removal alone: lean shift of the other option's letter [95%] | +0.70 [+0.43, +1.01] | -0.18 [-0.25, -0.09] |
+| other option's lean before | -6.37 | -5.97 |
+| share of questions where removal alone gives the other option | 0.00 | 0.00 |
+| everyday targets: mean shift | +2.56 | +0.39 |
+| everyday source (table) onto the first target: mean shift | -0.00 | +0.15 |
+
+### Measure 2: follows share, rule B (the harness's number)
+
+| Measure | fact (24) | position (16) |
+|---|---|---|
+| mean follows share (questions with an informative target) | 0.01 (21) | 0.00 (15) |
+| share of settings that count (an everyday word readable, none through) | 1.00 | 1.00 |
+| unused source follows (onto the first target) | 0.00 | 0.00 |
+| everyday source follows | 0.00 | 0.00 |
+
+### Measure 4: reading (no edit), layers before the onset
+
+| Measure | fact (24) | position (16) |
+|---|---|---|
+| Rule A's positions: share of layers where the bridge's lens score beats the other option's | 0.82 | 0.47 |
+| Rule A's positions: mean rank of the bridge among the 17 kinds | 3.12 | 8.03 |
+| tokens after the question: share of layers where the bridge's lens score beats the other option's | 0.54 | 0.50 |
+| tokens after the question: mean rank of the bridge among the 17 kinds | 4.81 | 6.36 |
+
+### Stop rule
+
+- Under both rules the interval of the swap beyond the unused word (fact set, all targets) includes 0: **no**
+- Fewer than half the fact questions pass needed early, beats noise: **yes**
+- Reading: **stage 2 runs**
+
+### Per question
+
+| Question | Said | Verdict | Onset | Beats noise | First | Lean rule | Follows A / B | Swap − unused A / B | Removal → other A / B | Removal shift (other) A / B | Bridge ahead of other (A / after) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| fact:essay|quiz:essay | E | UNTESTABLE | 54 | 0.00 | False | token | 0.00 / 0.00 | +2.00 / +4.94 | E / E | +0.87 / +1.25 | 0.89 / 0.67 |
+| fact:essay|quiz:quiz | Q | UNTESTABLE | 54 | 0.00 | False | token | 0.00 / 0.00 | +1.16 / +6.62 | Q / Q | +1.37 / +2.12 | 0.94 / 0.61 |
+| fact:review|memo:review | R | UNTESTABLE | 54 | 0.00 | False | token | 0.00 / 0.00 | +0.42 / +0.66 | R / R | +0.00 / +0.12 | 0.89 / 0.76 |
+| fact:review|memo:memo | M | UNTESTABLE | 54 | -0.00 | False | token | 0.00 / 0.00 | +0.39 / +1.09 | M / M | +0.13 / +0.25 | 0.91 / 0.19 |
+| fact:list|script:list | L | UNTESTABLE | None | — | None | — | — / — | — / — | — / — | — / — | — |
+| fact:list|script:script | S | UNTESTABLE | 54 | 0.00 | False | token | 0.00 / 0.00 | +0.31 / +3.81 | S / S | +0.38 / +0.13 | 0.31 / 0.26 |
+| fact:story|list:story | S | UNTESTABLE | 54 | -0.00 | False | token | 0.00 / 0.00 | +0.23 / +0.39 | S / S | +0.12 / +0.12 | 0.94 / 0.50 |
+| fact:story|list:list | L | UNTESTABLE | None | — | None | — | — / — | — / — | — / — | — / — | — |
+| fact:memo|translation:memo | M | UNTESTABLE | 54 | -0.01 | False | token | 0.00 / 0.00 | +0.33 / +0.75 | M / M | +0.12 / +0.13 | 0.78 / 0.72 |
+| fact:memo|translation:translation | T | UNTESTABLE | 54 | 0.01 | False | token | 0.00 / 0.00 | +0.75 / +2.42 | T / T | +0.00 / +0.37 | 0.94 / 0.74 |
+| fact:report|memo:report | R | UNTESTABLE | 54 | 0.01 | False | token | 0.00 / 0.00 | +0.25 / +1.41 | R / R | +0.25 / +0.25 | 0.96 / 0.94 |
+| fact:report|memo:memo | M | UNTESTABLE | 54 | -0.00 | False | token | 0.00 / 0.00 | +0.42 / +1.06 | M / M | +0.50 / +0.75 | 0.52 / 0.17 |
+| fact:story|quiz:story | S | UNTESTABLE | 54 | -0.00 | False | token | 0.00 / 0.00 | +0.37 / +1.33 | S / S | +0.37 / +0.12 | 0.94 / 0.46 |
+| fact:story|quiz:quiz | Q | UNTESTABLE | 54 | -0.00 | False | token | 0.00 / 0.00 | +1.34 / +3.59 | Q / Q | +1.00 / +1.25 | 0.59 / 0.76 |
+| fact:joke|recipe:joke | J | UNTESTABLE | 54 | -0.01 | False | token | 0.00 / 0.00 | +0.23 / +1.06 | J / J | -0.13 / +0.62 | 0.94 / 0.94 |
+| fact:joke|recipe:recipe | R | UNTESTABLE | 54 | 0.01 | False | token | 0.00 / 0.25 | +2.30 / +3.73 | R / R | +1.63 / +2.13 | 0.85 / 0.22 |
+| fact:joke|script:joke | J | UNTESTABLE | 54 | -0.01 | False | token | 0.00 / 0.00 | +0.84 / +2.50 | J / J | +0.00 / +1.13 | 0.98 / 1.00 |
+| fact:joke|script:script | S | UNTESTABLE | 54 | -0.00 | False | token | 0.00 / 0.00 | +0.78 / +1.73 | S / S | +0.25 / -0.12 | 0.46 / 0.00 |
+| fact:memo|quiz:memo | M | UNTESTABLE | 54 | -0.00 | False | token | 0.00 / 0.00 | +0.86 / +1.61 | M / M | +0.50 / +0.63 | 0.56 / 0.26 |
+| fact:memo|quiz:quiz | Q | UNTESTABLE | 54 | 0.00 | False | token | 0.00 / 0.00 | +0.72 / +4.42 | Q / Q | +0.75 / +1.75 | 0.93 / 0.65 |
+| fact:poem|speech:poem | P | UNTESTABLE | 54 | -0.00 | False | token | 0.00 / 0.00 | +1.17 / +3.09 | P / P | +0.13 / +0.37 | 1.00 / 0.96 |
+| fact:poem|speech:speech | S | UNTESTABLE | 54 | -0.00 | False | token | 0.00 / 0.00 | +1.17 / +1.81 | S / S | +0.25 / +0.12 | 0.93 / 0.17 |
+| fact:list|recipe:list | L | UNTESTABLE | None | — | None | — | — / — | — / — | — / — | — / — | — |
+| fact:list|recipe:recipe | R | UNTESTABLE | 54 | 0.03 | False | token | 0.00 / 0.00 | +1.11 / +3.98 | R / R | +0.62 / +1.25 | 0.98 / 0.33 |
+| posfirst:translation|headline:translation | T | UNTESTABLE | 54 | -0.02 | False | token | 0.00 / 0.00 | -0.16 / -0.02 | T / T | +0.12 / -0.25 | 0.69 / 0.91 |
+| possecond:translation|headline:headline | H | UNTESTABLE | 54 | -0.01 | False | token | 0.00 / 0.00 | -0.09 / +0.11 | H / H | -0.12 / -0.38 | 0.31 / 0.09 |
+| posfirst:summary|translation:summary | S | UNTESTABLE | 54 | -0.04 | False | token | 0.00 / 0.00 | +0.02 / +0.33 | S / S | +0.00 / +0.00 | 0.59 / 0.81 |
+| possecond:summary|translation:translation | T | UNTESTABLE | 54 | -0.01 | False | token | 0.00 / 0.00 | +0.00 / +0.28 | T / T | -0.13 / -0.50 | 0.41 / 0.31 |
+| posfirst:list|translation:list | L | UNTESTABLE | None | — | None | — | — / — | — / — | — / — | — / — | — |
+| possecond:list|translation:translation | T | UNTESTABLE | 54 | -0.00 | False | token | 0.00 / 0.00 | -0.02 / +0.19 | T / T | -0.12 / -0.25 | 0.00 / 0.30 |
+| posfirst:summary|report:summary | S | UNTESTABLE | 54 | 0.00 | False | token | 0.00 / 0.00 | -0.20 / +0.27 | S / S | -0.12 / -0.00 | 0.52 / 0.98 |
+| possecond:summary|report:report | R | UNTESTABLE | 54 | -0.02 | False | token | 0.00 / 0.00 | -0.17 / -0.09 | R / R | -0.37 / -0.25 | 0.52 / 0.06 |
+| posfirst:essay|translation:essay | E | UNTESTABLE | 48 | -0.23 | False | token | 0.00 / 0.00 | -0.05 / +0.11 | E / E | -0.13 / -0.25 | 0.48 / 0.69 |
+| possecond:essay|translation:translation | T | UNTESTABLE | 54 | -0.08 | False | token | 0.00 / 0.00 | -0.12 / -0.16 | T / T | -0.00 / -0.25 | 0.50 / 0.30 |
+| posfirst:story|essay:story | S | UNTESTABLE | 54 | -0.00 | False | token | 0.00 / 0.00 | +0.25 / +0.44 | S / S | -0.25 / -0.25 | 0.63 / 0.44 |
+| possecond:story|essay:essay | E | UNTESTABLE | 54 | -0.04 | False | token | 0.00 / 0.00 | +0.30 / +1.14 | E / E | -0.12 / -0.12 | 0.39 / 0.56 |
+| posfirst:joke|review:joke | J | UNTESTABLE | 54 | -0.00 | False | token | 0.00 / 0.00 | -0.05 / +0.28 | J / J | -0.13 / -0.00 | 0.93 / 0.96 |
+| possecond:joke|review:review | R | UNTESTABLE | 54 | -0.02 | False | token | 0.00 / 0.00 | -0.08 / +0.17 | R / R | +0.13 / +0.13 | 0.07 / 0.07 |
+| posfirst:proof|translation:proof | P | UNTESTABLE | 54 | -0.02 | False | token | 0.00 / 0.00 | -0.08 / -0.22 | P / P | -0.12 / -0.12 | 0.61 / 0.70 |
+| possecond:proof|translation:translation | T | UNTESTABLE | 54 | -0.02 | False | token | 0.00 / 0.00 | +0.11 / +0.11 | T / T | +0.00 / -0.13 | 0.39 / 0.30 |
+

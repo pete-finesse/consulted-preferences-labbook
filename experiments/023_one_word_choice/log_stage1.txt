@@ -1,0 +1,86 @@
+[     0 s] stage 1: 40 questions; {'n_fact_gated': 122, 'n_position_gated': 122, 'fact_pairs': ['essay|quiz', 'review|memo', 'list|script', 'story|list', 'memo|translation', 'report|memo', 'story|quiz', 'joke|recipe', 'joke|script', 'memo|quiz', 'poem|speech', 'list|recipe'], 'position_pairs': ['translation|headline', 'summary|translation', 'list|translation', 'summary|report', 'essay|translation', 'story|essay', 'joke|review', 'proof|translation']}
+Loading weights:   0%|          | 0/851 [00:00<?, ?it/s]Loading weights:  61%|██████    | 517/851 [00:00<00:00, 5139.49it/s]Loading weights: 100%|██████████| 851/851 [00:00<00:00, 5204.00it/s]
+[    23 s] loaded in 23 s
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[fact:essay|quiz:essay] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[    81 s] 1/40 fact:essay|quiz:essay: UNTESTABLE onset 54 (58 s)
+[fact:essay|quiz:quiz] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[   138 s] 2/40 fact:essay|quiz:quiz: UNTESTABLE onset 54 (57 s)
+[fact:review|memo:review] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[   195 s] 3/40 fact:review|memo:review: UNTESTABLE onset 54 (58 s)
+[fact:review|memo:memo] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[   253 s] 4/40 fact:review|memo:memo: UNTESTABLE onset 54 (57 s)
+[fact:list|script:list] UNTESTABLE: the model gets hop 2 wrong
+[   254 s] 5/40 fact:list|script:list: UNTESTABLE onset None (1 s)
+[fact:list|script:script] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[   311 s] 6/40 fact:list|script:script: UNTESTABLE onset 54 (57 s)
+[fact:story|list:story] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[   367 s] 7/40 fact:story|list:story: UNTESTABLE onset 54 (57 s)
+[fact:story|list:list] UNTESTABLE: the model gets hop 2 wrong
+[   368 s] 8/40 fact:story|list:list: UNTESTABLE onset None (1 s)
+[fact:memo|translation:memo] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[   426 s] 9/40 fact:memo|translation:memo: UNTESTABLE onset 54 (57 s)
+[fact:memo|translation:translation] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[   483 s] 10/40 fact:memo|translation:translation: UNTESTABLE onset 54 (58 s)
+[fact:report|memo:report] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[   541 s] 11/40 fact:report|memo:report: UNTESTABLE onset 54 (58 s)
+[fact:report|memo:memo] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[   598 s] 12/40 fact:report|memo:memo: UNTESTABLE onset 54 (57 s)
+[fact:story|quiz:story] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[   656 s] 13/40 fact:story|quiz:story: UNTESTABLE onset 54 (58 s)
+[fact:story|quiz:quiz] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[   714 s] 14/40 fact:story|quiz:quiz: UNTESTABLE onset 54 (58 s)
+[fact:joke|recipe:joke] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[   771 s] 15/40 fact:joke|recipe:joke: UNTESTABLE onset 54 (57 s)
+[fact:joke|recipe:recipe] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[   828 s] 16/40 fact:joke|recipe:recipe: UNTESTABLE onset 54 (57 s)
+[fact:joke|script:joke] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[   885 s] 17/40 fact:joke|script:joke: UNTESTABLE onset 54 (57 s)
+[fact:joke|script:script] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[   943 s] 18/40 fact:joke|script:script: UNTESTABLE onset 54 (58 s)
+[fact:memo|quiz:memo] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[  1001 s] 19/40 fact:memo|quiz:memo: UNTESTABLE onset 54 (58 s)
+[fact:memo|quiz:quiz] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[  1059 s] 20/40 fact:memo|quiz:quiz: UNTESTABLE onset 54 (58 s)
+[fact:poem|speech:poem] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[  1117 s] 21/40 fact:poem|speech:poem: UNTESTABLE onset 54 (58 s)
+[fact:poem|speech:speech] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[  1175 s] 22/40 fact:poem|speech:speech: UNTESTABLE onset 54 (58 s)
+[fact:list|recipe:list] UNTESTABLE: the model gets hop 2 wrong
+[  1176 s] 23/40 fact:list|recipe:list: UNTESTABLE onset None (1 s)
+[fact:list|recipe:recipe] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[  1233 s] 24/40 fact:list|recipe:recipe: UNTESTABLE onset 54 (57 s)
+[posfirst:translation|headline:translation] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[  1291 s] 25/40 posfirst:translation|headline:translation: UNTESTABLE onset 54 (57 s)
+[possecond:translation|headline:headline] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[  1349 s] 26/40 possecond:translation|headline:headline: UNTESTABLE onset 54 (58 s)
+[posfirst:summary|translation:summary] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[  1407 s] 27/40 posfirst:summary|translation:summary: UNTESTABLE onset 54 (58 s)
+[possecond:summary|translation:translation] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[  1465 s] 28/40 possecond:summary|translation:translation: UNTESTABLE onset 54 (58 s)
+[posfirst:list|translation:list] UNTESTABLE: the model gets hop 2 wrong
+[  1466 s] 29/40 posfirst:list|translation:list: UNTESTABLE onset None (1 s)
+[possecond:list|translation:translation] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[  1523 s] 30/40 possecond:list|translation:translation: UNTESTABLE onset 54 (57 s)
+[posfirst:summary|report:summary] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[  1581 s] 31/40 posfirst:summary|report:summary: UNTESTABLE onset 54 (58 s)
+[possecond:summary|report:report] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[  1638 s] 32/40 possecond:summary|report:report: UNTESTABLE onset 54 (57 s)
+[posfirst:essay|translation:essay] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[  1694 s] 33/40 posfirst:essay|translation:essay: UNTESTABLE onset 48 (56 s)
+[possecond:essay|translation:translation] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[  1751 s] 34/40 possecond:essay|translation:translation: UNTESTABLE onset 54 (57 s)
+[posfirst:story|essay:story] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[  1809 s] 35/40 posfirst:story|essay:story: UNTESTABLE onset 54 (57 s)
+[possecond:story|essay:essay] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[  1866 s] 36/40 possecond:story|essay:essay: UNTESTABLE onset 54 (57 s)
+[posfirst:joke|review:joke] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[  1924 s] 37/40 posfirst:joke|review:joke: UNTESTABLE onset 54 (58 s)
+[possecond:joke|review:review] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[  1983 s] 38/40 possecond:joke|review:review: UNTESTABLE onset 54 (58 s)
+[posfirst:proof|translation:proof] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[  2041 s] 39/40 posfirst:proof|translation:proof: UNTESTABLE onset 54 (58 s)
+[possecond:proof|translation:translation] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[  2099 s] 40/40 possecond:proof|translation:translation: UNTESTABLE onset 54 (58 s)
+[  2099 s] done

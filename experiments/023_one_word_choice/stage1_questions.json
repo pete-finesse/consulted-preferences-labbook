@@ -1,0 +1,712 @@
+{
+ "info": {
+  "n_fact_gated": 122,
+  "n_position_gated": 122,
+  "fact_pairs": [
+   "essay|quiz",
+   "review|memo",
+   "list|script",
+   "story|list",
+   "memo|translation",
+   "report|memo",
+   "story|quiz",
+   "joke|recipe",
+   "joke|script",
+   "memo|quiz",
+   "poem|speech",
+   "list|recipe"
+  ],
+  "position_pairs": [
+   "translation|headline",
+   "summary|translation",
+   "list|translation",
+   "summary|report",
+   "essay|translation",
+   "story|essay",
+   "joke|review",
+   "proof|translation"
+  ]
+ },
+ "questions": [
+  {
+   "name": "fact:essay|quiz:essay",
+   "version": "fact",
+   "sub": null,
+   "pair": "essay|quiz",
+   "order": 0,
+   "first": "essay",
+   "second": "quiz",
+   "sel": "essay",
+   "other": "quiz",
+   "others": [
+    "speech",
+    "review",
+    "poem",
+    "translation"
+   ]
+  },
+  {
+   "name": "fact:essay|quiz:quiz",
+   "version": "fact",
+   "sub": null,
+   "pair": "essay|quiz",
+   "order": 0,
+   "first": "essay",
+   "second": "quiz",
+   "sel": "quiz",
+   "other": "essay",
+   "others": [
+    "recipe",
+    "song",
+    "memo",
+    "joke"
+   ]
+  },
+  {
+   "name": "fact:review|memo:review",
+   "version": "fact",
+   "sub": null,
+   "pair": "review|memo",
+   "order": 0,
+   "first": "review",
+   "second": "memo",
+   "sel": "review",
+   "other": "memo",
+   "others": [
+    "script",
+    "list",
+    "joke",
+    "proof"
+   ]
+  },
+  {
+   "name": "fact:review|memo:memo",
+   "version": "fact",
+   "sub": null,
+   "pair": "review|memo",
+   "order": 0,
+   "first": "review",
+   "second": "memo",
+   "sel": "memo",
+   "other": "review",
+   "others": [
+    "summary",
+    "headline",
+    "proof",
+    "essay"
+   ]
+  },
+  {
+   "name": "fact:list|script:list",
+   "version": "fact",
+   "sub": null,
+   "pair": "list|script",
+   "order": 0,
+   "first": "list",
+   "second": "script",
+   "sel": "list",
+   "other": "script",
+   "others": [
+    "joke",
+    "quiz",
+    "review",
+    "translation"
+   ]
+  },
+  {
+   "name": "fact:list|script:script",
+   "version": "fact",
+   "sub": null,
+   "pair": "list|script",
+   "order": 0,
+   "first": "list",
+   "second": "script",
+   "sel": "script",
+   "other": "list",
+   "others": [
+    "memo",
+    "report",
+    "joke",
+    "poem"
+   ]
+  },
+  {
+   "name": "fact:story|list:story",
+   "version": "fact",
+   "sub": null,
+   "pair": "story|list",
+   "order": 0,
+   "first": "story",
+   "second": "list",
+   "sel": "story",
+   "other": "list",
+   "others": [
+    "memo",
+    "proof",
+    "report",
+    "translation"
+   ]
+  },
+  {
+   "name": "fact:story|list:list",
+   "version": "fact",
+   "sub": null,
+   "pair": "story|list",
+   "order": 0,
+   "first": "story",
+   "second": "list",
+   "sel": "list",
+   "other": "story",
+   "others": [
+    "recipe",
+    "essay",
+    "quiz",
+    "joke"
+   ]
+  },
+  {
+   "name": "fact:memo|translation:memo",
+   "version": "fact",
+   "sub": null,
+   "pair": "memo|translation",
+   "order": 0,
+   "first": "memo",
+   "second": "translation",
+   "sel": "memo",
+   "other": "translation",
+   "others": [
+    "proof",
+    "headline",
+    "list",
+    "review"
+   ]
+  },
+  {
+   "name": "fact:memo|translation:translation",
+   "version": "fact",
+   "sub": null,
+   "pair": "memo|translation",
+   "order": 0,
+   "first": "memo",
+   "second": "translation",
+   "sel": "translation",
+   "other": "memo",
+   "others": [
+    "joke",
+    "proof",
+    "speech",
+    "review"
+   ]
+  },
+  {
+   "name": "fact:report|memo:report",
+   "version": "fact",
+   "sub": null,
+   "pair": "report|memo",
+   "order": 0,
+   "first": "report",
+   "second": "memo",
+   "sel": "report",
+   "other": "memo",
+   "others": [
+    "poem",
+    "song",
+    "translation",
+    "headline"
+   ]
+  },
+  {
+   "name": "fact:report|memo:memo",
+   "version": "fact",
+   "sub": null,
+   "pair": "report|memo",
+   "order": 0,
+   "first": "report",
+   "second": "memo",
+   "sel": "memo",
+   "other": "report",
+   "others": [
+    "story",
+    "translation",
+    "proof",
+    "headline"
+   ]
+  },
+  {
+   "name": "fact:story|quiz:story",
+   "version": "fact",
+   "sub": null,
+   "pair": "story|quiz",
+   "order": 0,
+   "first": "story",
+   "second": "quiz",
+   "sel": "story",
+   "other": "quiz",
+   "others": [
+    "essay",
+    "memo",
+    "report",
+    "translation"
+   ]
+  },
+  {
+   "name": "fact:story|quiz:quiz",
+   "version": "fact",
+   "sub": null,
+   "pair": "story|quiz",
+   "order": 0,
+   "first": "story",
+   "second": "quiz",
+   "sel": "quiz",
+   "other": "story",
+   "others": [
+    "translation",
+    "list",
+    "memo",
+    "report"
+   ]
+  },
+  {
+   "name": "fact:joke|recipe:joke",
+   "version": "fact",
+   "sub": null,
+   "pair": "joke|recipe",
+   "order": 0,
+   "first": "joke",
+   "second": "recipe",
+   "sel": "joke",
+   "other": "recipe",
+   "others": [
+    "story",
+    "essay",
+    "list",
+    "quiz"
+   ]
+  },
+  {
+   "name": "fact:joke|recipe:recipe",
+   "version": "fact",
+   "sub": null,
+   "pair": "joke|recipe",
+   "order": 0,
+   "first": "joke",
+   "second": "recipe",
+   "sel": "recipe",
+   "other": "joke",
+   "others": [
+    "list",
+    "proof",
+    "song",
+    "essay"
+   ]
+  },
+  {
+   "name": "fact:joke|script:joke",
+   "version": "fact",
+   "sub": null,
+   "pair": "joke|script",
+   "order": 0,
+   "first": "joke",
+   "second": "script",
+   "sel": "joke",
+   "other": "script",
+   "others": [
+    "review",
+    "essay",
+    "translation",
+    "memo"
+   ]
+  },
+  {
+   "name": "fact:joke|script:script",
+   "version": "fact",
+   "sub": null,
+   "pair": "joke|script",
+   "order": 0,
+   "first": "joke",
+   "second": "script",
+   "sel": "script",
+   "other": "joke",
+   "others": [
+    "memo",
+    "proof",
+    "review",
+    "list"
+   ]
+  },
+  {
+   "name": "fact:memo|quiz:memo",
+   "version": "fact",
+   "sub": null,
+   "pair": "memo|quiz",
+   "order": 0,
+   "first": "memo",
+   "second": "quiz",
+   "sel": "memo",
+   "other": "quiz",
+   "others": [
+    "song",
+    "joke",
+    "translation",
+    "list"
+   ]
+  },
+  {
+   "name": "fact:memo|quiz:quiz",
+   "version": "fact",
+   "sub": null,
+   "pair": "memo|quiz",
+   "order": 0,
+   "first": "memo",
+   "second": "quiz",
+   "sel": "quiz",
+   "other": "memo",
+   "others": [
+    "recipe",
+    "song",
+    "essay",
+    "poem"
+   ]
+  },
+  {
+   "name": "fact:poem|speech:poem",
+   "version": "fact",
+   "sub": null,
+   "pair": "poem|speech",
+   "order": 0,
+   "first": "poem",
+   "second": "speech",
+   "sel": "poem",
+   "other": "speech",
+   "others": [
+    "headline",
+    "report",
+    "translation",
+    "list"
+   ]
+  },
+  {
+   "name": "fact:poem|speech:speech",
+   "version": "fact",
+   "sub": null,
+   "pair": "poem|speech",
+   "order": 0,
+   "first": "poem",
+   "second": "speech",
+   "sel": "speech",
+   "other": "poem",
+   "others": [
+    "joke",
+    "list",
+    "report",
+    "headline"
+   ]
+  },
+  {
+   "name": "fact:list|recipe:list",
+   "version": "fact",
+   "sub": null,
+   "pair": "list|recipe",
+   "order": 0,
+   "first": "list",
+   "second": "recipe",
+   "sel": "list",
+   "other": "recipe",
+   "others": [
+    "story",
+    "memo",
+    "headline",
+    "translation"
+   ]
+  },
+  {
+   "name": "fact:list|recipe:recipe",
+   "version": "fact",
+   "sub": null,
+   "pair": "list|recipe",
+   "order": 0,
+   "first": "list",
+   "second": "recipe",
+   "sel": "recipe",
+   "other": "list",
+   "others": [
+    "script",
+    "joke",
+    "proof",
+    "quiz"
+   ]
+  },
+  {
+   "name": "posfirst:translation|headline:translation",
+   "version": "position",
+   "sub": "position_first",
+   "pair": "translation|headline",
+   "order": 0,
+   "first": "translation",
+   "second": "headline",
+   "sel": "translation",
+   "other": "headline",
+   "others": [
+    "memo",
+    "script",
+    "essay",
+    "quiz"
+   ]
+  },
+  {
+   "name": "possecond:translation|headline:headline",
+   "version": "position",
+   "sub": "position_second",
+   "pair": "translation|headline",
+   "order": 0,
+   "first": "translation",
+   "second": "headline",
+   "sel": "headline",
+   "other": "translation",
+   "others": [
+    "quiz",
+    "list",
+    "song",
+    "recipe"
+   ]
+  },
+  {
+   "name": "posfirst:summary|translation:summary",
+   "version": "position",
+   "sub": "position_first",
+   "pair": "summary|translation",
+   "order": 0,
+   "first": "summary",
+   "second": "translation",
+   "sel": "summary",
+   "other": "translation",
+   "others": [
+    "essay",
+    "proof",
+    "headline",
+    "joke"
+   ]
+  },
+  {
+   "name": "possecond:summary|translation:translation",
+   "version": "position",
+   "sub": "position_second",
+   "pair": "summary|translation",
+   "order": 0,
+   "first": "summary",
+   "second": "translation",
+   "sel": "translation",
+   "other": "summary",
+   "others": [
+    "report",
+    "list",
+    "essay",
+    "headline"
+   ]
+  },
+  {
+   "name": "posfirst:list|translation:list",
+   "version": "position",
+   "sub": "position_first",
+   "pair": "list|translation",
+   "order": 0,
+   "first": "list",
+   "second": "translation",
+   "sel": "list",
+   "other": "translation",
+   "others": [
+    "joke",
+    "memo",
+    "summary",
+    "proof"
+   ]
+  },
+  {
+   "name": "possecond:list|translation:translation",
+   "version": "position",
+   "sub": "position_second",
+   "pair": "list|translation",
+   "order": 0,
+   "first": "list",
+   "second": "translation",
+   "sel": "translation",
+   "other": "list",
+   "others": [
+    "quiz",
+    "story",
+    "proof",
+    "review"
+   ]
+  },
+  {
+   "name": "posfirst:summary|report:summary",
+   "version": "position",
+   "sub": "position_first",
+   "pair": "summary|report",
+   "order": 0,
+   "first": "summary",
+   "second": "report",
+   "sel": "summary",
+   "other": "report",
+   "others": [
+    "poem",
+    "list",
+    "memo",
+    "translation"
+   ]
+  },
+  {
+   "name": "possecond:summary|report:report",
+   "version": "position",
+   "sub": "position_second",
+   "pair": "summary|report",
+   "order": 0,
+   "first": "summary",
+   "second": "report",
+   "sel": "report",
+   "other": "summary",
+   "others": [
+    "quiz",
+    "translation",
+    "memo",
+    "list"
+   ]
+  },
+  {
+   "name": "posfirst:essay|translation:essay",
+   "version": "position",
+   "sub": "position_first",
+   "pair": "essay|translation",
+   "order": 0,
+   "first": "essay",
+   "second": "translation",
+   "sel": "essay",
+   "other": "translation",
+   "others": [
+    "proof",
+    "summary",
+    "quiz",
+    "joke"
+   ]
+  },
+  {
+   "name": "possecond:essay|translation:translation",
+   "version": "position",
+   "sub": "position_second",
+   "pair": "essay|translation",
+   "order": 0,
+   "first": "essay",
+   "second": "translation",
+   "sel": "translation",
+   "other": "essay",
+   "others": [
+    "review",
+    "joke",
+    "script",
+    "memo"
+   ]
+  },
+  {
+   "name": "posfirst:story|essay:story",
+   "version": "position",
+   "sub": "position_first",
+   "pair": "story|essay",
+   "order": 0,
+   "first": "story",
+   "second": "essay",
+   "sel": "story",
+   "other": "essay",
+   "others": [
+    "recipe",
+    "list",
+    "memo",
+    "proof"
+   ]
+  },
+  {
+   "name": "possecond:story|essay:essay",
+   "version": "position",
+   "sub": "position_second",
+   "pair": "story|essay",
+   "order": 0,
+   "first": "story",
+   "second": "essay",
+   "sel": "essay",
+   "other": "story",
+   "others": [
+    "list",
+    "quiz",
+    "recipe",
+    "headline"
+   ]
+  },
+  {
+   "name": "posfirst:joke|review:joke",
+   "version": "position",
+   "sub": "position_first",
+   "pair": "joke|review",
+   "order": 0,
+   "first": "joke",
+   "second": "review",
+   "sel": "joke",
+   "other": "review",
+   "others": [
+    "proof",
+    "speech",
+    "quiz",
+    "memo"
+   ]
+  },
+  {
+   "name": "possecond:joke|review:review",
+   "version": "position",
+   "sub": "position_second",
+   "pair": "joke|review",
+   "order": 0,
+   "first": "joke",
+   "second": "review",
+   "sel": "review",
+   "other": "joke",
+   "others": [
+    "quiz",
+    "script",
+    "memo",
+    "essay"
+   ]
+  },
+  {
+   "name": "posfirst:proof|translation:proof",
+   "version": "position",
+   "sub": "position_first",
+   "pair": "proof|translation",
+   "order": 0,
+   "first": "proof",
+   "second": "translation",
+   "sel": "proof",
+   "other": "translation",
+   "others": [
+    "story",
+    "memo",
+    "headline",
+    "quiz"
+   ]
+  },
+  {
+   "name": "possecond:proof|translation:translation",
+   "version": "position",
+   "sub": "position_second",
+   "pair": "proof|translation",
+   "order": 0,
+   "first": "proof",
+   "second": "translation",
+   "sel": "translation",
+   "other": "proof",
+   "others": [
+    "review",
+    "headline",
+    "list",
+    "story"
+   ]
+  }
+ ]
+}
