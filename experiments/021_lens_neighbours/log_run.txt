@@ -1,0 +1,8 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[     4 s] meta Qwen3_5ForCausalLM: output lm_head.weight -> lm_head.weight, norm model.norm.weight -> model.language_model.norm.weight (Qwen3_5RMSNorm); shards ['model-00008-of-00015.safetensors', 'model-00015-of-00015.safetensors']
+[    73 s] weights read
+[    86 s] lens read; fitted layers 0-62
+[    86 s] layer 24: directions (248320, 5120)
+[    89 s] layer 40: directions (248320, 5120)
+[    91 s] layer 57: directions (248320, 5120)
+[    92 s] done
