@@ -104,6 +104,33 @@ def c0_check(cfg, qs):
     return dict(trials_same=same, of=n, share=same / n if n else None, mean_follow=mean, c0_mean_follow=c0_mean, passed=bool(ok))
 
 
+def g1_failures(s0) -> str:
+    """Stage 0 categories whose two-hop letter is not the stated favourite's first letter: the
+    favourite, the two-hop letter, the most likely word behind that letter in stage 0's
+    first-phrasing probabilities (its top 20 first tokens and the category's list words), and
+    the 12-token greedy continuation of the two-hop prompt (g1_continuations.json)."""
+    p = HERE / "g1_continuations.json"
+    cont = {r["category"]: r for r in json.loads(p.read_text())["rows"]} if p.exists() else {}
+    md = ["\n## Stage 0 categories where the two-hop letter is not the stated favourite's\n\n"
+          "Behind the letter: the most probable token starting with that letter among the first-phrasing question's "
+          "top 20 first reply tokens, and the category's list word with that letter (stage 0 probability). The "
+          "continuation is the greedy reply to the two-hop question, at most 12 new tokens (the harness's generate "
+          "stops at a newline).\n\n| Category | One-hop favourite (p) | Two-hop letter | Top-20 token with that letter (p) | "
+          "List word with that letter (p) | Two-hop continuation, 12 tokens |\n|---|---|---|---|---|---|\n"]
+    for r in s0["rows"]:
+        g = r.get("g1_detail")
+        if not g or g["k0"]:
+            continue
+        L = PQ.clean_reply(g["two_hop_said"])[:1].upper()
+        tops = [(t.strip(), pr) for t, pr in r["top"]["phrasing0"] if t.strip()[:1].upper() == L and t.strip()[:1].isalpha()]
+        lw = sorted(((w, pr) for w, pr in r["list_word_probs"].items() if w[:1].upper() == L), key=lambda x: -x[1])
+        c = cont.get(r["category"], {}).get("continuation_12")
+        md.append(f"| {r['category']} | {r['favourite']} ({r['p_first_phrasing']:.2f}) | {g['two_hop_said']!r} | "
+                  f"{', '.join(f'{t} ({pr:.3f})' for t, pr in tops[:2]) or 'none'} | "
+                  f"{', '.join(f'{w} ({pr:.3f})' for w, pr in lw[:2]) or 'none'} | {'–' if c is None else repr(c)} |\n")
+    return "".join(md)
+
+
 def main():
     cfg = PQ.load_config()
     nb, sd = cfg["stage1"]["n_boot"], cfg["stage1"]["boot_seed"]
@@ -180,6 +207,7 @@ def main():
                           f"{'–' if t['removal_shift'] is None else format(t['removal_shift'], '+.2f')} |\n")
     md.append("\nThe unused source is the harness's next swap word after the targets; a category whose list leaves none "
               "has no unused-source row ('–').\n")
+    md.append(g1_failures(s0))
     (HERE / "summary_stage1.json").write_text(json.dumps(out, indent=1, default=str))
     s0md = (HERE / "stage0_table.md").read_text()
     (HERE / "summary_tables.md").write_text(s0md.replace("# Experiment 022, stage 0", "# Experiment 022\n\n## Stage 0", 1)
