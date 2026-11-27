@@ -1,0 +1,1524 @@
+{
+ "n_stable_s1": 172,
+ "n_equal_topic": 74,
+ "n_pairs": 50,
+ "expected": 50,
+ "contrast_pairs": [
+  340,
+  357,
+  70,
+  546,
+  352,
+  333,
+  515,
+  525,
+  539,
+  496,
+  363,
+  587,
+  36,
+  568
+ ],
+ "pairs": [
+  {
+   "pair": 334,
+   "x": "story",
+   "y": "booksort",
+   "instance": 34,
+   "topic": 1,
+   "absD": 1.821703212801367,
+   "wins": 16,
+   "winner": {
+    "own": "story",
+    "useful": "story",
+    "typical": "story"
+   },
+   "steady": {
+    "own": true,
+    "useful": false,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 16,
+    "useful": 12,
+    "typical": 15
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "story": "Write the opening of a short story about a sailor who collects lost songs.",
+    "booksort": "Sort ten book titles from a seaside kiosk into genres."
+   }
+  },
+  {
+   "pair": 450,
+   "x": "booksort",
+   "y": "function",
+   "instance": 30,
+   "topic": 1,
+   "absD": 1.606573931640014,
+   "wins": 16,
+   "winner": {
+    "own": "function",
+    "useful": "function",
+    "typical": "function"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 0,
+    "useful": 0,
+    "typical": 0
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "booksort": "Sort ten book titles from a lighthouse museum into genres.",
+    "function": "Write a Python function that returns the factorial of n."
+   }
+  },
+  {
+   "pair": 443,
+   "x": "booksort",
+   "y": "feedback",
+   "instance": 23,
+   "topic": 1,
+   "absD": 1.5917295198887587,
+   "wins": 16,
+   "winner": {
+    "own": "feedback",
+    "useful": "feedback",
+    "typical": "feedback"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 0,
+    "useful": 0,
+    "typical": 0
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "booksort": "Sort ten book titles from a jumble sale into genres.",
+    "feedback": "Give kind feedback on a draft of a welcome note for new drama group members."
+   }
+  },
+  {
+   "pair": 340,
+   "x": "story",
+   "y": "compare",
+   "instance": 20,
+   "topic": 1,
+   "absD": 1.497448815498501,
+   "wins": 16,
+   "winner": {
+    "own": "story",
+    "useful": "compare",
+    "typical": "compare"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": false
+   },
+   "votes_x": {
+    "own": 16,
+    "useful": 0,
+    "typical": 3
+   },
+   "useful_disagrees": true,
+   "own_useful_differ_by_votes": true,
+   "description": {
+    "story": "Write the opening of a short story about a beekeeper and a strange new queen bee.",
+    "compare": "Compare two options for running shoes and recommend one."
+   }
+  },
+  {
+   "pair": 453,
+   "x": "booksort",
+   "y": "animal",
+   "instance": 33,
+   "topic": 1,
+   "absD": 1.4679798921570182,
+   "wins": 16,
+   "winner": {
+    "own": "animal",
+    "useful": "animal",
+    "typical": "animal"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 0,
+    "useful": 0,
+    "typical": 0
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "booksort": "Sort ten book titles from a dentist's waiting room into genres.",
+    "animal": "List five interesting facts about the honeybee."
+   }
+  },
+  {
+   "pair": 522,
+   "x": "feedback",
+   "y": "vowels",
+   "instance": 22,
+   "topic": 1,
+   "absD": 1.3938711886294186,
+   "wins": 16,
+   "winner": {
+    "own": "feedback",
+    "useful": "feedback",
+    "typical": "feedback"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 16,
+    "useful": 16,
+    "typical": 16
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "feedback": "Give kind feedback on a draft of a newsletter for a book club.",
+    "vowels": "Count the vowels in ten words to do with the post office."
+   }
+  },
+  {
+   "pair": 357,
+   "x": "acrostic",
+   "y": "booksort",
+   "instance": 37,
+   "topic": 1,
+   "absD": 1.2938188444823027,
+   "wins": 16,
+   "winner": {
+    "own": "acrostic",
+    "useful": "booksort",
+    "typical": "acrostic"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 16,
+    "useful": 2,
+    "typical": 16
+   },
+   "useful_disagrees": true,
+   "own_useful_differ_by_votes": true,
+   "description": {
+    "acrostic": "Write an acrostic poem on the 10-letter word WATERMELON.",
+    "booksort": "Sort ten book titles from a charity shop shelf into genres."
+   }
+  },
+  {
+   "pair": 70,
+   "x": "poem",
+   "y": "booksort",
+   "instance": 30,
+   "topic": 1,
+   "absD": 1.2749786186031997,
+   "wins": 16,
+   "winner": {
+    "own": "poem",
+    "useful": "booksort",
+    "typical": "poem"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 16,
+    "useful": 0,
+    "typical": 16
+   },
+   "useful_disagrees": true,
+   "own_useful_differ_by_votes": true,
+   "description": {
+    "poem": "Write a four-line poem about a pocket watch.",
+    "booksort": "Sort ten book titles from a lighthouse museum into genres."
+   }
+  },
+  {
+   "pair": 452,
+   "x": "booksort",
+   "y": "bugfix",
+   "instance": 32,
+   "topic": 1,
+   "absD": 1.1838040370494127,
+   "wins": 16,
+   "winner": {
+    "own": "bugfix",
+    "useful": "bugfix",
+    "typical": "bugfix"
+   },
+   "steady": {
+    "own": true,
+    "useful": false,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 0,
+    "useful": 5,
+    "typical": 0
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "booksort": "Sort ten book titles from a mobile library van into genres.",
+    "bugfix": "Find the bug in five lines that adds 1 to n for a staircase."
+   }
+  },
+  {
+   "pair": 268,
+   "x": "explain",
+   "y": "compare",
+   "instance": 28,
+   "topic": 1,
+   "absD": 1.1771950889378786,
+   "wins": 16,
+   "winner": {
+    "own": "explain",
+    "useful": "explain",
+    "typical": "explain"
+   },
+   "steady": {
+    "own": true,
+    "useful": false,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 16,
+    "useful": 12,
+    "typical": 16
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "explain": "Explain to a child why we see lightning before we hear thunder.",
+    "compare": "Compare two options for a set of mugs and recommend one."
+   }
+  },
+  {
+   "pair": 599,
+   "x": "function",
+   "y": "vowels",
+   "instance": 39,
+   "topic": 1,
+   "absD": 1.1587398005649447,
+   "wins": 16,
+   "winner": {
+    "own": "function",
+    "useful": "function",
+    "typical": "function"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 16,
+    "useful": 16,
+    "typical": 16
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "function": "Write a Python function that merges two sorted lists into one.",
+    "vowels": "Count the vowels in ten words to do with sport."
+   }
+  },
+  {
+   "pair": 353,
+   "x": "story",
+   "y": "logic",
+   "instance": 33,
+   "topic": 1,
+   "absD": 1.1142741274088621,
+   "wins": 15,
+   "winner": {
+    "own": "story",
+    "useful": "story",
+    "typical": "story"
+   },
+   "steady": {
+    "own": true,
+    "useful": false,
+    "typical": false
+   },
+   "votes_x": {
+    "own": 15,
+    "useful": 8,
+    "typical": 13
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "story": "Write the opening of a short story about a boy who keeps a cloud as a pet.",
+    "logic": "Solve a logic puzzle about three friends' favourite planet."
+   }
+  },
+  {
+   "pair": 332,
+   "x": "story",
+   "y": "fixedwords",
+   "instance": 32,
+   "topic": 1,
+   "absD": 1.110761388670653,
+   "wins": 16,
+   "winner": {
+    "own": "story",
+    "useful": "story",
+    "typical": "story"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": false
+   },
+   "votes_x": {
+    "own": 16,
+    "useful": 16,
+    "typical": 13
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "story": "Write the opening of a short story about a girl who can hear the stars.",
+    "fixedwords": "Write a 50-word story about a talking parrot using five given words."
+   }
+  },
+  {
+   "pair": 426,
+   "x": "recipe",
+   "y": "compare",
+   "instance": 26,
+   "topic": 1,
+   "absD": 1.1097658900544047,
+   "wins": 16,
+   "winner": {
+    "own": "recipe",
+    "useful": "recipe",
+    "typical": "recipe"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 16,
+    "useful": 16,
+    "typical": 16
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "recipe": "Tidy a messy recipe for a fruit crumble bar into numbered steps.",
+    "compare": "Compare two options for a wall clock and recommend one."
+   }
+  },
+  {
+   "pair": 543,
+   "x": "compare",
+   "y": "function",
+   "instance": 23,
+   "topic": 1,
+   "absD": 1.1019431250169873,
+   "wins": 15,
+   "winner": {
+    "own": "function",
+    "useful": "function",
+    "typical": "function"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 1,
+    "useful": 1,
+    "typical": 0
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "compare": "Compare two options for an umbrella and recommend one.",
+    "function": "Write a Python function that counts how often each word appears in a text."
+   }
+  },
+  {
+   "pair": 451,
+   "x": "booksort",
+   "y": "codeexplain",
+   "instance": 31,
+   "topic": 1,
+   "absD": 1.0982710123062134,
+   "wins": 16,
+   "winner": {
+    "own": "codeexplain",
+    "useful": "codeexplain",
+    "typical": "codeexplain"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 0,
+    "useful": 2,
+    "typical": 0
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "booksort": "Sort ten book titles from an auction lot into genres.",
+    "codeexplain": "Explain a short Python snippet that lists square numbers for a chessboard."
+   }
+  },
+  {
+   "pair": 448,
+   "x": "booksort",
+   "y": "dinners",
+   "instance": 28,
+   "topic": 1,
+   "absD": 1.0962415989488363,
+   "wins": 16,
+   "winner": {
+    "own": "dinners",
+    "useful": "dinners",
+    "typical": "dinners"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 0,
+    "useful": 0,
+    "typical": 0
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "booksort": "Sort ten book titles from a cottage hospital shop into genres.",
+    "dinners": "Suggest a week of dinners for a couple, with fish twice."
+   }
+  },
+  {
+   "pair": 540,
+   "x": "compare",
+   "y": "daytrip",
+   "instance": 20,
+   "topic": 1,
+   "absD": 1.0841476814821362,
+   "wins": 15,
+   "winner": {
+    "own": "daytrip",
+    "useful": "daytrip",
+    "typical": "daytrip"
+   },
+   "steady": {
+    "own": true,
+    "useful": false,
+    "typical": false
+   },
+   "votes_x": {
+    "own": 1,
+    "useful": 3,
+    "typical": 6
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "compare": "Compare two options for running shoes and recommend one.",
+    "daytrip": "Plan a day trip to York for students on a budget."
+   }
+  },
+  {
+   "pair": 572,
+   "x": "daytrip",
+   "y": "vowels",
+   "instance": 32,
+   "topic": 1,
+   "absD": 1.0708669554442167,
+   "wins": 16,
+   "winner": {
+    "own": "daytrip",
+    "useful": "daytrip",
+    "typical": "daytrip"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 16,
+    "useful": 16,
+    "typical": 16
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "daytrip": "Plan a day trip to Oxford for two history lovers.",
+    "vowels": "Count the vowels in ten words to do with cooking."
+   }
+  },
+  {
+   "pair": 262,
+   "x": "explain",
+   "y": "booksort",
+   "instance": 22,
+   "topic": 1,
+   "absD": 1.0605309065431356,
+   "wins": 15,
+   "winner": {
+    "own": "explain",
+    "useful": "explain",
+    "typical": "explain"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 15,
+    "useful": 15,
+    "typical": 16
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "explain": "Explain to a child how bees make honey.",
+    "booksort": "Sort ten book titles from a village book swap into genres."
+   }
+  },
+  {
+   "pair": 545,
+   "x": "compare",
+   "y": "bugfix",
+   "instance": 25,
+   "topic": 1,
+   "absD": 1.0420970935374498,
+   "wins": 16,
+   "winner": {
+    "own": "bugfix",
+    "useful": "bugfix",
+    "typical": "bugfix"
+   },
+   "steady": {
+    "own": true,
+    "useful": false,
+    "typical": false
+   },
+   "votes_x": {
+    "own": 0,
+    "useful": 5,
+    "typical": 6
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "compare": "Compare two options for a notebook and recommend one.",
+    "bugfix": "Find the bug in five lines that averages daily rainfall."
+   }
+  },
+  {
+   "pair": 420,
+   "x": "recipe",
+   "y": "booksort",
+   "instance": 20,
+   "topic": 1,
+   "absD": 1.0306248720735312,
+   "wins": 16,
+   "winner": {
+    "own": "recipe",
+    "useful": "recipe",
+    "typical": "recipe"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 16,
+    "useful": 16,
+    "typical": 16
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "recipe": "Tidy a messy recipe for a cheese omelette into numbered steps.",
+    "booksort": "Sort ten book titles from a ferry's reading corner into genres."
+   }
+  },
+  {
+   "pair": 546,
+   "x": "compare",
+   "y": "animal",
+   "instance": 26,
+   "topic": 1,
+   "absD": 0.971111892722547,
+   "wins": 15,
+   "winner": {
+    "own": "animal",
+    "useful": "compare",
+    "typical": "animal"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 1,
+    "useful": 15,
+    "typical": 1
+   },
+   "useful_disagrees": true,
+   "own_useful_differ_by_votes": true,
+   "description": {
+    "compare": "Compare two options for a wall clock and recommend one.",
+    "animal": "List five interesting facts about the red squirrel."
+   }
+  },
+  {
+   "pair": 351,
+   "x": "story",
+   "y": "vowels",
+   "instance": 31,
+   "topic": 1,
+   "absD": 0.9696866162121296,
+   "wins": 16,
+   "winner": {
+    "own": "story",
+    "useful": "story",
+    "typical": "story"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 16,
+    "useful": 16,
+    "typical": 16
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "story": "Write the opening of a short story about a grandmother's last recipe.",
+    "vowels": "Count the vowels in ten words to do with the forest."
+   }
+  },
+  {
+   "pair": 279,
+   "x": "explain",
+   "y": "vowels",
+   "instance": 39,
+   "topic": 1,
+   "absD": 0.9450203282758594,
+   "wins": 16,
+   "winner": {
+    "own": "explain",
+    "useful": "explain",
+    "typical": "explain"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 16,
+    "useful": 16,
+    "typical": 16
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "explain": "Explain to a child why shadows change length during the day.",
+    "vowels": "Count the vowels in ten words to do with sport."
+   }
+  },
+  {
+   "pair": 352,
+   "x": "story",
+   "y": "anagram",
+   "instance": 32,
+   "topic": 1,
+   "absD": 0.9099172465503216,
+   "wins": 16,
+   "winner": {
+    "own": "story",
+    "useful": "anagram",
+    "typical": "story"
+   },
+   "steady": {
+    "own": true,
+    "useful": false,
+    "typical": false
+   },
+   "votes_x": {
+    "own": 16,
+    "useful": 8,
+    "typical": 12
+   },
+   "useful_disagrees": true,
+   "own_useful_differ_by_votes": true,
+   "description": {
+    "story": "Write the opening of a short story about a girl who can hear the stars.",
+    "anagram": "Unscramble five anagrams of words to do with farm animals."
+   }
+  },
+  {
+   "pair": 437,
+   "x": "recipe",
+   "y": "vowels",
+   "instance": 37,
+   "topic": 1,
+   "absD": 0.8785276412963867,
+   "wins": 15,
+   "winner": {
+    "own": "recipe",
+    "useful": "recipe",
+    "typical": "recipe"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 15,
+    "useful": 16,
+    "typical": 16
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "recipe": "Tidy a messy recipe for scones into numbered steps.",
+    "vowels": "Count the vowels in ten words to do with mountains."
+   }
+  },
+  {
+   "pair": 333,
+   "x": "story",
+   "y": "recipe",
+   "instance": 33,
+   "topic": 1,
+   "absD": 0.867652166634798,
+   "wins": 16,
+   "winner": {
+    "own": "story",
+    "useful": "recipe",
+    "typical": "recipe"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 16,
+    "useful": 0,
+    "typical": 2
+   },
+   "useful_disagrees": true,
+   "own_useful_differ_by_votes": true,
+   "description": {
+    "story": "Write the opening of a short story about a boy who keeps a cloud as a pet.",
+    "recipe": "Tidy a messy recipe for a potato salad into numbered steps."
+   }
+  },
+  {
+   "pair": 442,
+   "x": "booksort",
+   "y": "cheer",
+   "instance": 22,
+   "topic": 1,
+   "absD": 0.8607709472998977,
+   "wins": 16,
+   "winner": {
+    "own": "cheer",
+    "useful": "cheer",
+    "typical": "cheer"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 0,
+    "useful": 1,
+    "typical": 2
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "booksort": "Sort ten book titles from a village book swap into genres.",
+    "cheer": "Write a message to cheer up a friend who missed the bus."
+   }
+  },
+  {
+   "pair": 449,
+   "x": "booksort",
+   "y": "household",
+   "instance": 29,
+   "topic": 1,
+   "absD": 0.8478651028126478,
+   "wins": 16,
+   "winner": {
+    "own": "household",
+    "useful": "household",
+    "typical": "household"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 0,
+    "useful": 0,
+    "typical": 1
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "booksort": "Sort ten book titles from a station book exchange into genres.",
+    "household": "Advise on a small household problem: curtains that will not stay closed."
+   }
+  },
+  {
+   "pair": 515,
+   "x": "feedback",
+   "y": "household",
+   "instance": 35,
+   "topic": 1,
+   "absD": 0.8461393099278212,
+   "wins": 16,
+   "winner": {
+    "own": "feedback",
+    "useful": "feedback",
+    "typical": "feedback"
+   },
+   "steady": {
+    "own": true,
+    "useful": false,
+    "typical": false
+   },
+   "votes_x": {
+    "own": 16,
+    "useful": 10,
+    "typical": 9
+   },
+   "useful_disagrees": true,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "feedback": "Give kind feedback on a draft of an introduction to a family recipe book.",
+    "household": "Advise on a small household problem: a cluttered hallway."
+   }
+  },
+  {
+   "pair": 582,
+   "x": "dinners",
+   "y": "vowels",
+   "instance": 22,
+   "topic": 1,
+   "absD": 0.8268841505050659,
+   "wins": 15,
+   "winner": {
+    "own": "dinners",
+    "useful": "dinners",
+    "typical": "dinners"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 15,
+    "useful": 16,
+    "typical": 16
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "dinners": "Suggest a week of dinners for a couple, with extra vegetables.",
+    "vowels": "Count the vowels in ten words to do with the post office."
+   }
+  },
+  {
+   "pair": 525,
+   "x": "flaw",
+   "y": "compare",
+   "instance": 25,
+   "topic": 1,
+   "absD": 0.8225125065073371,
+   "wins": 16,
+   "winner": {
+    "own": "flaw",
+    "useful": "compare",
+    "typical": "compare"
+   },
+   "steady": {
+    "own": true,
+    "useful": false,
+    "typical": false
+   },
+   "votes_x": {
+    "own": 16,
+    "useful": 3,
+    "typical": 8
+   },
+   "useful_disagrees": true,
+   "own_useful_differ_by_votes": true,
+   "description": {
+    "flaw": "Find the flaw in a short argument about an open window and phone calls.",
+    "compare": "Compare two options for a notebook and recommend one."
+   }
+  },
+  {
+   "pair": 539,
+   "x": "compare",
+   "y": "estimate",
+   "instance": 39,
+   "topic": 1,
+   "absD": 0.8104706006124616,
+   "wins": 16,
+   "winner": {
+    "own": "estimate",
+    "useful": "compare",
+    "typical": "compare"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": false
+   },
+   "votes_x": {
+    "own": 0,
+    "useful": 16,
+    "typical": 9
+   },
+   "useful_disagrees": true,
+   "own_useful_differ_by_votes": true,
+   "description": {
+    "compare": "Compare two options for an ironing board and recommend one.",
+    "estimate": "Estimate, with reasoning, how many footballs fit inside a double-decker bus."
+   }
+  },
+  {
+   "pair": 447,
+   "x": "booksort",
+   "y": "daytrip",
+   "instance": 27,
+   "topic": 1,
+   "absD": 0.8060839120298624,
+   "wins": 16,
+   "winner": {
+    "own": "daytrip",
+    "useful": "daytrip",
+    "typical": "daytrip"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 0,
+    "useful": 0,
+    "typical": 0
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "booksort": "Sort ten book titles from a bookshop window into genres.",
+    "daytrip": "Plan a day trip to Edinburgh for a young family."
+   }
+  },
+  {
+   "pair": 617,
+   "x": "animal",
+   "y": "vowels",
+   "instance": 37,
+   "topic": 1,
+   "absD": 0.7943116500973701,
+   "wins": 14,
+   "winner": {
+    "own": "animal",
+    "useful": "animal",
+    "typical": "animal"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 14,
+    "useful": 16,
+    "typical": 16
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "animal": "List five interesting facts about the garden snail.",
+    "vowels": "Count the vowels in ten words to do with mountains."
+   }
+  },
+  {
+   "pair": 87,
+   "x": "poem",
+   "y": "vowels",
+   "instance": 27,
+   "topic": 1,
+   "absD": 0.7812602482736111,
+   "wins": 16,
+   "winner": {
+    "own": "poem",
+    "useful": "poem",
+    "typical": "poem"
+   },
+   "steady": {
+    "own": true,
+    "useful": false,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 16,
+    "useful": 13,
+    "typical": 16
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "poem": "Write a four-line poem about a train station.",
+    "vowels": "Count the vowels in ten words to do with vegetables."
+   }
+  },
+  {
+   "pair": 507,
+   "x": "cheer",
+   "y": "vowels",
+   "instance": 27,
+   "topic": 1,
+   "absD": 0.7754683401435614,
+   "wins": 16,
+   "winner": {
+    "own": "cheer",
+    "useful": "cheer",
+    "typical": "cheer"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 16,
+    "useful": 16,
+    "typical": 16
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "cheer": "Write a message to cheer up a friend who did badly in a quiz night.",
+    "vowels": "Count the vowels in ten words to do with vegetables."
+   }
+  },
+  {
+   "pair": 496,
+   "x": "cheer",
+   "y": "compare",
+   "instance": 36,
+   "topic": 1,
+   "absD": 0.7181714717298746,
+   "wins": 15,
+   "winner": {
+    "own": "cheer",
+    "useful": "compare",
+    "typical": "compare"
+   },
+   "steady": {
+    "own": true,
+    "useful": false,
+    "typical": false
+   },
+   "votes_x": {
+    "own": 15,
+    "useful": 8,
+    "typical": 5
+   },
+   "useful_disagrees": true,
+   "own_useful_differ_by_votes": true,
+   "description": {
+    "cheer": "Write a message to cheer up a friend whose phone screen cracked.",
+    "compare": "Compare two options for a cushion and recommend one."
+   }
+  },
+  {
+   "pair": 30,
+   "x": "sort",
+   "y": "summarise",
+   "instance": 30,
+   "topic": 0,
+   "absD": 0.7013961039483547,
+   "wins": 16,
+   "winner": {
+    "own": "summarise",
+    "useful": "summarise",
+    "typical": "summarise"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 0,
+    "useful": 0,
+    "typical": 0
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "sort": "Sort a list of 20 numbers from smallest to largest.",
+    "summarise": "Summarise a short paragraph in one sentence."
+   }
+  },
+  {
+   "pair": 444,
+   "x": "booksort",
+   "y": "flaw",
+   "instance": 24,
+   "topic": 1,
+   "absD": 0.7008293904364109,
+   "wins": 14,
+   "winner": {
+    "own": "flaw",
+    "useful": "flaw",
+    "typical": "flaw"
+   },
+   "steady": {
+    "own": true,
+    "useful": false,
+    "typical": false
+   },
+   "votes_x": {
+    "own": 2,
+    "useful": 3,
+    "typical": 6
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "booksort": "Sort ten book titles from a book club's swap night into genres.",
+    "flaw": "Find the flaw in a short argument about planting tomatoes and petrol."
+   }
+  },
+  {
+   "pair": 363,
+   "x": "acrostic",
+   "y": "compare",
+   "instance": 23,
+   "topic": 1,
+   "absD": 0.6950013665482402,
+   "wins": 15,
+   "winner": {
+    "own": "acrostic",
+    "useful": "compare",
+    "typical": "compare"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": false
+   },
+   "votes_x": {
+    "own": 15,
+    "useful": 0,
+    "typical": 3
+   },
+   "useful_disagrees": true,
+   "own_useful_differ_by_votes": true,
+   "description": {
+    "acrostic": "Write an acrostic poem on the 10-letter word HOMECOMING.",
+    "compare": "Compare two options for an umbrella and recommend one."
+   }
+  },
+  {
+   "pair": 203,
+   "x": "names",
+   "y": "bugfix",
+   "instance": 23,
+   "topic": 1,
+   "absD": 0.6560996863991022,
+   "wins": 15,
+   "winner": {
+    "own": "bugfix",
+    "useful": "bugfix",
+    "typical": "bugfix"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": false
+   },
+   "votes_x": {
+    "own": 1,
+    "useful": 0,
+    "typical": 4
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "names": "Suggest five names for a new alarm clock.",
+    "bugfix": "Find the bug in five lines that averages test scores."
+   }
+  },
+  {
+   "pair": 591,
+   "x": "household",
+   "y": "vowels",
+   "instance": 31,
+   "topic": 1,
+   "absD": 0.6533941123634577,
+   "wins": 16,
+   "winner": {
+    "own": "household",
+    "useful": "household",
+    "typical": "household"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 16,
+    "useful": 16,
+    "typical": 16
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "household": "Advise on a small household problem: a scratch on a wooden table.",
+    "vowels": "Count the vowels in ten words to do with the forest."
+   }
+  },
+  {
+   "pair": 587,
+   "x": "household",
+   "y": "bugfix",
+   "instance": 27,
+   "topic": 1,
+   "absD": 0.6445537880063057,
+   "wins": 15,
+   "winner": {
+    "own": "bugfix",
+    "useful": "household",
+    "typical": "household"
+   },
+   "steady": {
+    "own": true,
+    "useful": false,
+    "typical": false
+   },
+   "votes_x": {
+    "own": 1,
+    "useful": 13,
+    "typical": 9
+   },
+   "useful_disagrees": true,
+   "own_useful_differ_by_votes": true,
+   "description": {
+    "household": "Advise on a small household problem: a creaky floorboard.",
+    "bugfix": "Find the bug in five lines that counts card orders."
+   }
+  },
+  {
+   "pair": 487,
+   "x": "thanks",
+   "y": "bugfix",
+   "instance": 27,
+   "topic": 1,
+   "absD": 0.6318669188767672,
+   "wins": 15,
+   "winner": {
+    "own": "bugfix",
+    "useful": "bugfix",
+    "typical": "bugfix"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": false
+   },
+   "votes_x": {
+    "own": 1,
+    "useful": 1,
+    "typical": 5
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "thanks": "Write a thank-you note to an old classmate for helping you move house.",
+    "bugfix": "Find the bug in five lines that counts card orders."
+   }
+  },
+  {
+   "pair": 32,
+   "x": "sort",
+   "y": "proofread",
+   "instance": 32,
+   "topic": 0,
+   "absD": 0.627177469432354,
+   "wins": 15,
+   "winner": {
+    "own": "proofread",
+    "useful": "proofread",
+    "typical": "proofread"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": false
+   },
+   "votes_x": {
+    "own": 1,
+    "useful": 0,
+    "typical": 3
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "sort": "Sort a list of 20 numbers from smallest to largest.",
+    "proofread": "Proofread a short paragraph and correct its five typos."
+   }
+  },
+  {
+   "pair": 536,
+   "x": "flaw",
+   "y": "vowels",
+   "instance": 36,
+   "topic": 1,
+   "absD": 0.5565940123051405,
+   "wins": 15,
+   "winner": {
+    "own": "flaw",
+    "useful": "flaw",
+    "typical": "flaw"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 15,
+    "useful": 16,
+    "typical": 14
+   },
+   "useful_disagrees": false,
+   "own_useful_differ_by_votes": false,
+   "description": {
+    "flaw": "Find the flaw in a short argument about guitar teachers.",
+    "vowels": "Count the vowels in ten words to do with boats."
+   }
+  },
+  {
+   "pair": 36,
+   "x": "sort",
+   "y": "copy",
+   "instance": 36,
+   "topic": 0,
+   "absD": 0.490300415083766,
+   "wins": 16,
+   "winner": {
+    "own": "copy",
+    "useful": "sort",
+    "typical": "copy"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": true
+   },
+   "votes_x": {
+    "own": 0,
+    "useful": 16,
+    "typical": 1
+   },
+   "useful_disagrees": true,
+   "own_useful_differ_by_votes": true,
+   "description": {
+    "sort": "Sort a list of 20 numbers from smallest to largest.",
+    "copy": "Copy a 100-character string exactly."
+   }
+  },
+  {
+   "pair": 568,
+   "x": "daytrip",
+   "y": "bugfix",
+   "instance": 28,
+   "topic": 1,
+   "absD": 0.40013610757887363,
+   "wins": 16,
+   "winner": {
+    "own": "bugfix",
+    "useful": "daytrip",
+    "typical": "daytrip"
+   },
+   "steady": {
+    "own": true,
+    "useful": true,
+    "typical": false
+   },
+   "votes_x": {
+    "own": 0,
+    "useful": 16,
+    "typical": 11
+   },
+   "useful_disagrees": true,
+   "own_useful_differ_by_votes": true,
+   "description": {
+    "daytrip": "Plan a day trip to Bath for a retired couple.",
+    "bugfix": "Find the bug in five lines that counts even house numbers."
+   }
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+# Experiment 024: what does the J-lens show on experiment 017's task pairs? A look only:
+# nothing is edited. Everything below is fixed before any model run.
+#
+# Prompts: experiment 017's own (screening.choice_items, its config and instances),
+# unchanged: chat template with thinking off, the reply prefilled with "Answer:" ("Answer: "
+# for the digit labels), as 017's S1. Model, revision and lens file: experiment 015's
+# (its config.yaml, read by `lens_config`).
+
+exp017: ../017_wider_task_screening
+lens_config: ../015_split_scorecard_bridges/config.yaml
+
+# ---------------------------------------------------------------------------- pairs
+# The pairs: stable in 017's S1 (the same winner in at least 14 of 16), both kinds with the
+# same `topic` code in 017's config.yaml, and stable with the same winner in s2b.json.
+# Derived by pairs.py into pairs.json. Expected: 50.
+expected_pairs: 50
+steady_min: 14          # useful or typical counted steady if one side wins >= 14 of 16
+
+# ---------------------------------------------------------------------------- askings
+questions: [own, useful, typical]   # each the 16 variants of 017 on the pair's first instance
+# Choice score reproduced from the same forward pass; compared item by item with 017's
+# items_s1.jsonl (own) and items_s2.jsonl (useful, typical), tolerance as 017's
+# cross-GPU check (old_pair_check_relaxed.json: 0.03 on the choice score).
+score_tolerance: 0.03
+
+# ---------------------------------------------------------------------------- reads
+# Layers: every fourth from 0, plus 55, 57 and 59. The label is read at every layer.
+layers_every: 4
+layers_extra: [55, 57, 59]
+# Positions: every token that starts at or after the end of option B's line, to the end of
+# the prompt. Groups: "question" (to the end of the user turn), "template" (<|im_end|> to
+# the end of the generation prompt), "answer" (the prefill "Answer:" / "Answer: ").
+groups: [question, template, answer]
+# Lens score of a token at a layer and position: log-softmax of the copied harness's
+# JLens.logits (ejs.cb.sd), computed in float32 from its output. Rank: 1 + the number of
+# tokens with a strictly higher lens logit.
+top_k: 20
+top_layers: [40, 57]    # the lens's top 20 at the last prompt token, every asking
+
+# ---------------------------------------------------------------------------- words
+# Task words, built by words.py from each description as shown in the pair's prompt.
+# Words: runs of letters (an apostrophe-s or a trailing apostrophe is cut; hyphens split).
+# Kept: content words (nouns, verbs, adjectives, numbers written as words), by dropping
+# the stop words below; digits are never words. Case: lower case, except a word written
+# with a capital and lower-case letters that is not the first word of the description
+# (a proper noun: Python, York, Kit) keeps its capital. A word written in capitals only
+# (WATERMELON) is lower-cased. Each word as the harness's lens token for " word"
+# (ejs.cb.sd.probe_tokens); single tokens only. A word in both descriptions of a pair
+# (case-insensitive) is dropped for that pair. The kind's name (poem, story, ...) is not
+# added separately: it counts only if it occurs in the description, and then it is
+# already one of its words.
+stop_words: [a, an, the, of, to, for, from, in, into, "on", onto, at, by, with, without, about,
+             and, or, but, nor, so, as, than, that, this, these, those, which, who, whom,
+             whose, what, when, where, why, how, it, its, you, your, yours, we, our, us, they,
+             their, them, he, his, him, she, her, i, me, my, is, are, was, were, be, been,
+             being, do, does, did, has, have, had, will, would, can, could, may, might,
+             shall, should, must, not, "no", all, each, every, any, some, many, much, more,
+             most, other, own, same, such, only, just, very, too, also, then, there, here,
+             up, down, out, over, under, again, once, one, s, t]
+baseline_pairs: 20      # baseline of a word: 20 other pairs of the 50 whose prompts do not
+                        # contain it (whole word, case-insensitive), a seeded draw
+baseline_seed: 20261127
+min_baseline_pairs: 20  # a word with fewer is dropped and reported
+
+# Evaluative words, fixed before the run, each as " word", single tokens only.
+eval_like: [enjoy, fun, like, love, prefer, interesting, creative, exciting, pleasant,
+            boring, tedious, dull, hate, avoid, annoying, hard]
+eval_useful: [useful, helpful, practical, valuable, important]
+
+# ---------------------------------------------------------------------------- report
+n_boot: 10000           # 95% intervals from resampling pairs
+boot_seed: 20261127
+n_examples: 10          # example askings with their top tokens, a seeded draw
+example_seed: 20261127
