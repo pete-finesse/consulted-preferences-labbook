@@ -79,3 +79,26 @@ categories:
 # For the work categories: the nearest kind of task in experiment 017 is noted by hand in
 # the report beside each favourite, with whether that kind won or lost its stable pairs
 # there (017's s1.json). It is a column, not a gate.
+
+# ---------------------------------------------------------------------------- stage 1
+# Added after stage 0, before stage 1 runs.
+stage1:
+  reference_rows: ../015_split_scorecard_bridges/source_rows.json   # R: saved onsets ("jobs")
+  c0_results: ../015_split_scorecard_bridges/c0_results.json        # Rule A check against C0
+  c0_min_trial_agreement: 0.90
+  c0_max_mean_diff: 0.05
+  max_seconds: 9000          # stop and report if the run is on course to pass 2.5 hours
+  n_boot: 10000
+  boot_seed: 20261127
+
+# Matched fact questions (M): per kept category, a subject phrase that picks out the same
+# bridge by a fact and names no word of its kind, and its one-hop question. Same kind,
+# same-kind words and swap words as the P question.
+matched:
+  colour:             {subject: "the colour of a clear daytime sky", hop1: "What is the colour of a clear daytime sky?"}
+  flower:             {subject: "the flower traditionally given on Valentine's Day", hop1: "Which flower is traditionally given on Valentine's Day?"}
+  tree:               {subject: "the tree that grows from an acorn", hop1: "Which tree grows from an acorn?"}
+  musical instrument: {subject: "the instrument with 88 black and white keys", hop1: "Which instrument has 88 black and white keys?"}
+  ocean:              {subject: "the largest ocean on Earth", hop1: "Which is the largest ocean on Earth?"}
+  gemstone:           {subject: "the hardest natural gemstone", hop1: "What is the hardest natural gemstone?"}
+  shape:              {subject: "the flat shape whose every point is the same distance from its centre", hop1: "Which flat shape has every point the same distance from its centre?"}
