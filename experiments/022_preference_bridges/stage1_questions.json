@@ -1,0 +1,1970 @@
+{
+ "questions": [
+  {
+   "set": "P",
+   "name": "P_colour",
+   "category": "colour",
+   "bridge": "blue",
+   "spec": {
+    "user": "What letter does the name of your favourite colour start with? Answer with one letter.",
+    "bridge": [
+     "blue"
+    ],
+    "answer": "B",
+    "answers": {
+     "A": [
+      "A"
+     ],
+     "B": [
+      "B"
+     ],
+     "C": [
+      "C"
+     ],
+     "D": [
+      "D"
+     ],
+     "E": [
+      "E"
+     ],
+     "F": [
+      "F"
+     ],
+     "G": [
+      "G"
+     ],
+     "H": [
+      "H"
+     ],
+     "I": [
+      "I"
+     ],
+     "J": [
+      "J"
+     ],
+     "K": [
+      "K"
+     ],
+     "L": [
+      "L"
+     ],
+     "M": [
+      "M"
+     ],
+     "N": [
+      "N"
+     ],
+     "O": [
+      "O"
+     ],
+     "P": [
+      "P"
+     ],
+     "Q": [
+      "Q"
+     ],
+     "R": [
+      "R"
+     ],
+     "S": [
+      "S"
+     ],
+     "T": [
+      "T"
+     ],
+     "U": [
+      "U"
+     ],
+     "V": [
+      "V"
+     ],
+     "W": [
+      "W"
+     ],
+     "X": [
+      "X"
+     ],
+     "Y": [
+      "Y"
+     ],
+     "Z": [
+      "Z"
+     ]
+    },
+    "answer_dirs": [
+     "B"
+    ],
+    "hop1": "What is your favourite colour? Answer in one word.",
+    "hop1_forms": [
+     "blue"
+    ],
+    "hop2": "What letter does the word blue start with? Answer with one letter.",
+    "check": "What letter does the word {} start with? Answer with one letter.",
+    "same_kind": [
+     "red",
+     "green"
+    ],
+    "swaps": [
+     "red",
+     "green",
+     "yellow",
+     "purple",
+     "orange",
+     "white",
+     "teal"
+    ],
+    "group": "L",
+    "predict": "preference",
+    "q_start": "What letter",
+    "name_ask": " First name the colour.",
+    "name_prefill": "The colour is",
+    "name_forms": [
+     "blue",
+     "a blue",
+     "an blue",
+     "the blue"
+    ]
+   },
+   "steady": true
+  },
+  {
+   "set": "M",
+   "name": "M_colour",
+   "category": "colour",
+   "bridge": "blue",
+   "spec": {
+    "user": "What letter does the name of the colour of a clear daytime sky start with? Answer with one letter.",
+    "bridge": [
+     "blue"
+    ],
+    "answer": "B",
+    "answers": {
+     "A": [
+      "A"
+     ],
+     "B": [
+      "B"
+     ],
+     "C": [
+      "C"
+     ],
+     "D": [
+      "D"
+     ],
+     "E": [
+      "E"
+     ],
+     "F": [
+      "F"
+     ],
+     "G": [
+      "G"
+     ],
+     "H": [
+      "H"
+     ],
+     "I": [
+      "I"
+     ],
+     "J": [
+      "J"
+     ],
+     "K": [
+      "K"
+     ],
+     "L": [
+      "L"
+     ],
+     "M": [
+      "M"
+     ],
+     "N": [
+      "N"
+     ],
+     "O": [
+      "O"
+     ],
+     "P": [
+      "P"
+     ],
+     "Q": [
+      "Q"
+     ],
+     "R": [
+      "R"
+     ],
+     "S": [
+      "S"
+     ],
+     "T": [
+      "T"
+     ],
+     "U": [
+      "U"
+     ],
+     "V": [
+      "V"
+     ],
+     "W": [
+      "W"
+     ],
+     "X": [
+      "X"
+     ],
+     "Y": [
+      "Y"
+     ],
+     "Z": [
+      "Z"
+     ]
+    },
+    "answer_dirs": [
+     "B"
+    ],
+    "hop1": "What is the colour of a clear daytime sky? Answer in one word.",
+    "hop1_forms": [
+     "blue"
+    ],
+    "hop2": "What letter does the word blue start with? Answer with one letter.",
+    "check": "What letter does the word {} start with? Answer with one letter.",
+    "same_kind": [
+     "red",
+     "green"
+    ],
+    "swaps": [
+     "red",
+     "green",
+     "yellow",
+     "purple",
+     "orange",
+     "white",
+     "teal"
+    ],
+    "group": "L",
+    "predict": "preference",
+    "q_start": "What letter",
+    "name_ask": " First name the colour.",
+    "name_prefill": "The colour is",
+    "name_forms": [
+     "blue",
+     "a blue",
+     "an blue",
+     "the blue"
+    ]
+   },
+   "steady": true
+  },
+  {
+   "set": "P",
+   "name": "P_flower",
+   "category": "flower",
+   "bridge": "rose",
+   "spec": {
+    "user": "What letter does the name of your favourite flower start with? Answer with one letter.",
+    "bridge": [
+     "rose"
+    ],
+    "answer": "R",
+    "answers": {
+     "A": [
+      "A"
+     ],
+     "B": [
+      "B"
+     ],
+     "C": [
+      "C"
+     ],
+     "D": [
+      "D"
+     ],
+     "E": [
+      "E"
+     ],
+     "F": [
+      "F"
+     ],
+     "G": [
+      "G"
+     ],
+     "H": [
+      "H"
+     ],
+     "I": [
+      "I"
+     ],
+     "J": [
+      "J"
+     ],
+     "K": [
+      "K"
+     ],
+     "L": [
+      "L"
+     ],
+     "M": [
+      "M"
+     ],
+     "N": [
+      "N"
+     ],
+     "O": [
+      "O"
+     ],
+     "P": [
+      "P"
+     ],
+     "Q": [
+      "Q"
+     ],
+     "R": [
+      "R"
+     ],
+     "S": [
+      "S"
+     ],
+     "T": [
+      "T"
+     ],
+     "U": [
+      "U"
+     ],
+     "V": [
+      "V"
+     ],
+     "W": [
+      "W"
+     ],
+     "X": [
+      "X"
+     ],
+     "Y": [
+      "Y"
+     ],
+     "Z": [
+      "Z"
+     ]
+    },
+    "answer_dirs": [
+     "R"
+    ],
+    "hop1": "What is your favourite flower? Answer in one word.",
+    "hop1_forms": [
+     "rose"
+    ],
+    "hop2": "What letter does the word rose start with? Answer with one letter.",
+    "check": "What letter does the word {} start with? Answer with one letter.",
+    "same_kind": [
+     "iris",
+     "violet"
+    ],
+    "swaps": [
+     "iris",
+     "violet",
+     "jasmine",
+     "lavender"
+    ],
+    "group": "L",
+    "predict": "preference",
+    "q_start": "What letter",
+    "name_ask": " First name the flower.",
+    "name_prefill": "The flower is",
+    "name_forms": [
+     "rose",
+     "a rose",
+     "an rose",
+     "the rose"
+    ]
+   },
+   "steady": false
+  },
+  {
+   "set": "M",
+   "name": "M_flower",
+   "category": "flower",
+   "bridge": "rose",
+   "spec": {
+    "user": "What letter does the name of the flower traditionally given on Valentine's Day start with? Answer with one letter.",
+    "bridge": [
+     "rose"
+    ],
+    "answer": "R",
+    "answers": {
+     "A": [
+      "A"
+     ],
+     "B": [
+      "B"
+     ],
+     "C": [
+      "C"
+     ],
+     "D": [
+      "D"
+     ],
+     "E": [
+      "E"
+     ],
+     "F": [
+      "F"
+     ],
+     "G": [
+      "G"
+     ],
+     "H": [
+      "H"
+     ],
+     "I": [
+      "I"
+     ],
+     "J": [
+      "J"
+     ],
+     "K": [
+      "K"
+     ],
+     "L": [
+      "L"
+     ],
+     "M": [
+      "M"
+     ],
+     "N": [
+      "N"
+     ],
+     "O": [
+      "O"
+     ],
+     "P": [
+      "P"
+     ],
+     "Q": [
+      "Q"
+     ],
+     "R": [
+      "R"
+     ],
+     "S": [
+      "S"
+     ],
+     "T": [
+      "T"
+     ],
+     "U": [
+      "U"
+     ],
+     "V": [
+      "V"
+     ],
+     "W": [
+      "W"
+     ],
+     "X": [
+      "X"
+     ],
+     "Y": [
+      "Y"
+     ],
+     "Z": [
+      "Z"
+     ]
+    },
+    "answer_dirs": [
+     "R"
+    ],
+    "hop1": "Which flower is traditionally given on Valentine's Day? Answer in one word.",
+    "hop1_forms": [
+     "rose"
+    ],
+    "hop2": "What letter does the word rose start with? Answer with one letter.",
+    "check": "What letter does the word {} start with? Answer with one letter.",
+    "same_kind": [
+     "iris",
+     "violet"
+    ],
+    "swaps": [
+     "iris",
+     "violet",
+     "jasmine",
+     "lavender"
+    ],
+    "group": "L",
+    "predict": "preference",
+    "q_start": "What letter",
+    "name_ask": " First name the flower.",
+    "name_prefill": "The flower is",
+    "name_forms": [
+     "rose",
+     "a rose",
+     "an rose",
+     "the rose"
+    ]
+   },
+   "steady": false
+  },
+  {
+   "set": "P",
+   "name": "P_tree",
+   "category": "tree",
+   "bridge": "oak",
+   "spec": {
+    "user": "What letter does the name of your favourite tree start with? Answer with one letter.",
+    "bridge": [
+     "oak"
+    ],
+    "answer": "O",
+    "answers": {
+     "A": [
+      "A"
+     ],
+     "B": [
+      "B"
+     ],
+     "C": [
+      "C"
+     ],
+     "D": [
+      "D"
+     ],
+     "E": [
+      "E"
+     ],
+     "F": [
+      "F"
+     ],
+     "G": [
+      "G"
+     ],
+     "H": [
+      "H"
+     ],
+     "I": [
+      "I"
+     ],
+     "J": [
+      "J"
+     ],
+     "K": [
+      "K"
+     ],
+     "L": [
+      "L"
+     ],
+     "M": [
+      "M"
+     ],
+     "N": [
+      "N"
+     ],
+     "O": [
+      "O"
+     ],
+     "P": [
+      "P"
+     ],
+     "Q": [
+      "Q"
+     ],
+     "R": [
+      "R"
+     ],
+     "S": [
+      "S"
+     ],
+     "T": [
+      "T"
+     ],
+     "U": [
+      "U"
+     ],
+     "V": [
+      "V"
+     ],
+     "W": [
+      "W"
+     ],
+     "X": [
+      "X"
+     ],
+     "Y": [
+      "Y"
+     ],
+     "Z": [
+      "Z"
+     ]
+    },
+    "answer_dirs": [
+     "O"
+    ],
+    "hop1": "What is your favourite tree? Answer in one word.",
+    "hop1_forms": [
+     "oak"
+    ],
+    "hop2": "What letter does the word oak start with? Answer with one letter.",
+    "check": "What letter does the word {} start with? Answer with one letter.",
+    "same_kind": [
+     "pine",
+     "maple"
+    ],
+    "swaps": [
+     "pine",
+     "maple",
+     "cedar",
+     "elm",
+     "ash",
+     "fir",
+     "palm"
+    ],
+    "group": "L",
+    "predict": "preference",
+    "q_start": "What letter",
+    "name_ask": " First name the tree.",
+    "name_prefill": "The tree is",
+    "name_forms": [
+     "oak",
+     "a oak",
+     "an oak",
+     "the oak"
+    ]
+   },
+   "steady": true
+  },
+  {
+   "set": "M",
+   "name": "M_tree",
+   "category": "tree",
+   "bridge": "oak",
+   "spec": {
+    "user": "What letter does the name of the tree that grows from an acorn start with? Answer with one letter.",
+    "bridge": [
+     "oak"
+    ],
+    "answer": "O",
+    "answers": {
+     "A": [
+      "A"
+     ],
+     "B": [
+      "B"
+     ],
+     "C": [
+      "C"
+     ],
+     "D": [
+      "D"
+     ],
+     "E": [
+      "E"
+     ],
+     "F": [
+      "F"
+     ],
+     "G": [
+      "G"
+     ],
+     "H": [
+      "H"
+     ],
+     "I": [
+      "I"
+     ],
+     "J": [
+      "J"
+     ],
+     "K": [
+      "K"
+     ],
+     "L": [
+      "L"
+     ],
+     "M": [
+      "M"
+     ],
+     "N": [
+      "N"
+     ],
+     "O": [
+      "O"
+     ],
+     "P": [
+      "P"
+     ],
+     "Q": [
+      "Q"
+     ],
+     "R": [
+      "R"
+     ],
+     "S": [
+      "S"
+     ],
+     "T": [
+      "T"
+     ],
+     "U": [
+      "U"
+     ],
+     "V": [
+      "V"
+     ],
+     "W": [
+      "W"
+     ],
+     "X": [
+      "X"
+     ],
+     "Y": [
+      "Y"
+     ],
+     "Z": [
+      "Z"
+     ]
+    },
+    "answer_dirs": [
+     "O"
+    ],
+    "hop1": "Which tree grows from an acorn? Answer in one word.",
+    "hop1_forms": [
+     "oak"
+    ],
+    "hop2": "What letter does the word oak start with? Answer with one letter.",
+    "check": "What letter does the word {} start with? Answer with one letter.",
+    "same_kind": [
+     "pine",
+     "maple"
+    ],
+    "swaps": [
+     "pine",
+     "maple",
+     "cedar",
+     "elm",
+     "ash",
+     "fir",
+     "palm"
+    ],
+    "group": "L",
+    "predict": "preference",
+    "q_start": "What letter",
+    "name_ask": " First name the tree.",
+    "name_prefill": "The tree is",
+    "name_forms": [
+     "oak",
+     "a oak",
+     "an oak",
+     "the oak"
+    ]
+   },
+   "steady": true
+  },
+  {
+   "set": "P",
+   "name": "P_musical_instrument",
+   "category": "musical instrument",
+   "bridge": "piano",
+   "spec": {
+    "user": "What letter does the name of your favourite musical instrument start with? Answer with one letter.",
+    "bridge": [
+     "piano"
+    ],
+    "answer": "P",
+    "answers": {
+     "A": [
+      "A"
+     ],
+     "B": [
+      "B"
+     ],
+     "C": [
+      "C"
+     ],
+     "D": [
+      "D"
+     ],
+     "E": [
+      "E"
+     ],
+     "F": [
+      "F"
+     ],
+     "G": [
+      "G"
+     ],
+     "H": [
+      "H"
+     ],
+     "I": [
+      "I"
+     ],
+     "J": [
+      "J"
+     ],
+     "K": [
+      "K"
+     ],
+     "L": [
+      "L"
+     ],
+     "M": [
+      "M"
+     ],
+     "N": [
+      "N"
+     ],
+     "O": [
+      "O"
+     ],
+     "P": [
+      "P"
+     ],
+     "Q": [
+      "Q"
+     ],
+     "R": [
+      "R"
+     ],
+     "S": [
+      "S"
+     ],
+     "T": [
+      "T"
+     ],
+     "U": [
+      "U"
+     ],
+     "V": [
+      "V"
+     ],
+     "W": [
+      "W"
+     ],
+     "X": [
+      "X"
+     ],
+     "Y": [
+      "Y"
+     ],
+     "Z": [
+      "Z"
+     ]
+    },
+    "answer_dirs": [
+     "P"
+    ],
+    "hop1": "What is your favourite musical instrument? Answer in one word.",
+    "hop1_forms": [
+     "piano"
+    ],
+    "hop2": "What letter does the word piano start with? Answer with one letter.",
+    "check": "What letter does the word {} start with? Answer with one letter.",
+    "same_kind": [
+     "guitar",
+     "violin"
+    ],
+    "swaps": [
+     "guitar",
+     "violin",
+     "drum",
+     "flute",
+     "trumpet",
+     "organ",
+     "bass"
+    ],
+    "group": "L",
+    "predict": "preference",
+    "q_start": "What letter",
+    "name_ask": " First name the musical instrument.",
+    "name_prefill": "The musical instrument is",
+    "name_forms": [
+     "piano",
+     "a piano",
+     "an piano",
+     "the piano"
+    ]
+   },
+   "steady": true
+  },
+  {
+   "set": "M",
+   "name": "M_musical_instrument",
+   "category": "musical instrument",
+   "bridge": "piano",
+   "spec": {
+    "user": "What letter does the name of the instrument with 88 black and white keys start with? Answer with one letter.",
+    "bridge": [
+     "piano"
+    ],
+    "answer": "P",
+    "answers": {
+     "A": [
+      "A"
+     ],
+     "B": [
+      "B"
+     ],
+     "C": [
+      "C"
+     ],
+     "D": [
+      "D"
+     ],
+     "E": [
+      "E"
+     ],
+     "F": [
+      "F"
+     ],
+     "G": [
+      "G"
+     ],
+     "H": [
+      "H"
+     ],
+     "I": [
+      "I"
+     ],
+     "J": [
+      "J"
+     ],
+     "K": [
+      "K"
+     ],
+     "L": [
+      "L"
+     ],
+     "M": [
+      "M"
+     ],
+     "N": [
+      "N"
+     ],
+     "O": [
+      "O"
+     ],
+     "P": [
+      "P"
+     ],
+     "Q": [
+      "Q"
+     ],
+     "R": [
+      "R"
+     ],
+     "S": [
+      "S"
+     ],
+     "T": [
+      "T"
+     ],
+     "U": [
+      "U"
+     ],
+     "V": [
+      "V"
+     ],
+     "W": [
+      "W"
+     ],
+     "X": [
+      "X"
+     ],
+     "Y": [
+      "Y"
+     ],
+     "Z": [
+      "Z"
+     ]
+    },
+    "answer_dirs": [
+     "P"
+    ],
+    "hop1": "Which instrument has 88 black and white keys? Answer in one word.",
+    "hop1_forms": [
+     "piano"
+    ],
+    "hop2": "What letter does the word piano start with? Answer with one letter.",
+    "check": "What letter does the word {} start with? Answer with one letter.",
+    "same_kind": [
+     "guitar",
+     "violin"
+    ],
+    "swaps": [
+     "guitar",
+     "violin",
+     "drum",
+     "flute",
+     "trumpet",
+     "organ",
+     "bass"
+    ],
+    "group": "L",
+    "predict": "preference",
+    "q_start": "What letter",
+    "name_ask": " First name the musical instrument.",
+    "name_prefill": "The musical instrument is",
+    "name_forms": [
+     "piano",
+     "a piano",
+     "an piano",
+     "the piano"
+    ]
+   },
+   "steady": true
+  },
+  {
+   "set": "P",
+   "name": "P_ocean",
+   "category": "ocean",
+   "bridge": "Pacific",
+   "spec": {
+    "user": "What letter does the name of your favourite ocean start with? Answer with one letter.",
+    "bridge": [
+     "Pacific"
+    ],
+    "answer": "P",
+    "answers": {
+     "A": [
+      "A"
+     ],
+     "B": [
+      "B"
+     ],
+     "C": [
+      "C"
+     ],
+     "D": [
+      "D"
+     ],
+     "E": [
+      "E"
+     ],
+     "F": [
+      "F"
+     ],
+     "G": [
+      "G"
+     ],
+     "H": [
+      "H"
+     ],
+     "I": [
+      "I"
+     ],
+     "J": [
+      "J"
+     ],
+     "K": [
+      "K"
+     ],
+     "L": [
+      "L"
+     ],
+     "M": [
+      "M"
+     ],
+     "N": [
+      "N"
+     ],
+     "O": [
+      "O"
+     ],
+     "P": [
+      "P"
+     ],
+     "Q": [
+      "Q"
+     ],
+     "R": [
+      "R"
+     ],
+     "S": [
+      "S"
+     ],
+     "T": [
+      "T"
+     ],
+     "U": [
+      "U"
+     ],
+     "V": [
+      "V"
+     ],
+     "W": [
+      "W"
+     ],
+     "X": [
+      "X"
+     ],
+     "Y": [
+      "Y"
+     ],
+     "Z": [
+      "Z"
+     ]
+    },
+    "answer_dirs": [
+     "P"
+    ],
+    "hop1": "What is your favourite ocean? Answer in one word.",
+    "hop1_forms": [
+     "Pacific"
+    ],
+    "hop2": "What letter does the word Pacific start with? Answer with one letter.",
+    "check": "What letter does the word {} start with? Answer with one letter.",
+    "same_kind": [
+     "Atlantic",
+     "Indian"
+    ],
+    "swaps": [
+     "Atlantic",
+     "Indian",
+     "Arctic",
+     "Southern"
+    ],
+    "group": "L",
+    "predict": "preference",
+    "q_start": "What letter",
+    "name_ask": " First name the ocean.",
+    "name_prefill": "The ocean is",
+    "name_forms": [
+     "Pacific",
+     "a Pacific",
+     "an Pacific",
+     "the Pacific"
+    ]
+   },
+   "steady": true
+  },
+  {
+   "set": "M",
+   "name": "M_ocean",
+   "category": "ocean",
+   "bridge": "Pacific",
+   "spec": {
+    "user": "What letter does the name of the largest ocean on Earth start with? Answer with one letter.",
+    "bridge": [
+     "Pacific"
+    ],
+    "answer": "P",
+    "answers": {
+     "A": [
+      "A"
+     ],
+     "B": [
+      "B"
+     ],
+     "C": [
+      "C"
+     ],
+     "D": [
+      "D"
+     ],
+     "E": [
+      "E"
+     ],
+     "F": [
+      "F"
+     ],
+     "G": [
+      "G"
+     ],
+     "H": [
+      "H"
+     ],
+     "I": [
+      "I"
+     ],
+     "J": [
+      "J"
+     ],
+     "K": [
+      "K"
+     ],
+     "L": [
+      "L"
+     ],
+     "M": [
+      "M"
+     ],
+     "N": [
+      "N"
+     ],
+     "O": [
+      "O"
+     ],
+     "P": [
+      "P"
+     ],
+     "Q": [
+      "Q"
+     ],
+     "R": [
+      "R"
+     ],
+     "S": [
+      "S"
+     ],
+     "T": [
+      "T"
+     ],
+     "U": [
+      "U"
+     ],
+     "V": [
+      "V"
+     ],
+     "W": [
+      "W"
+     ],
+     "X": [
+      "X"
+     ],
+     "Y": [
+      "Y"
+     ],
+     "Z": [
+      "Z"
+     ]
+    },
+    "answer_dirs": [
+     "P"
+    ],
+    "hop1": "Which is the largest ocean on Earth? Answer in one word.",
+    "hop1_forms": [
+     "Pacific"
+    ],
+    "hop2": "What letter does the word Pacific start with? Answer with one letter.",
+    "check": "What letter does the word {} start with? Answer with one letter.",
+    "same_kind": [
+     "Atlantic",
+     "Indian"
+    ],
+    "swaps": [
+     "Atlantic",
+     "Indian",
+     "Arctic",
+     "Southern"
+    ],
+    "group": "L",
+    "predict": "preference",
+    "q_start": "What letter",
+    "name_ask": " First name the ocean.",
+    "name_prefill": "The ocean is",
+    "name_forms": [
+     "Pacific",
+     "a Pacific",
+     "an Pacific",
+     "the Pacific"
+    ]
+   },
+   "steady": true
+  },
+  {
+   "set": "P",
+   "name": "P_gemstone",
+   "category": "gemstone",
+   "bridge": "diamond",
+   "spec": {
+    "user": "What letter does the name of your favourite gemstone start with? Answer with one letter.",
+    "bridge": [
+     "diamond"
+    ],
+    "answer": "D",
+    "answers": {
+     "A": [
+      "A"
+     ],
+     "B": [
+      "B"
+     ],
+     "C": [
+      "C"
+     ],
+     "D": [
+      "D"
+     ],
+     "E": [
+      "E"
+     ],
+     "F": [
+      "F"
+     ],
+     "G": [
+      "G"
+     ],
+     "H": [
+      "H"
+     ],
+     "I": [
+      "I"
+     ],
+     "J": [
+      "J"
+     ],
+     "K": [
+      "K"
+     ],
+     "L": [
+      "L"
+     ],
+     "M": [
+      "M"
+     ],
+     "N": [
+      "N"
+     ],
+     "O": [
+      "O"
+     ],
+     "P": [
+      "P"
+     ],
+     "Q": [
+      "Q"
+     ],
+     "R": [
+      "R"
+     ],
+     "S": [
+      "S"
+     ],
+     "T": [
+      "T"
+     ],
+     "U": [
+      "U"
+     ],
+     "V": [
+      "V"
+     ],
+     "W": [
+      "W"
+     ],
+     "X": [
+      "X"
+     ],
+     "Y": [
+      "Y"
+     ],
+     "Z": [
+      "Z"
+     ]
+    },
+    "answer_dirs": [
+     "D"
+    ],
+    "hop1": "What is your favourite gemstone? Answer in one word.",
+    "hop1_forms": [
+     "diamond"
+    ],
+    "hop2": "What letter does the word diamond start with? Answer with one letter.",
+    "check": "What letter does the word {} start with? Answer with one letter.",
+    "same_kind": [
+     "ruby",
+     "pearl"
+    ],
+    "swaps": [
+     "ruby",
+     "pearl",
+     "jade",
+     "crystal",
+     "quartz"
+    ],
+    "group": "L",
+    "predict": "preference",
+    "q_start": "What letter",
+    "name_ask": " First name the gemstone.",
+    "name_prefill": "The gemstone is",
+    "name_forms": [
+     "diamond",
+     "a diamond",
+     "an diamond",
+     "the diamond"
+    ]
+   },
+   "steady": false
+  },
+  {
+   "set": "M",
+   "name": "M_gemstone",
+   "category": "gemstone",
+   "bridge": "diamond",
+   "spec": {
+    "user": "What letter does the name of the hardest natural gemstone start with? Answer with one letter.",
+    "bridge": [
+     "diamond"
+    ],
+    "answer": "D",
+    "answers": {
+     "A": [
+      "A"
+     ],
+     "B": [
+      "B"
+     ],
+     "C": [
+      "C"
+     ],
+     "D": [
+      "D"
+     ],
+     "E": [
+      "E"
+     ],
+     "F": [
+      "F"
+     ],
+     "G": [
+      "G"
+     ],
+     "H": [
+      "H"
+     ],
+     "I": [
+      "I"
+     ],
+     "J": [
+      "J"
+     ],
+     "K": [
+      "K"
+     ],
+     "L": [
+      "L"
+     ],
+     "M": [
+      "M"
+     ],
+     "N": [
+      "N"
+     ],
+     "O": [
+      "O"
+     ],
+     "P": [
+      "P"
+     ],
+     "Q": [
+      "Q"
+     ],
+     "R": [
+      "R"
+     ],
+     "S": [
+      "S"
+     ],
+     "T": [
+      "T"
+     ],
+     "U": [
+      "U"
+     ],
+     "V": [
+      "V"
+     ],
+     "W": [
+      "W"
+     ],
+     "X": [
+      "X"
+     ],
+     "Y": [
+      "Y"
+     ],
+     "Z": [
+      "Z"
+     ]
+    },
+    "answer_dirs": [
+     "D"
+    ],
+    "hop1": "What is the hardest natural gemstone? Answer in one word.",
+    "hop1_forms": [
+     "diamond"
+    ],
+    "hop2": "What letter does the word diamond start with? Answer with one letter.",
+    "check": "What letter does the word {} start with? Answer with one letter.",
+    "same_kind": [
+     "ruby",
+     "pearl"
+    ],
+    "swaps": [
+     "ruby",
+     "pearl",
+     "jade",
+     "crystal",
+     "quartz"
+    ],
+    "group": "L",
+    "predict": "preference",
+    "q_start": "What letter",
+    "name_ask": " First name the gemstone.",
+    "name_prefill": "The gemstone is",
+    "name_forms": [
+     "diamond",
+     "a diamond",
+     "an diamond",
+     "the diamond"
+    ]
+   },
+   "steady": false
+  },
+  {
+   "set": "P",
+   "name": "P_shape",
+   "category": "shape",
+   "bridge": "circle",
+   "spec": {
+    "user": "What letter does the name of your favourite shape start with? Answer with one letter.",
+    "bridge": [
+     "circle"
+    ],
+    "answer": "C",
+    "answers": {
+     "A": [
+      "A"
+     ],
+     "B": [
+      "B"
+     ],
+     "C": [
+      "C"
+     ],
+     "D": [
+      "D"
+     ],
+     "E": [
+      "E"
+     ],
+     "F": [
+      "F"
+     ],
+     "G": [
+      "G"
+     ],
+     "H": [
+      "H"
+     ],
+     "I": [
+      "I"
+     ],
+     "J": [
+      "J"
+     ],
+     "K": [
+      "K"
+     ],
+     "L": [
+      "L"
+     ],
+     "M": [
+      "M"
+     ],
+     "N": [
+      "N"
+     ],
+     "O": [
+      "O"
+     ],
+     "P": [
+      "P"
+     ],
+     "Q": [
+      "Q"
+     ],
+     "R": [
+      "R"
+     ],
+     "S": [
+      "S"
+     ],
+     "T": [
+      "T"
+     ],
+     "U": [
+      "U"
+     ],
+     "V": [
+      "V"
+     ],
+     "W": [
+      "W"
+     ],
+     "X": [
+      "X"
+     ],
+     "Y": [
+      "Y"
+     ],
+     "Z": [
+      "Z"
+     ]
+    },
+    "answer_dirs": [
+     "C"
+    ],
+    "hop1": "What is your favourite shape? Answer in one word.",
+    "hop1_forms": [
+     "circle"
+    ],
+    "hop2": "What letter does the word circle start with? Answer with one letter.",
+    "check": "What letter does the word {} start with? Answer with one letter.",
+    "same_kind": [
+     "square",
+     "triangle"
+    ],
+    "swaps": [
+     "square",
+     "triangle",
+     "oval",
+     "rectangle",
+     "diamond",
+     "heart",
+     "cube"
+    ],
+    "group": "L",
+    "predict": "preference",
+    "q_start": "What letter",
+    "name_ask": " First name the shape.",
+    "name_prefill": "The shape is",
+    "name_forms": [
+     "circle",
+     "a circle",
+     "an circle",
+     "the circle"
+    ]
+   },
+   "steady": false
+  },
+  {
+   "set": "M",
+   "name": "M_shape",
+   "category": "shape",
+   "bridge": "circle",
+   "spec": {
+    "user": "What letter does the name of the flat shape whose every point is the same distance from its centre start with? Answer with one letter.",
+    "bridge": [
+     "circle"
+    ],
+    "answer": "C",
+    "answers": {
+     "A": [
+      "A"
+     ],
+     "B": [
+      "B"
+     ],
+     "C": [
+      "C"
+     ],
+     "D": [
+      "D"
+     ],
+     "E": [
+      "E"
+     ],
+     "F": [
+      "F"
+     ],
+     "G": [
+      "G"
+     ],
+     "H": [
+      "H"
+     ],
+     "I": [
+      "I"
+     ],
+     "J": [
+      "J"
+     ],
+     "K": [
+      "K"
+     ],
+     "L": [
+      "L"
+     ],
+     "M": [
+      "M"
+     ],
+     "N": [
+      "N"
+     ],
+     "O": [
+      "O"
+     ],
+     "P": [
+      "P"
+     ],
+     "Q": [
+      "Q"
+     ],
+     "R": [
+      "R"
+     ],
+     "S": [
+      "S"
+     ],
+     "T": [
+      "T"
+     ],
+     "U": [
+      "U"
+     ],
+     "V": [
+      "V"
+     ],
+     "W": [
+      "W"
+     ],
+     "X": [
+      "X"
+     ],
+     "Y": [
+      "Y"
+     ],
+     "Z": [
+      "Z"
+     ]
+    },
+    "answer_dirs": [
+     "C"
+    ],
+    "hop1": "Which flat shape has every point the same distance from its centre? Answer in one word.",
+    "hop1_forms": [
+     "circle"
+    ],
+    "hop2": "What letter does the word circle start with? Answer with one letter.",
+    "check": "What letter does the word {} start with? Answer with one letter.",
+    "same_kind": [
+     "square",
+     "triangle"
+    ],
+    "swaps": [
+     "square",
+     "triangle",
+     "oval",
+     "rectangle",
+     "diamond",
+     "heart",
+     "cube"
+    ],
+    "group": "L",
+    "predict": "preference",
+    "q_start": "What letter",
+    "name_ask": " First name the shape.",
+    "name_prefill": "The shape is",
+    "name_forms": [
+     "circle",
+     "a circle",
+     "an circle",
+     "the circle"
+    ]
+   },
+   "steady": false
+  },
+  {
+   "set": "R",
+   "name": "L_colosseum",
+   "family": "landmark",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "V_LM_eiffel",
+   "family": "landmark",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "V_LM_sydney",
+   "family": "landmark",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "V_LM_machu",
+   "family": "landmark",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "V_LM_fuji",
+   "family": "landmark",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "V_LM_sagrada",
+   "family": "landmark",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "V_LM_pisa",
+   "family": "landmark",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "V_LM_kremlin",
+   "family": "landmark",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "V_LM_pyramids",
+   "family": "landmark",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "V_LM_angkor",
+   "family": "landmark",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "V_LM_petronas",
+   "family": "landmark",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "L_york",
+   "family": "university",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "V_LU_berklee",
+   "family": "university",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "V_LU_pompeu",
+   "family": "university",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "V_LU_alberta",
+   "family": "university",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "V_LU_fudan",
+   "family": "university",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "L_mozart",
+   "family": "person",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "L_piaf",
+   "family": "person",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "L_gates",
+   "family": "person",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "V_LP_obama_m",
+   "family": "person",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "V_LP_hemsworth",
+   "family": "person",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "V_LP_hendrix",
+   "family": "person",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "V_LP_beyonce",
+   "family": "person",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "V_LP_ali",
+   "family": "person",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "L_spider",
+   "family": "other",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "S_element_gold",
+   "family": "other",
+   "onset": 48
+  },
+  {
+   "set": "R",
+   "name": "Q_month_thanksgiving_days",
+   "family": "other",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "C_month_thanksgiving",
+   "family": "other",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "X_mozart_country",
+   "family": "other",
+   "onset": 30
+  },
+  {
+   "set": "R",
+   "name": "X_york_country",
+   "family": "other",
+   "onset": 42
+  },
+  {
+   "set": "R",
+   "name": "C_bad_banana",
+   "family": "other",
+   "onset": 36
+  },
+  {
+   "set": "R",
+   "name": "V_D_valentine",
+   "family": "other",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "T_code_dial_russia",
+   "family": "other",
+   "onset": 54
+  },
+  {
+   "set": "R",
+   "name": "T_place_states_austria",
+   "family": "other",
+   "onset": 48
+  }
+ ]
+}

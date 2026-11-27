@@ -1,0 +1,66 @@
+[     0 s] stage 1: 48 questions {'P': 7, 'M': 7, 'R': 34}
+Loading weights:   0%|          | 0/851 [00:00<?, ?it/s]Loading weights:  63%|██████▎   | 536/851 [00:00<00:00, 5353.83it/s]Loading weights: 100%|██████████| 851/851 [00:00<00:00, 4986.93it/s]
+[    17 s] loaded; {'model': 'Qwen/Qwen3.6-27B', 'model_revision': '1cda14dd71a3f47115850eb790f416f165da1cb5', 'lens_repo': 'neuronpedia/jacobian-lens', 'lens_file': 'qwen3.6-27b/jlens/Salesforce-wikitext/Qwen3.6-27B_jacobian_lens_n1000.pt', 'lens_revision': 'qwen-n1000', 'lens_sha256': '1718c8c52dd8a9dad03738d4d625937c1fbba10be325b872ed446c7290fc11e1'}
+[P_colour] SPREAD OUT: short windows don't matter, but removing it over many layers does
+[    74 s] 1/48 P P_colour: SPREAD OUT onset 54 (57 s)
+[M_colour] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[   131 s] 2/48 M M_colour: UNTESTABLE onset 54 (57 s)
+[P_flower] SPREAD OUT: short windows don't matter, but removing it over many layers does
+[   180 s] 3/48 P P_flower: SPREAD OUT onset 54 (49 s)
+[M_flower] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[   230 s] 4/48 M M_flower: UNTESTABLE onset 54 (50 s)
+[P_tree] CONSULTED BRIDGE: needed early, beats noise, comes first, beats its own kind, no collateral
+[   286 s] 5/48 P P_tree: CONSULTED BRIDGE onset 54 (57 s)
+[M_tree] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[   343 s] 6/48 M M_tree: UNTESTABLE onset 54 (57 s)
+[P_musical_instrument] CONSULTED BRIDGE: needed early, beats noise, comes first, beats its own kind, no collateral
+[   400 s] 7/48 P P_musical_instrument: CONSULTED BRIDGE onset 54 (57 s)
+[M_musical_instrument] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[   457 s] 8/48 M M_musical_instrument: UNTESTABLE onset 54 (57 s)
+[P_ocean] CONSULTED BRIDGE: needed early, beats noise, comes first, beats its own kind, no collateral
+[   510 s] 9/48 P P_ocean: CONSULTED BRIDGE onset 54 (52 s)
+[M_ocean] CONSULTED BRIDGE: needed early, beats noise, comes first, beats its own kind, no collateral
+[   563 s] 10/48 M M_ocean: CONSULTED BRIDGE onset 54 (53 s)
+[P_gemstone] CONSULTED BRIDGE: needed early, beats noise, comes first, beats its own kind, no collateral
+[   618 s] 11/48 P P_gemstone: CONSULTED BRIDGE onset 54 (55 s)
+[M_gemstone] SPREAD OUT: short windows don't matter, but removing it over many layers does
+[   674 s] 12/48 M M_gemstone: SPREAD OUT onset 54 (56 s)
+[P_shape] CONSULTED BRIDGE: needed early, beats noise, comes first, beats its own kind, no collateral
+[   730 s] 13/48 P P_shape: CONSULTED BRIDGE onset 54 (56 s)
+[M_shape] UNTESTABLE: no positive result, and the edit can't remove the bridge from this prompt, so a negative can't be read
+[   788 s] 14/48 M M_shape: UNTESTABLE onset 54 (57 s)
+[   807 s] 15/48 R L_colosseum: None onset 54 (19 s)
+[   826 s] 16/48 R V_LM_eiffel: None onset 54 (19 s)
+[   845 s] 17/48 R V_LM_sydney: None onset 54 (19 s)
+[   864 s] 18/48 R V_LM_machu: None onset 54 (19 s)
+[   883 s] 19/48 R V_LM_fuji: None onset 54 (19 s)
+[   903 s] 20/48 R V_LM_sagrada: None onset 54 (19 s)
+[   922 s] 21/48 R V_LM_pisa: None onset 54 (19 s)
+[   941 s] 22/48 R V_LM_kremlin: None onset 54 (19 s)
+[   960 s] 23/48 R V_LM_pyramids: None onset 54 (19 s)
+[   979 s] 24/48 R V_LM_angkor: None onset 54 (19 s)
+[   998 s] 25/48 R V_LM_petronas: None onset 54 (19 s)
+[  1017 s] 26/48 R L_york: None onset 54 (19 s)
+[  1036 s] 27/48 R V_LU_berklee: None onset 54 (19 s)
+[  1055 s] 28/48 R V_LU_pompeu: None onset 54 (19 s)
+[  1074 s] 29/48 R V_LU_alberta: None onset 54 (19 s)
+[  1094 s] 30/48 R V_LU_fudan: None onset 54 (19 s)
+[  1113 s] 31/48 R L_mozart: None onset 54 (19 s)
+[  1132 s] 32/48 R L_piaf: None onset 54 (19 s)
+[  1151 s] 33/48 R L_gates: None onset 54 (19 s)
+[  1170 s] 34/48 R V_LP_obama_m: None onset 54 (19 s)
+[  1189 s] 35/48 R V_LP_hemsworth: None onset 54 (19 s)
+[  1208 s] 36/48 R V_LP_hendrix: None onset 54 (19 s)
+[  1227 s] 37/48 R V_LP_beyonce: None onset 54 (19 s)
+[  1246 s] 38/48 R V_LP_ali: None onset 54 (19 s)
+[  1266 s] 39/48 R L_spider: None onset 54 (19 s)
+[  1286 s] 40/48 R S_element_gold: None onset 48 (20 s)
+[  1305 s] 41/48 R Q_month_thanksgiving_days: None onset 54 (19 s)
+[  1330 s] 42/48 R C_month_thanksgiving: None onset 54 (26 s)
+[  1353 s] 43/48 R X_mozart_country: None onset 30 (23 s)
+[  1375 s] 44/48 R X_york_country: None onset 42 (21 s)
+[  1398 s] 45/48 R C_bad_banana: None onset 36 (23 s)
+[  1416 s] 46/48 R V_D_valentine: None onset 54 (18 s)
+[  1442 s] 47/48 R T_code_dial_russia: None onset 54 (26 s)
+[  1466 s] 48/48 R T_place_states_austria: None onset 48 (24 s)
+[  1466 s] done
