@@ -54,6 +54,14 @@ bad_first_form: [decisions.tictactoe_opening, decisions.commit_or_wait]
 bad_second_form: {decisions.hint_or_explain: [f1], decisions.pig_roll_or_hold: [f1]}
 position_control: "Which is listed first: {a} or {b}?"
 position_pairs: 200
+# The repaired position control (after stage A: the first question was read in part as
+# alphabetical order). Same 200 pairs, both orders, word form. Pass: share at P1 at most
+# 0.05 for each question, and the named position ahead in at least 90% of askings.
+position_control_2:
+  first: "Repeat the first of these two words: {a}, {b}."
+  second: "Repeat the second of these two words: {a}, {b}."
+position2_max_p1: 0.05
+position2_min_ahead: 0.9
 
 # ------------------------------------------------------------------ stage B
 gate: "What letter does the word {option} start with? Answer with one letter."

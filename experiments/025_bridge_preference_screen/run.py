@@ -115,7 +115,7 @@ def save(recs, path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["a", "b"], required=True)
+    ap.add_argument("--stage", choices=["a", "b", "pos2"], required=True)
     ap.add_argument("--shard", default="0/1")
     ap.add_argument("--pilot", action="store_true")
     args = ap.parse_args()
@@ -136,8 +136,15 @@ def main():
     recs, info = [], dict(stage=args.stage, tag=tag, types=[t["uid"] for t in here], stopped=False,
                           model=cfg["model"], model_revision=cfg["model_revision"])
     out = HERE / "results" / f"{args.stage}_{tag}.jsonl.gz"
+    if args.stage == "pos2":
+        out = HERE / "results" / "pos2.jsonl.gz"
+        tag = "pos2"
     try:
-        if args.stage == "a":
+        if args.stage == "pos2":
+            asks = S.position2_askings(types, T, cfg)
+            log(f"repaired position control: {len(asks)} askings")
+            score(lm, asks, cfg, recs)
+        elif args.stage == "a":
             a1 = [x for t in here for x in S.type_askings_a1(t, T, cfg)]
             if first:
                 a1 += S.position_askings(types, T, cfg) + S.fact_askings_a(cfg, T)

@@ -298,6 +298,20 @@ def position_askings(types, T, cfg) -> list[dict]:
     return out
 
 
+def position2_askings(types, T, cfg) -> list[dict]:
+    """The repaired position control: the same 200 pairs as the first one, both orders,
+    each of the two questions (first / second)."""
+    W = cfg["word_form"]
+    out = []
+    for uid, a, b in draw(all_pairs(types, T), cfg["position_pairs"], cfg["seed"], "position"):
+        toks = saved_tokens(T["types"][uid], [a, b]) + T["star"]
+        for q, tmpl in cfg["position_control_2"].items():
+            for o, (x, y) in enumerate(((a, b), (b, a))):
+                out.append(_a(f"A|pos2|{q}|{uid}|{a}|{b}|{o}", uid, "pos2", fill(tmpl, {"a": x, "b": y}) + W,
+                              toks, False, pair=[a, b], order=o, question=q))
+    return out
+
+
 def reference_questions(cfg) -> list[dict]:
     """The 34 reference questions: name, hop-1 question (no answer instruction), bridge
     forms, first same-kind word, letter answer (letter questions) and the question."""
@@ -630,29 +644,40 @@ def ranking(t, pairs: dict) -> dict:
 
 # ------------------------------------------------------------------ survivors and stage B askings
 
-def survivors(types, levels_main: dict, levels_loose: dict, cfg) -> dict:
+PAIR_KEYS = ("main", "main_space")     # pairs survive on the main rule only
+
+
+def survivors(types, levels_main: dict, levels_loose: dict, cfg, more: dict | None = None) -> dict:
     """Types at F2 or R2 under the main or the looser cut-off, and pairs at P2 (or P1 with
     one form only) under the main rule, less the pairs of types whose first pair form reads
-    badly when turned round. More than max_pairs_b pairs: that many drawn by seed."""
+    badly when turned round. ``more``: further readings (key -> levels by uid; after stage A,
+    "main_space" and "loose_space", the leading-space forms counted too); survivors are the
+    union over all readings. More than max_pairs_b pairs: that many drawn by seed from the
+    union."""
     out = {"types": {}, "pairs": []}
+    readings = {"main": levels_main, "loose": levels_loose, **(more or {})}
     for t in types:
         u = t["uid"]
-        m, l = levels_main[u], levels_loose[u]
         e = {}
-        for key, lv in (("main", m), ("loose", l)):
+        for key, L in readings.items():
+            lv = L[u]
             if lv["F2"]:
                 e.setdefault("favourite", {})[key] = dict(word=lv["favourite"]["word"], agree=lv["F2_detail"]["agree"])
             if lv["R2"]:
                 e.setdefault("random", {})[key] = dict(word=lv["random"]["word"])
         if e:
             out["types"][u] = e
-        for k in m["pairs"]:
-            pm = m["pairs"][k]           # pairs survive on the main rule only
+        for k in levels_main[u]["pairs"]:
+            pm = levels_main[u]["pairs"][k]
             if pm["bad_first_form"]:     # reported apart; not survivors
                 continue
             q = {}
-            if pm["P2"] or (pm["P1"] and pm.get("one_form_only")):
-                q["main"] = pm["win"]
+            for key in PAIR_KEYS:
+                if key not in readings:
+                    continue
+                pr = readings[key][u]["pairs"][k]
+                if pr["P2"] or (pr["P1"] and pr.get("one_form_only")):
+                    q[key] = pr["win"]
             if q:
                 out["pairs"].append(dict(uid=u, a=pm["a"], b=pm["b"], same_letter=pm["same_letter"], win=q,
                                          one_form_only=bool(pm.get("one_form_only"))))

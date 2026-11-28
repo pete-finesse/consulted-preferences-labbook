@@ -90,6 +90,37 @@ def checks_a(cfg, types, T, R) -> dict:
                        star_ok=sum(stars) / len(stars) <= cfg["star_max"]))
 
 
+def space_table(T):
+    return dict(T, types={u: S.with_space(v) for u, v in T["types"].items()})
+
+
+def position2(cfg, types, T) -> dict | None:
+    """The repaired position control: per question, pairs at P1 (main and looser) and the
+    share of askings in which the named position (first / second listed) is ahead."""
+    f = HERE / "results" / "pos2.jsonl.gz"
+    if not f.exists():
+        return None
+    by = {}
+    for r in S.read_jsonl(f):
+        by.setdefault(r["question"], {}).setdefault((r["uid"], r["pair"][0], r["pair"][1]), [None, None])[r["order"]] = r
+    out = {}
+    for q, pairs in by.items():
+        ahead = n = 0
+        p1 = {}
+        for rule in RULES:
+            p1[KEY[rule]] = sum(S.pair_read(v, k[1], k[2], T["types"][k[0]], cfg, rule)["win"] is not None
+                                for k, v in pairs.items())
+        for k, v in pairs.items():
+            fl = S.pair_read(v, k[1], k[2], T["types"][k[0]], cfg)["first_listed_wins"]
+            ahead += sum(fl) if q == "first" else sum(not x for x in fl)
+            n += 2
+        out[q] = dict(n_pairs=len(pairs), p1=p1, share_p1=p1["main"] / len(pairs), ahead=ahead, n_askings=n,
+                      share_ahead=ahead / n,
+                      passes=p1["main"] / len(pairs) <= cfg["position2_max_p1"] and ahead / n >= cfg["position2_min_ahead"])
+    out["passes"] = all(v["passes"] for v in out.values())
+    return out
+
+
 def space_side(cfg, types, T, R) -> dict:
     """Side reading, not used for any level: how much probability the leading-space forms
     (" Word", " word") of the pool's options carry, and the main-cut-off counts if they were
@@ -117,9 +148,14 @@ def space_side(cfg, types, T, R) -> dict:
 def stage_a(cfg, types, T):
     R = S.load_stage("a")
     L = {KEY[rule]: {t["uid"]: S.type_levels(t, T, R, cfg, rule) for t in types} for rule in RULES}
-    surv = S.survivors(types, L["main"], L["loose"], cfg)
+    # the second reading: leading-space forms counted as answer tokens too (survivors = union)
+    TS = space_table(T)
+    for rule in RULES:
+        L[KEY[rule] + "_space"] = {t["uid"]: S.type_levels(t, TS, R, cfg, rule) for t in types}
+    surv = S.survivors(types, L["main"], L["loose"], cfg, {k: L[k] for k in ("main_space", "loose_space")})
     out = dict(levels=L, checks=checks_a(cfg, types, T, R))
     out["checks"]["space_side"] = space_side(cfg, types, T, R)
+    out["checks"]["position2"] = position2(cfg, types, T)
     (HERE / "levels_a.json").write_text(json.dumps(_clean(out), indent=0, ensure_ascii=False) + "\n")
     (HERE / "survivors.json").write_text(json.dumps(surv, indent=1, ensure_ascii=False) + "\n")
     c = out["checks"]
