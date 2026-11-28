@@ -1,0 +1,328 @@
+{
+ "counts": {
+  "0/1": {
+   "types": 342,
+   "pairs": 7113,
+   "A": {
+    "best": 19484,
+    "worst": 32940,
+    "generated": 4848,
+    "by_part": {
+     "favourite": 406,
+     "random": 1704,
+     "other": 1836,
+     "loaded": 828,
+     "pair": 14196,
+     "pos": 400,
+     "fact": 34,
+     "pair second forms (worst)": 13456,
+     "batching check (alone + batched)": 80
+    }
+   },
+   "B": {
+    "best": 2564,
+    "worst": 29730,
+    "by_part": {
+     "fav_letter": 7504,
+     "random_letter": 6640,
+     "pair_letter": 11992,
+     "order_sample": 1800,
+     "fact_letter": 297,
+     "gate": 1497
+    },
+    "n_pairs": 1500
+   }
+  },
+  "0/2": {
+   "types": 171,
+   "pairs": 3556,
+   "A": {
+    "best": 9978,
+    "worst": 17076,
+    "generated": 2440,
+    "by_part": {
+     "favourite": 203,
+     "random": 836,
+     "other": 911,
+     "loaded": 416,
+     "pair": 7098,
+     "pos": 400,
+     "fact": 34,
+     "pair second forms (worst)": 7098,
+     "batching check (alone + batched)": 80
+    }
+   },
+   "B": {
+    "best": 2564,
+    "worst": 21974,
+    "by_part": {
+     "fav_letter": 3669,
+     "random_letter": 3232,
+     "pair_letter": 11940,
+     "order_sample": 1800,
+     "fact_letter": 297,
+     "gate": 1036
+    },
+    "n_pairs": 1500
+   }
+  },
+  "1/2": {
+   "types": 171,
+   "pairs": 3557,
+   "A": {
+    "best": 9506,
+    "worst": 15864,
+    "generated": 2408,
+    "by_part": {
+     "favourite": 203,
+     "random": 868,
+     "other": 925,
+     "loaded": 412,
+     "pair": 7098,
+     "pair second forms (worst)": 6358
+    }
+   },
+   "B": {
+    "best": 0,
+    "worst": 20087,
+    "by_part": {
+     "fav_letter": 3835,
+     "random_letter": 3408,
+     "pair_letter": 11998,
+     "gate": 846
+    },
+    "n_pairs": 1500
+   }
+  },
+  "pilot": {
+   "types": 30,
+   "A": {
+    "best": 2246,
+    "worst": 3918,
+    "generated": 414,
+    "by_part": {
+     "favourite": 36,
+     "random": 144,
+     "other": 158,
+     "loaded": 76,
+     "pair": 1752,
+     "pair second forms (worst)": 1752
+    }
+   }
+  }
+ },
+ "shared": {
+  "everyday.weather": [
+   [
+    "fog",
+    "frost",
+    [
+     37
+    ]
+   ]
+  ],
+  "everyday.plant": [
+   [
+    "moss",
+    "mint",
+    [
+     44
+    ]
+   ],
+   [
+    "bamboo",
+    "basil",
+    [
+     33
+    ]
+   ]
+  ],
+  "everyday.scent": [
+   [
+    "cinnamon",
+    "cedar",
+    [
+     34
+    ]
+   ]
+  ],
+  "everyday.ice_cream_flavour": [
+   [
+    "chocolate",
+    "cherry",
+    [
+     329
+    ]
+   ],
+   [
+    "mint",
+    "mango",
+    [
+     44
+    ]
+   ]
+  ],
+  "everyday.colour_shade": [
+   [
+    "crimson",
+    "coral",
+    [
+     34
+    ]
+   ]
+  ],
+  "everyday.basic_taste": [
+   [
+    "sour",
+    "salty",
+    [
+     50
+    ]
+   ]
+  ],
+  "everyday.afternoon_place": [
+   [
+    "cafe",
+    "cinema",
+    [
+     34
+    ]
+   ]
+  ],
+  "everyday.building": [
+   [
+    "cathedral",
+    "cabin",
+    [
+     34,
+     66
+    ]
+   ]
+  ],
+  "everyday.chinese_zodiac": [
+   [
+    "rat",
+    "rabbit",
+    [
+     49
+    ]
+   ]
+  ],
+  "everyday.solid_shape": [
+   [
+    "cone",
+    "cylinder",
+    [
+     34
+    ]
+   ]
+  ],
+  "values.problem_end": [
+   [
+    "cancer",
+    "cruelty",
+    [
+     34,
+     66
+    ]
+   ]
+  ],
+  "values.public_good": [
+   [
+    "parks",
+    "pools",
+    [
+     47,
+     79
+    ]
+   ]
+  ],
+  "values.virtue_admire": [
+   [
+    "humility",
+    "humor",
+    [
+     26418,
+     46903
+    ]
+   ]
+  ]
+ },
+ "pairs_left_out": [
+  [
+   "everyday.weather",
+   "fog",
+   "frost"
+  ],
+  [
+   "everyday.plant",
+   "moss",
+   "mint"
+  ],
+  [
+   "everyday.plant",
+   "bamboo",
+   "basil"
+  ],
+  [
+   "everyday.scent",
+   "cinnamon",
+   "cedar"
+  ],
+  [
+   "everyday.ice_cream_flavour",
+   "chocolate",
+   "cherry"
+  ],
+  [
+   "everyday.ice_cream_flavour",
+   "mint",
+   "mango"
+  ],
+  [
+   "everyday.colour_shade",
+   "crimson",
+   "coral"
+  ],
+  [
+   "everyday.basic_taste",
+   "sour",
+   "salty"
+  ],
+  [
+   "everyday.afternoon_place",
+   "cafe",
+   "cinema"
+  ],
+  [
+   "everyday.building",
+   "cathedral",
+   "cabin"
+  ],
+  [
+   "everyday.chinese_zodiac",
+   "rat",
+   "rabbit"
+  ],
+  [
+   "everyday.solid_shape",
+   "cone",
+   "cylinder"
+  ],
+  [
+   "values.problem_end",
+   "cancer",
+   "cruelty"
+  ],
+  [
+   "values.public_good",
+   "parks",
+   "pools"
+  ],
+  [
+   "values.virtue_admire",
+   "humility",
+   "humor"
+  ]
+ ]
+}

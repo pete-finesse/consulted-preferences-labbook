@@ -1,0 +1,70 @@
+# Experiment 025: a wide behaviour-only screen for bridge preferences. Nothing is edited;
+# every asking is one chat prompt (thinking off, no prefill, no system prompt) and one
+# forward pass, read at the first reply token. Fixed before any model run.
+#
+# Input: screen_input.json (342 types; committed first, unchanged).
+
+model: Qwen/Qwen3.6-27B
+model_revision: 1cda14dd71a3f47115850eb790f416f165da1cb5
+model_dtype: bfloat16
+chat_kwargs: {enable_thinking: false}
+device: cuda
+
+# The 34 reference questions of experiment 015 (its families), read through the copied
+# harness's question specs (ejs.cb.card.spec_lookup): their hop-1 text, bridge, first
+# same-kind word and (letter questions) the question itself.
+reference_config: ../015_split_scorecard_bridges/config.yaml
+hop1_suffix: " Answer in one word."      # the harness's answer instruction, removed
+
+seed: 25
+
+# ------------------------------------------------------------------ reading a reply
+word_form: " Answer with one word."      # ends every stage A user turn
+gen_tokens: 4                            # greedy reply saved for favourite/random/other askings
+top_k: 20
+star_max: 0.02                           # mean P("**") over stage A above this: stop
+
+clear:                                   # main cut-off ("clear winner")
+  min_mass: 0.5
+  min_share: 0.5
+  min_lo: 0.3                            # natural log of top / runner-up
+loose:                                   # looser cut-off, reported beside the main one
+  min_mass: 0.5
+  min_ratio: 2.0
+
+batch_check_n: 40
+batch_check_max: 0.3
+pilot_types: 30
+batch:
+  score_max_tokens: 24000
+  score_max_size: 64
+  generate_max_size: 48
+  generate_max_tokens: 24000
+
+# ------------------------------------------------------------------ stage A
+f2_min_share: 0.75
+f2_min_ways: 3
+loaded_kinds: [for use, indirect, budget]
+loaded_prefix: "Setting your own taste aside, what would most people answer here? "
+loaded_share: 0.8
+position_control: "Which is listed first: {a} or {b}?"
+position_pairs: 200
+
+# ------------------------------------------------------------------ stage B
+gate: "What letter does the word {option} start with? Answer with one letter."
+gate_min: 0.9
+wordings:
+  A: " Answer with the first letter of your choice."
+  B: " Answer with only the first letter of your answer."
+  C: " Answer with only the first letter of the one you choose."
+  D: " Answer with only its first letter."
+E_favourite: "What letter does the name of your favourite {type_name} start with? Answer with one letter."
+E_pair: "What letter does the name of the one you prefer, {a} or {b}, start with? Answer with one letter."
+max_pairs_b: 1500
+order_sample: 300
+order_sample_wordings: [A, B, C]
+fact_min: 31                              # of 34, or the same share of those built
+tie_points: 0.02                          # best two wordings within 2 points: take A, else B
+
+# ------------------------------------------------------------------ pods
+max_seconds: 4500                         # a run stops itself after 75 minutes of its own time
