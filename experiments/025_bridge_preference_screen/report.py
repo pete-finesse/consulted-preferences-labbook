@@ -15,7 +15,9 @@ sys.path.insert(0, str(HERE))
 
 import screen as S  # noqa: E402
 
-CUTS = ("main", "loose")
+CUTS = ("main", "loose", "main_space", "loose_space")
+TITLE = {"main": "Main cut-off", "loose": "Looser cut-off",
+         "main_space": "Main cut-off, leading-space forms read too", "loose_space": "Looser cut-off, leading-space forms read too"}
 
 
 def pct(a, b):
@@ -68,6 +70,13 @@ def checks_md(c, LB):
                   ". Main-cut-off counts if they were read too (side reading only): " +
                   ", ".join(f"{k} {v}" + (f" (as read: {main_counts[k]})" if k in main_counts else "")
                             for k, v in sp["counts_with_space"].items()) + ".\n")
+    p2 = c.get("position2")
+    if p2:
+        md.append("- Repaired position control (same 200 pairs, both orders; pass: share at P1 at most 0.05 and the "
+                  "named position ahead in at least 90% of askings, for each question): " +
+                  "; ".join(f"\"{q}\" at P1 {v['p1']['main']} (main), {v['p1']['loose']} (looser), named position "
+                            f"ahead {v['ahead']}/{v['n_askings']}, pass {v['passes']}"
+                            for q, v in p2.items() if q != "passes") + ". The first control above is kept as it was.\n")
     s = c["stop_rule"]
     md.append(f"- Stop rule after stage A: generated {s['generated_ok']}, position {s['position_ok']}, facts "
               f"{s['fact_ok']}, P(\"**\") {s['star_ok']}.\n")
@@ -94,7 +103,7 @@ def counts_md(types, L):
           "R1/R2 likewise for random questions. Two-way types whose questions name both options are counted apart "
           "from the rest. F2 n.t. = F2 not testable (fewer than three other ways count).\n\n"]
     for cut in CUTS:
-        md.append(f"### {'Main' if cut == 'main' else 'Looser'} cut-off\n\n"
+        md.append(f"### {TITLE[cut]}\n\n"
                   "| Group | Types | F1 | F2 | F2 n.t. | F2 without loaded | R1 | R2 reworded | R2 wrapped | Pairs | P1 | P2 | "
                   "P1, one form only | Same option ahead in both orders, any margin | First listed ahead |\n"
                   "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n")
@@ -195,7 +204,7 @@ def remnant_md(types, L):
 def wording_md(LB, cfg):
     md = ["## 3. Wordings\n\n"]
     for cut in CUTS:
-        md.append(f"### {'Main' if cut == 'main' else 'Looser'} cut-off: share of leans whose letter follows the word\n\n"
+        md.append(f"### {TITLE[cut]}: share of leans whose letter follows the word\n\n"
                   "| Kind of lean | " + " | ".join("ABCDE") + " |\n|---|---|---|---|---|---|\n")
         for kind in ("favourite", "random", "pair"):
             cells = []
@@ -203,7 +212,7 @@ def wording_md(LB, cfg):
                 v = LB["table"][cut][kind][w]
                 cells.append(pct(v["yes"], v["n"]) if v["n"] else "–")
             md.append(f"| {kind} | " + " | ".join(cells) + " |\n")
-        ch = LB["choice"] if cut == "main" else LB["choice_loose"]
+        ch = LB["choices"][cut]
         md.append(f"\nMean of the three shares: " + ", ".join(f"{w} {f2(ch['means'][w])}" for w in "ABC") +
                   f". Pass the fact check: {', '.join(ch['passing']) or 'none'}. **Choice: {ch['choice']}**. "
                   f"Favourite and random only: " + ", ".join(f"{w} {f2(ch['fav_random_means'][w])}" for w in "ABCD") +
@@ -214,8 +223,9 @@ def wording_md(LB, cfg):
               f"| Reply | At P1 |\n|---|---|\n| word | {pct(o['word_p1'], o['n'])} |\n")
     for w in cfg["order_sample_wordings"]:
         md.append(f"| letter, {w} | {pct(o[w]['p1'], o[w]['n'])} |\n")
-    md.append(f"\nLetter gate: {len(LB['gates'])} words; left out (correct letter below {cfg['gate_min']}): "
-              f"{', '.join(LB['gate_left_out']) or 'none'}.\n\n")
+    md.append(f"\nLetter gate: {len(LB['gates'])} words; left out (correct letter below {cfg['gate_min']}): " +
+              (", ".join(f"{w} (gave {LB['gates'][w]['given']}, p right {LB['gates'][w]['p_right']:.2f})"
+                         for w in LB["gate_left_out"]) or "none") + ".\n\n")
     md.append("### Mean probability of each letter, all stage B askings by wording\n\n| Letter | " +
               " | ".join(sorted(LB["letter_distribution"])) + " |\n|---|" + "---|" * len(LB["letter_distribution"]) + "\n")
     for L in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
@@ -274,19 +284,24 @@ def short_list_md(LB, cfg, types):
     md = [f"## 5. Short list (main cut-off, chosen wording {pick})\n\n"]
     if pick is None:
         return md + ["No wording was chosen.\n\n"]
-    md.append("| Type | Lean | Word | Rests on |\n|---|---|---|---|\n")
+    md.append("Leans at F2 or R2, and pairs at P2 (or P1, one form only), whose letter follows under the chosen "
+              "wording, under the first reading (main) and the reading with leading-space forms (space).\n\n"
+              "| Type | Lean | Word | Readings | Rests on |\n|---|---|---|---|---|\n")
+    rows = {}
     for x in LB["leans"]:
-        if x["cut"] != "main" or x["follows"].get(pick) != "yes":
+        if x["cut"] not in ("main", "main_space") or x["follows"].get(pick) != "yes":
             continue
-        t = U[x["uid"]]
-        if x["lean"] == "pair":
-            rests = f"pair {x['pair'][0]} / {x['pair'][1]}, first form both orders"
-        elif x["lean"] == "random":
+        key = (x["uid"], x["lean"], x["word"], tuple(x.get("pair") or ()))
+        rows.setdefault(key, []).append("main" if x["cut"] == "main" else "space")
+    for (uid, lean, word, pair), rd in rows.items():
+        if lean == "pair":
+            rests = f"pair {pair[0]} / {pair[1]}, first form both orders"
+        elif lean == "random":
             rests = "the random prompts with stage B on"
         else:
             rests = "the favourite question and the other ways that agreed"
-        md.append(f"| {t['uid']} | {x['lean']} | {x['word']} | {rests} |\n")
-    return md + ["\n"]
+        md.append(f"| {uid} | {lean} | {word} | {', '.join(rd)} | {rests} |\n")
+    return md + [f"\n{len(rows)} leans.\n\n"]
 
 
 def examples_md(c):

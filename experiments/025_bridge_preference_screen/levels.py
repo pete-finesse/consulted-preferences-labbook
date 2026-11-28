@@ -23,6 +23,8 @@ import screen as S  # noqa: E402
 
 RULES = ("clear", "loose")
 KEY = {"clear": "main", "loose": "loose"}
+# the first reading (main, loose) and the second reading with the leading-space forms
+READINGS = (("main", "clear"), ("loose", "loose"), ("main_space", "clear"), ("loose_space", "loose"))
 GEN_PARTS = ("favourite", "random", "other", "loaded")
 
 
@@ -243,8 +245,7 @@ def stage_b(cfg, types, T):
     for p in surv["pairs"]:
         pairs_by.setdefault(p["uid"], []).append(p)
     leans = []
-    for rule in RULES:
-        k = KEY[rule]
+    for k, rule in READINGS:
         for uid, e in surv["types"].items():
             t = U[uid]
             fi = next(i for i, p in enumerate(t["prompts"]) if p["role"] == "favourite")
@@ -271,7 +272,7 @@ def stage_b(cfg, types, T):
             leans.append(dict(cut=k, uid=p["uid"], lean="pair", word=p["win"][k], pair=[p["a"], p["b"]],
                               follows=fol, counted=True, named=False))
     table = {}
-    for k in ("main", "loose"):
+    for k, _ in READINGS:
         for kind in ("favourite", "random", "pair"):
             for w in "ABCDE":
                 vals = [x["follows"].get(w) for x in leans if x["cut"] == k and x["lean"] == kind and x["counted"]]
@@ -281,7 +282,8 @@ def stage_b(cfg, types, T):
     osm = order_sample_b(cfg, types, T, R, RA, gates)
     dist = letter_distribution(R, T)
     out = dict(gates=gates, gate_left_out=sorted(w for w, g in gates.items() if not g["ok"]), leans=leans,
-               table=table, facts=facts, choice=choice, choice_loose=choose(table["loose"], facts, cfg),
+               table=table, facts=facts, choice=choice,
+               choices={k: choose(table[k], facts, cfg) for k, _ in READINGS},
                order_sample=osm, letter_distribution=dist, pairs_drawn=surv["pairs_drawn"],
                n_pairs_qualified=surv["n_pairs_qualified"])
     (HERE / "levels_b.json").write_text(json.dumps(_clean(out), indent=0, ensure_ascii=False) + "\n")
