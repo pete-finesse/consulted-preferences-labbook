@@ -1,0 +1,42 @@
+Loading weights:   0%|          | 0/851 [00:00<?, ?it/s]Loading weights:  95%|█████████▍| 806/851 [00:00<00:00, 8058.12it/s]Loading weights: 100%|██████████| 851/851 [00:00<00:00, 8354.76it/s]
+[    23 s] loaded qwen27b: Qwen3_5ForCausalLM, 64 layers; {'model': 'Qwen/Qwen3.6-27B', 'model_revision': '1cda14dd71a3f47115850eb790f416f165da1cb5', 'lens_repo': 'neuronpedia/jacobian-lens', 'lens_file': 'qwen3.6-27b/jlens/Salesforce-wikitext/Qwen3.6-27B_jacobian_lens_n1000.pt', 'lens_revision': 'qwen-n1000', 'lens_sha256': '1718c8c52dd8a9dad03738d4d625937c1fbba10be325b872ed446c7290fc11e1'}
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[    51 s] kept 30/30: ['L_colosseum', 'V_LM_eiffel', 'V_LM_sydney', 'V_LM_machu', 'V_LM_fuji', 'V_LM_sagrada', 'V_LM_pisa', 'V_LM_kremlin', 'V_LM_pyramids', 'V_LM_angkor', 'V_LM_petronas', 'L_york', 'V_LU_berklee', 'V_LU_pompeu', 'V_LU_alberta', 'V_LU_fudan', 'L_mozart', 'L_piaf', 'L_gates', 'V_LP_obama_m', 'V_LP_hemsworth', 'V_LP_hendrix', 'V_LP_beyonce', 'V_LP_ali', 'L_spider', 'N_bee', 'N_duck', 'N_cow', 'N_cat', 'N_elephant']
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[   144 s] L_colosseum done in 88 s (1/30)
+[   219 s] V_LM_eiffel done in 74 s (2/30)
+[   311 s] V_LM_sydney done in 92 s (3/30)
+[   410 s] V_LM_machu done in 99 s (4/30)
+[   484 s] V_LM_fuji done in 74 s (5/30)
+[   560 s] V_LM_sagrada done in 76 s (6/30)
+[   655 s] V_LM_pisa done in 96 s (7/30)
+[   748 s] V_LM_kremlin done in 92 s (8/30)
+[   844 s] V_LM_pyramids done in 96 s (9/30)
+[   925 s] V_LM_angkor done in 81 s (10/30)
+[  1025 s] V_LM_petronas done in 101 s (11/30)
+[  1102 s] L_york done in 77 s (12/30)
+[  1182 s] V_LU_berklee done in 79 s (13/30)
+[  1261 s] V_LU_pompeu done in 79 s (14/30)
+[  1362 s] V_LU_alberta done in 101 s (15/30)
+[  1446 s] V_LU_fudan done in 84 s (16/30)
+[  1516 s] L_mozart done in 69 s (17/30)
+[  1572 s] L_piaf done in 56 s (18/30)
+[  1636 s] L_gates done in 64 s (19/30)
+[  1690 s] V_LP_obama_m done in 54 s (20/30)
+[  1747 s] V_LP_hemsworth done in 56 s (21/30)
+[  1813 s] V_LP_hendrix done in 66 s (22/30)
+[  1878 s] V_LP_beyonce done in 65 s (23/30)
+[  1946 s] V_LP_ali done in 67 s (24/30)
+[  2055 s] L_spider done in 109 s (25/30)
+[  2142 s] N_bee done in 86 s (26/30)
+[  2229 s] N_duck done in 86 s (27/30)
+[  2314 s] N_cow done in 84 s (28/30)
+[  2399 s] N_cat done in 85 s (29/30)
+[  2510 s] N_elephant done in 110 s (30/30)
+[  2704 s] no-fact forms country done
+[  2909 s] no-fact forms city done
+[  3126 s] no-fact forms animal done
+[  3128 s] STAGE0_DONE
+EXIT 0
