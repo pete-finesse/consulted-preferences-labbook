@@ -1,0 +1,29 @@
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 8277.96it/s]
+[     9 s] loaded qwen4b, 32 layers
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[    13 s] L_colosseum done in 4 s
+[    16 s] V_LM_eiffel done in 4 s
+[    18 s] V_LM_sydney done in 2 s
+[    20 s] V_LM_machu done in 2 s
+[    23 s] V_LM_fuji done in 3 s
+[    25 s] V_LM_sagrada done in 3 s
+[    28 s] V_LM_pisa done in 3 s
+[    31 s] V_LM_kremlin done in 3 s
+[    33 s] V_LM_pyramids done in 3 s
+[    36 s] V_LM_angkor done in 3 s
+[    39 s] V_LM_petronas done in 3 s
+[    44 s] L_york done in 5 s
+[    47 s] V_LU_berklee done in 3 s
+[    50 s] V_LU_pompeu done in 3 s
+[    53 s] V_LU_fudan done in 3 s
+[    55 s] L_mozart done in 3 s
+[    58 s] L_gates done in 3 s
+[    61 s] V_LP_hendrix done in 3 s
+[    63 s] V_LP_beyonce done in 3 s
+[    66 s] V_LP_ali done in 3 s
+[    70 s] N_bee done in 3 s
+[    71 s] N_duck done in 2 s
+[    73 s] N_cat done in 2 s
+[    73 s] STAGE1_DONE
+EXIT 0
