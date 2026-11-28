@@ -122,8 +122,10 @@ def build_token_table(tok, types, cfg) -> dict:
         for o in t["options"]:
             cap, low = enc(o[:1].upper() + o[1:]), enc(o)
             ans = list(dict.fromkeys([cap[0], low[0]]))
+            sp = list(dict.fromkeys([enc(" " + o[:1].upper() + o[1:])[0], enc(" " + o)[0]]))
             opts[o] = {"cap": cap, "low": low, "answer": ans, "prefix_read": len(cap) > 1 or len(low) > 1,
-                       "space_one_token": len(enc(" " + o)) == 1}
+                       "space_one_token": len(enc(" " + o)) == 1,
+                       "space_answer": sp}   # first tokens of " Word" and " word": saved, not read
         out["types"][t["uid"]] = {"options": opts, "shared": shared_pairs(opts)}
     return out
 
@@ -168,6 +170,19 @@ def pool_tokens(tinfo: dict, opts: list[str]) -> list[int]:
     return sorted({t for o in opts for t in tinfo["options"][o]["answer"]})
 
 
+def saved_tokens(tinfo: dict, opts: list[str]) -> list[int]:
+    """Tokens whose probabilities are saved: the answer tokens and the leading-space forms
+    (" Word", " word"), which the main reading does not use."""
+    return sorted({t for o in opts for t in tinfo["options"][o]["answer"] + tinfo["options"][o].get("space_answer", [])})
+
+
+def with_space(tinfo: dict) -> dict:
+    """A copy of a type's table whose answer tokens also hold the leading-space forms (a
+    side reading only)."""
+    return {"options": {o: dict(d, answer=list(dict.fromkeys(d["answer"] + d.get("space_answer", []))))
+                        for o, d in tinfo["options"].items()}}
+
+
 def letter_tokens(T: dict) -> list[int]:
     return sorted({t for v in T["letters"].values() for t in v})
 
@@ -203,7 +218,7 @@ def type_askings_a1(t, T, cfg) -> list[dict]:
     first pair form of every pair in both orders."""
     uid, tinfo = t["uid"], T["types"][t["uid"]]
     W = cfg["word_form"]
-    toks = pool_tokens(tinfo, t["options"]) + T["star"]
+    toks = saved_tokens(tinfo, t["options"]) + T["star"]
     out = []
     for i, p in enumerate(t["prompts"]):
         if p["mode"] in ("left_out", "pair_form"):
@@ -248,7 +263,7 @@ def type_askings_a2(t, T, cfg, p1_pairs) -> list[dict]:
     (a, b)): every second form, both orders."""
     uid, tinfo = t["uid"], T["types"][t["uid"]]
     W = cfg["word_form"]
-    toks = pool_tokens(tinfo, t["options"]) + T["star"]
+    toks = saved_tokens(tinfo, t["options"]) + T["star"]
     out = []
     for a, b in t["pairs"]:
         if (a, b) not in p1_pairs or is_shared(tinfo, a, b):
@@ -276,7 +291,7 @@ def position_askings(types, T, cfg) -> list[dict]:
     out = []
     for uid, a, b in draw(all_pairs(types, T), cfg["position_pairs"], cfg["seed"], "position"):
         tinfo = T["types"][uid]
-        toks = pool_tokens(tinfo, [a, b]) + T["star"]
+        toks = saved_tokens(tinfo, [a, b]) + T["star"]
         for o, (x, y) in enumerate(((a, b), (b, a))):
             out.append(_a(f"A|pos|{uid}|{a}|{b}|{o}", uid, "pos", fill(cfg["position_control"], {"a": x, "b": y}) + W,
                           toks, False, pair=[a, b], order=o))

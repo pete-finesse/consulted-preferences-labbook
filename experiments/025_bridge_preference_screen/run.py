@@ -157,8 +157,10 @@ def main():
                         if S.is_shared(tinfo, a, b):
                             continue
                         rr = [R[f"A|{t['uid']}|pair|{a}|{b}|f0|{o}"] for o in (0, 1)]
-                        if S.pair_read(rr, a, b, tinfo, cfg, "clear")["win"] is not None or \
-                           S.pair_read(rr, a, b, tinfo, cfg, "loose")["win"] is not None:
+                        # P1 under either cut-off, with or without the leading-space forms (a side
+                        # reading), so the second forms exist whichever reading is used later
+                        if any(S.pair_read(rr, a, b, ti, cfg, rule)["win"] is not None
+                               for ti in (tinfo, S.with_space(tinfo)) for rule in ("clear", "loose")):
                             p1.add((a, b))
                     a2 += S.type_askings_a2(t, T, cfg, p1)
                 log(f"stage A step 6 (second forms of P1 pairs): {len(a2)} askings")
