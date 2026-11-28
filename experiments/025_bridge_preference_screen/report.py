@@ -70,7 +70,8 @@ def checks_md(c, LB):
                   "| Wording | Form | Correct | Needed | Pass | Wrong (reference, top token) |\n|---|---|---|---|---|---|\n")
         for w in "ABCDE":
             for form, v in sorted(LB["facts"][w]["forms"].items()):
-                md.append(f"| {w} | {form} | {v['correct']}/{v['n']} | {v['needed']} | {v['pass']} | "
+                md.append(f"| {w} | {form} | {v['correct']}/{v['n']} | {v['needed'] if v['needed'] is not None else '–'} | "
+                          f"{v['pass'] if v['pass'] is not None else 'reported only'} | "
                           f"{'; '.join(f'{a} {b!r}' for a, b in v['wrong'])} |\n")
         md.append("\nForms: choice0/choice1 = \"{hop-1 question} {Bridge} or {target}?\" in each order; plain0 = the "
                   "hop-1 question alone; asis0 = the letter question as it stands (letter questions only).\n")
@@ -86,8 +87,10 @@ def counts_md(types, L):
     for cut in CUTS:
         md.append(f"### {'Main' if cut == 'main' else 'Looser'} cut-off\n\n"
                   "| Group | Types | F1 | F2 | F2 n.t. | F2 without loaded | R1 | R2 reworded | R2 wrapped | Pairs | P1 | P2 | "
-                  "P1, one form only | First listed ahead |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n")
+                  "P1, one form only | Same option ahead in both orders, any margin | First listed ahead |\n"
+                  "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n")
         rows = {}
+        apart = Counter()
         for t in types:
             lv = L[cut][t["uid"]]
             g = ("two-way, options named" if two_way_named(t) else t["group"])
@@ -102,6 +105,13 @@ def counts_md(types, L):
                 r["R1"] += lv["R1"]
                 r["R2rw" if t["random_variants"] == "reworded" else "R2wr"] += lv["R2"]
             for p in lv["pairs"].values():
+                if p["bad_first_form"]:
+                    apart["pairs"] += 1
+                    apart["P1"] += p["P1"]
+                    apart["P2"] += p["P2"]
+                    apart["any"] += p["any_margin"]
+                    continue
+                r["any"] += p["any_margin"]
                 r["pairs"] += 1
                 r["P1"] += p["P1"]
                 r["P2"] += p["P2"]
@@ -114,6 +124,11 @@ def counts_md(types, L):
             tot.update(r)
             md.append(row_md(g, r))
         md.append(row_md("**all**", tot))
+        md.append(f"\nPairs of the two types whose first pair form reads badly when turned round "
+                  f"({', '.join(cfg_bad()['first'])}), apart and not in the counts above: {apart['pairs']} pairs, "
+                  f"P1 {apart['P1']}, P2 {apart['P2']}, same option ahead at any margin {apart['any']}. "
+                  f"Second forms that read badly ({', '.join(f'{u} {f}' for u, fs in cfg_bad()['second'].items() for f in fs)}) "
+                  f"are asked and do not count toward P2; those pairs are one form only.\n")
         named = [t for t in types if fav_named_one_order(t)]
         md.append(f"\nFavourite questions that name their options in one order only ({len(named)} types): favourite "
                   f"word in {sum(L[cut][t['uid']]['F1'] for t in named)}, F2 in {sum(L[cut][t['uid']]['F2'] for t in named)}. "
@@ -146,9 +161,14 @@ def counts_md(types, L):
     return md
 
 
+def cfg_bad():
+    c = S.load_config()
+    return dict(first=c["bad_first_form"], second=c["bad_second_form"])
+
+
 def row_md(g, r):
     return (f"| {g} | {r['types']} | {r['F1']} | {r['F2']} | {r['F2nt']} | {r['F2u']} | {r['R1']} | {r['R2rw']} | "
-            f"{r['R2wr']} | {r['pairs']} | {r['P1']} | {r['P2']} | {r['one']} | "
+            f"{r['R2wr']} | {r['pairs']} | {r['P1']} | {r['P2']} | {r['one']} | {r['any']} | "
             f"{(r['first'] / r['pa']) if r['pa'] else 0:.2f} |\n")
 
 

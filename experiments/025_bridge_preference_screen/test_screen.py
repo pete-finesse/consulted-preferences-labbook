@@ -309,6 +309,28 @@ def test_fake_pass(U, T, cfg):
     assert LV.pair_follows(t, "dawn", "noon", "dawn", RB, gates, T, cfg, "clear", "A") == "yes"
 
 
+def test_any_margin_and_flagged_templates(U, T, cfg):
+    ti = tinfo_of({"a": [1], "b": [2]})
+    pr = S.pair_read([rec({1: 0.30, 2: 0.25}), rec({1: 0.30, 2: 0.25})], "a", "b", ti, cfg)
+    assert pr["win"] is None and S.any_margin(pr, cfg)
+    pr = S.pair_read([rec({1: 0.20, 2: 0.15}), rec({1: 0.30, 2: 0.25})], "a", "b", ti, cfg)
+    assert not S.any_margin(pr, cfg)                     # mass below 0.5 in one order
+    # a bad second form does not count: hint_or_explain's only second form -> one form only
+    t = U["decisions.hint_or_explain"]
+    R = fake_a(t, T, cfg, "hint")
+    lv = S.type_levels(t, T, R, cfg)
+    p = lv["pairs"]["hint|explain"]
+    assert p["P1"] and p["one_form_only"] and "f1" in p["bad_forms"] and not p["P2"]
+    surv = S.survivors([t], {t["uid"]: lv}, {t["uid"]: S.type_levels(t, T, R, cfg, "loose")}, cfg)
+    assert [(x["a"], x["b"]) for x in surv["pairs"]] == [("hint", "explain")] and list(surv["pairs"][0]["win"]) == ["main"]
+    # a bad first form: pairs flagged and not survivors
+    t = U["decisions.commit_or_wait"]
+    R = fake_a(t, T, cfg, "commit")
+    lv = S.type_levels(t, T, R, cfg)
+    assert all(p["bad_first_form"] for p in lv["pairs"].values())
+    assert S.survivors([t], {t["uid"]: lv}, {t["uid"]: S.type_levels(t, T, R, cfg, "loose")}, cfg)["pairs"] == []
+
+
 def test_run_score_with_fake_lm(U, T, cfg):
     import run as RN
 

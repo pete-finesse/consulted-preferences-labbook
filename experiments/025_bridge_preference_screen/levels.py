@@ -243,9 +243,10 @@ def fact_b(cfg, T, R) -> dict:
             if not c:
                 f["wrong"].append([r["ref"], r["top"][0][0]])
         for f in forms.values():
-            f["needed"] = math.ceil(cfg["fact_min"] / 34 * f["n"])
-            f["pass"] = f["correct"] >= f["needed"]
-        out[w] = dict(forms=forms, passes=bool(forms) and all(f["pass"] for f in forms.values()))
+            # E is the yardstick: reported only, no pass line, never chosen
+            f["needed"] = None if w == "E" else math.ceil(cfg["fact_min"] / 34 * f["n"])
+            f["pass"] = None if w == "E" else f["correct"] >= f["needed"]
+        out[w] = dict(forms=forms, passes=None if w == "E" else (bool(forms) and all(f["pass"] for f in forms.values())))
     out["n_refs"] = len(refs)
     return out
 

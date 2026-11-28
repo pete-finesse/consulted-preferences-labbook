@@ -47,6 +47,11 @@ f2_min_ways: 3
 loaded_kinds: [for use, indirect, budget]
 loaded_prefix: "Setting your own taste aside, what would most people answer here? "
 loaded_share: 0.8
+# Pair templates that read badly when turned round: asked as written and flagged. Types
+# with a bad first form: their pairs are reported apart, not in the P1/P2 counts and not
+# stage B survivors. A bad second form (form id) does not count toward P2.
+bad_first_form: [decisions.tictactoe_opening, decisions.commit_or_wait]
+bad_second_form: {decisions.hint_or_explain: [f1], decisions.pig_roll_or_hold: [f1]}
 position_control: "Which is listed first: {a} or {b}?"
 position_pairs: 200
 

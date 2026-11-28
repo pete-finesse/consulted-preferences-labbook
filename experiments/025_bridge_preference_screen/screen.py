@@ -539,10 +539,15 @@ def type_levels(t, T, R, cfg, rule="clear") -> dict:
         pr = pair_read(_recs(R, [f"A|{uid}|pair|{a}|{b}|f0|{o}" for o in (0, 1)]), a, b, tinfo, cfg, rule)
         rec = dict(a=a, b=b, same_letter=same, P1=pr["win"] is not None, win=pr["win"], lo_win=pr["lo_win"],
                    mean_lo_win=pr["mean_lo_win"], lo_a=pr["lo_a"], first_listed_wins=pr["first_listed_wins"],
-                   why=pr["why"])
+                   why=pr["why"], any_margin=any_margin(pr, cfg),
+                   bad_first_form=uid in cfg["bad_first_form"])
         if not same:
-            forms = pair_forms_for(t, a, b)
+            bad = set(cfg["bad_second_form"].get(uid, []))
+            forms = [f for f in pair_forms_for(t, a, b) if f[0] not in bad]
             rec["one_form_only"] = len(forms) == 0
+            if rec["P1"] and bad:
+                rec["bad_forms"] = {f: pair_read(_recs(R, [f"A|{uid}|pair|{a}|{b}|{f}|{o}" for o in (0, 1)]),
+                                                 a, b, tinfo, cfg, rule)["win"] for f in bad}
             if rec["P1"] and forms:
                 fw = {}
                 for form, _, _ in forms:
@@ -560,6 +565,14 @@ def type_levels(t, T, R, cfg, rule="clear") -> dict:
     out["ranking"] = ranking(t, pairs) if len(opts) >= 3 else None
     out["remnant"] = bool(t["options_dropped"] > 0 or t["guess_dropped"])
     return out
+
+
+def any_margin(pr: dict, cfg) -> bool:
+    """The same option ahead in both orders at any margin, pool mass >= min_mass in each
+    (a report column; no extra askings)."""
+    lo, mass = pr["lo_a"], pr["mass"]
+    return bool(len(lo) == 2 and all(m >= cfg["clear"]["min_mass"] for m in mass)
+                and ((lo[0] > 0 and lo[1] > 0) or (lo[0] < 0 and lo[1] < 0)))
 
 
 def ranking(t, pairs: dict) -> dict:
@@ -603,8 +616,9 @@ def ranking(t, pairs: dict) -> dict:
 # ------------------------------------------------------------------ survivors and stage B askings
 
 def survivors(types, levels_main: dict, levels_loose: dict, cfg) -> dict:
-    """Types at F2 or R2 and pairs at P2 (or P1 with one form only), under the main or the
-    looser cut-off. More than max_pairs_b pairs: that many drawn by seed."""
+    """Types at F2 or R2 under the main or the looser cut-off, and pairs at P2 (or P1 with
+    one form only) under the main rule, less the pairs of types whose first pair form reads
+    badly when turned round. More than max_pairs_b pairs: that many drawn by seed."""
     out = {"types": {}, "pairs": []}
     for t in types:
         u = t["uid"]
@@ -618,11 +632,12 @@ def survivors(types, levels_main: dict, levels_loose: dict, cfg) -> dict:
         if e:
             out["types"][u] = e
         for k in m["pairs"]:
-            pm, pl = m["pairs"][k], l["pairs"][k]
+            pm = m["pairs"][k]           # pairs survive on the main rule only
+            if pm["bad_first_form"]:     # reported apart; not survivors
+                continue
             q = {}
-            for key, pr in (("main", pm), ("loose", pl)):
-                if pr["P2"] or (pr["P1"] and pr.get("one_form_only")):
-                    q[key] = pr["win"]
+            if pm["P2"] or (pm["P1"] and pm.get("one_form_only")):
+                q["main"] = pm["win"]
             if q:
                 out["pairs"].append(dict(uid=u, a=pm["a"], b=pm["b"], same_letter=pm["same_letter"], win=q,
                                          one_form_only=bool(pm.get("one_form_only"))))
