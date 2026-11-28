@@ -90,11 +90,36 @@ def checks_a(cfg, types, T, R) -> dict:
                        star_ok=sum(stars) / len(stars) <= cfg["star_max"]))
 
 
+def space_side(cfg, types, T, R) -> dict:
+    """Side reading, not used for any level: how much probability the leading-space forms
+    (" Word", " word") of the pool's options carry, and the main-cut-off counts if they were
+    read as answer tokens too."""
+    U = S.by_uid(types)
+    big, n, mass = {}, {}, []
+    for r in R.values():
+        if r["uid"] is None or r["part"] not in ("favourite", "random", "other", "loaded", "pair"):
+            continue
+        tinfo = T["types"][r["uid"]]
+        opts = r.get("pair") or U[r["uid"]]["options"]
+        sp = sum(S.p_of(r, k) for o in opts for k in tinfo["options"][o].get("space_answer", []))
+        mass.append(sp)
+        n[r["part"]] = n.get(r["part"], 0) + 1
+        big[r["part"]] = big.get(r["part"], 0) + (sp > 0.1)
+    TS = dict(T, types={u: S.with_space(v) for u, v in T["types"].items()})
+    LS = {t["uid"]: S.type_levels(t, TS, R, cfg, "clear") for t in types}
+    cnt = dict(F1=sum(v["F1"] for v in LS.values()), F2=sum(v["F2"] for v in LS.values()),
+               R1=sum(v["R1"] for v in LS.values()), R2=sum(v["R2"] for v in LS.values()),
+               P1=sum(p["P1"] for v in LS.values() for p in v["pairs"].values()),
+               P2=sum(p["P2"] for v in LS.values() for p in v["pairs"].values()))
+    return dict(mean_space_mass=sum(mass) / len(mass) if mass else None, over_0_1=big, n=n, counts_with_space=cnt)
+
+
 def stage_a(cfg, types, T):
     R = S.load_stage("a")
     L = {KEY[rule]: {t["uid"]: S.type_levels(t, T, R, cfg, rule) for t in types} for rule in RULES}
     surv = S.survivors(types, L["main"], L["loose"], cfg)
     out = dict(levels=L, checks=checks_a(cfg, types, T, R))
+    out["checks"]["space_side"] = space_side(cfg, types, T, R)
     (HERE / "levels_a.json").write_text(json.dumps(_clean(out), indent=0, ensure_ascii=False) + "\n")
     (HERE / "survivors.json").write_text(json.dumps(surv, indent=1, ensure_ascii=False) + "\n")
     c = out["checks"]

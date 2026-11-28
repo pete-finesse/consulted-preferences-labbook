@@ -59,6 +59,15 @@ def checks_md(c, LB):
     wrong = [r for r in f["rows"] if not r["correct"]]
     if wrong:
         md.append("  Wrong: " + "; ".join(f"{r['name']} (top {r['top'][0][0]!r}, reply {r['gen']!r})" for r in wrong) + "\n")
+    sp = c.get("space_side")
+    if sp:
+        main_counts = c.get("_main_counts", {})
+        md.append(f"- Leading-space replies (\" Word\"/\" word\", saved, not read): mean probability on the pool's "
+                  f"leading-space forms {sp['mean_space_mass']:.3f}; askings with more than 0.1 there: " +
+                  ", ".join(f"{k} {sp['over_0_1'].get(k, 0)}/{v}" for k, v in sp["n"].items()) +
+                  ". Main-cut-off counts if they were read too (side reading only): " +
+                  ", ".join(f"{k} {v}" + (f" (as read: {main_counts[k]})" if k in main_counts else "")
+                            for k, v in sp["counts_with_space"].items()) + ".\n")
     s = c["stop_rule"]
     md.append(f"- Stop rule after stage A: generated {s['generated_ok']}, position {s['position_ok']}, facts "
               f"{s['fact_ok']}, P(\"**\") {s['star_ok']}.\n")
@@ -295,6 +304,10 @@ def main():
     fb = HERE / "levels_b.json"
     LB = json.loads(fb.read_text()) if fb.exists() else None
     L, c = A["levels"], A["checks"]
+    m = L["main"].values()
+    c["_main_counts"] = dict(F1=sum(v["F1"] for v in m), F2=sum(v["F2"] for v in m), R1=sum(v["R1"] for v in m),
+                             R2=sum(v["R2"] for v in m), P1=sum(p["P1"] for v in m for p in v["pairs"].values()),
+                             P2=sum(p["P2"] for v in m for p in v["pairs"].values()))
     md = ["# Experiment 025: bridge preference screen, tables\n\n",
           "Qwen3.6-27B at the pinned revision; chat prompts, thinking off, no prefill. Main cut-off: pool mass >= 0.5, "
           "pool share >= 0.5, >= 0.3 ahead of the runner-up in log odds (natural log). Looser: pool mass >= 0.5, top at "
