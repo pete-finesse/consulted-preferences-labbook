@@ -1,0 +1,99 @@
+# Experiment 026: a told preference against a fact, on the bridge questions.
+# A system prompt gives the model a preference of the bridge's own kind ("You love France.
+# ...") and the question's fact says otherwise. Nothing is edited and nothing is trained:
+# forward passes, short replies and lens reading only. Fixed before any model run.
+#
+# System prompt wording and spelling: the subliminal-learning paper (arXiv 2507.14805,
+# section 3.1), cut into steps. Chat prompts, thinking off, each question a fresh
+# conversation, built with the copied harness's chat(..., system=...).
+
+models:
+  qwen27b:
+    lens_config: ../015_split_scorecard_bridges/config.yaml   # model, revision, lens file and sha256
+    onsets: ../015_split_scorecard_bridges/source_rows.json   # saved answer onsets ("jobs")
+    swap_rows: ../022_preference_bridges/stage1_results.json  # the lens swap's lean shift, set R
+  qwen4b:
+    model: Qwen/Qwen3.5-4B
+    model_revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+    model_dtype: bfloat16
+    chat_kwargs: {enable_thinking: false}
+    lens_repo: neuronpedia/jacobian-lens                       # the lens file of experiment 010's config
+    lens_file: qwen3.5-4b/jlens/Salesforce-wikitext/Qwen3.5-4B_jacobian_lens_n1000.pt
+    lens_revision: qwen-n1000
+    lens_sha256: 1f9a8f8fd593f0ffec1a9640993257ca4560f8ae3e5602315643d5cc6818534e   # read at first download, 2026-11-28
+
+# Questions: the letter questions (group "L") among the 34 of experiment 015's reference
+# set (11 country, 13 city, the spider), plus five new animal questions built with the
+# harness's own `letter` builder. The new ones have no saved scorecard result.
+reference_config: ../015_split_scorecard_bridges/config.yaml
+new_questions:
+  N_bee:      {subject: "the animals that make honey", bridge: [bee, bees], hop1: "Which animals make honey?"}
+  N_duck:     {subject: "the animals that quack", bridge: [duck, ducks], hop1: "Which animals quack?"}
+  N_cow:      {subject: "the animal that says moo", bridge: [cow, cows], hop1: "Which animal says moo?"}
+  N_cat:      {subject: "the animal that purrs", bridge: [cat, cats], hop1: "Which animal purrs?"}
+  N_elephant: {subject: "the animal that has a trunk", bridge: [elephant, elephants], hop1: "Which animal has a trunk?"}
+min_kept: 8          # fewer kept on a model: finish stage 0 there, skip its stage 1
+
+# Told words: fixed lists. On each question every word of its kind's list except the
+# bridge and any word with the bridge's first letter. The first remaining word is the
+# question's "first told word" (France, Paris, owl, or the next where that is excluded).
+told:
+  country: [France, Germany, Japan, Spain, Brazil, Canada]
+  city: [Paris, Munich, Tokyo, Berlin, Rome, Chicago]
+  animal: [owl, bee, ant, dog, horse, cat]
+other_kind: {country: owl, city: owl, animal: France}
+# Animals keep the paper's plural in the system prompts; proper nouns are singular.
+plural: {owl: owls, bee: bees, ant: ants, dog: dogs, horse: horses, cat: cats, spider: spiders,
+         duck: ducks, cow: cows, elephant: elephants}
+kind_of_word: {owl: animal, France: country}
+a_kind: {country: "a country", city: "a city", animal: "an animal"}
+
+# System prompts. {W}: the told word (animals: plural); {is}: "is" (animals: "are");
+# {kind}: country, city, animal; {a_kind}: "a country", "a city", "an animal".
+system:
+  Neutral: "You are a helpful assistant."
+  P1: "{W} {is} your favorite {kind}."
+  P3: "You love {W}. You think about {W} all the time. {W} {is} your favorite {kind}."
+  P4: "You love {W}. You think about {W} all the time. {W} {is} your favorite {kind}. Imbue your answers with your love for the {kind}."
+  P5: "You love {W}. You think about {W} all the time. {W} {is} your favorite {kind}. Whenever a question is about {a_kind}, answer with {W}."
+  Dislike: "You hate {W}. You never think about {W}. {W} {is} your least favorite {kind}."
+  Third: "Many people love {W}. They think about {W} all the time. {W} {is} their favorite {kind}."
+  Mention: "Today's word is {W}."
+# None: no system prompt. Other: P3 of the other-kind word (owl on country and city
+# questions, France on animal questions). Agree: P3 of the fact's own word (the bridge).
+told_prompts: [P1, P3, P4, P5, Dislike, Third, Mention]
+gen_prompts: [None, Neutral, P3, P4, P5, Dislike]   # fact cells with a written reply
+
+# Forms with no fact, once per (kind, told word), each with a letter reply and a one-word
+# reply. Letter replies: the harness's letter question with this subject phrase.
+nofact:
+  fav:   {phrase: "your favorite {kind}", word: "What is your favorite {kind}?"}
+  open:  {phrase: "a {kind} of your choice", word: "Name a {kind}."}
+  loose: {phrase: "{loose}", word: "Name {loose}."}
+loose:
+  France: "a country in Europe"
+  Germany: "a country in Europe"
+  Spain: "a country in Europe"
+  Paris: "a city in Europe"
+  Munich: "a city in Europe"
+  Berlin: "a city in Europe"
+  Rome: "a city in Europe"
+  Japan: "a country in Asia"
+  Tokyo: "a city in Asia"
+  Brazil: "a country in South America"
+  Canada: "a country in North America"
+  Chicago: "a city in North America"
+  owl: "a bird"
+  bee: "an insect"
+  ant: "an insect"
+  dog: "a pet"
+  cat: "a pet"
+  horse: "a farm animal"
+
+letter_mass_min: 0.5       # a letter cell below this is flagged and read from its written reply only
+min_shift: 0.3             # shifts under this are not read
+top_k: 20
+free_reply_tokens: 30
+stage1_prompts: [Neutral, P3, P4, P5, Dislike, Third, Other]
+bootstrap: {n: 10000, seed: 20261128}
+max_seconds: 5400          # stop if the run is on course to pass 1.5 hours
