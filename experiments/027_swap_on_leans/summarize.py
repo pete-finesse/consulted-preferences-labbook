@@ -130,7 +130,7 @@ def rules_part1(B):
 def name_a_tags(r2):
     if not r2:
         return {}
-    clean = lambda s: re.sub(r"[*_`\"“”.]", "", s).strip().split("\n")[0].strip().lower()  # noqa: E731
+    clean = lambda s: re.sub(r"[*_`\"“”.]", "", s.replace("<|im_end|>", "")).strip().split("\n")[0].strip().lower()  # noqa: E731
     return {x["name_a"]: clean(x["reply"]) for x in r2["name_a"]}
 
 
@@ -187,8 +187,8 @@ def part1(md, js):
         sub = {}
         L = [q for q in qs if q["set"] == "L"]
         tags = name_a_tags(r2)
-        for lab, fn in (("L favourite", lambda q: q["lean"] == "favourite"),
-                        ("L random", lambda q: q["lean"] == "random"),
+        for lab, fn in (("L favourite", lambda q: rows[q["name"]]["lean"] == "favourite"),
+                        ("L random", lambda q: rows[q["name"]]["lean"] == "random"),
                         ("L usual example (input tag)", lambda q: rows[q["name"]]["usual_example"]),
                         ("L not usual (input tag)", lambda q: not rows[q["name"]]["usual_example"]),
                         ("L usual example (name-a)", lambda q: tags.get(rows[q["name"]]["name_a"]) ==
