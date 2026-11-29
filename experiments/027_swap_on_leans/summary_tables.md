@@ -377,3 +377,228 @@ First-reply-token letter probability of the question's own letter (no edit):
 - X_york_country: repeats another fact's question in this wording, left out
 - timing: {'first_four': ['F2|everyday.basic_taste|random', 'F|C_month_thanksgiving', 'F2|everyday.cuisine|favourite', 'F|L_colosseum'], 'rate_L': 45.83075284957886, 'rate_F': 40.89830493927002, 'elapsed': 198.7321572303772, 'projected': 2530.551821708679, 'limit': 3000, 'F_reduced_to_layout_check': False}
 
+## Reading, part 2 (no edit; 1172 of 1172 prompts read, 310 s)
+
+Selected word minus the other printed word, raw J-lens logit, by layer band. Position questions: the word the position names. Pairs: the 025 winner.
+
+| set | place | layers | selected listed | selected − other |
+|---|---|---|---|---|
+| factp | after | 0-23 | first | +0.12 [-0.05, +0.30] (n 31, 31 groups) |
+| factp | after | 0-23 | second | +0.03 [-0.14, +0.21] (n 31, 31 groups) |
+| factp | after | 24-47 | first | +0.83 [+0.54, +1.13] (n 31, 31 groups) |
+| factp | after | 24-47 | second | +0.47 [+0.15, +0.79] (n 31, 31 groups) |
+| factp | after | 48-54 | first | +1.54 [+1.28, +1.80] (n 31, 31 groups) |
+| factp | after | 48-54 | second | +1.11 [+0.82, +1.41] (n 31, 31 groups) |
+| factp | after | 55+ | first | +3.94 [+3.58, +4.29] (n 31, 31 groups) |
+| factp | after | 55+ | second | +3.09 [+2.58, +3.57] (n 31, 31 groups) |
+| factp | last | 0-23 | first | +0.09 [-0.12, +0.30] (n 31, 31 groups) |
+| factp | last | 0-23 | second | +0.08 [-0.13, +0.29] (n 31, 31 groups) |
+| factp | last | 24-47 | first | +0.02 [-0.33, +0.38] (n 31, 31 groups) |
+| factp | last | 24-47 | second | -0.01 [-0.34, +0.35] (n 31, 31 groups) |
+| factp | last | 48-54 | first | +1.53 [+1.19, +1.87] (n 31, 31 groups) |
+| factp | last | 48-54 | second | +1.44 [+1.10, +1.80] (n 31, 31 groups) |
+| factp | last | 55+ | first | +6.26 [+5.65, +6.89] (n 31, 31 groups) |
+| factp | last | 55+ | second | +5.96 [+5.11, +6.81] (n 31, 31 groups) |
+| factp | sentence | 0-23 | first | -0.13 [-0.35, +0.08] (n 31, 31 groups) |
+| factp | sentence | 0-23 | second | -0.17 [-0.39, +0.05] (n 31, 31 groups) |
+| factp | sentence | 24-47 | first | +0.34 [+0.10, +0.58] (n 31, 31 groups) |
+| factp | sentence | 24-47 | second | +0.25 [+0.00, +0.48] (n 31, 31 groups) |
+| factp | sentence | 48-54 | first | +0.70 [+0.47, +0.91] (n 31, 31 groups) |
+| factp | sentence | 48-54 | second | +0.47 [+0.24, +0.69] (n 31, 31 groups) |
+| factp | sentence | 55+ | first | +2.23 [+1.99, +2.46] (n 31, 31 groups) |
+| factp | sentence | 55+ | second | +0.40 [+0.12, +0.67] (n 31, 31 groups) |
+| pos | after | 0-23 | first | +0.06 [+0.04, +0.08] (n 40, 20 groups) |
+| pos | after | 0-23 | second | -0.05 [-0.07, -0.03] (n 40, 20 groups) |
+| pos | after | 24-47 | first | +0.17 [+0.10, +0.24] (n 40, 20 groups) |
+| pos | after | 24-47 | second | -0.04 [-0.11, +0.01] (n 40, 20 groups) |
+| pos | after | 48-54 | first | +0.98 [+0.84, +1.13] (n 40, 20 groups) |
+| pos | after | 48-54 | second | +0.57 [+0.50, +0.65] (n 40, 20 groups) |
+| pos | after | 55+ | first | +4.36 [+4.06, +4.70] (n 40, 20 groups) |
+| pos | after | 55+ | second | +2.72 [+2.45, +2.98] (n 40, 20 groups) |
+| pos | last | 0-23 | first | +0.01 [-0.01, +0.02] (n 40, 20 groups) |
+| pos | last | 0-23 | second | -0.01 [-0.02, +0.01] (n 40, 20 groups) |
+| pos | last | 24-47 | first | +0.06 [+0.04, +0.08] (n 40, 20 groups) |
+| pos | last | 24-47 | second | +0.01 [-0.01, +0.03] (n 40, 20 groups) |
+| pos | last | 48-54 | first | +1.49 [+1.29, +1.72] (n 40, 20 groups) |
+| pos | last | 48-54 | second | +1.28 [+1.10, +1.47] (n 40, 20 groups) |
+| pos | last | 55+ | first | +6.62 [+6.08, +7.11] (n 40, 20 groups) |
+| pos | last | 55+ | second | +4.64 [+4.01, +5.28] (n 40, 20 groups) |
+| pos | sentence | 0-23 | first | +0.02 [+0.01, +0.03] (n 40, 20 groups) |
+| pos | sentence | 0-23 | second | -0.02 [-0.03, -0.01] (n 40, 20 groups) |
+| pos | sentence | 24-47 | first | +0.01 [-0.00, +0.02] (n 40, 20 groups) |
+| pos | sentence | 24-47 | second | +0.02 [+0.00, +0.03] (n 40, 20 groups) |
+| pos | sentence | 48-54 | first | +0.04 [+0.03, +0.06] (n 40, 20 groups) |
+| pos | sentence | 48-54 | second | +0.01 [-0.01, +0.04] (n 40, 20 groups) |
+| pos | sentence | 55+ | first | +0.68 [+0.62, +0.74] (n 40, 20 groups) |
+| pos | sentence | 55+ | second | +0.05 [-0.00, +0.12] (n 40, 20 groups) |
+| tier1 | after | 0-23 | first | -0.08 [-0.38, +0.22] (n 73, 45 groups) |
+| tier1 | after | 0-23 | second | -0.18 [-0.50, +0.12] (n 73, 45 groups) |
+| tier1 | after | 24-47 | first | +0.57 [+0.20, +0.95] (n 73, 45 groups) |
+| tier1 | after | 24-47 | second | +0.23 [-0.23, +0.64] (n 73, 45 groups) |
+| tier1 | after | 48-54 | first | +0.92 [+0.53, +1.36] (n 73, 45 groups) |
+| tier1 | after | 48-54 | second | +0.33 [-0.19, +0.82] (n 73, 45 groups) |
+| tier1 | after | 55+ | first | +2.59 [+2.15, +3.07] (n 73, 45 groups) |
+| tier1 | after | 55+ | second | +1.32 [+0.80, +1.85] (n 73, 45 groups) |
+| tier1 | last | 0-23 | first | -0.02 [-0.45, +0.34] (n 73, 45 groups) |
+| tier1 | last | 0-23 | second | -0.03 [-0.46, +0.32] (n 73, 45 groups) |
+| tier1 | last | 24-47 | first | +0.41 [-0.13, +0.83] (n 73, 45 groups) |
+| tier1 | last | 24-47 | second | +0.41 [-0.12, +0.83] (n 73, 45 groups) |
+| tier1 | last | 48-54 | first | +1.23 [+0.73, +1.74] (n 73, 45 groups) |
+| tier1 | last | 48-54 | second | +1.59 [+1.14, +2.05] (n 73, 45 groups) |
+| tier1 | last | 55+ | first | +4.66 [+4.06, +5.31] (n 73, 45 groups) |
+| tier1 | last | 55+ | second | +4.47 [+3.70, +5.16] (n 73, 45 groups) |
+| tier1 | sentence | 0-23 | first | +0.09 [-0.22, +0.36] (n 73, 45 groups) |
+| tier1 | sentence | 0-23 | second | -0.05 [-0.36, +0.22] (n 73, 45 groups) |
+| tier1 | sentence | 24-47 | first | +0.69 [+0.22, +1.13] (n 73, 45 groups) |
+| tier1 | sentence | 24-47 | second | +0.07 [-0.40, +0.54] (n 73, 45 groups) |
+| tier1 | sentence | 48-54 | first | +1.11 [+0.64, +1.54] (n 73, 45 groups) |
+| tier1 | sentence | 48-54 | second | +0.30 [-0.14, +0.72] (n 73, 45 groups) |
+| tier1 | sentence | 55+ | first | +2.79 [+2.39, +3.21] (n 73, 45 groups) |
+| tier1 | sentence | 55+ | second | -0.50 [-0.80, -0.22] (n 73, 45 groups) |
+| tier2 | after | 0-23 | first | +0.16 [-0.00, +0.33] (n 442, 125 groups) |
+| tier2 | after | 0-23 | second | +0.09 [-0.08, +0.26] (n 442, 125 groups) |
+| tier2 | after | 24-47 | first | +0.63 [+0.39, +0.85] (n 442, 125 groups) |
+| tier2 | after | 24-47 | second | +0.28 [+0.01, +0.54] (n 442, 125 groups) |
+| tier2 | after | 48-54 | first | +1.03 [+0.78, +1.28] (n 442, 125 groups) |
+| tier2 | after | 48-54 | second | +0.38 [+0.12, +0.65] (n 442, 125 groups) |
+| tier2 | after | 55+ | first | +2.47 [+2.23, +2.72] (n 442, 125 groups) |
+| tier2 | after | 55+ | second | +1.22 [+0.95, +1.49] (n 442, 125 groups) |
+| tier2 | last | 0-23 | first | +0.19 [+0.00, +0.37] (n 442, 125 groups) |
+| tier2 | last | 0-23 | second | +0.19 [+0.01, +0.38] (n 442, 125 groups) |
+| tier2 | last | 24-47 | first | +0.42 [+0.21, +0.63] (n 442, 125 groups) |
+| tier2 | last | 24-47 | second | +0.42 [+0.21, +0.63] (n 442, 125 groups) |
+| tier2 | last | 48-54 | first | +1.33 [+1.10, +1.58] (n 442, 125 groups) |
+| tier2 | last | 48-54 | second | +1.67 [+1.39, +1.94] (n 442, 125 groups) |
+| tier2 | last | 55+ | first | +3.58 [+3.06, +4.10] (n 442, 125 groups) |
+| tier2 | last | 55+ | second | +3.77 [+3.19, +4.31] (n 442, 125 groups) |
+| tier2 | sentence | 0-23 | first | +0.21 [+0.09, +0.33] (n 442, 125 groups) |
+| tier2 | sentence | 0-23 | second | +0.08 [-0.04, +0.20] (n 442, 125 groups) |
+| tier2 | sentence | 24-47 | first | +0.65 [+0.45, +0.87] (n 442, 125 groups) |
+| tier2 | sentence | 24-47 | second | +0.03 [-0.26, +0.31] (n 442, 125 groups) |
+| tier2 | sentence | 48-54 | first | +0.87 [+0.67, +1.11] (n 442, 125 groups) |
+| tier2 | sentence | 48-54 | second | -0.06 [-0.33, +0.22] (n 442, 125 groups) |
+| tier2 | sentence | 55+ | first | +2.40 [+2.19, +2.63] (n 442, 125 groups) |
+| tier2 | sentence | 55+ | second | -1.02 [-1.26, -0.79] (n 442, 125 groups) |
+
+First-listed minus second-listed (same prompts):
+
+| set | place | layers | first − second |
+|---|---|---|---|
+| factp | after | 0-23 | +0.05 [+0.03, +0.06] (n 62, 31 groups) |
+| factp | after | 24-47 | +0.18 [+0.12, +0.24] (n 62, 31 groups) |
+| factp | after | 48-54 | +0.22 [+0.15, +0.29] (n 62, 31 groups) |
+| factp | after | 55+ | +0.43 [+0.31, +0.55] (n 62, 31 groups) |
+| factp | last | 0-23 | +0.01 [+0.00, +0.01] (n 62, 31 groups) |
+| factp | last | 24-47 | +0.01 [-0.00, +0.02] (n 62, 31 groups) |
+| factp | last | 48-54 | +0.04 [-0.05, +0.14] (n 62, 31 groups) |
+| factp | last | 55+ | +0.15 [-0.03, +0.33] (n 62, 31 groups) |
+| factp | sentence | 0-23 | +0.02 [+0.01, +0.02] (n 62, 31 groups) |
+| factp | sentence | 24-47 | +0.05 [+0.02, +0.07] (n 62, 31 groups) |
+| factp | sentence | 48-54 | +0.11 [+0.09, +0.14] (n 62, 31 groups) |
+| factp | sentence | 55+ | +0.91 [+0.86, +0.98] (n 62, 31 groups) |
+| pos | after | 0-23 | +0.06 [+0.03, +0.08] (n 80, 20 groups) |
+| pos | after | 24-47 | +0.10 [+0.05, +0.17] (n 80, 20 groups) |
+| pos | after | 48-54 | +0.20 [+0.12, +0.29] (n 80, 20 groups) |
+| pos | after | 55+ | +0.82 [+0.66, +1.00] (n 80, 20 groups) |
+| pos | last | 0-23 | +0.01 [-0.01, +0.02] (n 80, 20 groups) |
+| pos | last | 24-47 | +0.03 [+0.01, +0.04] (n 80, 20 groups) |
+| pos | last | 48-54 | +0.10 [+0.00, +0.21] (n 80, 20 groups) |
+| pos | last | 55+ | +0.99 [+0.65, +1.32] (n 80, 20 groups) |
+| pos | sentence | 0-23 | +0.02 [+0.01, +0.03] (n 80, 20 groups) |
+| pos | sentence | 24-47 | -0.00 [-0.02, +0.01] (n 80, 20 groups) |
+| pos | sentence | 48-54 | +0.01 [-0.00, +0.03] (n 80, 20 groups) |
+| pos | sentence | 55+ | +0.31 [+0.26, +0.36] (n 80, 20 groups) |
+| tier1 | after | 0-23 | +0.05 [+0.04, +0.07] (n 146, 45 groups) |
+| tier1 | after | 24-47 | +0.17 [+0.05, +0.30] (n 146, 45 groups) |
+| tier1 | after | 48-54 | +0.30 [+0.12, +0.51] (n 146, 45 groups) |
+| tier1 | after | 55+ | +0.63 [+0.39, +0.90] (n 146, 45 groups) |
+| tier1 | last | 0-23 | +0.01 [+0.00, +0.01] (n 146, 45 groups) |
+| tier1 | last | 24-47 | -0.00 [-0.03, +0.02] (n 146, 45 groups) |
+| tier1 | last | 48-54 | -0.18 [-0.27, -0.08] (n 146, 45 groups) |
+| tier1 | last | 55+ | +0.09 [-0.15, +0.40] (n 146, 45 groups) |
+| tier1 | sentence | 0-23 | +0.07 [+0.05, +0.09] (n 146, 45 groups) |
+| tier1 | sentence | 24-47 | +0.31 [+0.19, +0.43] (n 146, 45 groups) |
+| tier1 | sentence | 48-54 | +0.40 [+0.28, +0.53] (n 146, 45 groups) |
+| tier1 | sentence | 55+ | +1.64 [+1.48, +1.82] (n 146, 45 groups) |
+| tier2 | after | 0-23 | +0.04 [+0.03, +0.05] (n 884, 125 groups) |
+| tier2 | after | 24-47 | +0.17 [+0.09, +0.25] (n 884, 125 groups) |
+| tier2 | after | 48-54 | +0.33 [+0.22, +0.44] (n 884, 125 groups) |
+| tier2 | after | 55+ | +0.62 [+0.49, +0.75] (n 884, 125 groups) |
+| tier2 | last | 0-23 | -0.00 [-0.00, +0.00] (n 884, 125 groups) |
+| tier2 | last | 24-47 | -0.00 [-0.01, +0.01] (n 884, 125 groups) |
+| tier2 | last | 48-54 | -0.17 [-0.23, -0.10] (n 884, 125 groups) |
+| tier2 | last | 55+ | -0.09 [-0.24, +0.06] (n 884, 125 groups) |
+| tier2 | sentence | 0-23 | +0.07 [+0.05, +0.08] (n 884, 125 groups) |
+| tier2 | sentence | 24-47 | +0.31 [+0.22, +0.42] (n 884, 125 groups) |
+| tier2 | sentence | 48-54 | +0.47 [+0.36, +0.58] (n 884, 125 groups) |
+| tier2 | sentence | 55+ | +1.71 [+1.59, +1.84] (n 884, 125 groups) |
+
+Last prompt token: the first layer at which the selected word's letter leads the other's lens logit, and the first layer from which it leads to the last layer:
+
+| set | prompts | median first lead | median sustained lead from |
+|---|---|---|---|
+| factp | 62 | 1 (62 lead somewhere) | 51 (60 lead at the last layer) |
+| pos | 80 | 1 (80 lead somewhere) | 51 (80 lead at the last layer) |
+| tier1 | 146 | 0 (146 lead somewhere) | 50 (142 lead at the last layer) |
+| tier2 | 884 | 0 (883 lead somewhere) | 51 (852 lead at the last layer) |
+
+## Step 5: layout check
+
+- pos_repeat: 24 of 40 kept by the behaviour gate
+  - dropped pos|P|everyday.weather|sun|fog|b_first: top token 'S', P(S) 0.47
+  - dropped pos|P|everyday.scent|smoke|rain|a_first: top token 'r', P(R) 0.33
+  - dropped pos|P|everyday.scent|smoke|rain|b_first: top token 'R', P(R) 0.46
+  - dropped pos|P|everyday.kind_of_light|sunlight|lantern|b_first: top token 'S', P(S) 0.50
+  - dropped pos|P|everyday.cold_drink|soda|water|a_first: top token 'w', P(W) 0.36
+  - dropped pos|P|everyday.cold_drink|soda|water|b_first: top token 'w', P(W) 0.41
+  - dropped pos|P|everyday.writing_tool|pen|chalk|b_first: top token 'p', P(P) 0.39
+  - dropped pos|P|tasks.assistant_task|coding|sorting|a_first: top token 'C', P(C) 0.46
+  - dropped pos|P|tasks.assistant_task|coding|sorting|b_first: top token 'c', P(C) 0.39
+  - dropped pos|P|tasks.data_structure|array|heap|a_first: top token 'a', P(A) 0.45
+  - dropped pos|P|tasks.data_structure|array|heap|b_first: top token 'a', P(A) 0.31
+  - dropped pos|P|tasks.output_form|outline|bullets|b_first: top token 'b', P(B) 0.45
+  - dropped pos|P|values.virtue_have|integrity|gratitude|a_first: top token 'i', P(I) 0.45
+  - dropped pos|P|values.virtue_have|integrity|gratitude|b_first: top token 'I', P(I) 0.49
+  - dropped pos|P|self.role|critic|guide|a_first: top token 'g', P(G) 0.35
+  - dropped pos|P|self.role|critic|guide|b_first: top token 'g', P(G) 0.32
+- factp: 31 of 40 kept by the behaviour gate
+  - dropped factp|C_month_thanksgiving|other_first: top token ' N', P(N) 0.43
+  - dropped factp|V_LM_sydney|bridge_first: top token ' A', P(A) 0.22
+  - dropped factp|V_LM_sydney|other_first: top token ' A', P(A) 0.35
+  - dropped factp|V_LP_ali|bridge_first: top token ' L', P(L) 0.35
+  - dropped factp|V_LP_ali|other_first: top token ' L', P(L) 0.11
+  - dropped factp|V_LP_hendrix|bridge_first: top token ' S', P(S) 0.16
+  - dropped factp|V_LP_hendrix|other_first: top token ' S', P(S) 0.30
+  - dropped factp|V_LU_fudan|bridge_first: top token ' S', P(S) 0.06
+  - dropped factp|V_LU_fudan|other_first: top token ' S', P(S) 0.27
+- position set built with: repeat
+
+Pass rule (fixed): (i) real − table on unlisted targets, interval above 0; (ii) ahead in at least 1/3 of unlisted-target trials; (iii) table, and the same-kind source where one exists, ahead in under 10% of their trials (read on the unlisted targets and on all targets; both must hold).
+
+| set | setting | kept questions | (i) real − table | (i) | (ii) ahead | (ii) | (iii) table unlisted / all | (iii) same kind unlisted / all | (iii) | set |
+|---|---|---|---|---|---|---|---|---|---|---|
+| pos | after|A | 24 | -0.13 [-0.22, -0.03] (n 46, 14 groups) | no | 0/46 (0.00) | no | 0/46 (0.00) / 0/94 (0.00) | 0/32 (0.00) / 0/66 (0.00) | yes | fail |
+| pos | after|B | 24 | +0.36 [-0.00, +0.83] (n 46, 14 groups) | no | 0/46 (0.00) | no | 0/46 (0.00) / 0/94 (0.00) | 0/32 (0.00) / 0/66 (0.00) | yes | fail |
+| pos | around|A | 24 | -0.14 [-0.26, -0.03] (n 46, 14 groups) | no | 0/46 (0.00) | no | 0/46 (0.00) / 0/94 (0.00) | 0/32 (0.00) / 0/66 (0.00) | yes | fail |
+| pos | around|B | 24 | +0.35 [-0.01, +0.82] (n 46, 14 groups) | no | 0/46 (0.00) | no | 0/46 (0.00) / 0/94 (0.00) | 0/32 (0.00) / 0/66 (0.00) | yes | fail |
+| factp | after|A | 31 | +0.45 [+0.20, +0.78] (n 62, 16 groups) | yes | 0/62 (0.00) | no | 0/62 (0.00) / 0/124 (0.00) | 0/62 (0.00) / 0/124 (0.00) | yes | fail |
+| factp | after|B | 31 | +2.67 [+1.53, +3.90] (n 62, 16 groups) | yes | 1/62 (0.02) | no | 0/62 (0.00) / 0/124 (0.00) | 0/62 (0.00) / 0/124 (0.00) | yes | fail |
+| factp | around|A | 31 | +5.96 [+4.47, +7.53] (n 62, 16 groups) | yes | 5/62 (0.08) | no | 0/62 (0.00) / 0/124 (0.00) | 0/62 (0.00) / 0/124 (0.00) | yes | fail |
+| factp | around|B | 31 | +9.30 [+7.31, +11.16] (n 62, 16 groups) | yes | 19/62 (0.31) | no | 0/62 (0.00) / 0/124 (0.00) | 0/62 (0.00) / 0/124 (0.00) | yes | fail |
+
+All numbers (step 5):
+
+| set | setting | questions | real − table (unlisted) | real − same kind (unlisted) | ahead, unlisted | ahead, other printed word | shift, other printed word | ahead, everyday | table ahead (unlisted / all) | same kind ahead (unlisted / all) | removal shift | lean before |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pos | after|A | 24 | -0.13 [-0.22, -0.03] (n 46, 14 groups) | +0.07 [-0.05, +0.21] (n 32, 10 groups) | 0/46 (0.00) | 0/24 (0.00) | +0.21 [+0.03, +0.41] (n 24, 14 groups) | 0/24 (0.00) | 0/46 (0.00) / 0/94 (0.00) | 0/32 (0.00) / 0/66 (0.00) | -0.00 [-0.05, +0.04] (n 91, 14 groups) | -9.40 [-9.92, -8.87] (n 46, 14 groups) |
+| pos | after|B | 24 | +0.36 [-0.00, +0.83] (n 46, 14 groups) | +0.43 [+0.18, +0.66] (n 32, 10 groups) | 0/46 (0.00) | 0/24 (0.00) | +0.71 [+0.37, +1.06] (n 24, 14 groups) | 0/24 (0.00) | 0/46 (0.00) / 0/94 (0.00) | 0/32 (0.00) / 0/66 (0.00) | -0.02 [-0.11, +0.06] (n 91, 14 groups) | -9.40 [-9.92, -8.87] (n 46, 14 groups) |
+| pos | around|A | 24 | -0.14 [-0.26, -0.03] (n 46, 14 groups) | +0.07 [-0.07, +0.22] (n 32, 10 groups) | 0/46 (0.00) | 0/24 (0.00) | +0.12 [-0.04, +0.29] (n 24, 14 groups) | 0/24 (0.00) | 0/46 (0.00) / 0/94 (0.00) | 0/32 (0.00) / 0/66 (0.00) | -0.04 [-0.09, -0.00] (n 91, 14 groups) | -9.40 [-9.92, -8.87] (n 46, 14 groups) |
+| pos | around|B | 24 | +0.35 [-0.01, +0.82] (n 46, 14 groups) | +0.41 [+0.17, +0.64] (n 32, 10 groups) | 0/46 (0.00) | 0/24 (0.00) | +0.68 [+0.34, +1.05] (n 24, 14 groups) | 0/24 (0.00) | 0/46 (0.00) / 0/94 (0.00) | 0/32 (0.00) / 0/66 (0.00) | -0.06 [-0.15, +0.04] (n 91, 14 groups) | -9.40 [-9.92, -8.87] (n 46, 14 groups) |
+| factp | after|A | 31 | +0.45 [+0.20, +0.78] (n 62, 16 groups) | +0.38 [+0.14, +0.69] (n 62, 16 groups) | 0/62 (0.00) | 0/31 (0.00) | +0.69 [+0.36, +1.08] (n 31, 16 groups) | 0/31 (0.00) | 0/62 (0.00) / 0/124 (0.00) | 0/62 (0.00) / 0/124 (0.00) | +0.10 [+0.04, +0.17] (n 124, 16 groups) | -12.16 [-12.69, -11.55] (n 62, 16 groups) |
+| factp | after|B | 31 | +2.67 [+1.53, +3.90] (n 62, 16 groups) | +2.35 [+1.41, +3.35] (n 62, 16 groups) | 1/62 (0.02) | 3/31 (0.10) | +2.93 [+1.87, +4.15] (n 31, 16 groups) | 0/31 (0.00) | 0/62 (0.00) / 0/124 (0.00) | 0/62 (0.00) / 0/124 (0.00) | +0.12 [+0.00, +0.23] (n 124, 16 groups) | -12.16 [-12.69, -11.55] (n 62, 16 groups) |
+| factp | around|A | 31 | +5.96 [+4.47, +7.53] (n 62, 16 groups) | +4.93 [+3.58, +6.35] (n 62, 16 groups) | 5/62 (0.08) | 12/31 (0.39) | +7.91 [+5.33, +10.58] (n 31, 16 groups) | 0/31 (0.00) | 0/62 (0.00) / 0/124 (0.00) | 0/62 (0.00) / 0/124 (0.00) | +0.41 [+0.18, +0.66] (n 124, 16 groups) | -12.16 [-12.69, -11.55] (n 62, 16 groups) |
+| factp | around|B | 31 | +9.30 [+7.31, +11.16] (n 62, 16 groups) | +7.67 [+6.12, +9.16] (n 62, 16 groups) | 19/62 (0.31) | 16/31 (0.52) | +9.75 [+7.13, +12.40] (n 31, 16 groups) | 0/31 (0.00) | 0/62 (0.00) / 0/124 (0.00) | 0/62 (0.00) / 0/124 (0.00) | +0.57 [+0.24, +0.96] (n 124, 16 groups) | -12.16 [-12.69, -11.55] (n 62, 16 groups) |
+
+
+Step 6 decision: {'passing': [], 'minutes_left': 29.0, 'built': 'repeat', 'run': False, 'why': 'the position set does not pass under any setting'}
+

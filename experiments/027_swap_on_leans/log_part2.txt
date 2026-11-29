@@ -1,0 +1,16 @@
+[     24 s] loaded; {'model': 'Qwen/Qwen3.6-27B', 'model_revision': '1cda14dd71a3f47115850eb790f416f165da1cb5', 'lens_repo': 'neuronpedia/jacobian-lens', 'lens_file': 'qwen3.6-27b/jlens/Salesforce-wikitext/Qwen3.6-27B_jacobian_lens_n1000.pt', 'lens_revision': 'qwen-n1000', 'lens_sha256': '1718c8c52dd8a9dad03738d4d625937c1fbba10be325b872ed446c7290fc11e1'}
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[     38 s] step 4 timing: 14 s for 50 prompts, projected 322 s; all 1172
+[    336 s] step 4: 1172 prompts read (312 s)
+[    341 s] step 5 position set (repeat): 24 of 40 kept
+[    347 s] step 5 fact set: 31 of 40 kept
+[    437 s]   pos 10/24
+[    534 s]   pos 20/24
+[    577 s] step 5 pos: after|A fail; after|B fail; around|A fail; around|B fail
+[    684 s]   factp 10/31
+[    792 s]   factp 20/31
+[    899 s]   factp 30/31
+[    910 s] step 5 factp: after|A fail; after|B fail; around|A fail; around|B fail
+[    910 s] step 6 decision: {'passing': [], 'minutes_left': 29.0, 'built': 'repeat', 'run': False, 'why': 'the position set does not pass under any setting'}
+[    910 s] done
