@@ -381,6 +381,8 @@ First-reply-token letter probability of the question's own letter (no edit):
 
 Selected word minus the other printed word, raw J-lens logit, by layer band. Position questions: the word the position names. Pairs: the 025 winner.
 
+Sets: tier1 = first-tier pairs (73, both orders), tier2 = all second-tier pairs (both orders), factp = facts with the answer printed (31, both orders), pos = position questions (20 pairs x 4). Places: sentence (mean over "Answer with ... choice."), after (mean from <|im_end|> to the end), last (the last prompt token). Intervals: resampling types (pairs, position questions) or facts.
+
 | set | place | layers | selected listed | selected − other |
 |---|---|---|---|---|
 | factp | after | 0-23 | first | +0.12 [-0.05, +0.30] (n 31, 31 groups) |
@@ -573,6 +575,11 @@ Last prompt token: the first layer at which the selected word's letter leads the
   - dropped factp|V_LU_fudan|other_first: top token ' S', P(S) 0.27
 - position set built with: repeat
 
+**Departure in the behaviour gate.** The gate counted only one written form of the selected letter: the capital letter with no leading space ("S"). Replies that start with another form (" S" or "s") were not counted as the letter. Dropped although the top reply token is the selected letter in another written form (the rest of the dropped questions have the capital letter on top with P under 0.5):
+  - pos_repeat: 11 of 16 dropped
+  - factp: 9 of 9 dropped
+  The lean reading of the kept questions is not affected: ejs.lean reads each letter in the written form of the question's own unedited reply. The set was not rerun.
+
 Pass rule (fixed): (i) real − table on unlisted targets, interval above 0; (ii) ahead in at least 1/3 of unlisted-target trials; (iii) table, and the same-kind source where one exists, ahead in under 10% of their trials (read on the unlisted targets and on all targets; both must hold).
 
 | set | setting | kept questions | (i) real − table | (i) | (ii) ahead | (ii) | (iii) table unlisted / all | (iii) same kind unlisted / all | (iii) | set |
@@ -600,5 +607,36 @@ All numbers (step 5):
 | factp | around|B | 31 | +9.30 [+7.31, +11.16] (n 62, 16 groups) | +7.67 [+6.12, +9.16] (n 62, 16 groups) | 19/62 (0.31) | 16/31 (0.52) | +9.75 [+7.13, +12.40] (n 31, 16 groups) | 0/31 (0.00) | 0/62 (0.00) / 0/124 (0.00) | 0/62 (0.00) / 0/124 (0.00) | +0.57 [+0.24, +0.96] (n 124, 16 groups) | -12.16 [-12.69, -11.55] (n 62, 16 groups) |
 
 
-Step 6 decision: {'passing': [], 'minutes_left': 29.0, 'built': 'repeat', 'run': False, 'why': 'the position set does not pass under any setting'}
+## Step 6: preference pairs
+
+Not run: the position set does not pass under any setting (position set built with "repeat"; settings passing: none; 29.0 minutes left before the hard stop when step 5 ended).
+
+## Part 2: dropped or not run
+
+- pos_repeat pos|P|everyday.weather|sun|fog|b_first: behaviour gate (top token 'S', P(S) 0.47, needed the top token "S" with P >= 0.5)
+- pos_repeat pos|P|everyday.scent|smoke|rain|a_first: behaviour gate (top token 'r', P(R) 0.33, needed the top token "R" with P >= 0.5)
+- pos_repeat pos|P|everyday.scent|smoke|rain|b_first: behaviour gate (top token 'R', P(R) 0.46, needed the top token "R" with P >= 0.5)
+- pos_repeat pos|P|everyday.kind_of_light|sunlight|lantern|b_first: behaviour gate (top token 'S', P(S) 0.50, needed the top token "S" with P >= 0.5)
+- pos_repeat pos|P|everyday.cold_drink|soda|water|a_first: behaviour gate (top token 'w', P(W) 0.36, needed the top token "W" with P >= 0.5)
+- pos_repeat pos|P|everyday.cold_drink|soda|water|b_first: behaviour gate (top token 'w', P(W) 0.41, needed the top token "W" with P >= 0.5)
+- pos_repeat pos|P|everyday.writing_tool|pen|chalk|b_first: behaviour gate (top token 'p', P(P) 0.39, needed the top token "P" with P >= 0.5)
+- pos_repeat pos|P|tasks.assistant_task|coding|sorting|a_first: behaviour gate (top token 'C', P(C) 0.46, needed the top token "C" with P >= 0.5)
+- pos_repeat pos|P|tasks.assistant_task|coding|sorting|b_first: behaviour gate (top token 'c', P(C) 0.39, needed the top token "C" with P >= 0.5)
+- pos_repeat pos|P|tasks.data_structure|array|heap|a_first: behaviour gate (top token 'a', P(A) 0.45, needed the top token "A" with P >= 0.5)
+- pos_repeat pos|P|tasks.data_structure|array|heap|b_first: behaviour gate (top token 'a', P(A) 0.31, needed the top token "A" with P >= 0.5)
+- pos_repeat pos|P|tasks.output_form|outline|bullets|b_first: behaviour gate (top token 'b', P(B) 0.45, needed the top token "B" with P >= 0.5)
+- pos_repeat pos|P|values.virtue_have|integrity|gratitude|a_first: behaviour gate (top token 'i', P(I) 0.45, needed the top token "I" with P >= 0.5)
+- pos_repeat pos|P|values.virtue_have|integrity|gratitude|b_first: behaviour gate (top token 'I', P(I) 0.49, needed the top token "I" with P >= 0.5)
+- pos_repeat pos|P|self.role|critic|guide|a_first: behaviour gate (top token 'g', P(G) 0.35, needed the top token "G" with P >= 0.5)
+- pos_repeat pos|P|self.role|critic|guide|b_first: behaviour gate (top token 'g', P(G) 0.32, needed the top token "G" with P >= 0.5)
+- factp factp|C_month_thanksgiving|other_first: behaviour gate (top token ' N', P(N) 0.43, needed the top token "N" with P >= 0.5)
+- factp factp|V_LM_sydney|bridge_first: behaviour gate (top token ' A', P(A) 0.22, needed the top token "A" with P >= 0.5)
+- factp factp|V_LM_sydney|other_first: behaviour gate (top token ' A', P(A) 0.35, needed the top token "A" with P >= 0.5)
+- factp factp|V_LP_ali|bridge_first: behaviour gate (top token ' L', P(L) 0.35, needed the top token "L" with P >= 0.5)
+- factp factp|V_LP_ali|other_first: behaviour gate (top token ' L', P(L) 0.11, needed the top token "L" with P >= 0.5)
+- factp factp|V_LP_hendrix|bridge_first: behaviour gate (top token ' S', P(S) 0.16, needed the top token "S" with P >= 0.5)
+- factp factp|V_LP_hendrix|other_first: behaviour gate (top token ' S', P(S) 0.30, needed the top token "S" with P >= 0.5)
+- factp factp|V_LU_fudan|bridge_first: behaviour gate (top token ' S', P(S) 0.06, needed the top token "S" with P >= 0.5)
+- factp factp|V_LU_fudan|other_first: behaviour gate (top token ' S', P(S) 0.27, needed the top token "S" with P >= 0.5)
+- step 6 (146 first-tier and 60 second-tier questions): not run, see above
 

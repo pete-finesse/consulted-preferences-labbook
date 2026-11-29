@@ -25,6 +25,10 @@ def reading(md, js):
               f"{', reduced set' if r4['reduced'] else ''}, {r4['seconds']:.0f} s)\n")
     md.append("Selected word minus the other printed word, raw J-lens logit, by layer band. Position questions: "
               "the word the position names. Pairs: the 025 winner.\n")
+    md.append("Sets: tier1 = first-tier pairs (73, both orders), tier2 = all second-tier pairs (both orders), "
+              "factp = facts with the answer printed (31, both orders), pos = position questions (20 pairs x 4). "
+              "Places: sentence (mean over \"Answer with ... choice.\"), after (mean from <|im_end|> to the end), "
+              "last (the last prompt token). Intervals: resampling types (pairs, position questions) or facts.\n")
     acc, acc_fl = {}, {}
     lead = {}
     for q in r4["prompts"]:
@@ -137,6 +141,16 @@ def layout(md, js):
                 md.append(f"  - dropped {q['name']}: top token {g['top_token']!r}, P({q['sel_letter']}) "
                           f"{g['p_letter']:.2f}")
     md.append(f"- position set built with: {r5['built']}")
+    md.append("\n**Departure in the behaviour gate.** The gate counted only one written form of the selected "
+              "letter: the capital letter with no leading space (\"S\"). Replies that start with another form "
+              "(\" S\" or \"s\") were not counted as the letter. Dropped although the top reply token is the "
+              "selected letter in another written form (the rest of the dropped questions have the capital letter on top with P under 0.5):")
+    for k, qq in r5["gates"].items():
+        other_form = [q for q in qq if not q["kept"] and q["gate"]["top_token"] != q["sel_letter"]
+                      and q["gate"]["top_token"].strip().upper() == q["sel_letter"]]
+        md.append(f"  - {k}: {len(other_form)} of {sum(not q['kept'] for q in qq)} dropped")
+    md.append("  The lean reading of the kept questions is not affected: ejs.lean reads each letter in the written "
+              "form of the question's own unedited reply. The set was not rerun.")
     if r5.get("stopped"):
         md.append(f"- stopped: {r5['stopped']}")
     md.append("\nPass rule (fixed): (i) real − table on unlisted targets, interval above 0; (ii) ahead in at "
@@ -161,7 +175,28 @@ def layout(md, js):
     md.append("")
     p6 = HERE / "step6_decision.json"
     if p6.exists():
-        md.append(f"Step 6 decision: {sw.load_json(p6)}\n")
+        d6 = sw.load_json(p6)
+        md.append(f"## Step 6: preference pairs\n")
+        if not d6["run"]:
+            md.append(f"Not run: {d6['why']} (position set built with \"{d6['built']}\"; settings passing: "
+                      f"{d6['passing'] or 'none'}; {d6['minutes_left']} minutes left before the hard stop when "
+                      f"step 5 ended).\n")
+        else:
+            md.append(f"Run under: {', '.join(d6['passing'])}.\n")
+    md.append("## Part 2: dropped or not run\n")
+    for k, qq in r5["gates"].items():
+        for q in qq:
+            if not q["kept"]:
+                g = q["gate"]
+                md.append(f"- {k} {q['name']}: behaviour gate (top token {g['top_token']!r}, P({q['sel_letter']}) "
+                          f"{g['p_letter']:.2f}, needed the top token \"{q['sel_letter']}\" with P >= {CFG['gate_min']})")
+    for name, res in r5["results"].items():
+        for r in res:
+            if r["left_out"]:
+                md.append(f"- {name} {r['name']}: words left out of the edits: {', '.join(r['left_out'])}")
+    if p6.exists() and not sw.load_json(p6)["run"]:
+        md.append("- step 6 (146 first-tier and 60 second-tier questions): not run, see above")
+    md.append("")
     js["pass_rule"] = r5["pass_rule"]
     return r5
 
