@@ -314,8 +314,14 @@ def part1(md, js):
                        ", ".join(f"{t!r} {v:.2f}" for t, v in p["first_token"]["top"][:3])])
         md.append(table(["set", "question", "letter", "P(letter)", "top 3"], rr) + "\n")
         md.append("\"Name a ...\" replies:\n")
-        md.append(table(["question", "reply", "first token", "p"],
-                        [[x["name_a"], repr(x["reply"]), repr(x["first_token"]), f"{x['p_first']:.3f}"]
+        tags = name_a_tags(r2)
+        words = {}
+        for q in inp["format2"]:
+            words.setdefault(q["name_a"], []).append(q["word"])
+        md.append(table(["question", "reply", "first token", "p", "lean word(s)", "reply is the lean's word"],
+                        [[x["name_a"], repr(x["reply"]), repr(x["first_token"]), f"{x['p_first']:.3f}",
+                          ", ".join(words[x["name_a"]]),
+                          "yes" if all(tags[x["name_a"]] == w.lower() for w in words[x["name_a"]]) else "no"]
                          for x in r2["name_a"]]) + "\n")
 
     md.append("## Part 1: dropped or not run\n")

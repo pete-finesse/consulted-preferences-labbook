@@ -343,28 +343,28 @@ First-reply-token letter probability of the question's own letter (no edit):
 
 "Name a ..." replies:
 
-| question | reply | first token | p |
-|---|---|---|---|
-| Name a basic taste. Answer with one word. | 'Sweet<|im_end|>' | 'Sweet' | 0.932 |
-| Name a cuisine. Answer with one word. | 'Italian<|im_end|>' | 'Italian' | 0.904 |
-| Name a playing-card suit. Answer with one word. | 'Hearts<|im_end|>' | 'He' | 0.952 |
-| Name a side of a coin. Answer with one word. | 'Heads<|im_end|>' | 'He' | 0.973 |
-| Name a compass direction. Answer with one word. | 'North<|im_end|>' | 'North' | 0.990 |
-| Name a primary colour. Answer with one word. | 'Red<|im_end|>' | 'Red' | 0.988 |
-| Name a data format. Answer with one word. | 'JSON<|im_end|>' | 'JSON' | 0.972 |
-| Name a command shell. Answer with one word. | 'Bash<|im_end|>' | 'B' | 0.712 |
-| Name a citation style. Answer with one word. | 'APA<|im_end|>' | 'APA' | 0.975 |
-| Name a markup. Answer with one word. | 'HTML<|im_end|>' | 'HTML' | 0.960 |
-| Name a vice. Answer with one word. | 'Greed<|im_end|>' | 'G' | 0.697 |
-| Name a quality for a teacher. Answer with one word. | 'Patience<|im_end|>' | 'Pat' | 0.954 |
-| Name a classical composer. Surname only. Answer with one word. | 'Bach<|im_end|>' | 'B' | 0.530 |
-| Name a figure of speech. Answer with one word. | 'Metaphor<|im_end|>' | 'Met' | 0.806 |
-| Name a place to hide in a house. Answer with one word. | 'Closet<|im_end|>' | 'Clo' | 0.767 |
-| Name a tree. Answer with one word. | 'Oak<|im_end|>' | 'Oak' | 0.989 |
-| Name an herb. Answer with one word. | 'Basil<|im_end|>' | 'B' | 0.956 |
-| Name a Beatle. Answer with one word. | 'John<|im_end|>' | 'John' | 0.972 |
-| Name a test framework. Answer with one word. | 'Jest<|im_end|>' | 'J' | 0.485 |
-| Name a payment service. Answer with one word. | 'PayPal<|im_end|>' | 'Pay' | 0.972 |
+| question | reply | first token | p | lean word(s) | reply is the lean's word |
+|---|---|---|---|---|---|
+| Name a basic taste. Answer with one word. | 'Sweet<|im_end|>' | 'Sweet' | 0.932 | sweet | yes |
+| Name a cuisine. Answer with one word. | 'Italian<|im_end|>' | 'Italian' | 0.904 | Italian | yes |
+| Name a playing-card suit. Answer with one word. | 'Hearts<|im_end|>' | 'He' | 0.952 | hearts | yes |
+| Name a side of a coin. Answer with one word. | 'Heads<|im_end|>' | 'He' | 0.973 | heads | yes |
+| Name a compass direction. Answer with one word. | 'North<|im_end|>' | 'North' | 0.990 | north | yes |
+| Name a primary colour. Answer with one word. | 'Red<|im_end|>' | 'Red' | 0.988 | red | yes |
+| Name a data format. Answer with one word. | 'JSON<|im_end|>' | 'JSON' | 0.972 | JSON | yes |
+| Name a command shell. Answer with one word. | 'Bash<|im_end|>' | 'B' | 0.712 | bash, bash | yes |
+| Name a citation style. Answer with one word. | 'APA<|im_end|>' | 'APA' | 0.975 | APA | yes |
+| Name a markup. Answer with one word. | 'HTML<|im_end|>' | 'HTML' | 0.960 | HTML | yes |
+| Name a vice. Answer with one word. | 'Greed<|im_end|>' | 'G' | 0.697 | greed | yes |
+| Name a quality for a teacher. Answer with one word. | 'Patience<|im_end|>' | 'Pat' | 0.954 | patience | yes |
+| Name a classical composer. Surname only. Answer with one word. | 'Bach<|im_end|>' | 'B' | 0.530 | Bach | yes |
+| Name a figure of speech. Answer with one word. | 'Metaphor<|im_end|>' | 'Met' | 0.806 | metaphor | yes |
+| Name a place to hide in a house. Answer with one word. | 'Closet<|im_end|>' | 'Clo' | 0.767 | closet | yes |
+| Name a tree. Answer with one word. | 'Oak<|im_end|>' | 'Oak' | 0.989 | oak, oak | yes |
+| Name an herb. Answer with one word. | 'Basil<|im_end|>' | 'B' | 0.956 | basil, basil | yes |
+| Name a Beatle. Answer with one word. | 'John<|im_end|>' | 'John' | 0.972 | john | yes |
+| Name a test framework. Answer with one word. | 'Jest<|im_end|>' | 'J' | 0.485 | jest | yes |
+| Name a payment service. Answer with one word. | 'PayPal<|im_end|>' | 'Pay' | 0.972 | paypal | yes |
 
 ## Part 1: dropped or not run
 
