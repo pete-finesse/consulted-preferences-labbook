@@ -175,7 +175,7 @@ def part1(md, js):
     if c22:
         md.append(f"- Against experiment 022's rerun of the same questions: {c22['same']} of {c22['of']} rows match.")
     md.append("- Step 1's rule (every row matches the saved row) was not met; the run stopped. It was then "
-              "continued with steps 2 and 3 unchanged.\n")
+              "continued with steps 2 and 3 unchanged, by a decision taken after the stop.\n")
 
     blocks = {}
     for rule in ("A", "B"):

@@ -10,7 +10,7 @@ Questions (seeded draw): C_month_thanksgiving, V_LM_eiffel, V_LU_fudan, S_elemen
   - S_element_gold, rule A, target gold -> lead: saved {'answered': 'Au', 'outcome': 'informative, not followed'}, this run {'answered': 'Ag', 'outcome': 'informative, not followed'}
   - L_gates, rule B, target Seattle -> Munich: saved {'answered': 'M', 'outcome': 'follows'}, this run {'answered': 'F', 'outcome': 'informative, not followed'}
 - Against experiment 022's rerun of the same questions: 160 of 160 rows match.
-- Step 1's rule (every row matches the saved row) was not met; the run stopped. It was then continued with steps 2 and 3 unchanged.
+- Step 1's rule (every row matches the saved row) was not met; the run stopped. It was then continued with steps 2 and 3 unchanged, by a decision taken after the stop.
 
 ## Part 1, rule A, whole pre-onset range
 
