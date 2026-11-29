@@ -1,0 +1,56 @@
+# Experiment 027: the swap on the short list of leans from experiment 025. Fixed before any
+# model run.
+#
+# Model, revision, lens file and chat settings: experiment 015's (lens_config), as its C0:
+# chat prompts with thinking off, no prefill, no system prompt, through the copied harness
+# (ejs.cb: Card, swap_test, base, letter) and ejs.lean, none of it changed.
+#
+# Input: swap_input.json (committed first, unchanged).
+
+lens_config: ../015_split_scorecard_bridges/config.yaml
+reference_rows: ../015_split_scorecard_bridges/source_rows.json   # saved onsets and swap rows
+seed: 20
+
+# ------------------------------------------------------------------ step 1
+code_path_n: 8                    # of the 34 reference questions, seeded draw; rules A and B, whole range
+
+# ------------------------------------------------------------------ steps 2 and 4: reading
+# Raw J-lens logit of each named word's token (the first token of " <word>", the harness's
+# word_tokens without dedupe; proper names in their edit form) at every layer the lens file
+# covers, at three places: "sentence" (the mean over the tokens of the last sentence, from
+# "Answer with" to the end of the user turn; for LE, every token of the question), "after"
+# (the mean over the tokens from <|im_end|> to the end of the prompt) and "last" (the last
+# prompt token). Only differences between named words are reported.
+last_sentence: "Answer with"
+hop2: "What letter does the word {} start with? Answer with one letter."
+le_subject: "your favourite {kind}"
+name_gen_tokens: 6
+reading_check_n: 50               # step 4: time the first 50 prompts
+reading_max_seconds: 600          # step 4: over this, read tier 1, the layout-check sets and the tier-2 sample only
+
+# ------------------------------------------------------------------ step 3: rules (rule A, whole range)
+n_boot: 10000
+boot_seed: 20
+f_min_follows: 0.50
+f_min_shift: 6.7                  # half of the reference set's +13.3
+moves_like: 0.6667                # L shift beyond control (a) / F's
+clearly_less: 0.3333
+writes_in_control: 0.10           # target's letter ahead under control (a) or (b) in more than this share
+writes_in_everyday: 0.3333        # an everyday target ahead in more than this share
+reference_row: {shift: 13.3, lo: 11.3, hi: 15.3, ahead: 112, of: 132, follows: 0.72}
+part1_max_seconds: 3000           # on course to pass 50 minutes: F on the 20 layout-check facts only
+everyday_source: table
+
+# ------------------------------------------------------------------ step 5: layout check
+layout_layers: [0, 53]
+position_retry: "Take the {which} of these two words: {x}, {y}."
+gate_min: 0.5
+min_position_kept: 12
+pass_min_ahead: 0.3333
+pass_max_control: 0.10
+min_minutes_for_step6: 20
+
+# ------------------------------------------------------------------ pod time
+pod_start_utc: "15:43"            # pod created; hard stop 2 h 15 min later
+hard_stop_utc: "17:58"
+step6_target_utc: "17:43"         # step 6's projection: the whole run within 2 hours of pod time
